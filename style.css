@@ -665,8 +665,11 @@ body {
   border: 2px solid var(--surface);
   box-shadow: 0 0 0 1px var(--border-strong);
 }
+/* Hodnota sa smie zúžiť a zalomiť (na mobile napr. „Spolu II/2024 – VI/2026"),
+   inak riadok s posuvníkom pretečie kartu. Pod 8ch nejde, aby krátke roky
+   neposúvali posuvník. */
 .viz-frame-value {
-  flex: 0 0 auto; min-width: 8ch; text-align: right;
+  flex: 0 1 auto; min-width: 8ch; text-align: right; text-wrap: balance;
   font-size: 0.8rem; font-weight: 700; color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
 }
