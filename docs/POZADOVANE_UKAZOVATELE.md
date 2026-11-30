@@ -65,7 +65,7 @@ vstupným súborom.
 |---|---|---|---|
 | Prežitie generácií (koľko % ročníka sa dožilo veku) | syntetické | *Demografia* | `data/vstup/prezitie_kohort.csv` |
 | Nádej dožitia podľa už dosiahnutého veku | syntetické | *Demografia* | `data/vstup/nadej_dozitia_vek.csv` |
-| Kumulatívna distribúcia výdavkov na dôchodky | syntetické | *Rozdelenie dôchodkov* | `data/vstup/dochodky_pasma.csv` |
+| Kumulatívna distribúcia výdavkov na dôchodky | zrušené v dávke 6, súbor zmazaný v dávke 7 | — | — |
 
 Kumulatívna distribúcia je to čítanie, ktoré sa vo zdravotníctve robí pre
 koncentráciu nákladov („koľko % nákladov ide na koľko % pacientov"), tu urobené
@@ -86,9 +86,12 @@ dopočíta sám transformáciou v manifeste.
 Prechody medzi stavmi 2024 → 2025 ako prúdový (alluviálny) diagram — tvar zadaný
 obrázkom IHME/OWID (financovanie zdravotníctva), tu urobený za dôchodkové stavy.
 
+*Historický záznam — od dávky 7 je diagram z reálnych prechodov reportu RRZ a
+nasledujúci stavový priestor (pracujúci, PN, sólo/kombinácie) sa už nepoužíva.*
+
 | Graf | Stav | Stránka | Súbor |
 |---|---|---|---|
-| Prechody medzi stavmi, 2024 → 2025 | syntetické (okraje reálne) | *Pohyb v čase* | `data/vstup/prechody_stavov.csv` |
+| Prechody medzi stavmi, 2024 → 2025 | nahradené reálnymi prechodmi z hárkov `New_*` (dávka 7); syntetický súbor zmazaný | *Pohyb v čase* | `data/rrz_prechody.csv` |
 
 **Tri opravy zadaného stavového priestoru:**
 
@@ -145,12 +148,10 @@ ukazujú hotovostné výdavky SP za všetky druhy. `sp_vydavky_zmena.csv` (2021 
 2024) sa ďalej generuje a dataset `vydavky_zmena` zostáva v manifeste, len ho
 dnes nezobrazuje žiadna stránka.
 
-Tabuľka na stránke *Rozdelenie dôchodkov* je odvtedy **po deciloch, nie po
-pásmach**: 10 riadkov na rok, dopočítané transformáciou `quantiles` z
-`data/vstup/dochodky_pasma.csv`. Kým je súbor syntetický, sú syntetické aj
-decily — a ich podiely na výdavkoch sa medzi rokmi takmer nemenia, lebo model
-rozdelenie len posúva s priemerom. Reálna tabuľka pásiem od SP to prepne bez
-zmeny manifestu.
+Tabuľka na stránke *Rozdelenie dôchodkov* bola odvtedy **po deciloch, nie po
+pásmach** (transformácia `quantiles` nad syntetickým `dochodky_pasma.csv`). Od
+dávky 6 ju nahradili reálne mediány decilov z reportu RRZ a v dávke 7 bol
+syntetický súbor zmazaný.
 
 ---
 
@@ -201,6 +202,31 @@ Na chýbajúce boxploty stačí zo Staty tabuľka percentilov, napr.
 — riadok = krabica; graf je už hotový typ `boxplot`. Pre boxplot podľa veku stačí
 prepísať `data/vstup/boxplot_vek_odhad.csv` (stĺpce rok, dochodok, vekova_skupina,
 p05 … p95; názvy dôchodkov ako vo filtri stránky) a v manifeste zmazať `illustrative`.
+
+---
+
+## Dávka 7 (zadané 2026-11, Pohyb v čase z reálnych prechodov)
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Kto sa kam presunul — prílev z neaktivity, prechody medzi druhmi, odchody; posuvník 2024, 2025, 2026 (I. – VI.) a súčet | hotové, hárky `New_SD`, `New_PSD`, `New_INVdo70`, `New_INVnad70`, `New_VD`, `New_SIR`; odchody dopočítané zo zmeny stavu (`Poc_davok_podla_druhu_doch_mes`) | *Pohyb v čase* | `data/rrz_prechody.csv` |
+| Kam sa druhy dôchodku pohli za 14 rokov — index 2012 = 100 na oboch osiach, ročné snímky | hotové, mesačná rada SP | *Pohyb v čase* | `data/sp_druhy_mesacne.csv` |
+| Ako sa rozdelenie posúvalo doprava — hora po pásmach 50 € s filtrom dôchodku | hotové pre celkový príjem, SD všetci a reálny; ostatné **syntetické** | *Rozdelenie dôchodkov* | `data/rrz_rozdelenie_pasma.csv`, `data/vstup/rozdelenie_pasma_odhad.csv` |
+
+Odchody z iných druhov než starobného nevedia oddeliť úmrtie od zániku nároku
+(sirotský po skončení štúdia, vdovský po roku) — diagram ich vedie spolu ako
+„Úmrtie alebo zánik nároku". Na rozdelenie stačí zo Staty počet ukončených dávok
+podľa dôvodu (úmrtie / iný) × druh × mesiac.
+
+V hárku `New_INVnad70` má stĺpec C nadpis „z invalidného dôchodku nad 70 %"
+(prechod sám do seba) a samé nuly, čísla sú v stĺpci bez nadpisu („x"). Import
+ich berie ako prechod z invalidného do 70 % — zrkadlo stĺpca C v `New_INVdo70`.
+Pri ďalšom reporte to treba overiť; ak by „x" bol iný pôvod, zmení sa len
+rozdelenie medzi prechodom a dopočítanými odchodmi invalidných do 70 %.
+
+Hora vznikla z kumulatívnej distribúcie (mediány decilov), takže najnižších 5 %
+je rozprestretých od nuly — presnejší tvar dá až histogram po 50 € pre každý
+druh (dnes je v reporte len pre reálny SD, `Distribucia_SD_50`).
 
 ---
 
@@ -280,32 +306,7 @@ Aktíva a sporitelia v jednom súbore, ale vo dvoch stĺpcoch — sú to rôzne
 jednotky, takže web ich dá do dvoch samostatných grafov. Na jednu os s dvoma
 mierkami sa nedajú (viď `docs/AKO_PRIDAT_DATA.md`, „Ako si vybrať").
 
-### 4. `data/vstup/dochodky_pasma.csv`
-
-```csv
-rok,pasmo,od_eur,pocet,priemer_eur
-2024,600–700,600,194743,649.07
-2024,700–800,700,165016,748.16
-```
-
-`od_eur` radí pásma, `pasmo` je len text do osi. `priemer_eur` je priemer v
-pásme; ak ho SP neuvádza, stred pásma stačí. Pásma môžu byť aj iné než po 100 € —
-web si poradí s akýmkoľvek delením, len musia ísť za sebou a nesmú sa prekrývať.
-
-### 5. `data/vstup/prechody_stavov.csv`
-
-```csv
-rok_od,stav_od,rok_do,stav_do,pocet
-2024,Predčasný sólo,2025,Starobný sólo,14017
-2024,Starobný sólo,2025,Zomretí,29922
-```
-
-Reálne prechody sa dajú spočítať len z osobných účtov: pre každú osobu stav k
-31. 12. 2024 a k 31. 12. 2025, potom krížová tabuľka. Musí byť vyrovnaná —
-súčet za `stav_od` dá stav roku 2024, súčet za `stav_do` stav roku 2025 plus
-úmrtia. Prechody, ktoré neexistujú, sa nevypisujú ani ako nula.
-
-### 6. a 7. `data/vstup/prezitie_kohort.csv`, `data/vstup/nadej_dozitia_vek.csv`
+### 4. a 5. `data/vstup/prezitie_kohort.csv`, `data/vstup/nadej_dozitia_vek.csv`
 
 Toto sú demografické tabuľky, nie dôchodková štatistika — zdrojom je ŠÚ SR
 (tabuľky života) alebo Human Mortality Database. `prezitie_kohort.csv` chce

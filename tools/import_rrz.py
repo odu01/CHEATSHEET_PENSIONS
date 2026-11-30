@@ -1065,6 +1065,115 @@ def sucasne_poberanie(det) -> None:
     write_csv("rrz_sucasne_poberanie.csv", ["mesiac", "pocet_dochodkov", "skupina", "osoby"], out)
 
 
+# Prílev do druhov podľa hárkov New_* : hárok → (cieľový stav, [pôvod stĺpca B, C, D, E]).
+# None = stĺpec je prázdny. Pozor: v New_INVnad70 je stĺpec C nadpísaný „z invalidného
+# dôchodku nad 70 %" a je nulový, kým stĺpec D („x") nesie prechody z invalidného do 70 %.
+PRILEV = {
+    "New_SD": ("Starobný", ["Bez dôchodku", "Invalidný nad 70 %", "Invalidný do 70 %", "Predčasný"]),
+    "New_PSD": ("Predčasný", ["Bez dôchodku", "Invalidný nad 70 %", "Invalidný do 70 %", None]),
+    "New_INVdo70": ("Invalidný do 70 %", ["Bez dôchodku", "Invalidný nad 70 %", None, None]),
+    "New_INVnad70": ("Invalidný nad 70 %", ["Bez dôchodku", None, "Invalidný do 70 %", None]),
+    "New_VD": ("Vdovský/vdovecký", ["Bez dôchodku", None, None, None]),
+    "New_SIR": ("Sirotský", ["Bez dôchodku", None, None, None]),
+}
+# Stav na webe → stĺpec v hárku Poc_davok_podla_druhu_doch_mes (poradie DRUHY).
+STAV_DRUH = {"Starobný": 0, "Predčasný": 1, "Invalidný do 70 %": 2, "Invalidný nad 70 %": 3,
+             "Vdovský/vdovecký": 4, "Sirotský": 5}
+
+
+def prechody(det) -> None:
+    """Prechody medzi stavmi po rokoch → rrz_prechody.csv (prúdový diagram).
+
+    Prílev do každého druhu je z hárkov New_* (noví v systéme = z neaktivity, prechody
+    z predčasného a invalidných). Odchody zo stavu, ktoré hárky nemajú, sa dopočítajú
+    zo zmeny počtu dávok (Poc_davok_podla_druhu_doch_mes):
+        odchod = stav na začiatku + prílev − prechody do iných druhov − stav na konci.
+    Zo starobného je odchod takmer výlučne úmrtie („Zomretí"; za 2025 sa zhoduje
+    s počtom odchodov v reporte na 0,6 %), z ostatných druhov úmrtie alebo zánik nároku.
+
+    Obdobia: 01/2024 → 12/2024 (prílev II. – XII.), 12/2024 → 12/2025, 12/2025 → 06/2026
+    a súčet za celé obdobie 01/2024 → 06/2026 (počet prechodov, jeden človek ich môže mať viac).
+
+    Vstup:  det — výťah; New_*, Poc_davok_podla_druhu_doch_mes
+    Výstup: žiadny; CSV obdobie × odkiaľ × kam → počet osôb (+ či je to z reportu)
+    Príklad: 2025, Predčasný → Starobný: 19 433
+    """
+    stav = {}
+    for r_ in list(det["Poc_davok_podla_druhu_doch_mes"].iter_rows(values_only=True))[1:]:
+        if r_[0] is not None:
+            stav[r_[0].strftime("%Y-%m")] = [int(num(v)) for v in r_[1:7]]
+    prilev = {}
+    for harok, (ciel, povody) in PRILEV.items():
+        for r_ in list(det[harok].iter_rows(values_only=True))[1:]:
+            if r_[0] is None:
+                continue
+            mes = r_[0].strftime("%Y-%m")
+            for povod, v in zip(povody, r_[1:5]):
+                if povod and num(v):
+                    key = (mes, povod, ciel)
+                    prilev[key] = prilev.get(key, 0) + int(num(v))
+    obdobia = [("2024 (II. – XII.)", "2024-01", "2024-12"), ("2025", "2024-12", "2025-12"),
+               ("2026 (I. – VI.)", "2025-12", "2026-06"),
+               # súčet za celé obdobie — posuvník ho dá na koniec (písmeno sa radí za číslice)
+               ("Spolu II/2024 – VI/2026", "2024-01", "2026-06")]
+    out = []
+    for nazov, od, do in obdobia:
+        if od not in stav or do not in stav:
+            continue
+        toky = {}
+        for (mes, povod, ciel), v in prilev.items():
+            if od < mes <= do:
+                toky[(povod, ciel)] = toky.get((povod, ciel), 0) + v
+        for (povod, ciel), v in sorted(toky.items()):
+            out.append([nazov, 0, povod, 1, ciel, v, "report"])
+        for st, i in STAV_DRUH.items():
+            pri = sum(v for (p_, c_), v in toky.items() if c_ == st)
+            von = sum(v for (p_, c_), v in toky.items() if p_ == st)
+            odchod = stav[od][i] + pri - von - stav[do][i]
+            if odchod < 0:
+                sys.exit(f"prechody: {nazov} {st} — záporný odchod {odchod}, skontroluj hárky New_*.")
+            ciel = "Zomretí" if st == "Starobný" else "Úmrtie alebo zánik nároku"
+            out.append([nazov, 0, st, 1, ciel, odchod, "dopočítané zo zmeny stavu"])
+    write_csv("rrz_prechody.csv",
+              ["obdobie", "vrstva_od", "stav_od", "vrstva_do", "stav_do", "pocet", "zdroj"], out)
+
+
+def pasma_z_krivky(body: list[tuple[float, float]], sirka: int = 50, do: int = 2000) -> list[tuple[int, float]]:
+    """Podiel poberateľov v pásmach po `sirka` € z bodov kumulatívnej distribúcie.
+
+    Vstup:  body — výstup krivka_z_decilov (príjem €, kumulatívny podiel %)
+    Výstup: list (začiatok pásma €, podiel poberateľov v pásme %) pre 0 … do − sirka
+    Príklad: pásmo 600 – 650 € → F(650) − F(600)
+    """
+    return [(b, na_krivke(body, b + sirka) - na_krivke(body, b)) for b in range(0, do, sirka)]
+
+
+def rozdelenie_pasma(det) -> None:
+    """Rozdelenie výšky dôchodku po pásmach 50 € pre „horu“ → rrz_rozdelenie_pasma.csv.
+
+    Z tej istej kumulatívnej distribúcie ako rrz_kumulativ_prijem.csv (mediány decilov,
+    pri celkovom príjme aj hranice, Paretov chvost): podiel v pásme = F(horná) − F(dolná).
+    Medzi mediánmi decilov je rozdelenie rovnomerné, takže hora je schodovitá — presnejšie
+    to bez údajov jednotlivcov nejde.
+
+    Vstup:  det — výťah (ako kumulativ_prijem)
+    Výstup: žiadny; CSV rok × dôchodok × začiatok pásma → podiel poberateľov (%)
+    Príklad: 2026, Starobný — reálny, 650 € → podiel v pásme 650 – 700 €
+    """
+    rows = list(det["Data_decilove_rozdelenie"].iter_rows(values_only=True))
+    head = [clean(v) for v in rows[0]]
+    hranice_rok = {b["rok"]: [decil(lab)[1:] for lab, _ in b["riadky"]]
+                   for b in prac_bloky(det["Prac_pocet_decil_vek"])}
+    out = []
+    for rok in sorted(hranice_rok):
+        for pref, nazov in MIERY_DECIL_WEB.items():
+            med = [num(r_[head.index(f"{pref}{rok}")]) for r_ in rows[1:]]
+            body = krivka_z_decilov(med, hranice_rok[rok] if pref == "med_celkovy" else None)
+            for b, podiel in pasma_z_krivky(body):
+                out.append([rok, nazov, b, r(podiel, 3)])
+    write_csv("rrz_rozdelenie_pasma.csv", ["rok", "dochodok", "od_eur", "podiel_pct"], out)
+
+
 def main() -> None:
     if not SRC.exists():
         sys.exit(f"Chýba {SRC.relative_to(ROOT)} — vyrob ho: "
@@ -1105,6 +1214,8 @@ def main() -> None:
     decily_mediany(det)
     kumulativ_prijem(det)
     davky_druh_pohlavie(det)
+    prechody(det)
+    rozdelenie_pasma(det)
     sucasne_poberanie(det)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")

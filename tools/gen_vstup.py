@@ -80,15 +80,10 @@ E65_2023 = 18.4
 # Starobné dôchodky k 31. 12. 2024 (Sociálna poisťovňa):
 POCET_SD_2024 = 1_134_690      # počet vyplácaných starobných dôchodkov
 PRIEMER_SD_2024 = 683.10       # priemerný starobný dôchodok „solo", EUR/mes.
-NAD_1000_2024 = 107_131        # počet dôchodkov nad 1 000 EUR
-NAD_2000_2024 = 469            # počet dôchodkov nad 2 000 EUR
-NAD_2500_2024 = 50             # počet dôchodkov nad 2 500 EUR
-MIN_DOCHODOK_2024 = 389.90     # suma minimálneho dôchodku (10/2024)
-POCET_MIN_2024 = 84_693        # počet poberateľov minimálneho dôchodku
 
 # Zomretí dôchodcovia za rok. Kotva: v SR zomiera ~53 tis. osôb ročne (2024),
 # z toho drvivá väčšina vo veku nad 65 → odhad 45 500 zomretých dôchodcov.
-# Jedno číslo pre dobu poberania aj pre maticu prechodov, aby si neprotirečili.
+# Prechody medzi stavmi sú už reálne (report RRZ, za 2025 zo starobného 42 227 odchodov).
 ZOMRETI_SD = 45_500
 
 # II. pilier — zverejnené koncoročné stavy. Čistá hodnota majetku v mil. EUR
@@ -389,123 +384,6 @@ def _norm_cdf(z: float) -> float:
     return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
 
-def gen_dochodky_pasma() -> None:
-    """Rozdelenie starobných dôchodkov podľa výšky — vstup pre kumulatívnu
-    distribúciu výdavkov (Lorenzova krivka) aj pre histogram počtov.
-
-    Kalibrácia na zverejnené čísla SP k 31. 12. 2024. Model má presne tri
-    voľné parametre a drží štyri kotvy naraz:
-      • súčet počtov       = 1 134 690 starobných dôchodkov
-      • vážený priemer     = 683,10 EUR
-      • pod min. dôchodkom = 84 693 (poberatelia minimálneho dôchodku 389,90 €)
-      • nad 1 000 EUR      = 107 131
-    a k tomu malá zložka vysokých dôchodkov, ktorá sama drží obe kotvy chvosta:
-      • nad 2 000 EUR = 469,  nad 2 500 EUR = 50.
-
-    Tvar telesa je **rozdelené normálne** rozdelenie (vľavo iná disperzia než
-    vpravo). Symetrické by nesedelo: dôchodky sú zdola pridržané minimálnym
-    dôchodkom a nahor majú tenký, ale dlhý chvost. OECD uvádza Gini starobných
-    príjmov v SR tesne pod 0,200 — najnižšie v OECD, a presne to takýto tvar
-    hovorí.
-
-    Zverejnený údaj „do 700 EUR = 487 837" sa nepoužíva: s priemerom 683 EUR je
-    nezlučiteľný (pri priemere 683 musí byť pod 700 EUR viac než polovica
-    dôchodkov, nie 43 %), takže patrí k neskoršiemu obdobiu než ostatné kotvy.
-    """
-    SQ2PI = math.sqrt(2.0 / math.pi)
-    T_MU, T_SIGMA = 1500.0, 450.0     # zložka vysokých dôchodkov
-    w = NAD_2000_2024 / (POCET_SD_2024 * (1.0 - _norm_cdf((2000.0 - T_MU) / T_SIGMA)))
-
-    def split_cdf(x: float, m: float, sl: float, sr: float) -> float:
-        """CDF rozdeleného normálneho rozdelenia s vrcholom v m."""
-        if x < m:
-            return 2.0 * sl / (sl + sr) * _norm_cdf((x - m) / sl)
-        return (sl + 2.0 * sr * (_norm_cdf((x - m) / sr) - 0.5)) / (sl + sr)
-
-    def cdf_for(m: float, sl: float, sr: float):
-        return lambda x: (1.0 - w) * split_cdf(x, m, sl, sr) + w * _norm_cdf((x - T_MU) / T_SIGMA)
-
-    # m vychádza priamo z kotvy priemeru: priemer rozdeleného normálneho
-    # rozdelenia je m + sqrt(2/π)·(σ_vpravo − σ_vľavo), plus vplyv chvosta.
-    def peak(sl: float, sr: float) -> float:
-        body_mean = (PRIEMER_SD_2024 - w * T_MU) / (1.0 - w)
-        return body_mean - SQ2PI * (sr - sl)
-
-    # σ_vpravo drží kotvu „nad 1 000 EUR", σ_vľavo kotvu „minimálny dôchodok"
-    def share_above_1000(sl: float, sr: float) -> float:
-        return 1.0 - cdf_for(peak(sl, sr), sl, sr)(1000.0)
-
-    def fit_sr(sl: float) -> float:
-        return _solve(lambda sr: share_above_1000(sl, sr), 120.0, 900.0,
-                      NAD_1000_2024 / POCET_SD_2024)
-
-    def share_below_min(sl: float) -> float:
-        sr = fit_sr(sl)
-        return cdf_for(peak(sl, sr), sl, sr)(MIN_DOCHODOK_2024)
-
-    SL = _solve(share_below_min, 60.0, 400.0, POCET_MIN_2024 / POCET_SD_2024, iters=60)
-    SR = fit_sr(SL)
-    M = peak(SL, SR)
-    cdf = cdf_for(M, SL, SR)
-
-    edges = [0.0, 300.0] + [400.0 + 100.0 * i for i in range(17)] + [2500.0, 1e9]
-
-    def mean_between(lo: float, hi: float) -> float:
-        """Priemer pásma numericky — aby vážený priemer za všetky pásma sedel."""
-        n, s, wsum = 60, 0.0, 0.0
-        top = min(hi, 4200.0)
-        for k in range(n):
-            x0 = lo + (top - lo) * k / n
-            x1 = lo + (top - lo) * (k + 1) / n
-            d = cdf(x1) - cdf(x0)
-            s += (x0 + x1) / 2.0 * d
-            wsum += d
-        return s / wsum if wsum > 0 else (lo + top) / 2.0
-
-    # Rovnaké rozdelenie pre desať rokov: pásma zostávajú, mení sa len úroveň.
-    # Dôchodok x € v roku 2024 zodpovedá x × (priemer roku / priemer 2024), takže
-    # celá krivka sa posúva doprava tak, ako rástol priemer — nič viac sa
-    # nepredpokladá. Reálne rozdelenie sa pritom aj mierne rozťahuje; to model
-    # nevie a nepredstiera. Počty za rok sú reálne decembrové stavy SP.
-    rows = []
-    for rok in ROKY:
-        total_rok, priemer_rok = rok_uroven(rok)
-        ratio = priemer_rok / PRIEMER_SD_2024
-        counts, means = [], []
-        for i in range(len(edges) - 1):
-            lo, hi = edges[i], edges[i + 1]
-            counts.append((cdf(hi / ratio) - cdf(lo / ratio)) * total_rok)
-            means.append(mean_between(lo / ratio, hi / ratio) * ratio)
-        scale = total_rok / sum(counts)
-        ints = [int(round(c * scale)) for c in counts]
-        ints[ints.index(max(ints))] += total_rok - sum(ints)
-        for i in range(len(edges) - 1):
-            lo, hi = edges[i], edges[i + 1]
-            label = (f"do {edges[1]:.0f}" if i == 0 else
-                     f"{lo:.0f} a viac" if hi > 1e8 else f"{lo:.0f}\u2013{hi:.0f}")
-            rows.append([rok, label, int(lo), ints[i], r2(means[i])])
-        if rok == 2024:
-            ints24, means24 = ints, means
-    ints, means = ints24, means24
-
-    # Kontrolné súčty. Ak model prestane držať kotvy, skript spadne tu.
-    assert sum(ints) == POCET_SD_2024, f"súčet pásiem {sum(ints)}"
-    avg = sum(n * m for n, m in zip(ints, means)) / sum(ints)
-    assert abs(avg - PRIEMER_SD_2024) < 3.0, f"priemer pásiem {avg:.2f}"
-    nad1000 = sum(n for e, n in zip(edges, ints) if e >= 1000)
-    assert abs(nad1000 - NAD_1000_2024) / NAD_1000_2024 < 0.03, f"nad 1000 = {nad1000}"
-    nad2000 = sum(n for e, n in zip(edges, ints) if e >= 2000)
-    assert abs(nad2000 - NAD_2000_2024) <= 60, f"nad 2000 = {nad2000}"
-    pod_min = cdf(MIN_DOCHODOK_2024) * POCET_SD_2024
-    assert abs(pod_min - POCET_MIN_2024) / POCET_MIN_2024 < 0.03, f"pod min. = {pod_min:.0f}"
-    print(f"pásma dôchodkov: vrchol {M:.0f} EUR, σ vľavo {SL:.0f} / vpravo {SR:.0f}, "
-          f"priemer {avg:.2f} EUR, nad 1 000 EUR {nad1000}")
-
-    write_csv("dochodky_pasma.csv",
-              ["rok", "pasmo", "od_eur", "pocet", "priemer_eur"], rows)
-
-
-
 # Vekové rozdelenie za rovnakých desať rokov ako pásma — animácia
 # pyramídy potom má čo ukázať a každý rok má reálnu úroveň.
 ROKY_VEKY = ROKY
@@ -757,196 +635,6 @@ def gen_doba_poberania() -> None:
         rows.append([rok, sex, r2(doba), int(round(pocet))])
     write_csv("doba_poberania.csv",
               ["rok", "pohlavie", "priemer_rokov", "pocet_zomretych"], rows)
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 5. Prechody medzi stavmi (rok → rok)
-# ─────────────────────────────────────────────────────────────────────────────
-#
-# Prúdový diagram odpovedá na to, na čo stav neodpovie: nie koľko ich v danom
-# stave bolo, ale KTO SA KAM presunul. Dva roky s rovnakým počtom starobných
-# dôchodcov môžu vzniknúť tak, že nikto nikam nešiel, alebo tak, že desaťtisíce
-# odišli a desaťtisíce prišli.
-#
-# Stavy, ktoré boli v zadaní, majú tri logické chyby a tie sú tu opravené:
-#
-#   1. „invalid-sólo" a „invalidný dôchodca - sólo" je ten istý stav. Ostal jeden.
-#      (Ak bol zámer rozlíšiť invaliditu do 70 % a nad 70 %, to je iný rozpad a
-#      dá sa doplniť — sú to dva riadky v tabuľke.)
-#   2. V roku 2025 chýbali pracujúci, PN a neaktívni. Prechodová matica musí mať
-#      na oboch stranách ROVNAKÝ stavový priestor, inak diagram tvrdí, že každý,
-#      kto v roku 2024 pracoval, je o rok neskôr dôchodca. Väčšina ľudí pritom
-#      zostane tam, kde bola.
-#   3. „Zomretý" naopak patrí len do cieľového roku — je to absorpčný stav, do
-#      ktorého sa vchádza a z ktorého sa nevychádza. Tak to v zadaní bolo a je to
-#      správne.
-#
-# Doplnené sú prechody, ktoré vyplývajú zo zákona a bez nich by diagram nedával
-# zmysel:
-#   • predčasný starobný → starobný pri dovŕšení dôchodkového veku (automaticky),
-#   • invalidný → starobný pri dovŕšení dôchodkového veku,
-#   • vdovský sólo → starobný + vdovský (poberateľke sa prizná vlastný dôchodok),
-#   • X + vdovský → X sólo, keď po roku bez podmienok nárok na vdovský zanikne,
-#   • PN → invalidný sólo, čo je hlavná cesta k invalidnému dôchodku.
-# A prechody, ktoré NEEXISTUJÚ, tu nie sú vôbec: starobný → invalidný (po
-# dôchodkovom veku sa invalidný dôchodok nepriznáva) ani starobný → predčasný.
-#
-# Populácia: všetci poberatelia dôchodku zo SP (bez ohľadu na vek) + osoby 55+
-# bez dôchodku. Preto je tu „Nový vstup" — kto dovŕšil 55 alebo dostal dôchodok
-# pred 55. rokom. Bez neho by matica nemohla byť vyrovnaná.
-
-STAV_PRAC = "Pracujúci"
-STAV_PN = "PN (nemocenské)"
-STAV_NEAKT = "Neaktívny"
-STAV_INV = "Invalidný sólo"
-STAV_PRED = "Predčasný sólo"
-STAV_STAR = "Starobný sólo"
-STAV_VDOV = "Vdovský sólo"
-STAV_STAR_V = "Starobný + vdovský"
-STAV_PRED_V = "Predčasný + vdovský"
-STAV_INV_V = "Invalidný + vdovský"
-STAV_VSTUP = "Nový vstup"
-STAV_ZOM = "Zomretí"
-
-# Podiel poberateľov vdovského/vdoveckého, ktorí ho majú SÓLO — zverejnené za
-# 2024: 24 354 z 289 000 vdovských a 5 333 z 54 352 vdoveckých.
-SOLO_VDOVSKY = 24_354 / 289_000
-SOLO_VDOVECKY = 5_333 / 54_352
-
-# Ako sa poberatelia vdovského v kombinácii delia podľa vlastného dôchodku.
-# Modelový odhad: vdovy a vdovci sú prevažne v starobnom veku.
-KOMBI_SPLIT = {STAV_STAR_V: 0.92, STAV_INV_V: 0.07, STAV_PRED_V: 0.01}
-
-# Osoby 55+ bez dôchodku — rádové odhady (ŠÚ SR: zamestnanosť 55–64 okolo 62 %,
-# populácia 55–64 okolo 700 tis.). Modelové, nie zverejnené.
-BEZ_DOCHODKU_2024 = {STAV_PRAC: 470_000, STAV_PN: 24_000, STAV_NEAKT: 250_000}
-BEZ_DOCHODKU_TREND = {STAV_PRAC: 1.015, STAV_PN: 1.0, STAV_NEAKT: 0.99}
-
-# Ročné pravdepodobnosti prechodu. Presné nie sú a byť nemôžu — slúžia ako
-# východiskový vzor, ktorý sa dofituje na reálne stavy oboch rokov (IPF nižšie).
-# Relatívne veľkosti sú to podstatné a každá je odôvodnená v komentári.
-PRECHODY = {
-    STAV_PRAC: {STAV_PRAC: 0.86, STAV_PN: 0.02, STAV_NEAKT: 0.03,
-                STAV_PRED: 0.015, STAV_STAR: 0.06, STAV_VDOV: 0.008, STAV_ZOM: 0.007},
-    # Dlhá PN je hlavná cesta k invalidnému dôchodku.
-    STAV_PN: {STAV_PRAC: 0.55, STAV_PN: 0.15, STAV_NEAKT: 0.09, STAV_INV: 0.10,
-              STAV_STAR: 0.07, STAV_PRED: 0.02, STAV_VDOV: 0.005, STAV_ZOM: 0.015},
-    STAV_NEAKT: {STAV_NEAKT: 0.72, STAV_PRAC: 0.10, STAV_PRED: 0.05, STAV_STAR: 0.09,
-                 STAV_INV: 0.02, STAV_VDOV: 0.01, STAV_ZOM: 0.01},
-    # Invalidný dôchodok sa pri dovŕšení dôchodkového veku mení na starobný.
-    STAV_INV: {STAV_INV: 0.90, STAV_STAR: 0.065, STAV_INV_V: 0.008,
-               STAV_PRAC: 0.005, STAV_ZOM: 0.022},
-    # Predčasný sa na starobný preklopí automaticky — preto stav predčasných
-    # medziročne padol o 8 436, hoci nových predčasných pribudlo.
-    STAV_PRED: {STAV_PRED: 0.62, STAV_STAR: 0.35, STAV_PRED_V: 0.006, STAV_ZOM: 0.024},
-    # Zo starobného sa už nikam neodchádza, len ovdovie alebo zomrie.
-    STAV_STAR: {STAV_STAR: 0.955, STAV_STAR_V: 0.011, STAV_ZOM: 0.034},
-    # Vdovský sólo je najčastejšie prechodný stav: buď sa prizná vlastný
-    # dôchodok, alebo po roku bez podmienok nárok zanikne.
-    STAV_VDOV: {STAV_VDOV: 0.70, STAV_STAR_V: 0.20, STAV_PRED_V: 0.03,
-                STAV_INV_V: 0.01, STAV_NEAKT: 0.04, STAV_ZOM: 0.02},
-    STAV_STAR_V: {STAV_STAR_V: 0.93, STAV_STAR: 0.035, STAV_ZOM: 0.035},
-    STAV_PRED_V: {STAV_PRED_V: 0.60, STAV_STAR_V: 0.35, STAV_PRED: 0.02, STAV_ZOM: 0.03},
-    STAV_INV_V: {STAV_INV_V: 0.90, STAV_STAR_V: 0.06, STAV_INV: 0.015, STAV_ZOM: 0.025},
-    # Kto dovŕšil 55 alebo dostal dôchodok pred 55. rokom.
-    STAV_VSTUP: {STAV_PRAC: 0.55, STAV_NEAKT: 0.22, STAV_PN: 0.02, STAV_INV: 0.14,
-                 STAV_VDOV: 0.05, STAV_STAR: 0.01, STAV_PRED: 0.01},
-}
-
-# Poradie stavov v diagrame — zhora dolu, bez dôchodku najvyššie.
-STAV_ORDER = [STAV_PRAC, STAV_PN, STAV_NEAKT, STAV_VSTUP,
-              STAV_PRED, STAV_PRED_V, STAV_STAR, STAV_STAR_V,
-              STAV_INV, STAV_INV_V, STAV_VDOV, STAV_ZOM]
-
-
-def _stavy_roku(rok: int) -> dict:
-    """Stavy dôchodkových skupín za daný rok z reálnych mesačných rád."""
-    star = real_december("sp_pocty_mesacne.csv", "Starobný", "pocet")[rok]
-    pred = real_december("sp_pocty_mesacne.csv", "Predčasný starobný", "pocet")[rok]
-    inv = real_december("sp_pocty_mesacne.csv", "Invalidný", "pocet")[rok]
-    vdov = real_december("sp_pocty_mesacne.csv", "Vdovský", "pocet")[rok]
-    vdovec = real_december("sp_pocty_mesacne.csv", "Vdovecký", "pocet")[rok]
-
-    solo_pozost = vdov * SOLO_VDOVSKY + vdovec * SOLO_VDOVECKY
-    kombi = (vdov + vdovec) - solo_pozost
-    out = {STAV_VDOV: solo_pozost}
-    for stav, share in KOMBI_SPLIT.items():
-        out[stav] = kombi * share
-    # Vlastný dôchodok mínus tí, ktorí k nemu majú aj vdovský.
-    out[STAV_STAR] = star - out[STAV_STAR_V]
-    out[STAV_PRED] = pred - out[STAV_PRED_V]
-    out[STAV_INV] = inv - out[STAV_INV_V]
-    return out
-
-
-def gen_prechody() -> None:
-    """Matica prechodov 2024 → 2025, dofitovaná na reálne stavy oboch rokov.
-
-    Riadkové súčty musia dať stav roku 2024, stĺpcové stav roku 2025 (aj s
-    úmrtiami). Také zadanie rieši **iteratívne proporčné prispôsobenie** (IPF):
-    začne sa modelovými pravdepodobnosťami a striedavo sa škálujú riadky a
-    stĺpce, kým nesedia oba okraje. Výsledok je matica, ktorej OKRAJE sú reálne
-    čísla Sociálnej poisťovne a len jej vnútro je model — presne tak, ako pri
-    ostatných syntetických súboroch tohto projektu.
-    """
-    ROK_OD, ROK_DO = 2024, 2025
-    stav_od = _stavy_roku(ROK_OD)
-    stav_do = _stavy_roku(ROK_DO)
-    for s, v in BEZ_DOCHODKU_2024.items():
-        stav_od[s] = float(v)
-        stav_do[s] = v * BEZ_DOCHODKU_TREND[s]
-    stav_do[STAV_ZOM] = float(ZOMRETI_SD)
-
-    # „Nový vstup" dorovnáva bilanciu: koľko muselo pribudnúť, aby sa stav 2024
-    # plus prírastok rovnal stavu 2025 plus úmrtia.
-    vstup = sum(stav_do.values()) - sum(stav_od.values())
-    if vstup <= 0:
-        raise SystemExit(f"gen_vstup: nový vstup vyšiel {vstup:.0f} — bilancia nesedí")
-    stav_od[STAV_VSTUP] = vstup
-
-    rows_keys = [s for s in STAV_ORDER if s in stav_od]
-    cols_keys = [s for s in STAV_ORDER if s in stav_do]
-    m = {r: {c: (PRECHODY.get(r, {}).get(c, 0.0) * stav_od[r]) for c in cols_keys}
-         for r in rows_keys}
-
-    for _ in range(200):
-        for r in rows_keys:                     # riadky na stav 2024
-            tot = sum(m[r].values())
-            if tot > 0:
-                k = stav_od[r] / tot
-                for c in cols_keys:
-                    m[r][c] *= k
-        for c in cols_keys:                     # stĺpce na stav 2025
-            tot = sum(m[r][c] for r in rows_keys)
-            if tot > 0:
-                k = stav_do[c] / tot
-                for r in rows_keys:
-                    m[r][c] *= k
-
-    rows = []
-    for r in rows_keys:
-        for c in cols_keys:
-            v = int(round(m[r][c]))
-            if v <= 0:
-                continue
-            rows.append([ROK_OD, r, ROK_DO, c, v])
-
-    # Kontrola okrajov: čo nesedí na reálny stav, je chyba modelu, nie dáta.
-    for r in rows_keys:
-        got = sum(x[4] for x in rows if x[1] == r)
-        if stav_od[r] > 100 and abs(got - stav_od[r]) / stav_od[r] > 0.02:
-            raise SystemExit(f"prechody: riadok {r} dáva {got}, stav 2024 je {stav_od[r]:.0f}")
-    for c in cols_keys:
-        got = sum(x[4] for x in rows if x[3] == c)
-        if stav_do[c] > 100 and abs(got - stav_do[c]) / stav_do[c] > 0.02:
-            raise SystemExit(f"prechody: stĺpec {c} dáva {got}, stav 2025 je {stav_do[c]:.0f}")
-
-    zostali = sum(x[4] for x in rows if x[1] == x[3])
-    print(f"prechody 2024→2025: {len(rows)} prúdov, {sum(x[4] for x in rows)} osôb, "
-          f"z toho {zostali} ({zostali / sum(x[4] for x in rows) * 100:.1f} %) zostalo "
-          f"v tom istom stave")
-    write_csv("prechody_stavov.csv",
-              ["rok_od", "stav_od", "rok_do", "stav_do", "pocet"], rows)
 
 
 def _months(first: str, last: str) -> list[str]:
@@ -1312,6 +1000,45 @@ def gen_decily_odhad() -> None:
     return mediany
 
 
+def _krivka(med: list[float]) -> list[tuple[float, float]]:
+    """Body kumulatívnej distribúcie z mediánov decilov (ako krivka_z_decilov v import_rrz.py).
+
+    Vstup:  med (list[float, 10]) — medián D1 … D10 = 5., 15., …, 95. percentil
+    Výstup: list (suma €, kumulatívny podiel %) od 0 € po 2 000 €, nad p95 Paretov chvost
+    Príklad: _krivka([85, 116, …, 446]) → [(0, 0), (85, 5), …, (2000, 99.99)]
+    """
+    alfa = math.log(3) / math.log(med[9] / med[8])
+    body = [(0.0, 0.0)] + [(med[k], 10 * k + 5) for k in range(10)]
+    x = (math.floor(med[9] / 50) + 1) * 50
+    while x <= 2000:
+        body.append((x, 100 - 5 * (x / med[9]) ** (-alfa)))
+        x += 50
+    return body
+
+
+def _na_krivke(body: list[tuple[float, float]], x: float) -> float:
+    """Kumulatívny podiel v bode x lineárnou interpoláciou."""
+    for (x0, f0), (x1, f1) in zip(body, body[1:]):
+        if x0 <= x <= x1:
+            return f0 if x1 == x0 else f0 + (f1 - f0) * (x - x0) / (x1 - x0)
+    return body[-1][1]
+
+
+def gen_rozdelenie_pasma_odhad(mediany: dict) -> None:
+    """Syntetické rozdelenie po pásmach 50 € pre druhy bez reálnych decilov („hora“).
+
+    Vstup:  mediany — výstup gen_decily_odhad {(rok, dôchodok): [medián D1 … D10]}
+    Výstup: data/vstup/rozdelenie_pasma_odhad.csv — rok × dôchodok × začiatok pásma → podiel (%)
+    Príklad: 2026, Vdovský/vdovecký, 150 € → podiel v pásme 150 – 200 €
+    """
+    rows = []
+    for (rok, nazov), med in mediany.items():
+        body = _krivka(med)
+        for b in range(0, 2000, 50):
+            rows.append([rok, nazov, b, round(_na_krivke(body, b + 50) - _na_krivke(body, b) + 0.0, 3)])
+    write_csv("rozdelenie_pasma_odhad.csv", ["rok", "dochodok", "od_eur", "podiel_pct"], rows)
+
+
 def gen_kumulativ_odhad(mediany: dict) -> None:
     """Syntetická kumulatívna distribúcia pre druhy bez reálnych decilov.
 
@@ -1361,14 +1088,14 @@ def main() -> int:
 
     gen_prezitie_kohort()
     gen_nadej_dozitia()
-    gen_dochodky_pasma()
     gen_starobni_podla_veku()
     gen_doba_poberania()
     gen_pilier2()
-    gen_prechody()
     gen_rozklad_naklady_sd_odhad()
     gen_boxplot_vek_odhad()
-    gen_kumulativ_odhad(gen_decily_odhad())
+    _med = gen_decily_odhad()
+    gen_kumulativ_odhad(_med)
+    gen_rozdelenie_pasma_odhad(_med)
 
     print("\nvstupné súbory:")
     for name, n in WRITTEN:

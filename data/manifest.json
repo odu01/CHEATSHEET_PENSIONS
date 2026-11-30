@@ -43,15 +43,25 @@
     "Starobné": "blue",
     "Starobné dôchodky": "blue",
     "Reálne": "blue",
+    "Starobný — reálny": "blue",
+    "Starobný — všetci poberatelia": "blue",
+    "Starobný — sólo": "blue",
+    "Starobný a predčasný": "blue",
     "Muži": "navy",
     "Ženy": "red",
     "Predčasný starobný": "red",
     "Predčasný dôchodok": "red",
+    "Predčasný": "red",
     "Invalidný": "green",
     "Invalidný dôchodok do 70 %": "green",
     "Invalidný dôchodok nad 70 %": "green",
+    "Invalidný do 70 %": "green",
+    "Invalidný nad 70 %": "green",
     "Vdovský/vdovecký dôchodok": "navy",
     "Sirotský dôchodok": "navy",
+    "Vdovský/vdovecký": "navy",
+    "Sirotský": "navy",
+    "Vdovský a vdovecký": "navy",
     "Rodičovský": "gold",
     "13. dôchodok": "purple",
     "Štátne dávky": "other"
@@ -695,63 +705,6 @@
         }
       }
     },
-    "dochodky_pasma": {
-      "file": "data/vstup/dochodky_pasma.csv",
-      "label": "Starobné dôchodky podľa výšky",
-      "unit": "dôchodkov",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — tvar rozdelenia kalibrovaný na štyri zverejnené čísla SP k 31. 12. 2024: 1 134 690 starobných dôchodkov, priemer 683,10 €, 107 131 dôchodkov nad 1 000 €, 84 693 poberateľov minimálneho dôchodku; horný chvost na 469 nad 2 000 € a 50 nad 2 500 €. Ostatné roky majú reálny decembrový počet a priemer, rozdelenie sa posúva s nimi",
-      "vintage": "2015–2024 (súčty reálne, tvar rozdelenia modelovaný)",
-      "illustrative": true,
-      "badge": "Syntetické dáta",
-      "badgeNote": "Presné počty po pásmach SP v priložených zošitoch nezverejňuje. Model drží všetky zverejnené súčty a medzi nimi interpoluje — až príde reálna tabuľka pásiem, prepíše sa data/vstup/dochodky_pasma.csv.",
-      "note": "Jeden riadok = rok × pásmo výšky dôchodku. Z počtu a priemeru za pásmo si web dopočíta kumulatívnu distribúciu výdavkov. Medzi rokmi sa krivka len posúva podľa toho, ako rástol priemer — reálne rozdelenie sa aj mierne rozťahuje, to model nevie. Reálne dáta majú v pásme 390–600 € špičku: tam sa dorovnáva minimálny dôchodok.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok, ku ktorému je stav"
-        },
-        "pasmo": {
-          "type": "string",
-          "label": "Označenie pásma, napr. „600–700\""
-        },
-        "od_eur": {
-          "type": "int",
-          "label": "Dolná hranica pásma v EUR (radí pásma)",
-          "unit": "EUR"
-        },
-        "pocet": {
-          "type": "int",
-          "label": "Počet dôchodkov v pásme",
-          "measure": true,
-          "unit": "dôchodkov"
-        },
-        "priemer_eur": {
-          "type": "number",
-          "label": "Priemerný dôchodok v pásme, EUR/mes. (ak nie je, stred pásma)",
-          "unit": "EUR",
-          "decimals": 2
-        }
-      },
-      "checks": [
-        {
-          "kind": "sum",
-          "column": "pocet",
-          "where": {
-            "rok": 2024
-          },
-          "equalsDataset": {
-            "dataset": "pocty_mesacne",
-            "column": "pocet",
-            "where": {
-              "mesiac": "2024-12",
-              "druh": "Starobný"
-            }
-          },
-          "tolerance": 0.005,
-          "note": "Pásma musia spolu dať ten istý stav ako rada počtov."
-        }
-      ]
-    },
     "druhy_mesacne": {
       "file": "data/sp_druhy_mesacne.csv",
       "label": "Druhy dôchodku mesačne: počet, priemer, výdavky",
@@ -787,55 +740,6 @@
           "decimals": 0
         }
       }
-    },
-    "prechody": {
-      "file": "data/vstup/prechody_stavov.csv",
-      "label": "Prechody medzi stavmi, 2024 → 2025",
-      "unit": "osôb",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — okraje matice sú reálne: riadkové súčty dávajú stav dôchodkov k 12/2024 a stĺpcové stav k 12/2025 podľa mesačnej rady Sociálnej poisťovne (starobný 1 134 690 → 1 144 849, predčasný 39 055 → 30 619, invalidný 217 975 → 218 372, vdovský a vdovecký 343 352 → 343 512), sólo verzus kombinácia z ročnej štatistiky 2024; vnútro matice je model dofitovaný na tieto okraje (IPF)",
-      "vintage": "2024 → 2025 (okraje reálne, prúdy modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta",
-      "badgeNote": "Individuálne prechody medzi stavmi SP nezverejňuje — dali by sa spočítať len z osobných účtov. Model preto dofituje pravdepodobnosti prechodu tak, aby okraje matice sedeli na skutočné stavy oboch rokov.",
-      "note": "Jeden riadok = jeden prúd: zo stavu v roku 2024 do stavu v roku 2025. Populácia: všetci poberatelia dôchodku zo SP a osoby 55+ bez dôchodku. „Nový vstup\" sú tí, ktorí dovŕšili 55 alebo dostali dôchodok skôr — bez neho by matica nebola vyrovnaná. „Zomretí\" je absorpčný stav, preto je len v cieľovom roku.",
-      "columns": {
-        "rok_od": {
-          "type": "year",
-          "label": "Rok, z ktorého sa prechádza"
-        },
-        "stav_od": {
-          "type": "string",
-          "label": "Stav v roku rok_od",
-          "codelist": "stav_dochodkovy"
-        },
-        "rok_do": {
-          "type": "year",
-          "label": "Rok, do ktorého sa prechádza"
-        },
-        "stav_do": {
-          "type": "string",
-          "label": "Stav v roku rok_do (vrátane „Zomretí\")",
-          "codelist": "stav_dochodkovy"
-        },
-        "pocet": {
-          "type": "int",
-          "label": "Počet osôb, ktoré tento prechod urobili",
-          "unit": "osôb",
-          "measure": true
-        }
-      },
-      "checks": [
-        {
-          "kind": "sum",
-          "column": "pocet",
-          "where": {
-            "stav_do": "Zomretí"
-          },
-          "equals": 45500,
-          "tolerance": 0.03,
-          "note": "Úmrtia v matici sa musia rovnať úmrtiam v dobe poberania."
-        }
-      ]
     },
     "rrz_kpi": {
       "file": "data/rrz_kpi.csv",
@@ -2122,6 +2026,130 @@
         }
       ]
     },
+    "rrz_prechody": {
+      "file": "data/rrz_prechody.csv",
+      "label": "Prechody medzi stavmi po rokoch",
+      "unit": "osôb",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „New_SD“, „New_PSD“, „New_INVdo70“, „New_INVnad70“, „New_VD“, „New_SIR“ (prílev podľa pôvodu) a „Poc_davok_podla_druhu_doch_mes“ (stavy na dopočet odchodov), výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "01/2024 → 12/2024, 12/2024 → 12/2025, 12/2025 → 06/2026 a súčet 01/2024 → 06/2026",
+      "note": "Prílev z neaktivity a prechody medzi druhmi sú z reportu. Odchody sú dopočítané: stav na začiatku + prílev − prechody do iných druhov − stav na konci. Zo starobného dôchodku je odchod takmer výlučne úmrtie (za 2025 dopočet 42 227, report 41 982 odchodov); pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia) od seba oddeliť nedajú. V hárku New_INVnad70 je prechod z invalidného do 70 % v stĺpci bez nadpisu („x“) — nadpis susedného, nulového stĺpca je v reporte chybný.",
+      "columns": {
+        "obdobie": {
+          "type": "string",
+          "label": "Obdobie"
+        },
+        "vrstva_od": {
+          "type": "int",
+          "label": "Vrstva zdroja (0)"
+        },
+        "stav_od": {
+          "type": "string",
+          "label": "Odkiaľ"
+        },
+        "vrstva_do": {
+          "type": "int",
+          "label": "Vrstva cieľa (1)"
+        },
+        "stav_do": {
+          "type": "string",
+          "label": "Kam"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet osôb",
+          "measure": true
+        },
+        "zdroj": {
+          "type": "string",
+          "label": "Z reportu alebo dopočítané"
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "obdobie": "2025",
+            "stav_od": "Predčasný",
+            "stav_do": "Starobný"
+          },
+          "equals": 19433,
+          "tolerance": 0.0001,
+          "note": "Prechody z predčasného na starobný v roku 2025 podľa hárku New_SD."
+        },
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "obdobie": "Spolu II/2024 – VI/2026",
+            "stav_od": "Bez dôchodku"
+          },
+          "equals": 233914,
+          "tolerance": 0.0001,
+          "note": "Súčet za celé obdobie = súčet troch období (prílev z neaktivity)."
+        }
+      ]
+    },
+    "rrz_rozdelenie_pasma": {
+      "file": "data/rrz_rozdelenie_pasma.csv",
+      "label": "Rozdelenie výšky dôchodku po pásmach 50 €",
+      "unit": "%",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, z tej istej kumulatívnej distribúcie ako „Kumulatívna distribúcia výšky dôchodku“ (mediány a hranice decilov), výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Podiel poberateľov v pásme = rozdiel kumulatívnej distribúcie na jeho okrajoch. Medzi mediánmi decilov sa predpokladá rovnomerné rozdelenie, preto je tvar schodovitý.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "dochodok": {
+          "type": "string",
+          "label": "Miera alebo druh dôchodku"
+        },
+        "od_eur": {
+          "type": "number",
+          "label": "Pásmo od (€)",
+          "measure": false
+        },
+        "podiel_pct": {
+          "type": "number",
+          "label": "Podiel poberateľov v pásme (%)",
+          "measure": true,
+          "decimals": 2
+        }
+      }
+    },
+    "rozdelenie_pasma_odhad": {
+      "file": "data/vstup/rozdelenie_pasma_odhad.csv",
+      "label": "Rozdelenie po pásmach — syntetické druhy",
+      "unit": "%",
+      "source": "Syntetické dáta (tools/gen_vstup.py) — zo syntetických mediánov decilov (decily_odhad.csv) rovnakou konštrukciou ako reálne rozdelenie",
+      "vintage": "december 2024, december 2025, jún 2026 (modelované)",
+      "illustrative": true,
+      "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
+      "badgeNote": "Rozdelenie ostatných druhov a sólo SD je dopočítané zo syntetických mediánov decilov.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "dochodok": {
+          "type": "string",
+          "label": "Miera alebo druh dôchodku"
+        },
+        "od_eur": {
+          "type": "number",
+          "label": "Pásmo od (€)",
+          "measure": false
+        },
+        "podiel_pct": {
+          "type": "number",
+          "label": "Podiel poberateľov v pásme (%)",
+          "measure": true,
+          "decimals": 2
+        }
+      }
+    },
     "kumulativ_odhad": {
       "file": "data/vstup/kumulativ_odhad.csv",
       "label": "Kumulatívna distribúcia — syntetické druhy",
@@ -2353,10 +2381,11 @@
     {
       "id": "rozdelenie",
       "label": "Rozdelenie dôchodkov",
-      "description": "Ako je rozdelená výška dôchodkov: koľko poberateľov má dôchodok pod danou sumou (kumulatívna distribúcia s hranicami 50, 75 a 100 % priemernej mzdy) a aký je medián v každej desatine. Filter vyberá dôchodok pre oba grafy, rok sa mení posuvníkom.",
+      "description": "Ako je rozdelená výška dôchodkov: koľko poberateľov má dôchodok pod danou sumou (kumulatívna distribúcia s hranicami 50, 75 a 100 % priemernej mzdy), aký je medián v každej desatine a ako sa rozdelenie posúvalo doprava. Filter vyberá dôchodok pre všetky tri grafy, rok sa mení posuvníkom.",
       "views": [
         "rozd_kumulativ",
-        "rozd_decily"
+        "rozd_decily",
+        "hora_dochodky"
       ],
       "group": "Rozdelenie",
       "filters": [
@@ -2364,7 +2393,7 @@
           "dataset": "rrz_decily_mediany",
           "column": "dochodok",
           "label": "Dôchodok",
-          "default": "Celkový dôchodkový príjem",
+          "default": "Starobný — reálny",
           "required": true,
           "values": [
             "Celkový dôchodkový príjem",
@@ -2499,12 +2528,11 @@
     {
       "id": "pohyb",
       "label": "Pohyb v čase",
-      "description": "Štyri grafy, ktoré nemajú statickú verziu: čas je v nich osou, ktorú si posúvaš, alebo prúdom, ktorý sa dá sledovať. Škály sú pevné pre celý rad — keď sa niečo v grafe zväčší, zväčšilo sa to v dátach, nie na osi. Nič sa nespustí samo.",
+      "description": "Tri grafy, ktoré nemajú statickú verziu: čas je v nich osou, ktorú si posúvaš, alebo prúdom, ktorý sa dá sledovať. Nič sa nespustí samo.",
       "views": [
         "prechody_sankey",
         "bublina_druhy",
-        "poradie_novo",
-        "hora_dochodky"
+        "poradie_novo"
       ],
       "group": "Dynamika"
     },
@@ -3689,21 +3717,24 @@
     "bublina_druhy": {
       "type": "bubbles",
       "title": "Kam sa druhy dôchodku pohli za 14 rokov",
-      "subtitle": "Vodorovne priemerný dôchodok, zvisle počet vyplácaných dôchodkov (logaritmicky), veľkosť bubliny sú mesačné výdavky. Stlač ▶ a bublina si ťahá za sebou svoju cestu.",
+      "subtitle": "Od roku 2012 sa priemerný dôchodok vo všetkých skupinách zhruba zdvojnásobil (starobný a predčasný na 200 %, vdovský a vdovecký na 202 %, invalidný na 163 %), počet sa však pohol málo: starobných a predčasných pribudlo 18 %, invalidných ubudlo 4 %.",
       "dataset": "druhy_mesacne",
-      "x": "priemer_eur",
-      "y": "pocet",
-      "radius": "vydavky_tis_eur",
+      "x": "priemer_idx",
+      "y": "pocet_idx",
+      "radius": "vydavky_mil",
       "series": "druh",
       "label": "druh",
-      "frame": "mesiac",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameAfterTransform": true,
       "trail": true,
-      "maxRadius": 40,
-      "unit": "dôchodkov",
-      "xUnit": "EUR",
-      "xLabel": "Priemerný dôchodok (EUR/mesiac)",
-      "yLabel": "počet vyplácaných dôchodkov",
-      "radiusLabel": "mesačné výdavky (tis. EUR)",
+      "maxRadius": 36,
+      "unit": "index",
+      "decimals": 1,
+      "xUnit": "index",
+      "xLabel": "Priemerný dôchodok, index 2012 = 100",
+      "yLabel": "Počet vyplácaných dôchodkov, index 2012 = 100",
+      "radiusLabel": "priemerné mesačné výdavky (mil. €)",
       "size": "xl",
       "span": 12,
       "transform": [
@@ -3720,16 +3751,21 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Starobný": "Starobné",
-            "Predčasný starobný": "Starobné",
-            "Invalidný": "Invalidné",
-            "Vdovský": "Pozostalostné",
-            "Vdovecký": "Pozostalostné"
+            "Starobný": "Starobný a predčasný",
+            "Predčasný starobný": "Starobný a predčasný",
+            "Vdovský": "Vdovský a vdovecký",
+            "Vdovecký": "Vdovský a vdovecký"
           }
+        },
+        {
+          "kind": "year",
+          "from": "mesiac",
+          "into": "rok"
         },
         {
           "kind": "aggregate",
           "by": [
+            "rok",
             "mesiac",
             "druh"
           ],
@@ -3741,33 +3777,101 @@
         },
         {
           "kind": "derive",
+          "into": "mesiacov",
+          "expr": "1",
+          "vars": {}
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "druh"
+          ],
+          "values": {
+            "pocet": "sum",
+            "objem": "sum",
+            "vydavky_tis_eur": "sum",
+            "mesiacov": "sum"
+          }
+        },
+        {
+          "kind": "derive",
           "into": "priemer_eur",
           "expr": "o / n",
           "vars": {
             "o": "objem",
             "n": "pocet"
           }
+        },
+        {
+          "kind": "derive",
+          "into": "pocet_priemer",
+          "expr": "n / k",
+          "vars": {
+            "n": "pocet",
+            "k": "mesiacov"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "vydavky_mil",
+          "expr": "v / k / 1000",
+          "vars": {
+            "v": "vydavky_tis_eur",
+            "k": "mesiacov"
+          }
+        },
+        {
+          "kind": "index",
+          "value": "priemer_eur",
+          "by": [
+            "druh"
+          ],
+          "on": "rok",
+          "at": 2012,
+          "into": "priemer_idx"
+        },
+        {
+          "kind": "index",
+          "value": "pocet_priemer",
+          "by": [
+            "druh"
+          ],
+          "on": "rok",
+          "at": 2012,
+          "into": "pocet_idx"
+        },
+        {
+          "kind": "sort",
+          "by": "rok"
         }
       ],
       "tableColumns": [
-        "mesiac",
+        "rok",
         "druh",
-        "pocet",
+        "pocet_priemer",
         "priemer_eur",
-        "vydavky_tis_eur"
+        "priemer_idx",
+        "pocet_idx",
+        "vydavky_mil"
       ],
       "labels": {
-        "mesiac": "Mesiac",
+        "rok": "Rok",
         "druh": "Skupina",
-        "pocet": "Počet",
-        "priemer_eur": "Priemer (EUR)",
-        "vydavky_tis_eur": "Výdavky (tis. €)"
+        "pocet_priemer": "Priemerný počet dôchodkov",
+        "priemer_eur": "Priemerný dôchodok (€)",
+        "priemer_idx": "Priemer, index 2012 = 100",
+        "pocet_idx": "Počet, index 2012 = 100",
+        "vydavky_mil": "Mesačné výdavky (mil. €)"
       },
       "note": [
-        "Definícia — nie reálny dôchodok: priemer SP vrátane krátených dôchodkov; „Starobné“ spája starobný a predčasný dôchodok.",
-        "Päť druhov je zlúčených na tri skupiny: farba je pri bublinách all-pairs úloha a nad tri odtiene ich čitateľ nerozlíši. Priemer skupiny je vážený počtom."
+        "Ako čítať — každá skupina začína v roku 2012 v bode 100 / 100. Čím ďalej doprava, tým viac vzrástol priemerný dôchodok; čím vyššie, tým viac pribudlo dôchodkov (pod 100 ubudlo). Bodky na čiare sú jednotlivé roky, veľkosť bubliny priemerné mesačné výdavky v danom roku. Stlač ▶ a bublina si ťahá za sebou svoju cestu.",
+        "Prečo index — starobných a predčasných dôchodkov je päťkrát viac než invalidných a trikrát viac než vdovských a vdoveckých, výdavky na ne sú takmer desaťnásobné. V absolútnych číslach by ostatné skupiny zostali pritlačené pri osi; index ukazuje pohyb každej skupiny voči jej vlastnému začiatku.",
+        "Skupiny — starobný spolu s predčasným a vdovský spolu s vdoveckým; pri bublinách rozlíši čitateľ najviac tri farby. Sirotský v rade Sociálnej poisťovne nie je.",
+        "Definícia — nie reálny dôchodok: priemer SP vrátane krátených dôchodkov, vážený počtom. Rok 2026 je január – apríl."
       ],
-      "yScale": "log"
+      "trailCurve": "linear",
+      "trailDots": true
     },
     "poradie_novo": {
       "type": "barrank",
@@ -3781,7 +3885,7 @@
       "decimals": 0,
       "xLabel": "novopriznaných dôchodkov za mesiac",
       "size": "l",
-      "span": 6,
+      "span": 12,
       "tableColumns": [
         "mesiac",
         "druh",
@@ -3796,110 +3900,98 @@
     "hora_dochodky": {
       "type": "mountain",
       "title": "Ako sa rozdelenie dôchodkov posúvalo doprava",
-      "subtitle": "Rozdelenie starobných dôchodkov podľa výšky, rok po roku. Bledé obrysy sú predchádzajúce roky — na konci prehrávania je celá desaťročná cesta naraz.",
-      "dataset": "dochodky_pasma",
-      "x": "od_eur",
-      "y": "pocet",
-      "frame": "rok",
-      "ghost": true,
-      "unit": "dôchodkov",
-      "xUnit": "EUR",
-      "decimals": 0,
-      "xLabel": "výška dôchodku (EUR/mesiac)",
-      "yLabel": "dôchodkov v pásme",
-      "size": "l",
-      "span": 6,
-      "frameCorner": "left",
-      "transform": [
-        {
-          "kind": "filter",
-          "where": {
-            "od_eur": {
-              "gte": 300,
-              "lt": 2500
-            }
-          }
-        },
-        {
-          "kind": "sort",
-          "by": [
-            "rok",
-            "od_eur"
-          ]
-        }
+      "subtitle": "Reálny starobný dôchodok (predvolený výber): rozdelenie sa od decembra 2024 do júna 2026 posunulo doprava — medián zo 614 € na 660 €. Bledé obrysy sú predchádzajúce roky.",
+      "dataset": "rrz_rozdelenie_pasma",
+      "append": [
+        "rozdelenie_pasma_odhad"
       ],
+      "x": "od_eur",
+      "y": "podiel_pct",
+      "series": "dochodok",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameCorner": "right",
+      "ghost": true,
+      "unit": "%",
+      "xUnit": "EUR",
+      "decimals": 2,
+      "xLabel": "Výška dôchodku (€ mesačne, pásma po 50 €)",
+      "yLabel": "% poberateľov v pásme",
+      "size": "l",
+      "span": 12,
       "tableColumns": [
         "rok",
-        "pasmo",
-        "pocet",
-        "priemer_eur"
+        "dochodok",
+        "od_eur",
+        "podiel_pct"
       ],
       "labels": {
         "rok": "Rok",
-        "pasmo": "Pásmo (EUR)",
-        "od_eur": "Od (EUR)",
-        "pocet": "Počet dôchodkov",
-        "priemer_eur": "Priemer v pásme (EUR)"
+        "dochodok": "Dôchodok",
+        "od_eur": "Pásmo od (€)",
+        "podiel_pct": "Podiel v pásme (%)"
       },
       "note": [
-        "Definícia — nie reálny dôchodok: syntetické rozdelenie všetkých starobných dôchodkov, kalibrované na počet a sólo priemer SP.",
-        "Zobrazené je pásmo 300–2 500 €, teda rovnomerne delená časť rozdelenia; krajné pásma majú inú šírku a na hore by ich výška klamala."
-      ]
+        "Ako čítať — výška hory je podiel poberateľov v pásme 50 €; posun doprava znamená vyššie dôchodky. Ktorý dôchodok vidíš, hovorí legenda pod grafom (vyberá sa filtrom nad stránkou), rok posuvník.",
+        "Tvar — z tej istej distribúcie ako graf vyššie (mediány decilov): medzi mediánmi sa predpokladá rovnomerné rozdelenie, preto sú schody. Najnižších 5 % je rozprestretých od nuly po medián 1. decilu — skutočné dôchodky tak nízko nezačínajú, plochý chvost vľavo je dôsledok metódy. Ostatné druhy a sólo sú syntetické."
+      ],
+      "legend": true,
+      "curve": "monotone-x"
     },
     "prechody_sankey": {
       "type": "sankey",
       "minWidth": 660,
-      "title": "Kto sa kam presunul medzi rokmi 2024 a 2025",
-      "subtitle": "Šírka prúdu je počet osôb. Vidno to, čo zo stavov vidieť nie je: 88 % ľudí zostalo tam, kde bolo, a zvyšok sa presunul po cestách, ktoré určuje zákon — predčasný sa v dôchodkovom veku preklopí na starobný, invalidný tiež, a vdovský sólo je najčastejšie len prechodná stanica.",
-      "dataset": "prechody",
+      "title": "Kto sa kam presunul",
+      "subtitle": "Od februára 2024 do júna 2026 pribudlo z neaktivity 233 914 poberateľov — najviac starobných (70 336) a vdovských či vdoveckých (52 425). Starobných pribudlo spolu 138 485, tretina z predčasného (43 263) a ďalších 24 886 z invalidného; zomrelo ich 108 488.",
+      "dataset": "rrz_prechody",
       "source": "stav_od",
       "target": "stav_do",
       "value": "pocet",
       "layers": [
-        "rok_od",
-        "rok_do"
+        "vrstva_od",
+        "vrstva_do"
       ],
       "layerLabels": [
-        "Stav v roku 2024",
-        "Stav v roku 2025"
+        "Odkiaľ",
+        "Kam"
       ],
+      "frame": "obdobie",
+      "frameLabel": "Obdobie",
+      "frameMark": false,
       "nodeOrder": [
-        "Pracujúci",
-        "PN (nemocenské)",
-        "Neaktívny",
-        "Nový vstup",
-        "Predčasný sólo",
-        "Predčasný + vdovský",
-        "Starobný sólo",
-        "Starobný + vdovský",
-        "Invalidný sólo",
-        "Invalidný + vdovský",
-        "Vdovský sólo",
-        "Zomretí"
+        "Bez dôchodku",
+        "Predčasný",
+        "Invalidný do 70 %",
+        "Invalidný nad 70 %",
+        "Starobný",
+        "Vdovský/vdovecký",
+        "Sirotský",
+        "Zomretí",
+        "Úmrtie alebo zánik nároku"
       ],
       "groups": {
-        "Pracujúci": "Bez dôchodku",
-        "PN (nemocenské)": "Bez dôchodku",
-        "Neaktívny": "Bez dôchodku",
-        "Nový vstup": "Bez dôchodku",
-        "Predčasný sólo": "Starobné dôchodky",
-        "Predčasný + vdovský": "Starobné dôchodky",
-        "Starobný sólo": "Starobné dôchodky",
-        "Starobný + vdovský": "Starobné dôchodky",
-        "Invalidný sólo": "Invalidné dôchodky",
-        "Invalidný + vdovský": "Invalidné dôchodky",
-        "Vdovský sólo": "Pozostalostné",
-        "Zomretí": "Úmrtia"
+        "Bez dôchodku": "Bez dôchodku (neaktivita)",
+        "Starobný": "Starobný dôchodok",
+        "Predčasný": "Predčasný dôchodok",
+        "Invalidný do 70 %": "Invalidný dôchodok do 70 %",
+        "Invalidný nad 70 %": "Invalidný dôchodok nad 70 %",
+        "Vdovský/vdovecký": "Vdovský/vdovecký dôchodok",
+        "Sirotský": "Sirotský dôchodok",
+        "Zomretí": "Odchody",
+        "Úmrtie alebo zánik nároku": "Odchody"
       },
       "groupOrder": [
-        "Bez dôchodku",
-        "Starobné dôchodky",
-        "Invalidné dôchodky",
-        "Pozostalostné",
-        "Úmrtia"
+        "Starobný dôchodok",
+        "Predčasný dôchodok",
+        "Invalidný dôchodok do 70 %",
+        "Invalidný dôchodok nad 70 %",
+        "Vdovský/vdovecký dôchodok",
+        "Sirotský dôchodok",
+        "Bez dôchodku (neaktivita)",
+        "Odchody"
       ],
       "mutedGroups": [
-        "Úmrtia"
+        "Odchody"
       ],
       "nodePad": 18,
       "unit": "osôb",
@@ -3907,20 +3999,27 @@
       "size": "xxl",
       "span": 12,
       "tableColumns": [
+        "obdobie",
         "stav_od",
         "stav_do",
-        "pocet"
+        "pocet",
+        "zdroj"
       ],
       "sortKey": "pocet",
       "sortDir": "desc",
       "labels": {
-        "rok_od": "Z roku",
-        "stav_od": "Zo stavu",
-        "rok_do": "Do roku",
-        "stav_do": "Do stavu",
-        "pocet": "Osôb"
+        "obdobie": "Obdobie",
+        "stav_od": "Odkiaľ",
+        "stav_do": "Kam",
+        "pocet": "Osôb",
+        "zdroj": "Zdroj"
       },
-      "note": "Prechody, ktoré v diagrame nie sú, tam nie sú zámerne: zo starobného dôchodku sa nedá prejsť na invalidný (po dôchodkovom veku sa nepriznáva) ani na predčasný. Najmenší stav je proti najväčšiemu v pomere 1 : 270, takže má v diagrame minimálnu viditeľnú výšku — to je jediné miesto, kde nedrží presnú proporciu."
+      "note": [
+        "Ako čítať — vľavo je, odkiaľ ľudia prišli, vpravo kam; šírka prúdu je počet prechodov za obdobie. Kto v stave zostal, v diagrame nie je — ukazuje len pohyb. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – jún) alebo súčet za celé obdobie (predvolený).",
+        "Bez dôchodku — „noví v systéme“ podľa reportu: ľudia, ktorí predtým nepoberali žiadny z týchto dôchodkov (z práce, nezamestnanosti alebo neaktivity).",
+        "Odchody — dopočítané zo zmeny počtu dávok. Zo starobného dôchodku je odchod takmer výlučne úmrtie (za 2025 dopočet 42 227, report 41 982). Pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia, vdovský po roku) oddeliť nedajú.",
+        "Čo v diagrame nie je — zo starobného sa nedá prejsť na iný druh a vdovský či sirotský dôchodok sa poberá popri inom, nie namiesto neho; report pre ne uvádza len nových poberateľov."
+      ]
     },
     "rrz_davky_pocet": {
       "type": "barrank",
@@ -4744,7 +4843,7 @@
     "rozd_kumulativ": {
       "type": "line",
       "title": "Kumulatívna distribúcia výšky dôchodku",
-      "subtitle": "Celkový dôchodkový príjem (predvolený výber, jún 2026): 71,8 % starobných dôchodcov má do polovice priemernej mzdy (853,50 €), 95,3 % do troch štvrtín a 99,3 % do celej priemernej mzdy (1 707 €).",
+      "subtitle": "Reálny starobný dôchodok (predvolený výber): v júni 2026 malo 75,5 % poberateľov dôchodok nižší než polovica priemernej mzdy (853,50 €), 95,5 % nižší než tri štvrtiny a 98,8 % nižší než celá priemerná mzda (1 707 €).",
       "dataset": "rrz_kumulativ_prijem",
       "x": "prijem_eur",
       "y": "kum_podiel_pct",
@@ -4789,7 +4888,7 @@
     "rozd_decily": {
       "type": "column",
       "title": "Medián dôchodku v každom decile",
-      "subtitle": "Celkový dôchodkový príjem (predvolený výber, jún 2026): medián najnižšieho decilu je 392 €, najvyššieho 1 266 € — 3,2-krát viac; päť stredných decilov sa zmestí medzi 574 a 803 €.",
+      "subtitle": "Reálny starobný dôchodok (predvolený výber, jún 2026): medián najnižšieho decilu je 407 €, najvyššieho 1 248 € — 3,1-krát viac; päť stredných decilov sa zmestí medzi 535 a 759 €.",
       "dataset": "rrz_decily_mediany",
       "append": [
         "decily_odhad"

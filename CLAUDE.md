@@ -108,7 +108,9 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
   (`npm run data:rrz:detail -- <report.xlsx>`, len počet, priemer a medián v troch
   definíciách a šesť druhov) spolu s rozkladom zmeny nákladov na starobné
   dôchodky, hárkami o pracujúcich dôchodcoch (`Prac_*`, bez vekovej skupiny
-  55 – 59), mediánmi decilov a histogramom reálneho SD (na boxploty). Zvyšné
+  55 – 59), mediánmi decilov, histogramom reálneho SD (na boxploty) a hárkami
+  `New_*` s prílevom do každého druhu podľa pôvodu (prúdový diagram prechodov;
+  v `New_INVnad70` nesie čísla stĺpec „x", nadpis stĺpca C je chybný). Zvyšné
   hárky — aj boxploty zo Staty, ktoré sú v reporte len ako obrázky — sa zámerne
   nezverejňujú.
 - Report z 11/2026 má hárky premenované na `cheatsheet-statistiky` a

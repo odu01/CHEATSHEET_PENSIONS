@@ -26,6 +26,9 @@ nič viac, lebo repozitár je zároveň zverejnený web:
   Poc_sucasne_pober_doch_mesacne  počet osôb s 1, 2, 3 a 4 dôchodkami po mesiacoch
   Poc_SD_doch_prijem_nad_1000     podiel SD s celkovým príjmom nad 1 000 a 1 500 € a nad
                                   50 / 75 / 100 % priemernej mzdy
+  New_SD, New_PSD, New_INVdo70,   noví poberatelia každého druhu po mesiacoch podľa pôvodu
+  New_INVnad70, New_VD, New_SIR   (noví v systéme, z invalidného, z predčasného)
+  Pocet_exitov_SD_mesacne         odchody starobných dôchodcov po mesiacoch
   Statistiky_doch_podla_pohlavia  počet a priemer podľa druhu za mužov a ženy, len bloky
                                   „nekrátené bez INÝCH dôchodkov" (reálny dôchodok)
   Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
@@ -80,6 +83,9 @@ PRAC_HARKY = (
     "Prac_pocet_decildoch_decilprac", "Prac_podiel_decildoch_decilprac",
     "Prac_pocet_decilprac_vek_pohl", "Prac_podiel_decilprac_vek_pohl",
 )
+# Hárky prílevu do jednotlivých druhov — stĺpce A–F (mesiac, štyri pôvody, súčet).
+NEW_HARKY = ("New_SD", "New_PSD", "New_INVdo70", "New_INVnad70", "New_VD", "New_SIR")
+
 # Veková skupina s desiatkami osôb: podiely z nej sú šum a bunky sú malé.
 VYNECHAT_STLPCE = {"55-59"}
 
@@ -279,7 +285,8 @@ def main(src: Path) -> None:
                  "Rocne_naklady_podla_druhu_doch", "Mesacne_naklady_podla_druhu",
                  "Data_decilove_rozdelenie", "Distribucia_SD_50",
                  "Poc_sucasne_pober_doch_mesacne", "Poc_SD_doch_prijem_nad_1000",
-                 "Statistiky_doch_podla_pohlavia", *PRAC_HARKY):
+                 "Statistiky_doch_podla_pohlavia", "Pocet_exitov_SD_mesacne",
+                 *NEW_HARKY, *PRAC_HARKY):
         if name not in wb.sheetnames:
             sys.exit(f"V zošite chýba hárok {name}")
     mesiacov = mesiacov_v_roku(wb["Mesacne_naklady_podla_druhu"])
@@ -299,6 +306,8 @@ def main(src: Path) -> None:
                         cela_tabulka(wb["Poc_SD_doch_prijem_nad_1000"], 13)),
                        ("Statistiky_doch_podla_pohlavia",
                         pohlavie_bloky(wb["Statistiky_doch_podla_pohlavia"])),
+                       *((h, cela_tabulka(wb[h], 6)) for h in NEW_HARKY),
+                       ("Pocet_exitov_SD_mesacne", cela_tabulka(wb["Pocet_exitov_SD_mesacne"], 2)),
                        *((h, bloky_prac(wb[h])) for h in PRAC_HARKY)):
         ws = out.create_sheet(name)
         for r in rows:

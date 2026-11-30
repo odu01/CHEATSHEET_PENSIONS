@@ -447,14 +447,15 @@ desaťtisíce odišli a desaťtisíce prišli.
 
 ```json
 "prechody_sankey": {
-  "type": "sankey", "dataset": "prechody",
+  "type": "sankey", "dataset": "rrz_prechody",
   "source": "stav_od", "target": "stav_do", "value": "pocet",
-  "layers": ["rok_od", "rok_do"],
-  "layerLabels": ["Stav v roku 2024", "Stav v roku 2025"],
-  "nodeOrder": ["Pracujúci", "PN (nemocenské)", "…"],
-  "groups": { "Pracujúci": "Bez dôchodku", "Starobný sólo": "Starobné dôchodky" },
-  "mutedGroups": ["Úmrtia"],
-  "size": "xxl", "span": "full"
+  "layers": ["vrstva_od", "vrstva_do"],
+  "layerLabels": ["Odkiaľ", "Kam"],
+  "frame": "obdobie", "frameMark": false,
+  "nodeOrder": ["Bez dôchodku", "Predčasný", "…", "Zomretí"],
+  "groups": { "Starobný": "Starobný dôchodok", "Zomretí": "Odchody" },
+  "mutedGroups": ["Odchody"],
+  "size": "xxl", "span": 12
 }
 ```
 
@@ -462,6 +463,12 @@ Uzol je **(vrstva, stav)**, nie stav: „Starobný 2024" a „Starobný 2025" s�
 uzly, takže „zostal v tom istom stave" je viditeľný prúd a nie skrytý zvyšok.
 Vrstvu určuje `layers` — dva stĺpce s časom. Reťazenie na tri a viac stĺpcov
 funguje samo: stačí do súboru pridať riadky za ďalší rok.
+
+Diagram na stránke *Pohyb v čase* ukazuje len **pohyb** (kto zostal, nekreslí) a
+obdobia prepína posuvníkom (`frame`); posledná snímka je súčet za celé obdobie,
+lebo text („Spolu …“) sa radí za roky. Odchody, ktoré report nemá, sú dopočítané
+zo zmeny stavu (`tools/import_rrz.py`, `prechody`) — stĺpec `zdroj` to v tabuľke
+priznáva.
 
 Na čo si dať pozor v dátach:
 
@@ -515,9 +522,19 @@ Kroky po posledný, ktorý stĺpec snímky vyrába, prebehnú cez všetky riadky
 každú snímku zvlášť. Neúplný rok („2026 (I.–IV.)“) sa zaradí za 2025. Vzor: „Z čoho
 sa skladá euro na dôchodky“ na stránke *Výdavky*.
 
+`"frameAfterTransform": true` posunie delenie na snímky **za celý reťazec**
+transformácií. Treba to, keď sa hodnota snímky počíta naprieč snímkami — index
+k roku 2012 potrebuje vidieť rok 2012 aj pri snímke 2026. Vzor: „Kam sa druhy
+dôchodku pohli za 14 rokov“ (`year` → `aggregate` → `index`, potom snímky).
+
 Doplnky: `trail` (bubbles) dokreslí cestu, po ktorej sa bublina dostala tam, kde
 je; `ghost` (mountain) nechá za sebou bledé obrysy predošlých snímok, takže na
-konci prehrávania je celá cesta naraz na obrazovke.
+konci prehrávania je celá cesta naraz na obrazovke. Pri ročných snímkach patrí
+k `trail` aj `"trailCurve": "linear"` a `"trailDots": true` — vyhladená čiara cez
+pár bodov robí slučky, ktoré v dátach nie sú, a bodka ukáže krok jedného roka.
+`curve` (mountain) mení vyhladenie hory; pri schodovitých dátach `"monotone-x"`,
+ktoré neprestrelí. `"legend": true` (mountain) ukáže legendu aj pri jednej sérii —
+keď jej názov mení filter stránky, inak by nebolo vidno, čo graf práve kreslí.
 
 Kedy `frame` a kedy filter stránky: filter je pre rozmer, ktorý si čitateľ
 **vyberá** (kategória, pohlavie) a platí pre celú stránku. `frame` je pre rozmer,
@@ -598,20 +615,20 @@ uložený v `data/vstup/` — teda presne v tom súbore, ktorý sa neskôr prep�
 reálnymi hodnotami.
 
 ```json
-"dochodky_pasma": {
-  "file": "data/vstup/dochodky_pasma.csv",
-  "label": "Starobné dôchodky podľa výšky",
-  "unit": "dôchodkov",
-  "source": "Syntetické dáta (tools/gen_vstup.py) — kalibrované na 1 134 690 dôchodkov a priemer 683,10 € k 31. 12. 2024",
-  "vintage": "2024 (modelované na zverejnené súčty)",
+"rozdelenie_pasma_odhad": {
+  "file": "data/vstup/rozdelenie_pasma_odhad.csv",
+  "label": "Rozdelenie po pásmach — syntetické druhy",
+  "unit": "%",
+  "source": "Syntetické dáta (tools/gen_vstup.py) — zo syntetických mediánov decilov rovnakou konštrukciou ako reálne rozdelenie",
+  "vintage": "december 2024, december 2025, jún 2026 (modelované)",
   "illustrative": true,
-  "badge": "Syntetické dáta",
-  "badgeNote": "Presné počty po pásmach SP nezverejňuje. Model drží zverejnené súčty a medzi nimi interpoluje.",
+  "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
+  "badgeNote": "Rozdelenie ostatných druhov a sólo SD je dopočítané zo syntetických mediánov decilov.",
   "columns": {
-    "pasmo":       { "type": "string", "label": "Označenie pásma", "unit": null },
-    "od_eur":      { "type": "int",    "label": "Dolná hranica pásma v EUR (radí pásma)", "unit": "EUR" },
-    "pocet":       { "type": "int",    "label": "Počet dôchodkov v pásme", "measure": true },
-    "priemer_eur": { "type": "number", "label": "Priemer v pásme, EUR/mes.", "unit": "EUR", "decimals": 2 }
+    "rok":        { "type": "year",   "label": "Rok" },
+    "dochodok":   { "type": "string", "label": "Miera alebo druh dôchodku" },
+    "od_eur":     { "type": "number", "label": "Pásmo od (€)", "measure": false },
+    "podiel_pct": { "type": "number", "label": "Podiel poberateľov v pásme (%)", "measure": true, "decimals": 2 }
   }
 }
 ```
