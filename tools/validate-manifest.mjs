@@ -349,7 +349,7 @@ for (const page of manifest.pages || []) {
             `— v dátach ten stĺpec nie je, takže sa hodnoty nedajú prečítať`);
       else
         for (const vid of page.views || [])
-          if (views[vid] && !marked.has(vid))
+          if (views[vid] && !marked.has(vid) && !(views[vid].ignoreFilters || []).includes(f.column))
             warn(`page "${page.id}": view "${vid}" nemá krok "pageFilter", filter "${f.column}" ` +
                  `sa naň nevzťahuje`);
     }

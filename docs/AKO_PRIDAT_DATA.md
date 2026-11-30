@@ -581,6 +581,9 @@ Dve veci, na ktoré si dať pozor:
 - **Žiadny pevný filter na stĺpec, ktorý filtruje stránka.** Dlaždica s
   `{"kind":"filter","where":{"rok":2024}}` pod filtrom Rok ukáže pri roku 2023
   nulu — vyzerá to ako číslo, nie ako chyba. `npm run validate` to odmietne.
+- **Karta, na ktorú sa filter zámerne nevzťahuje**, ho uvedie v `"ignoreFilters":
+  ["znak"]` — validácia potom neupozorňuje a poznámka pod kartou má čitateľovi
+  povedať prečo. Vzor: kategórie na stránke *Podľa veku, pohlavia a kategórie*.
 - **Filter platí pre celú stránku.** Graf, ktorý má zmysel len bez filtra (napr.
   „podľa druhu" so všetkými sériami), preto nedávaj na tú istú stránku — filter ho
   zredukuje na jednu sériu. Rozdeľ stránky; presne preto sú „Priemerné dôchodky"

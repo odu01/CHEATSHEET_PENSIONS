@@ -21,7 +21,7 @@ pripravený vstupný súbor, do ktorého sa reálne čísla len prepíšu:
 
 | Ukazovateľ | Stav | Kde |
 |---|---|---|
-| Počet s dôchodkom iba z SP | syntetické | *Podľa veku a pohlavia*, *Podľa kategórie* |
+| Počet s dôchodkom iba z SP | syntetické | *Podľa veku, pohlavia a kategórie* |
 | Počet s dôchodkom z SP, ktorí sú sporiteľmi | syntetické | to isté |
 | Počet s dôchodkom z SP, ktorí majú dôchodok z cudziny | syntetické | to isté |
 | Počet s dôchodkom z SP, ktorí majú výsluhový dôchodok | syntetické | to isté |
@@ -30,7 +30,7 @@ pripravený vstupný súbor, do ktorého sa reálne čísla len prepíšu:
 
 | Ukazovateľ | Stav | Kde |
 |---|---|---|
-| Priemerný dôchodok, iba z SP | syntetické | *Podľa veku a pohlavia*, *Podľa kategórie* |
+| Priemerný dôchodok, iba z SP | syntetické | *Podľa veku, pohlavia a kategórie* |
 | Priemerný dôchodok, sporitelia | syntetické | to isté |
 | Priemerný dôchodok, dôchodok z cudziny | syntetické | to isté |
 | Priemerný dôchodok, výsluhový dôchodok | syntetické | to isté |
@@ -247,9 +247,9 @@ v II. pilieri a mať aj dôchodok z cudziny — a štyri pôvodné skupiny preto
 Osem kategórií sa sčíta presne na celok, takže sa dá počítať aj podiel aj súčet.
 Prekrývajúce sa čítanie, o ktoré bolo v zadaní („počet dôchodcov, ktorí sú
 sporiteľmi" = **všetci** sporitelia, aj tí s ďalšou vlastnosťou), si web dopočíta
-transformáciou `expand` — stránka *Podľa veku a pohlavia* ukazuje presne to a
-filter na nej vyberá vlastnosť, nie kategóriu. Stránka *Podľa kategórie* ukazuje
-nepretínajúci sa rozpad, ktorý sa sčíta.
+transformáciou `expand` — pyramída a priemer na stránke *Podľa veku, pohlavia
+a kategórie* ukazujú presne to a filter na nej vyberá vlastnosť, nie kategóriu.
+Graf kategórií pod nimi ukazuje nepretínajúci sa rozpad, ktorý sa sčíta.
 
 Ak kombinácie nebudú v dodaných dátach vôbec, stačí ich riadky vynechať — súčet
 potom bude o ten zlomok percenta nižší a nič sa nerozsype.

@@ -2013,9 +2013,9 @@
       "unit": "EUR",
       "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Data_decilove_rozdelenie“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
       "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Medián každej desatiny poberateľov podľa výšky danej miery. Rok je v stĺpci „obdobie“, aby filter roka na stránke nezasiahol kumulatívnu distribúciu s vlastným posuvníkom.",
+      "note": "Medián každej desatiny poberateľov podľa výšky danej miery.",
       "columns": {
-        "obdobie": {
+        "rok": {
           "type": "year",
           "label": "Rok"
         },
@@ -2050,7 +2050,7 @@
       "badgeNote": "Report RRZ má mediány decilov len pre celkový dôchodkový príjem, všetky SD a reálny SD. Ostatné druhy sú dopočítané z mediánu a priemeru druhu, kým neprídu reálne čísla.",
       "note": "Medián druhu sedí na report; tvar rozdelenia je predpoklad (lognormálny), pri dolných decilech vdovských a sirotských dôchodkov nesedí.",
       "columns": {
-        "obdobie": {
+        "rok": {
           "type": "year",
           "label": "Rok"
         },
@@ -2076,15 +2076,19 @@
     },
     "rrz_kumulativ_prijem": {
       "file": "data/rrz_kumulativ_prijem.csv",
-      "label": "Kumulatívna distribúcia celkového dôchodkového príjmu",
+      "label": "Kumulatívna distribúcia výšky dôchodku",
       "unit": "%",
       "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Prac_pocet_decil_vek“ (hranice decilov), „Data_decilove_rozdelenie“ (mediány) a „Poc_SD_doch_prijem_nad_1000“ (hranice priemernej mzdy), výťah data/zdroj/RRZ_detail_druhy.xlsx",
       "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Krivka je poskladaná z decilov: v hornej hranici k-teho decilu je 10k % poberateľov, v jeho mediáne (10k − 5) %, medzi bodmi lomená čiara, nad 95. percentilom Paretov chvost (α z mediánov D9 a D10) do 2 000 €. Krivka je za poberateľov SD bez cudzinového a výsluhového dôchodku; body na hraniciach priemernej mzdy sú hodnoty reportu za všetkých poberateľov SD — líšia sa asi o 1 p. b.",
+      "note": "Krivka je poskladaná z mediánov decilov: v mediáne k-teho decilu je (10k − 5) % poberateľov, medzi bodmi lomená čiara, nad 95. percentilom Paretov chvost (α z mediánov D9 a D10) do 2 000 €; celkový dôchodkový príjem má navyše hranice decilov. Hranice 50 / 75 / 100 % priemernej mzdy: pri celkovom príjme podiel z reportu (za všetkých poberateľov SD, od krivky asi o 1 p. b. vyšší), pri ostatných mierach hodnota krivky.",
       "columns": {
         "rok": {
           "type": "year",
           "label": "Rok"
+        },
+        "dochodok": {
+          "type": "string",
+          "label": "Miera alebo druh dôchodku"
         },
         "krivka": {
           "type": "string",
@@ -2092,8 +2096,9 @@
         },
         "prijem_eur": {
           "type": "number",
-          "label": "Celkový mesačný príjem (€)",
-          "decimals": 1
+          "label": "Mesačná suma (€)",
+          "decimals": 1,
+          "measure": false
         },
         "kum_podiel_pct": {
           "type": "number",
@@ -2108,11 +2113,102 @@
           "column": "kum_podiel_pct",
           "where": {
             "rok": 2026,
+            "dochodok": "Celkový dôchodkový príjem",
             "krivka": "50 % priemernej mzdy"
           },
           "equals": 71.78,
           "tolerance": 0.001,
           "note": "Podiel dôchodcov pod polovicou priemernej mzdy v júni 2026 podľa reportu."
+        }
+      ]
+    },
+    "kumulativ_odhad": {
+      "file": "data/vstup/kumulativ_odhad.csv",
+      "label": "Kumulatívna distribúcia — syntetické druhy",
+      "unit": "%",
+      "source": "Syntetické dáta (tools/gen_vstup.py) — z mediánov decilov v data/vstup/decily_odhad.csv rovnakou konštrukciou ako reálna krivka",
+      "vintage": "december 2024, december 2025, jún 2026 (modelované)",
+      "illustrative": true,
+      "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
+      "badgeNote": "Kumulatívna distribúcia ostatných druhov a sólo SD je dopočítaná zo syntetických mediánov decilov; reálne sú len celkový dôchodkový príjem, všetky SD a reálny SD.",
+      "note": "Hranice priemernej mzdy majú sumu z reportu a podiel z krivky.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "dochodok": {
+          "type": "string",
+          "label": "Miera alebo druh dôchodku"
+        },
+        "krivka": {
+          "type": "string",
+          "label": "Krivka alebo hranica"
+        },
+        "prijem_eur": {
+          "type": "number",
+          "label": "Mesačná suma (€)",
+          "decimals": 1,
+          "measure": false
+        },
+        "kum_podiel_pct": {
+          "type": "number",
+          "label": "Kumulatívny podiel dôchodcov (%)",
+          "measure": true,
+          "decimals": 1
+        }
+      }
+    },
+    "rrz_davky_druh_pohlavie": {
+      "file": "data/rrz_davky_druh_pohlavie.csv",
+      "label": "Reálny priemer podľa druhu dôchodku a pohlavia",
+      "unit": "EUR",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Statistiky_doch_podla_pohlavia“ (muži, ženy) a „Popisne_statistiky“ (spolu), výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Reálne vymedzenie: nekrátený dôchodok poberateľa bez dôchodku z cudziny a výsluhového. Muži a ženy sa sčítajú na spolu (kontrola v importe).",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Spolu / Muži / Ženy"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet poberateľov",
+          "measure": true
+        },
+        "priemer_eur": {
+          "type": "number",
+          "label": "Priemerná dávka (€)",
+          "measure": true,
+          "decimals": 2
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "rok": 2026,
+            "pohlavie": "Spolu"
+          },
+          "equalsDataset": {
+            "dataset": "rrz_davky_druh_vyvoj",
+            "column": "pocet",
+            "where": {
+              "rok": 2026,
+              "pohlad": "Nekrátené bez iného dôchodku"
+            }
+          },
+          "tolerance": 0.0001,
+          "note": "Spolu = reálne vymedzenie v rrz_davky_druh_vyvoj."
         }
       ]
     },
@@ -2248,17 +2344,16 @@
     {
       "id": "priemerne",
       "label": "Priemerné dôchodky",
-      "description": "Priemerná dávka podľa druhu dôchodku a priemerný starobný dôchodok mužov a žien — v reálnom vymedzení (nekrátený, bez dôchodku z cudziny a výsluhového), stav 12/2024, 12/2025 a 06/2026.",
+      "description": "Priemerná dávka podľa druhu dôchodku — spolu, za mužov a za ženy — v reálnom vymedzení (nekrátený, bez dôchodku z cudziny a výsluhového), stav 12/2024, 12/2025 a 06/2026.",
       "views": [
-        "rrz_davky_priemer",
-        "rrz_sd_pohlavie_bars"
+        "priemer_druh_pohlavie"
       ],
       "group": "Výdavky a počty"
     },
     {
       "id": "rozdelenie",
       "label": "Rozdelenie dôchodkov",
-      "description": "Ako je rozdelená výška dôchodkov: koľko dôchodcov má príjem pod danou hranicou (kumulatívna distribúcia s hranicami 50, 75 a 100 % priemernej mzdy) a aký je medián v každej desatine. Filter nad stránkou platí pre graf decilov.",
+      "description": "Ako je rozdelená výška dôchodkov: koľko poberateľov má dôchodok pod danou sumou (kumulatívna distribúcia s hranicami 50, 75 a 100 % priemernej mzdy) a aký je medián v každej desatine. Filter vyberá dôchodok pre oba grafy, rok sa mení posuvníkom.",
       "views": [
         "rozd_kumulativ",
         "rozd_decily"
@@ -2281,18 +2376,6 @@
             "Invalidný nad 70 %",
             "Vdovský/vdovecký",
             "Sirotský"
-          ]
-        },
-        {
-          "dataset": "rrz_decily_mediany",
-          "column": "obdobie",
-          "label": "Rok",
-          "default": 2026,
-          "required": true,
-          "values": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -2439,8 +2522,8 @@
     },
     {
       "id": "veky_pohlavie",
-      "label": "Podľa veku a pohlavia",
-      "description": "Starobní dôchodcovia po vekoch a podľa pohlavia, rok po roku — posuvníkom alebo ▶. Filter vyberá vlastnosť dôchodcu a berie ju marginálne: „sporiteľ v II. pilieri\" znamená všetkých sporiteľov, aj tých, ktorí majú navyše dôchodok z cudziny. Preto sa tieto skupiny nedajú sčítať do celku; celok je na stránke Podľa kategórie. Čísla sú syntetické, kým SP nedodá rozpad po vekoch.",
+      "label": "Podľa veku, pohlavia a kategórie",
+      "description": "Starobní dôchodcovia po vekoch, podľa pohlavia a kategórie, rok po roku — posuvníkom alebo ▶. Filter vyberá vlastnosť dôchodcu pre pyramídu a priemer a berie ju marginálne: „sporiteľ v II. pilieri“ znamená všetkých sporiteľov, aj tých, ktorí majú navyše dôchodok z cudziny. Graf kategórií dole je naopak nepretínajúci sa rozpad, ktorý sa sčíta na celok. Čísla sú syntetické, kým SP nedodá rozpad po vekoch.",
       "filters": [
         {
           "dataset": "starobni_veky",
@@ -2459,44 +2542,7 @@
       "views": [
         "veky_pyramida",
         "veky_priemer_pohlavie",
-        "veky_tabulka"
-      ],
-      "group": "Rozdelenie"
-    },
-    {
-      "id": "veky_kategorie",
-      "label": "Podľa kategórie",
-      "description": "Ten istý súbor z druhej strany: nepretínajúci sa rozpad, ktorý sa sčíta na celok. Kto má dve vlastnosti naraz, je v kategórii „dve a viac naraz\" — je ich okolo 1 % dôchodcov. Filter pohlavia je povinný: pri oboch naraz by graf spojil sériu cez dve pohlavia.",
-      "filters": [
-        {
-          "dataset": "starobni_veky",
-          "column": "rok",
-          "label": "Rok",
-          "default": 2024,
-          "required": true,
-          "values": [
-            2022,
-            2023,
-            2024
-          ]
-        },
-        {
-          "dataset": "starobni_veky",
-          "column": "pohlavie",
-          "label": "Pohlavie",
-          "default": "Muži",
-          "required": true,
-          "values": [
-            "Muži",
-            "Ženy"
-          ]
-        }
-      ],
-      "views": [
-        "veky_znaky_tiles",
-        "veky_pocet_kategorie",
-        "veky_priemer_kategorie",
-        "veky_heatmapa"
+        "veky_pocet_kategorie"
       ],
       "group": "Rozdelenie"
     },
@@ -3375,9 +3421,9 @@
       ]
     },
     "veky_pocet_kategorie": {
-      "type": "line",
+      "type": "area-stacked",
       "title": "Počet dôchodcov podľa veku a kategórie",
-      "subtitle": "Kategórie sa neprekrývajú, takže sa dajú sčítať. Kombinované kategórie sú zlúčené do jednej série.",
+      "subtitle": "Kategórie sa neprekrývajú — každý dôchodca je práve v jednej — takže sa sčítajú na všetkých starobných dôchodcov daného veku (muži aj ženy). Kombinované kategórie sú zlúčené do jednej.",
       "dataset": "starobni_veky",
       "x": "vek",
       "y": "pocet",
@@ -3386,8 +3432,9 @@
       "xLabel": "Vek",
       "yLabel": "počet dôchodcov",
       "size": "l",
-      "span": 6,
+      "span": 12,
       "labels": {
+        "rok": "Rok",
         "vek": "Vek",
         "kategoria": "Kategória",
         "pocet": "Počet"
@@ -3402,256 +3449,32 @@
             "SP + cudzina + výsluhové": "Dve a viac naraz",
             "SP + všetky tri": "Dve a viac naraz"
           }
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "vek",
-            "kategoria"
-          ],
-          "value": "pocet",
-          "as": "sum"
-        }
-      ],
-      "frame": "rok",
-      "frameLabel": "Rok"
-    },
-    "veky_priemer_kategorie": {
-      "type": "line",
-      "title": "Priemerný dôchodok podľa veku a kategórie",
-      "subtitle": "Priemer vážený počtom dôchodcov v kategórii. Kombinované kategórie sú zlúčené do jednej série.",
-      "dataset": "starobni_veky",
-      "x": "vek",
-      "y": "priemer_eur",
-      "series": "kategoria",
-      "unit": "EUR",
-      "decimals": 0,
-      "xLabel": "Vek",
-      "yLabel": "EUR za mesiac",
-      "size": "l",
-      "span": 6,
-      "labels": {
-        "vek": "Vek",
-        "kategoria": "Kategória",
-        "priemer_eur": "Priemer"
-      },
-      "transform": [
-        {
-          "kind": "derive",
-          "into": "objem",
-          "expr": "n * p",
-          "vars": {
-            "n": "pocet",
-            "p": "priemer_eur"
-          }
-        },
-        {
-          "kind": "rename",
-          "column": "kategoria",
-          "map": {
-            "SP + II. pilier + cudzina": "Dve a viac naraz",
-            "SP + II. pilier + výsluhové": "Dve a viac naraz",
-            "SP + cudzina + výsluhové": "Dve a viac naraz",
-            "SP + všetky tri": "Dve a viac naraz"
-          }
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "vek",
-            "kategoria"
-          ],
-          "values": {
-            "pocet": "sum",
-            "objem": "sum"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "priemer_eur",
-          "expr": "o / n",
-          "vars": {
-            "o": "objem",
-            "n": "pocet"
-          }
-        }
-      ],
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "note": [
-        "Definícia — nie reálny dôchodok: priemerný dôchodok zo SP v kategórii vrátane krátených; úroveň podľa údajov SP, rozdelenie syntetické."
-      ]
-    },
-    "veky_heatmapa": {
-      "type": "heatmap",
-      "title": "Počet dôchodcov: vekové pásmo × kategória",
-      "subtitle": "Za rok a pohlavie vybrané filtrom, bez kategórie „Iba SP\" — tá je o rád väčšia než ostatné a stlačila by celú škálu na jednu farbu.",
-      "dataset": "starobni_veky",
-      "x": "kategoria",
-      "y": "vekova_skupina",
-      "value": "pocet",
-      "unit": "osôb",
-      "scale": "sequential",
-      "xLabel": "Kategória",
-      "yLabel": "Vek",
-      "size": "xl",
-      "span": 12,
-      "transform": [
-        {
-          "kind": "filter",
-          "where": {
-            "kategoria": {
-              "ne": "Iba SP"
-            }
-          }
-        },
-        {
-          "kind": "rename",
-          "column": "kategoria",
-          "map": {
-            "SP + II. pilier + cudzina": "Dve a viac naraz",
-            "SP + II. pilier + výsluhové": "Dve a viac naraz",
-            "SP + cudzina + výsluhové": "Dve a viac naraz",
-            "SP + všetky tri": "Dve a viac naraz"
-          }
-        },
-        {
-          "kind": "bin",
-          "column": "vek",
-          "into": "vekova_skupina",
-          "width": 5,
-          "max": 95,
-          "maxLabel": "95+"
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "vekova_skupina",
-            "kategoria"
-          ],
-          "value": "pocet",
-          "as": "sum"
-        },
-        {
-          "kind": "sort",
-          "by": [
-            "vekova_skupina_od"
-          ],
-          "dir": [
-            "desc"
-          ]
-        }
-      ],
-      "tableColumns": [
-        "vekova_skupina",
-        "kategoria",
-        "pocet"
-      ],
-      "labels": {
-        "vekova_skupina": "Vek",
-        "kategoria": "Kategória",
-        "pocet": "Počet"
-      }
-    },
-    "veky_tabulka": {
-      "type": "table",
-      "title": "Dôchodcovia s vybranou vlastnosťou podľa roku a veku",
-      "dataset": "starobni_veky",
-      "tableColumns": [
-        "rok",
-        "vek",
-        "pohlavie",
-        "znak",
-        "pocet",
-        "priemer_eur"
-      ],
-      "unit": "osôb",
-      "sortKey": "rok",
-      "labels": {
-        "vek": "Vek",
-        "pohlavie": "Pohlavie",
-        "znak": "Vlastnosť",
-        "pocet": "Počet",
-        "priemer_eur": "Priemer (EUR)",
-        "rok": "Rok"
-      },
-      "span": 12,
-      "transform": [
-        {
-          "kind": "derive",
-          "into": "objem",
-          "expr": "n * p",
-          "vars": {
-            "n": "pocet",
-            "p": "priemer_eur"
-          }
-        },
-        {
-          "kind": "expand",
-          "column": "kategoria",
-          "into": "znak",
-          "map": {
-            "Iba SP": [
-              "Iba z SP"
-            ],
-            "SP + II. pilier": [
-              "Sporiteľ v II. pilieri"
-            ],
-            "SP + cudzina": [
-              "Dôchodok z cudziny"
-            ],
-            "SP + výsluhové": [
-              "Výsluhový dôchodok"
-            ],
-            "SP + II. pilier + cudzina": [
-              "Sporiteľ v II. pilieri",
-              "Dôchodok z cudziny"
-            ],
-            "SP + II. pilier + výsluhové": [
-              "Sporiteľ v II. pilieri",
-              "Výsluhový dôchodok"
-            ],
-            "SP + cudzina + výsluhové": [
-              "Dôchodok z cudziny",
-              "Výsluhový dôchodok"
-            ],
-            "SP + všetky tri": [
-              "Sporiteľ v II. pilieri",
-              "Dôchodok z cudziny",
-              "Výsluhový dôchodok"
-            ]
-          },
-          "keepUnmapped": false
-        },
-        {
-          "kind": "pageFilter"
         },
         {
           "kind": "aggregate",
           "by": [
             "rok",
             "vek",
-            "pohlavie",
-            "znak"
+            "kategoria"
           ],
-          "values": {
-            "pocet": "sum",
-            "objem": "sum"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "priemer_eur",
-          "expr": "o / n",
-          "vars": {
-            "o": "objem",
-            "n": "pocet"
-          }
+          "value": "pocet",
+          "as": "sum"
         }
       ],
-      "sortDir": "desc",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "tableColumns": [
+        "rok",
+        "vek",
+        "kategoria",
+        "pocet"
+      ],
       "note": [
-        "Definícia — nie reálny dôchodok: priemerný dôchodok zo SP v skupine vrátane krátených; úroveň podľa údajov SP, rozdelenie syntetické."
+        "Filter vlastnosti nad stránkou — na túto kartu sa nevzťahuje: kategórie sú celý rozpad, zatiaľ čo filter berie vlastnosť marginálne (sporiteľ v II. pilieri aj s dôchodkom z cudziny je v oboch skupinách).",
+        "Dáta — syntetické, kým Sociálna poisťovňa nedodá rozpad po vekoch."
+      ],
+      "ignoreFilters": [
+        "znak"
       ]
     },
     "doba_poberania_trend": {
@@ -3862,228 +3685,6 @@
         "vek": "Dosiahnutý vek",
         "nadej_dozitia_celkom": "Dožije sa veku"
       }
-    },
-    "veky_znaky_tiles": {
-      "type": "tiles",
-      "title": "Koľko dôchodcov má ktorú vlastnosť",
-      "subtitle": "Za rok a pohlavie vybrané filtrom: každý dôchodca je v tej skupine, ktorej vlastnosť má, aj keď má aj ďalšiu. Súčet týchto štyroch čísel je preto vyšší než počet dôchodcov — o kombinácie.",
-      "dataset": "starobni_veky",
-      "unit": "osôb",
-      "decimals": 0,
-      "tiles": [
-        {
-          "label": "Iba dôchodok z SP",
-          "value": "pocet",
-          "agg": "sum",
-          "transform": [
-            {
-              "kind": "expand",
-              "column": "kategoria",
-              "into": "znak",
-              "map": {
-                "Iba SP": [
-                  "Iba z SP"
-                ],
-                "SP + II. pilier": [
-                  "Sporiteľ v II. pilieri"
-                ],
-                "SP + cudzina": [
-                  "Dôchodok z cudziny"
-                ],
-                "SP + výsluhové": [
-                  "Výsluhový dôchodok"
-                ],
-                "SP + II. pilier + cudzina": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny"
-                ],
-                "SP + II. pilier + výsluhové": [
-                  "Sporiteľ v II. pilieri",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + cudzina + výsluhové": [
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + všetky tri": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ]
-              },
-              "keepUnmapped": false
-            },
-            {
-              "kind": "filter",
-              "where": {
-                "znak": "Iba z SP"
-              }
-            }
-          ],
-          "delta": false,
-          "spark": false
-        },
-        {
-          "label": "Sporiteľ v II. pilieri",
-          "value": "pocet",
-          "agg": "sum",
-          "transform": [
-            {
-              "kind": "expand",
-              "column": "kategoria",
-              "into": "znak",
-              "map": {
-                "Iba SP": [
-                  "Iba z SP"
-                ],
-                "SP + II. pilier": [
-                  "Sporiteľ v II. pilieri"
-                ],
-                "SP + cudzina": [
-                  "Dôchodok z cudziny"
-                ],
-                "SP + výsluhové": [
-                  "Výsluhový dôchodok"
-                ],
-                "SP + II. pilier + cudzina": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny"
-                ],
-                "SP + II. pilier + výsluhové": [
-                  "Sporiteľ v II. pilieri",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + cudzina + výsluhové": [
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + všetky tri": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ]
-              },
-              "keepUnmapped": false
-            },
-            {
-              "kind": "filter",
-              "where": {
-                "znak": "Sporiteľ v II. pilieri"
-              }
-            }
-          ],
-          "delta": false,
-          "spark": false,
-          "note": "vrátane tých s ďalšou vlastnosťou"
-        },
-        {
-          "label": "Dôchodok z cudziny",
-          "value": "pocet",
-          "agg": "sum",
-          "transform": [
-            {
-              "kind": "expand",
-              "column": "kategoria",
-              "into": "znak",
-              "map": {
-                "Iba SP": [
-                  "Iba z SP"
-                ],
-                "SP + II. pilier": [
-                  "Sporiteľ v II. pilieri"
-                ],
-                "SP + cudzina": [
-                  "Dôchodok z cudziny"
-                ],
-                "SP + výsluhové": [
-                  "Výsluhový dôchodok"
-                ],
-                "SP + II. pilier + cudzina": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny"
-                ],
-                "SP + II. pilier + výsluhové": [
-                  "Sporiteľ v II. pilieri",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + cudzina + výsluhové": [
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + všetky tri": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ]
-              },
-              "keepUnmapped": false
-            },
-            {
-              "kind": "filter",
-              "where": {
-                "znak": "Dôchodok z cudziny"
-              }
-            }
-          ],
-          "delta": false,
-          "spark": false,
-          "note": "vrátane tých s ďalšou vlastnosťou"
-        },
-        {
-          "label": "Výsluhový dôchodok",
-          "value": "pocet",
-          "agg": "sum",
-          "transform": [
-            {
-              "kind": "expand",
-              "column": "kategoria",
-              "into": "znak",
-              "map": {
-                "Iba SP": [
-                  "Iba z SP"
-                ],
-                "SP + II. pilier": [
-                  "Sporiteľ v II. pilieri"
-                ],
-                "SP + cudzina": [
-                  "Dôchodok z cudziny"
-                ],
-                "SP + výsluhové": [
-                  "Výsluhový dôchodok"
-                ],
-                "SP + II. pilier + cudzina": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny"
-                ],
-                "SP + II. pilier + výsluhové": [
-                  "Sporiteľ v II. pilieri",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + cudzina + výsluhové": [
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ],
-                "SP + všetky tri": [
-                  "Sporiteľ v II. pilieri",
-                  "Dôchodok z cudziny",
-                  "Výsluhový dôchodok"
-                ]
-              },
-              "keepUnmapped": false
-            },
-            {
-              "kind": "filter",
-              "where": {
-                "znak": "Výsluhový dôchodok"
-              }
-            }
-          ],
-          "delta": false,
-          "spark": false,
-          "note": "vrátane tých s ďalšou vlastnosťou"
-        }
-      ],
-      "span": 12
     },
     "bublina_druhy": {
       "type": "bubbles",
@@ -4347,44 +3948,6 @@
       },
       "note": "Všetci poberatelia daného druhu bez ohľadu na krátenie a súbeh — jeden človek môže byť v dvoch riadkoch naraz. Mesačne 01/2024 – 06/2026."
     },
-    "rrz_davky_priemer": {
-      "type": "barrank",
-      "title": "Priemerná dávka podľa druhu",
-      "subtitle": "Od decembra 2024 do júna 2026 vzrástol reálny starobný dôchodok o 50,13 € (7,5 %), predčasný len o 7,87 € — odstup predčasného od starobného sa zúžil zo 60,89 € na 18,63 €.",
-      "dataset": "rrz_davky_druh_vyvoj",
-      "x": "druh",
-      "y": "priemer_eur",
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "unit": "EUR",
-      "decimals": 2,
-      "xLabel": "EUR mesačne",
-      "size": "l",
-      "span": 6,
-      "transform": [
-        {
-          "kind": "filter",
-          "where": {
-            "pohlad": "Reálne"
-          }
-        }
-      ],
-      "tableColumns": [
-        "rok",
-        "druh",
-        "priemer_eur",
-        "pocet"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "druh": "Druh dôchodku",
-        "priemer_eur": "Priemerná dávka",
-        "pocet": "Počet poberateľov"
-      },
-      "note": [
-        "Definícia — reálny dôchodok pri každom druhu: nekrátený, bez dôchodku z cudziny a výsluhového. Stav v decembri 2024, decembri 2025 a júni 2026."
-      ]
-    },
     "rrz_sd_vyvoj_pohlady": {
       "type": "bar",
       "title": "Tri definície jedného dôchodku",
@@ -4420,38 +3983,6 @@
         "Stav v decembri 2024, decembri 2025 a júni 2026."
       ],
       "barMax": 60
-    },
-    "rrz_sd_pohlavie_bars": {
-      "type": "column",
-      "title": "Muži a ženy",
-      "subtitle": "Priemerný reálny starobný dôchodok. Rozdiel rastie v eurách (176 → 187 €), v pomere sa drží na 1,29.",
-      "dataset": "rrz_sd_pohlavie",
-      "x": "pohlavie",
-      "y": "priemer_eur",
-      "series": "pohlavie",
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "unit": "EUR",
-      "decimals": 2,
-      "yLabel": "EUR mesačne",
-      "size": "l",
-      "span": 6,
-      "barMax": 88,
-      "tableColumns": [
-        "rok",
-        "pohlavie",
-        "pocet",
-        "priemer_eur"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "pohlavie": "Pohlavie",
-        "pocet": "Počet poberateľov",
-        "priemer_eur": "Priemerný dôchodok"
-      },
-      "note": [
-        "Definícia — reálny starobný dôchodok: nekrátený, bez dôchodku z cudziny a výsluhového. Stav v decembri 2024, decembri 2025 a júni 2026."
-      ]
     },
     "rrz_sd_definicie_pocet": {
       "type": "bar",
@@ -5212,8 +4743,8 @@
     },
     "rozd_kumulativ": {
       "type": "line",
-      "title": "Kumulatívna distribúcia celkového dôchodkového príjmu",
-      "subtitle": "V júni 2026 malo 71,8 % starobných dôchodcov celkový príjem do polovice priemernej mzdy (853,50 €), 95,3 % do troch štvrtín a 99,3 % do celej priemernej mzdy (1 707 €).",
+      "title": "Kumulatívna distribúcia výšky dôchodku",
+      "subtitle": "Celkový dôchodkový príjem (predvolený výber, jún 2026): 71,8 % starobných dôchodcov má do polovice priemernej mzdy (853,50 €), 95,3 % do troch štvrtín a 99,3 % do celej priemernej mzdy (1 707 €).",
       "dataset": "rrz_kumulativ_prijem",
       "x": "prijem_eur",
       "y": "kum_podiel_pct",
@@ -5229,7 +4760,7 @@
       "directLabels": false,
       "unit": "%",
       "decimals": 1,
-      "xLabel": "Celkový mesačný príjem (€)",
+      "xLabel": "Mesačná suma (€)",
       "yLabel": "Kumulatívny podiel dôchodcov (%)",
       "size": "l",
       "span": 7,
@@ -5246,11 +4777,14 @@
         "kum_podiel_pct": "Kumulatívny podiel (%)"
       },
       "note": [
-        "Ako čítať — pre každý príjem na osi x krivka ukazuje, aké percento dôchodcov má celkový mesačný príjem nižší. Prerušované čiary sú 50, 75 a 100 % priemernej mzdy (1 524 € v roku 2024, 1 620 € v 2025, 1 707 € v 2026), bod na nich je podiel dôchodcov pod hranicou podľa reportu.",
-        "Krivka — poskladaná z hraníc a mediánov decilov (poberatelia SD bez cudzinového a výsluhového dôchodku), nad 95. percentilom Paretov chvost. Body na hraniciach mzdy sú za všetkých poberateľov SD, preto sú od krivky asi o 1 p. b. vyššie.",
-        "Filter nad stránkou — na túto kartu sa nevzťahuje; rok sa mení posuvníkom."
+        "Ako čítať — pre každú sumu na osi x krivka ukazuje, aké percento poberateľov má dôchodok (príjem) nižší. Prerušované čiary sú 50, 75 a 100 % priemernej mzdy (1 524 € v roku 2024, 1 620 € v 2025, 1 707 € v 2026). Dôchodok sa vyberá filtrom nad stránkou, rok posuvníkom.",
+        "Krivka — z mediánov decilov (celkový príjem aj z ich hraníc), nad 95. percentilom Paretov chvost. Bod na hranici mzdy je pri celkovom príjme hodnota reportu (za všetkých poberateľov SD, asi o 1 p. b. nad krivkou), pri ostatných mierach hodnota krivky.",
+        "Reálne — celkový dôchodkový príjem, starobný (všetci poberatelia) a starobný reálny. Ostatné druhy a sólo sú syntetické."
       ],
-      "xTickFormat": "number"
+      "xTickFormat": "number",
+      "append": [
+        "kumulativ_odhad"
+      ]
     },
     "rozd_decily": {
       "type": "column",
@@ -5268,86 +4802,54 @@
       "size": "l",
       "span": 5,
       "tableColumns": [
-        "obdobie",
+        "rok",
         "dochodok",
         "decil",
         "median_eur"
       ],
       "labels": {
-        "obdobie": "Rok",
+        "rok": "Rok",
         "dochodok": "Dôchodok",
         "decil": "Decil",
         "median_eur": "Medián v decile (€)"
       },
       "note": [
-        "Ako čítať — poberatelia sú zoradení podľa výšky dôchodku a rozdelení na desať rovnako početných skupín; stĺpec je medián v skupine. Dôchodok a rok sa vyberajú filtrom nad stránkou.",
+        "Ako čítať — poberatelia sú zoradení podľa výšky dôchodku a rozdelení na desať rovnako početných skupín; stĺpec je medián v skupine. Dôchodok sa vyberá filtrom nad stránkou, rok posuvníkom.",
         "Reálne — celkový dôchodkový príjem, starobný (všetci poberatelia) a starobný reálny. Ostatné druhy a sólo sú syntetické: medián druhu sedí na report, tvar rozdelenia je predpoklad."
-      ]
+      ],
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameCorner": "left"
     },
     "pocty_sucasne": {
-      "type": "bar-stacked-h",
-      "title": "Prečo je dôchodkov viac než dôchodcov",
-      "subtitle": "V júni 2026 poberalo dôchodok 1 465 729 ľudí, vyplácaných dôchodkov však bolo 1 861 133. Rozdiel 395 404 robí štvrtina dôchodcov (24,8 %), ktorá poberá dva dôchodky naraz, a 15 632 ľudí s tromi alebo štyrmi.",
+      "type": "column",
+      "title": "Súbeh dôchodkov: koľko dôchodkov poberá jeden človek",
+      "subtitle": "V júni 2026 poberalo 1 086 042 ľudí jeden dôchodok, 364 055 dva naraz (24,8 % dôchodcov), 15 547 tri a 85 štyri.",
       "dataset": "rrz_sucasne_poberanie",
-      "x": "ukazovatel",
-      "y": "pocet",
-      "series": "skupina",
+      "x": "skupina",
+      "y": "osoby",
       "frame": "mesiac",
       "frameLabel": "Mesiac",
-      "unit": "počet",
+      "frameMark": false,
+      "unit": "osôb",
       "decimals": 0,
-      "yLabel": "osôb / dôchodkov",
+      "yLabel": "osôb",
       "size": "m",
       "span": 12,
-      "transform": [
-        {
-          "kind": "derive",
-          "into": "dochodky",
-          "expr": "o * k",
-          "vars": {
-            "o": "osoby",
-            "k": "pocet_dochodkov"
-          }
-        },
-        {
-          "kind": "unpivot",
-          "keep": [
-            "mesiac",
-            "skupina"
-          ],
-          "only": [
-            "osoby",
-            "dochodky"
-          ],
-          "into": "ukazovatel",
-          "value": "pocet"
-        },
-        {
-          "kind": "rename",
-          "column": "ukazovatel",
-          "map": {
-            "osoby": "Dôchodcovia (osoby)",
-            "dochodky": "Vyplácané dôchodky"
-          }
-        }
-      ],
+      "barMax": 96,
       "tableColumns": [
         "mesiac",
-        "ukazovatel",
         "skupina",
-        "pocet"
+        "osoby"
       ],
       "labels": {
         "mesiac": "Mesiac",
-        "ukazovatel": "Ukazovateľ",
-        "skupina": "Koľko dôchodkov má človek",
-        "pocet": "Počet"
+        "skupina": "Počet poberaných dôchodkov",
+        "osoby": "Počet osôb"
       },
       "note": [
-        "Ako čítať — horný pruh sú ľudia podľa toho, koľko dôchodkov poberajú; dolný tie isté skupiny prepočítané na dôchodky. Človek s dvoma dôchodkami je hore raz a dole dvakrát — preto je dolný pruh dlhší.",
-        "Rozsah — všetky druhy vrátane výsluhového, cudzinového a štátneho, preto je dôchodkov viac než v dlaždici „Vyplácané dávky spolu“ (šesť druhov). Mesačne 01/2024 – 06/2026."
-      ],
-      "frameMark": false
+        "Súbeh — človek poberá naraz viac dôchodkov, napríklad starobný a vdovský. Rátajú sa všetky druhy vrátane výsluhového, cudzinového a štátneho; mesačne 01/2024 – 06/2026."
+      ]
     },
     "prac_a_podiel": {
       "type": "bar-grouped",
@@ -5996,6 +5498,55 @@
         "podiel": "Podiel (%)"
       },
       "note": "Úzka definícia."
+    },
+    "priemer_druh_pohlavie": {
+      "type": "bar-grouped",
+      "title": "Priemerná dávka podľa druhu a pohlavia",
+      "subtitle": "Muži majú vyšší reálny priemer pri všetkých druhoch okrem pozostalostných — pri starobnom 832 € oproti 645 € u žien. Vdovský dôchodok žien (473 €) prevyšuje vdovecký mužov (359 €), pri sirotskom sú rozdiely zanedbateľné.",
+      "dataset": "rrz_davky_druh_pohlavie",
+      "x": "druh",
+      "y": "priemer_eur",
+      "series": "pohlavie",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "EUR",
+      "decimals": 2,
+      "yLabel": "EUR mesačne",
+      "size": "l",
+      "span": 12,
+      "transform": [
+        {
+          "kind": "rename",
+          "column": "druh",
+          "map": {
+            "Starobný dôchodok": "Starobný",
+            "Predčasný dôchodok": "Predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný do 70 %",
+            "Invalidný dôchodok nad 70 %": "Invalidný nad 70 %",
+            "Vdovský/vdovecký dôchodok": "Vdovský/vdovecký",
+            "Sirotský dôchodok": "Sirotský"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "druh",
+        "pohlavie",
+        "pocet",
+        "priemer_eur"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "druh": "Druh dôchodku",
+        "pohlavie": "Pohlavie",
+        "pocet": "Počet poberateľov",
+        "priemer_eur": "Priemerná dávka (€)"
+      },
+      "note": [
+        "Definícia — reálny dôchodok pri každom druhu: nekrátený, poberateľ bez dôchodku z cudziny a výsluhového. Stav v decembri 2024, decembri 2025 a júni 2026.",
+        "Vdovský/vdovecký — v reálnom vymedzení len poberatelia bez iného dôchodku (72 tisíc z 342 tisíc); väčšina vdov a vdovcov má popri ňom starobný dôchodok a vdovský sa im kráti."
+      ],
+      "frameMark": false
     }
   }
 }

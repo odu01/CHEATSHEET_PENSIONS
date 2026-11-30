@@ -194,10 +194,11 @@ for (const [id, def] of inputs) {
 
   // Rozmer vs. miera. Typ na to nestačí — počet osôb aj vek sú "int", ale vek
   // identifikuje riadok a počet je meraná hodnota. Preto to manifest hovorí
-  // priamo: "number" je vždy miera, "int" len keď má measure: true.
+  // priamo: "number" je miera, kým nemá measure: false (suma na osi x kumulatívnej
+  // distribúcie identifikuje bod krivky); "int" je miera len s measure: true.
   const isMeasure = (i) => {
     const c = cols[i][1];
-    return c.measure === true || (c.type || 'string') === 'number';
+    return c.measure === true || (c.measure !== false && (c.type || 'string') === 'number');
   };
   const dims = want.filter((n, i) => !isMeasure(i));
   const keyCols = dims.length && dims.length < want.length ? dims : want;

@@ -20,7 +20,7 @@ Prečo sú dáta rozdelené tak, ako sú: **`docs/DATOVA_ARCHITEKTURA.md`**.
 npm run serve         # http://localhost:8080
 npm run validate      # manifest + vstupné súbory + paleta + odtlačky  ← pred každým commitom
 npm run stamp         # po zmene app.js, lib/*.js alebo style.css: odtlačky v index.html
-npm run shots         # vykreslí 21 stránok × 3 prostredia, hľadá chyby
+npm run shots         # vykreslí 20 stránok × 3 prostredia, hľadá chyby
 npm run shots -- --check   # to isté bez ukladania PNG (beží aj v CI)
 
 npm run data          # zošity Sociálnej poisťovne  -> data/sp_*.csv

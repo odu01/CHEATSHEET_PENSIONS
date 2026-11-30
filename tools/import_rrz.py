@@ -918,9 +918,7 @@ def decily_mediany(det) -> None:
     """Medián v každom decile troch mier dôchodku → rrz_decily_mediany.csv.
 
     Vstup:  det — výťah; hárok Data_decilove_rozdelenie (decil × miera × rok)
-    Výstup: žiadny; CSV obdobie × dôchodok × decil → medián decilu (€). Rok je v stĺpci
-            `obdobie`, nie `rok`: stránka filtruje rok len pre tento graf a filter platí
-            pre každý dataset s rovnakým stĺpcom — kumulatívna distribúcia má posuvník.
+    Výstup: žiadny; CSV rok × dôchodok × decil → medián decilu (€)
     Príklad: 2026, Celkový dôchodkový príjem, D10 → 1265.6
     """
     rows = list(det["Data_decilove_rozdelenie"].iter_rows(values_only=True))
@@ -932,49 +930,115 @@ def decily_mediany(det) -> None:
             col = head.index(f"{pref}{rok}")
             for i, r_ in enumerate(rows[1:], start=1):
                 out.append([rok, nazov, clean(r_[0]), i, r(num(r_[col]), 1)])
-    write_csv("rrz_decily_mediany.csv", ["obdobie", "dochodok", "decil", "poradie", "median_eur"], out)
+    write_csv("rrz_decily_mediany.csv", ["rok", "dochodok", "decil", "poradie", "median_eur"], out)
+
+
+def krivka_z_decilov(med: list[float], hranice: list | None = None) -> list[tuple[float, float]]:
+    """Body kumulatívnej distribúcie z mediánov decilov (a hraníc, ak sú).
+
+    Vstup:  med (list[float, 10]) — medián každého decilu = 5., 15., …, 95. percentil;
+            hranice (list[(od, do)], 10 | None) — hranice decilov, ak sú známe
+    Výstup: list (príjem €, kumulatívny podiel %) zoradený podľa príjmu, od 0 € po 2 000 €;
+            nad 95. percentilom Paretov chvost 1 − F = 5 % · (x / p95)^(−α),
+            α = ln 3 / ln(p95 / p85)
+    Príklad: krivka_z_decilov([391.5, …, 1265.6]) → [(0, 0), (391.5, 5), …, (2000, 99.8)]
+    """
+    alfa = math.log(3) / math.log(med[9] / med[8])
+    body = [(0.0, 0.0)]
+    for k in range(10):
+        body.append((med[k], 10 * k + 5))
+        if hranice and k < 9:
+            body.append((hranice[k][1], 10 * k + 10))
+    x = (math.floor(med[9] / 50) + 1) * 50
+    while x <= 2000:
+        body.append((x, 100 - 5 * (x / med[9]) ** (-alfa)))
+        x += 50
+    return body
+
+
+def na_krivke(body: list[tuple[float, float]], x: float) -> float:
+    """Kumulatívny podiel v bode x lineárnou interpoláciou medzi bodmi krivky."""
+    for (x0, f0), (x1, f1) in zip(body, body[1:]):
+        if x0 <= x <= x1:
+            return f0 if x1 == x0 else f0 + (f1 - f0) * (x - x0) / (x1 - x0)
+    return body[-1][1]
 
 
 def kumulativ_prijem(det) -> None:
-    """Kumulatívna distribúcia celkového dôchodkového príjmu → rrz_kumulativ_prijem.csv.
+    """Kumulatívna distribúcia výšky dôchodku → rrz_kumulativ_prijem.csv.
 
-    Krivka je z decilov: v hornej hranici k-teho decilu je 10k % poberateľov, v jeho
-    mediáne (10k − 5) %, medzi bodmi lomená čiara; nad mediánom D10 Paretov chvost
-    (α z mediánov D9 a D10) do 2 000 €. K nej idú tri hranice z reportu — 50, 75 a 100 %
-    priemernej mzdy a podiel dôchodcov pod nimi (hárok Poc_SD_doch_prijem_nad_1000).
+    Pre tri miery, ktoré majú v reporte mediány decilov (celkový dôchodkový príjem,
+    SD všetci poberatelia, SD reálny): v mediáne k-teho decilu je (10k − 5) %
+    poberateľov, medzi bodmi lomená čiara, nad 95. percentilom Paretov chvost.
+    Celkový príjem má navyše hranice decilov (v hornej hranici k-teho decilu 10k %).
+    K tomu tri hranice — 50, 75 a 100 % priemernej mzdy (Poc_SD_doch_prijem_nad_1000):
+    pri celkovom príjme s podielom z reportu, pri ostatných mierach s hodnotou krivky.
 
-    Vstup:  det — výťah; Prac_pocet_decil_vek (hranice decilov), Data_decilove_rozdelenie
-            (mediány), Poc_SD_doch_prijem_nad_1000 (hranice mzdy)
-    Výstup: žiadny; CSV rok × krivka × príjem → kumulatívny podiel (%); krivka
-            „Kumulatívna distribúcia" má desiatky bodov, každá hranica mzdy jeden
-    Príklad: 2026, 50 % priemernej mzdy → 853,5 €, 71,8 %
-    Pozor: krivka je za poberateľov SD bez cudzinového a výsluhového dôchodku (populácia
-    decilov), hranice mzdy za všetkých poberateľov SD — líšia sa asi o 1 p. b.
+    Vstup:  det — výťah; Prac_pocet_decil_vek, Data_decilove_rozdelenie,
+            Poc_SD_doch_prijem_nad_1000
+    Výstup: žiadny; CSV rok × dôchodok × krivka × príjem → kumulatívny podiel (%)
+    Príklad: 2026, Celkový dôchodkový príjem, 50 % priemernej mzdy → 853,5 €, 71,8 %
+    Pozor: krivka celkového príjmu je za poberateľov SD bez cudzinového a výsluhového
+    dôchodku, hranice mzdy z reportu za všetkých poberateľov SD (rozdiel asi 1 p. b.).
     """
     rows = list(det["Data_decilove_rozdelenie"].iter_rows(values_only=True))
     head = [clean(v) for v in rows[0]]
-    out = []
-    for b in prac_bloky(det["Prac_pocet_decil_vek"]):
-        rok = b["rok"]
-        hranice = [decil(lab)[1:] for lab, _ in b["riadky"]]
-        med = [num(r_[head.index(f"med_celkovy{rok}")]) for r_ in rows[1:]]
-        alfa = math.log(3) / math.log(med[9] / med[8])
-        body = [(0.0, 0.0)]
-        for k in range(10):
-            body.append((med[k], 10 * k + 5))
-            if k < 9:
-                body.append((hranice[k][1], 10 * k + 10))
-        x = (math.floor(med[9] / 50) + 1) * 50
-        while x <= 2000:
-            body.append((x, 100 - 5 * (x / med[9]) ** (-alfa)))
-            x += 50
-        for xx, f in body:
-            out.append([rok, "Kumulatívna distribúcia", r(xx, 1), r(f, 2)])
-    ws = det["Poc_SD_doch_prijem_nad_1000"]
-    for r_ in list(ws.iter_rows(values_only=True))[1:]:
+    hranice_rok = {b["rok"]: [decil(lab)[1:] for lab, _ in b["riadky"]]
+                   for b in prac_bloky(det["Prac_pocet_decil_vek"])}
+    mzda = {}
+    for r_ in list(det["Poc_SD_doch_prijem_nad_1000"].iter_rows(values_only=True))[1:]:
         if isinstance(r_[8], (int, float)) and isinstance(r_[9], (int, float)):
-            out.append([int(r_[8]), f"{int(r_[9])} % priemernej mzdy", r(num(r_[11]), 2), r(num(r_[12]), 2)])
-    write_csv("rrz_kumulativ_prijem.csv", ["rok", "krivka", "prijem_eur", "kum_podiel_pct"], out)
+            mzda.setdefault(int(r_[8]), []).append((int(r_[9]), num(r_[11]), num(r_[12])))
+    out = []
+    for rok in sorted(hranice_rok):
+        for pref, nazov in MIERY_DECIL_WEB.items():
+            med = [num(r_[head.index(f"{pref}{rok}")]) for r_ in rows[1:]]
+            body = krivka_z_decilov(med, hranice_rok[rok] if pref == "med_celkovy" else None)
+            for xx, f in body:
+                out.append([rok, nazov, "Kumulatívna distribúcia", r(xx, 1), r(f, 2)])
+            for pct, x_eur, podiel in mzda.get(rok, []):
+                y = podiel if pref == "med_celkovy" else na_krivke(body, x_eur)
+                out.append([rok, nazov, f"{pct} % priemernej mzdy", r(x_eur, 2), r(y, 2)])
+    write_csv("rrz_kumulativ_prijem.csv",
+              ["rok", "dochodok", "krivka", "prijem_eur", "kum_podiel_pct"], out)
+
+
+def davky_druh_pohlavie(det) -> None:
+    """Reálny priemer podľa druhu dôchodku a pohlavia → rrz_davky_druh_pohlavie.csv.
+
+    Vstup:  det — výťah; Statistiky_doch_podla_pohlavia (bloky mužov a žien, nekrátené bez
+            INÝCH dôchodkov) a Popisne_statistiky (rovnaký blok za všetkých — „Spolu")
+    Výstup: žiadny; CSV rok × druh × pohlavie (Spolu, Muži, Ženy) → počet, priemer
+    Príklad: 2026, Starobný dôchodok, Ženy → 601 381, 645,13 €
+    Kontrola: muži + ženy = spolu (počet) v každom roku a druhu.
+    """
+    out, pohl = [], None
+    for row in det["Statistiky_doch_podla_pohlavia"].iter_rows(values_only=True):
+        if row[0] == "Rok":
+            pohl = "Muži" if "muzov" in str(row[2]) else "Ženy"
+            continue
+        typ = clean(row[1])
+        if typ not in DETAIL_DRUHY:
+            sys.exit(f"Statistiky_doch_podla_pohlavia: neznámy druh „{typ}“.")
+        out.append([int(row[0]), DETAIL_DRUHY[typ], pohl, int(num(row[2])), r(num(row[3]))])
+    spolu = {}
+    blok = None
+    for row in det["Popisne_statistiky"].iter_rows(values_only=True):
+        if row[0] == "Rok":
+            m = re.match(r"Pocet \((.+)\)$", clean(row[2]))
+            blok = m.group(1) if m else None
+            continue
+        if blok == "poberatelia nekratenych dochodkov bez INYCH dochodkov" and isinstance(row[0], (int, float)):
+            spolu[(int(row[0]), DETAIL_DRUHY[clean(row[1])])] = (int(num(row[2])), r(num(row[3])))
+    for (rok, druh), (n, p) in spolu.items():
+        mz = sum(x[3] for x in out if x[0] == rok and x[1] == druh and x[2] in ("Muži", "Ženy"))
+        if mz != n:
+            sys.exit(f"Statistiky_doch_podla_pohlavia: {rok} {druh} — muži + ženy {mz} ≠ spolu {n}.")
+        out.append([rok, druh, "Spolu", n, p])
+    poradie_p = {"Spolu": 0, "Muži": 1, "Ženy": 2}
+    poradie_d = {d: i for i, d in enumerate(DRUHY)}
+    out.sort(key=lambda x: (x[0], poradie_d[x[1]], poradie_p[x[2]]))
+    write_csv("rrz_davky_druh_pohlavie.csv", ["rok", "druh", "pohlavie", "pocet", "priemer_eur"], out)
 
 
 def sucasne_poberanie(det) -> None:
@@ -1040,6 +1104,7 @@ def main() -> None:
     percentily_vek(det)
     decily_mediany(det)
     kumulativ_prijem(det)
+    davky_druh_pohlavie(det)
     sucasne_poberanie(det)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")

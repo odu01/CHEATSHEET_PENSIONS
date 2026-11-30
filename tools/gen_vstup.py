@@ -1276,7 +1276,8 @@ def gen_decily_odhad() -> None:
                         σ = √(2 · ln(μ / M)); medián k-teho decilu = M · exp(z_(10k−5) · σ)
 
     Vstup:  data/rrz_decily_mediany.csv, data/rrz_davky_druh_vyvoj.csv
-    Výstup: data/vstup/decily_odhad.csv — obdobie × dôchodok × decil → medián decilu (€)
+    Výstup: data/vstup/decily_odhad.csv — rok × dôchodok × decil → medián decilu (€);
+            vráti dict {(rok, dôchodok): [medián D1 … D10]} pre kumulatívnu distribúciu
     Príklad: 2026, Vdovský/vdovecký, D10 → okolo 700 €
     Obmedzenia: lognormálny tvar nesedí na krajoch (dolné decily VD a SiD tvoria krátené
     a pomerné dávky, ktoré model nepozná).
@@ -1287,10 +1288,10 @@ def gen_decily_odhad() -> None:
 
     real = {}
     for r in nacitaj("rrz_decily_mediany.csv"):
-        real.setdefault((int(r["obdobie"]), r["dochodok"]), []).append(float(r["median_eur"]))
+        real.setdefault((int(r["rok"]), r["dochodok"]), []).append(float(r["median_eur"]))
     druhy = {(int(r["rok"]), r["druh"], r["pohlad"]): r for r in nacitaj("rrz_davky_druh_vyvoj.csv")}
     roky = sorted({k[0] for k in real})
-    rows = []
+    rows, mediany = [], {}
     for rok in roky:
         for nazov, druh, pohlad, tvar in BOX_MIERY:
             if nazov in ("Starobný — všetci poberatelia", "Starobný — reálny"):
@@ -1304,9 +1305,49 @@ def gen_decily_odhad() -> None:
             else:
                 sigma = math.sqrt(2 * math.log(mean / med)) if mean > med * 1.001 else 0.25
                 hodnoty = [med * math.exp(z * sigma) for z in Z_DECIL]
+            mediany[(rok, nazov)] = hodnoty
             for i, v in enumerate(hodnoty, start=1):
                 rows.append([rok, nazov, f"D{i}", i, r2(v)])
-    write_csv("decily_odhad.csv", ["obdobie", "dochodok", "decil", "poradie", "median_eur"], rows)
+    write_csv("decily_odhad.csv", ["rok", "dochodok", "decil", "poradie", "median_eur"], rows)
+    return mediany
+
+
+def gen_kumulativ_odhad(mediany: dict) -> None:
+    """Syntetická kumulatívna distribúcia pre druhy bez reálnych decilov.
+
+    Rovnaká konštrukcia ako reálna krivka v tools/import_rrz.py (krivka_z_decilov):
+    v mediáne k-teho decilu (10k − 5) %, medzi bodmi lomená čiara, nad 95. percentilom
+    Paretov chvost do 2 000 €. Hranice 50 / 75 / 100 % priemernej mzdy majú x z reportu
+    a y z krivky.
+
+    Vstup:  mediany — výstup gen_decily_odhad {(rok, dôchodok): [medián D1 … D10]};
+            data/rrz_kumulativ_prijem.csv (sumy hraníc priemernej mzdy)
+    Výstup: data/vstup/kumulativ_odhad.csv — rok × dôchodok × krivka × príjem → podiel (%)
+    Príklad: 2026, Sirotský — 95 % poberateľov pod 570 €
+    """
+    with (ROOT / "data" / "rrz_kumulativ_prijem.csv").open(encoding="utf-8") as fh:
+        hranice = [(int(r["rok"]), r["krivka"], float(r["prijem_eur"])) for r in csv.DictReader(fh)
+                   if r["dochodok"] == "Celkový dôchodkový príjem" and r["krivka"] != "Kumulatívna distribúcia"]
+    rows = []
+    for (rok, nazov), med in mediany.items():
+        alfa = math.log(3) / math.log(med[9] / med[8])
+        body = [(0.0, 0.0)] + [(med[k], 10 * k + 5) for k in range(10)]
+        x = (math.floor(med[9] / 50) + 1) * 50
+        while x <= 2000:
+            body.append((x, 100 - 5 * (x / med[9]) ** (-alfa)))
+            x += 50
+        for xx, f in body:
+            rows.append([rok, nazov, "Kumulatívna distribúcia", round(xx + 0.0, 1), r2(f)])
+        for rr, krivka, x_eur in hranice:
+            if rr != rok:
+                continue
+            y = body[-1][1]
+            for (x0, f0), (x1, f1) in zip(body, body[1:]):
+                if x0 <= x_eur <= x1:
+                    y = f0 + (f1 - f0) * (x_eur - x0) / (x1 - x0)
+                    break
+            rows.append([rok, nazov, krivka, r2(x_eur), r2(y)])
+    write_csv("kumulativ_odhad.csv", ["rok", "dochodok", "krivka", "prijem_eur", "kum_podiel_pct"], rows)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1327,7 +1368,7 @@ def main() -> int:
     gen_prechody()
     gen_rozklad_naklady_sd_odhad()
     gen_boxplot_vek_odhad()
-    gen_decily_odhad()
+    gen_kumulativ_odhad(gen_decily_odhad())
 
     print("\nvstupné súbory:")
     for name, n in WRITTEN:

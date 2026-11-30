@@ -26,6 +26,8 @@ nič viac, lebo repozitár je zároveň zverejnený web:
   Poc_sucasne_pober_doch_mesacne  počet osôb s 1, 2, 3 a 4 dôchodkami po mesiacoch
   Poc_SD_doch_prijem_nad_1000     podiel SD s celkovým príjmom nad 1 000 a 1 500 € a nad
                                   50 / 75 / 100 % priemernej mzdy
+  Statistiky_doch_podla_pohlavia  počet a priemer podľa druhu za mužov a ženy, len bloky
+                                  „nekrátené bez INÝCH dôchodkov" (reálny dôchodok)
   Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
                                   podľa decilu × veku × pohlavia, typ práce podľa decilu
                                   a veku, matice decil dôchodku × decil pracovného príjmu;
@@ -174,6 +176,30 @@ def bloky_prac(ws) -> list[list]:
     return out
 
 
+def pohlavie_bloky(ws) -> list[list]:
+    """Z hárku Statistiky_doch_podla_pohlavia vyberie bloky mužov a žien v reálnom vymedzení.
+
+    Vstup:  ws — hárok (read-only); bloky pod sebou s hlavičkou „Rok | Typ dochodku |
+            Pocet muzov (…) | Priemer davok (…) | …"
+    Výstup: list riadkov (list[4]) — hlavička bloku a jeho riadky, stĺpce A–D, pre bloky
+            „nekratenych dochodkov bez INYCH dochodkov"; bloky „vsetci poberatelia" nie
+    Príklad: 2 bloky × (1 + 18 riadkov) → 38 riadkov
+    """
+    rows = [list(r[:4]) for r in ws.iter_rows(values_only=True)]
+    out, berem = [], False
+    for r in rows:
+        if r[0] == "Rok":
+            berem = "nekratenych dochodkov bez INYCH" in str(r[2] or "")
+            if berem:
+                out.append(r)
+            continue
+        if berem and isinstance(r[0], (int, float)):
+            out.append(r)
+    if len(out) < 4:
+        sys.exit("Statistiky_doch_podla_pohlavia: nenašli sa bloky „nekrátené bez INÝCH“.")
+    return out
+
+
 def cela_tabulka(ws, stlpcov: int) -> list[list]:
     """Prvých `stlpcov` stĺpcov hárku, riadky s aspoň jednou hodnotou.
 
@@ -252,7 +278,8 @@ def main(src: Path) -> None:
     for name in ("Popisne_statistiky", "Poc_davok_podla_druhu_doch_mes",
                  "Rocne_naklady_podla_druhu_doch", "Mesacne_naklady_podla_druhu",
                  "Data_decilove_rozdelenie", "Distribucia_SD_50",
-                 "Poc_sucasne_pober_doch_mesacne", "Poc_SD_doch_prijem_nad_1000", *PRAC_HARKY):
+                 "Poc_sucasne_pober_doch_mesacne", "Poc_SD_doch_prijem_nad_1000",
+                 "Statistiky_doch_podla_pohlavia", *PRAC_HARKY):
         if name not in wb.sheetnames:
             sys.exit(f"V zošite chýba hárok {name}")
     mesiacov = mesiacov_v_roku(wb["Mesacne_naklady_podla_druhu"])
@@ -270,6 +297,8 @@ def main(src: Path) -> None:
                         cela_tabulka(wb["Poc_sucasne_pober_doch_mesacne"], 6)),
                        ("Poc_SD_doch_prijem_nad_1000",
                         cela_tabulka(wb["Poc_SD_doch_prijem_nad_1000"], 13)),
+                       ("Statistiky_doch_podla_pohlavia",
+                        pohlavie_bloky(wb["Statistiky_doch_podla_pohlavia"])),
                        *((h, bloky_prac(wb[h])) for h in PRAC_HARKY)):
         ws = out.create_sheet(name)
         for r in rows:
