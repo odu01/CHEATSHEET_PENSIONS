@@ -354,10 +354,18 @@ Roky, ktoré zdroj nepočíta, môžu prísť zo syntetického vstupu: `"append"
 ["rozklad_naklady_sd_odhad"]` pridá riadky ďalšieho datasetu s **rovnakými
 stĺpcami** k hlavnému ešte pred transformáciami (validácia rozdiel v stĺpcoch
 odmietne). Každý dataset si nesie vlastný zdroj; syntetický pridá pod kartu
-odznak a pri snímke, ktorá je celá z neho, napíše graf do plochy „Syntetické
-dáta". Popis snímky to má mať aj v dátach („2022 → 2023 (syntetické)“), aby to
+odznak a pri snímke, ktorá je celá z neho (alebo bez posuvníka, keď filter nechá
+len jeho riadky), napíše graf do plochy „Syntetické dáta". Popis snímky to má mať aj v dátach („2022 → 2023 (syntetické)“), aby to
 nieslo aj tabuľku a CSV export. Rozloženie `"layout": "side"` dá legendu a
 poznámky vpravo od grafu.
+
+### Hranice v čiarovom grafe
+
+`"ruleSeries": ["50 % priemernej mzdy", …]` pri `line` nakreslí riadky týchto sérií
+ako zvislé prerušované čiary (x z riadku) s bodom a hodnotou v y — napr. hranice
+priemernej mzdy pri kumulatívnej distribúcii. Do bubliny ani do koncových štítkov
+nejdú, v legende sú. `"xTickFormat": "number"` dá číselnej osi x slovenské tisíce
+(„1 000“). Vzor: kumulatívna distribúcia na stránke *Rozdelenie dôchodkov*.
 
 ### Krabicový graf z percentilov
 

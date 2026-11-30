@@ -186,6 +186,10 @@ o výške dôchodku, nie o veľkosti systému.
 | Boxploty troch mier výšky dôchodku 2024 – 2026 a mužov a žien | hotové, z mediánov decilov a histogramu po 50 € | *Rozptyl dôchodkov* | `data/rrz_percentily.csv` |
 | Boxplot podľa veku — celkový dôchodkový príjem | hotové, z decilov × vekových skupín (`Prac_pocet_decil_vek`) a mediánov decilov | *Rozptyl dôchodkov* | `data/rrz_percentily_vek.csv` |
 | Boxplot podľa veku — tri definície SD a ostatné druhy | **syntetické** — v reporte len obrázky zo Staty; medián sedí na report | *Rozptyl dôchodkov* | `data/vstup/boxplot_vek_odhad.csv` |
+| Kumulatívna distribúcia celkového príjmu s hranicami 50/75/100 % priemernej mzdy | hotové, z decilov + hárok `Poc_SD_doch_prijem_nad_1000` | *Rozdelenie dôchodkov* | `data/rrz_kumulativ_prijem.csv` |
+| Medián v každom decile s filtrom dôchodku a roku | hotové pre celkový príjem, SD všetci a reálny (`Data_decilove_rozdelenie`); ostatné druhy **syntetické** | *Rozdelenie dôchodkov* | `data/rrz_decily_mediany.csv`, `data/vstup/decily_odhad.csv` |
+| Grafy hárkov Analyza_A, B, C (9 grafov) | hotové, s posuvníkom 2024 – 2026 | *Pracujúci dôchodcovia* | `rrz_prac_typ_decil`, `rrz_prac_decil_vek`, `rrz_prac_typ_vek`, `rrz_prac_matice` |
+| Koľko dôchodkov poberá jeden človek (1 – 4) | hotové, hárok `Poc_sucasne_pober_doch_mesacne` | *Počty* | `data/rrz_sucasne_poberanie.csv` |
 | Boxploty podľa roku priznania (všetky druhy, POMB) | **chýbajú čísla** — v reporte len obrázky zo Staty | — | — |
 
 Decil v hárkoch `Prac_*` je decil **celkového dôchodkového príjmu** (hranice sedia

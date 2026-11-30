@@ -45,6 +45,7 @@ Prázdnu hlavičku na začiatok vypíše `node tools/check-vstup.mjs --sablona <
 | `nadej_dozitia_vek.csv` | `nadej_dozitia_vek` | rok × dosiahnutý vek | Demografia |
 | `prechody_stavov.csv` | `prechody` | prúd zo stavu do stavu | Pohyb v čase |
 | `boxplot_vek_odhad.csv` | `boxplot_vek_odhad` | rok × dôchodok × veková skupina (p05 … p95) | Rozptyl dôchodkov (všetko okrem celkového príjmu) |
+| `decily_odhad.csv` | `decily_odhad` | rok × dôchodok × decil (medián) | Rozdelenie dôchodkov (všetko okrem celkového príjmu a SD všetci/reálny) |
 | `rozklad_naklady_sd_odhad.csv` | `rozklad_naklady_sd_odhad` | rok × faktor × obdobie príspevku | Výdavky (porovnania 2021 → 2022 až 2023 → 2024) |
 
 Rozklad zmeny nákladov na starobné dôchodky sa importuje z reportu RRZ

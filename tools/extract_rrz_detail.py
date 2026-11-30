@@ -23,6 +23,9 @@ nič viac, lebo repozitár je zároveň zverejnený web:
                                   troch mier dôchodku za 2024 – 2026 — z nich sú boxploty
   Distribucia_SD_50               počet reálnych SD po pásmach 50 € podľa pohlavia,
                                   posledný mesiac — boxplot mužov a žien
+  Poc_sucasne_pober_doch_mesacne  počet osôb s 1, 2, 3 a 4 dôchodkami po mesiacoch
+  Poc_SD_doch_prijem_nad_1000     podiel SD s celkovým príjmom nad 1 000 a 1 500 € a nad
+                                  50 / 75 / 100 % priemernej mzdy
   Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
                                   podľa decilu × veku × pohlavia, typ práce podľa decilu
                                   a veku, matice decil dôchodku × decil pracovného príjmu;
@@ -248,7 +251,8 @@ def main(src: Path) -> None:
     wb = openpyxl.load_workbook(src, data_only=True, read_only=True)
     for name in ("Popisne_statistiky", "Poc_davok_podla_druhu_doch_mes",
                  "Rocne_naklady_podla_druhu_doch", "Mesacne_naklady_podla_druhu",
-                 "Data_decilove_rozdelenie", "Distribucia_SD_50", *PRAC_HARKY):
+                 "Data_decilove_rozdelenie", "Distribucia_SD_50",
+                 "Poc_sucasne_pober_doch_mesacne", "Poc_SD_doch_prijem_nad_1000", *PRAC_HARKY):
         if name not in wb.sheetnames:
             sys.exit(f"V zošite chýba hárok {name}")
     mesiacov = mesiacov_v_roku(wb["Mesacne_naklady_podla_druhu"])
@@ -262,6 +266,10 @@ def main(src: Path) -> None:
                        ("Data_decilove_rozdelenie",
                         cela_tabulka(wb["Data_decilove_rozdelenie"], 10)),
                        ("Distribucia_SD_50", cela_tabulka(wb["Distribucia_SD_50"], 5)),
+                       ("Poc_sucasne_pober_doch_mesacne",
+                        cela_tabulka(wb["Poc_sucasne_pober_doch_mesacne"], 6)),
+                       ("Poc_SD_doch_prijem_nad_1000",
+                        cela_tabulka(wb["Poc_SD_doch_prijem_nad_1000"], 13)),
                        *((h, bloky_prac(wb[h])) for h in PRAC_HARKY)):
         ws = out.create_sheet(name)
         for r in rows:

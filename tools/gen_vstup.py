@@ -1262,6 +1262,53 @@ def gen_boxplot_vek_odhad() -> None:
               ["rok", "dochodok", "vekova_skupina", "p05", "p25", "p50", "p75", "p95"], rows)
 
 
+# z-skóre N(0, 1) pre 5., 15., …, 95. percentil — medián k-teho decilu
+Z_DECIL = [-1.6449, -1.0364, -0.6745, -0.3853, -0.1257, 0.1257, 0.3853, 0.6745, 1.0364, 1.6449]
+
+
+def gen_decily_odhad() -> None:
+    """Syntetické mediány decilov pre druhy, ktoré report v decilovom rozdelení nemá.
+
+    Reálne sú tri miery (celkový príjem, SD všetci, SD reálny — data/rrz_decily_mediany.csv).
+    Pre ostatné:
+      Starobný — sólo   tvar reálneho SD (pomer mediánu decilu k mediánu celku) × medián sólo
+      ostatné druhy     lognormálne rozdelenie s mediánom M a priemerom μ druhu z reportu,
+                        σ = √(2 · ln(μ / M)); medián k-teho decilu = M · exp(z_(10k−5) · σ)
+
+    Vstup:  data/rrz_decily_mediany.csv, data/rrz_davky_druh_vyvoj.csv
+    Výstup: data/vstup/decily_odhad.csv — obdobie × dôchodok × decil → medián decilu (€)
+    Príklad: 2026, Vdovský/vdovecký, D10 → okolo 700 €
+    Obmedzenia: lognormálny tvar nesedí na krajoch (dolné decily VD a SiD tvoria krátené
+    a pomerné dávky, ktoré model nepozná).
+    """
+    def nacitaj(name):
+        with (ROOT / "data" / name).open(encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
+
+    real = {}
+    for r in nacitaj("rrz_decily_mediany.csv"):
+        real.setdefault((int(r["obdobie"]), r["dochodok"]), []).append(float(r["median_eur"]))
+    druhy = {(int(r["rok"]), r["druh"], r["pohlad"]): r for r in nacitaj("rrz_davky_druh_vyvoj.csv")}
+    roky = sorted({k[0] for k in real})
+    rows = []
+    for rok in roky:
+        for nazov, druh, pohlad, tvar in BOX_MIERY:
+            if nazov in ("Starobný — všetci poberatelia", "Starobný — reálny"):
+                continue                                   # tie sú reálne
+            d = druhy[(rok, druh, pohlad)]
+            med, mean = float(d["median_eur"]), float(d["priemer_eur"])
+            if tvar:
+                ref = real[(rok, "Starobný — reálny")]
+                ref_med = float(druhy[(rok, "Starobný dôchodok", "Nekrátené bez iného dôchodku")]["median_eur"])
+                hodnoty = [med * v / ref_med for v in ref]
+            else:
+                sigma = math.sqrt(2 * math.log(mean / med)) if mean > med * 1.001 else 0.25
+                hodnoty = [med * math.exp(z * sigma) for z in Z_DECIL]
+            for i, v in enumerate(hodnoty, start=1):
+                rows.append([rok, nazov, f"D{i}", i, r2(v)])
+    write_csv("decily_odhad.csv", ["obdobie", "dochodok", "decil", "poradie", "median_eur"], rows)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 
 def main() -> int:
@@ -1280,6 +1327,7 @@ def main() -> int:
     gen_prechody()
     gen_rozklad_naklady_sd_odhad()
     gen_boxplot_vek_odhad()
+    gen_decily_odhad()
 
     print("\nvstupné súbory:")
     for name, n in WRITTEN:
