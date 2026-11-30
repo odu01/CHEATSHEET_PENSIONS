@@ -464,9 +464,12 @@ function buildFilterRow(host, page, specs, bundles) {
     // A filter's options normally come from the data. A planned dataset has no
     // rows yet, so the manifest may declare them instead — which also documents
     // the exact category strings the incoming file has to use.
+    // Zoznam `values` v manifeste má prednosť aj pred dátami: určuje poradie
+    // ponuky a pokrýva hodnoty z datasetov pripojených cez `append`, ktoré
+    // v hlavnom datasete filtra nie sú.
     let values = [...new Set(bundle.rows.map(r => r[def.column]).filter(v => v != null))];
     values.sort((a, b) => typeof a === 'number' ? a - b : String(a).localeCompare(String(b), 'sk'));
-    if (!values.length && Array.isArray(def.values)) values = [...def.values];
+    if (Array.isArray(def.values) && def.values.length) values = [...def.values];
 
     const wrap = document.createElement('label');
     wrap.className = 'filter';

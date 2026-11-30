@@ -42,6 +42,7 @@ extract_rrz_sheets.py z plného reportu). Spusti po každej výmene zdroja:
 from __future__ import annotations
 
 import csv
+import math
 import re
 import sys
 from pathlib import Path
@@ -490,8 +491,9 @@ def davky_druh_vyvoj(ws) -> None:
 
     Vstup:  ws — hárok Popisne_statistiky z výťahu; bloky pod sebou, každý s hlavičkou
             „Rok | Typ dochodku | Pocet (…) | Priemer davok (…)"
-    Výstup: žiadny; CSV s riadkom rok × druh × definícia (3 × 6 × 3 = 54 riadkov)
-    Príklad: (2026, Starobný dôchodok, Nekrátené bez iného dôchodku) → 1015460, 721.5
+    Výstup: žiadny; CSV s riadkom rok × druh × definícia (3 × 6 × 3 = 54 riadkov),
+            stĺpce počet, priemer a medián
+    Príklad: (2026, Starobný dôchodok, Nekrátené bez iného dôchodku) → 1015460, 721.5, 659.7
     """
     out = []
     pohlad = None
@@ -507,13 +509,15 @@ def davky_druh_vyvoj(ws) -> None:
         typ = clean(row[1])
         if typ not in DETAIL_DRUHY:
             sys.exit(f"Popisne_statistiky: neznámy druh „{typ}“ — oprav DETAIL_DRUHY.")
-        out.append([int(row[0]), DETAIL_DRUHY[typ], pohlad, int(num(row[2])), r(num(row[3]))])
+        out.append([int(row[0]), DETAIL_DRUHY[typ], pohlad, int(num(row[2])), r(num(row[3])),
+                    r(num(row[4]))])
     if {x[2] for x in out} != set(DETAIL_POHLADY.values()):
         sys.exit("Popisne_statistiky: vo výťahu nie sú všetky tri definície.")
     order = {d: i for i, d in enumerate(DRUHY)}
     porder = {p: i for i, p in enumerate(POHLADY)}
     out.sort(key=lambda x: (x[0], porder[x[2]], order[x[1]]))
-    write_csv("rrz_davky_druh_vyvoj.csv", ["rok", "druh", "pohlad", "pocet", "priemer_eur"], out)
+    write_csv("rrz_davky_druh_vyvoj.csv",
+              ["rok", "druh", "pohlad", "pocet", "priemer_eur", "median_eur"], out)
 
 
 def davky_mesacne(ws) -> None:
@@ -837,6 +841,71 @@ def percentily(det) -> None:
               ["rok", "miera", "pohlavie", *[f"p{k:02d}" for k in PERCENTILY], "metoda"], out)
 
 
+def percentily_vek(det) -> None:
+    """Percentily celkového dôchodkového príjmu podľa veku → rrz_percentily_vek.csv.
+
+    Report dáva počet poberateľov SD v každom decile celkového dôchodkového príjmu
+    a vekovej skupine (Prac_pocet_decil_vek), hranice decilov a medián každého decilu
+    (Data_decilove_rozdelenie). Z toho sa dá poskladať rozdelenie každej vekovej
+    skupiny: vnútri decilu ide distribučná funkcia lomenou čiarou cez (dolná hranica,
+    medián decilu, horná hranica); horná polovica D10 má Paretov chvost. Predpoklad:
+    tvar rozdelenia vnútri decilu je pre všetky veky rovnaký. Chyba je preto najväčšia
+    v širokých krajných decilech (D1 6 – 476 €, D10 1 112 – 4 393 €), teda pri 5. a
+    95. percentile skupín, ktoré majú v krajnom decile veľa ľudí.
+
+    Vstup:  det — výťah RRZ_detail_druhy.xlsx
+    Výstup: žiadny; CSV rok × dôchodok × veková skupina → p05, p25, p50, p75, p95
+    Príklad: 2026, 65 – 69 → medián okolo 760 €
+    Kontrola: za všetky veky spolu musia vyjsť mediány decilov 1, 3, 8 a 10 (± 3 €).
+    """
+    rows = list(det["Data_decilove_rozdelenie"].iter_rows(values_only=True))
+    head = [clean(v) for v in rows[0]]
+    mediany = {}
+    for b in prac_bloky(det["Prac_pocet_decil_vek"]):
+        col = head.index(f"med_celkovy{b['rok']}")
+        mediany[b["rok"]] = [num(r_[col]) for r_ in rows[1:]]
+
+    def kvantil(body: list[tuple[float, float]], p: float) -> float:
+        for (x0, f0), (x1, f1) in zip(body, body[1:]):
+            if f1 >= p and f1 > f0:
+                return x0 + (x1 - x0) * (p - f0) / (f1 - f0)
+        return body[-1][0]
+
+    def body_cdf(hranice, med, pocty):
+        # Horná polovica D10 nie je priamka po maximum (4 000+ €) — väčšina je tesne
+        # nad mediánom. Chvost je Paretov: 1 − F(x) ∝ x^(−α), α z mediánov D9 a D10
+        # (85. a 95. percentil celku): 0,15 / 0,05 = (m10 / m9)^α.
+        alfa = math.log(3) / math.log(med[9] / med[8])
+        n = sum(pocty)
+        body, kum = [(hranice[0][0], 0.0)], 0.0
+        for i, ((od, do), m, k) in enumerate(zip(hranice, med, pocty)):
+            body.append((m, (kum + k / 2) / n))
+            if i == 9:
+                for q in (0.2, 0.4, 0.6, 0.8, 0.9, 0.95, 0.98):
+                    body.append((m * (1 - q) ** (-1 / alfa), (kum + k / 2 + q * k / 2) / n))
+            kum += k
+            body.append((do, kum / n))
+        return body
+
+    out = []
+    for b in prac_bloky(det["Prac_pocet_decil_vek"]):
+        hranice = [decil(lab)[1:] for lab, _ in b["riadky"]]
+        med = mediany[b["rok"]]
+        pocty_vek = list(zip(*[ns for _, ns in b["riadky"]]))      # [vek][decil]
+        spolu = [sum(ns) for _, ns in b["riadky"]]
+        test = body_cdf(hranice, med, spolu)
+        for p, k in ((0.05, 0), (0.25, 2), (0.75, 7), (0.95, 9)):
+            # Decily bez skupiny 55 – 59 nemajú presne po 10 %, preto tolerancia 3 €.
+            if abs(kvantil(test, p) - med[k]) > 3:
+                sys.exit(f"percentily_vek: {b['rok']} — {p:.0%} sa nezhoduje s mediánom D{k + 1}.")
+        for vek, pocty in zip(b["stlpce"], pocty_vek):
+            body = body_cdf(hranice, med, pocty)
+            out.append([b["rok"], "Celkový dôchodkový príjem", vek_label(vek),
+                        *[r(kvantil(body, p), 1) for p in (0.05, 0.25, 0.5, 0.75, 0.95)]])
+    write_csv("rrz_percentily_vek.csv",
+              ["rok", "dochodok", "vekova_skupina", "p05", "p25", "p50", "p75", "p95"], out)
+
+
 def main() -> None:
     if not SRC.exists():
         sys.exit(f"Chýba {SRC.relative_to(ROOT)} — vyrob ho: "
@@ -873,6 +942,7 @@ def main() -> None:
     rozklad_sd(det["Rozklad_zmeny_SD"])
     pracujuci(det)
     percentily(det)
+    percentily_vek(det)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")
     for name, n in written:

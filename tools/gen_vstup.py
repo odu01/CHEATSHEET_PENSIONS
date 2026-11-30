@@ -1174,6 +1174,95 @@ def real_h1_2025(naklady: dict, real: dict) -> float:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Boxploty podľa veku — všetko okrem celkového dôchodkového príjmu
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Miera na webe → (druh, definícia) v rrz_davky_druh_vyvoj.csv a miera v rrz_percentily.csv,
+# ktorej reálny tvar rozdelenia (pomery percentilov k mediánu) sa použije; None =
+# vekový profil ani tvar nepoznáme, ide lognormálne rozdelenie a všetky veky rovnako.
+BOX_MIERY = [
+    ("Starobný — všetci poberatelia", "Starobný dôchodok", "Všetci poberatelia",
+     "Starobný dôchodok — všetci poberatelia"),
+    ("Starobný — reálny", "Starobný dôchodok", "Nekrátené bez iného dôchodku",
+     "Reálny starobný dôchodok"),
+    ("Starobný — sólo", "Starobný dôchodok", "Sólo poberatelia", "Reálny starobný dôchodok"),
+    ("Predčasný", "Predčasný dôchodok", "Všetci poberatelia", None),
+    ("Invalidný do 70 %", "Invalidný dôchodok do 70 %", "Všetci poberatelia", None),
+    ("Invalidný nad 70 %", "Invalidný dôchodok nad 70 %", "Všetci poberatelia", None),
+    ("Vdovský/vdovecký", "Vdovský/vdovecký dôchodok", "Všetci poberatelia", None),
+    ("Sirotský", "Sirotský dôchodok", "Všetci poberatelia", None),
+]
+BOX_P = ["p05", "p25", "p50", "p75", "p95"]
+# Vekové skupiny druhov, pre ktoré report rozpad výšky podľa veku nedáva.
+BOX_VEKY = {
+    "Predčasný": ["do 60", "60 – 62", "63 – 64"],
+    "Invalidný do 70 %": ["do 40", "40 – 49", "50 – 59", "60 – 64"],
+    "Invalidný nad 70 %": ["do 40", "40 – 49", "50 – 59", "60 – 64"],
+    "Vdovský/vdovecký": ["do 60", "60 – 69", "70 – 79", "80+"],
+    "Sirotský": ["do 15", "15 – 26"],
+}
+Z_BOX = [-1.6449, -0.6745, 0.0, 0.6745, 1.6449]       # 5., 25., 50., 75., 95. percentil N(0, 1)
+
+
+def gen_boxplot_vek_odhad() -> None:
+    """Syntetické percentily výšky dôchodku podľa veku pre boxplot na stránke Rozptyl.
+
+    Reálny je len celkový dôchodkový príjem podľa veku (data/rrz_percentily_vek.csv,
+    z decilov × vekových skupín reportu). Pre ostatné miery report dáva boxploty len ako
+    obrázky, preto sa do ich príchodu dopočítavajú:
+
+      medián M          z reportu pre každý druh a definíciu (rrz_davky_druh_vyvoj.csv)
+      starobný (3 def.) tvar = reálne pomery percentilov k mediánu (rrz_percentily.csv;
+                        sólo si požičia tvar reálneho SD); vekový profil z celkového
+                        príjmu: medián skupiny M · r_a, r_a = medián skupiny / medián celku,
+                        log-rozpätie × s_a, s_a = pomer log(p75/p25) skupiny a celku:
+                        p_q = M · r_a · (p_q / p50)^s_a
+      ostatné druhy     lognormálne rozdelenie s mediánom M a priemerom μ,
+                        σ = √(2 · ln(μ / M)); profil podľa veku nepoznáme → všetky
+                        vekové skupiny rovnaké
+
+    Vstup:  data/rrz_percentily_vek.csv, data/rrz_percentily.csv, data/rrz_davky_druh_vyvoj.csv
+    Výstup: data/vstup/boxplot_vek_odhad.csv — rok × dôchodok × veková skupina → p05 … p95
+    Príklad: 2026, Starobný — reálny, 65 – 69 → medián okolo 660 × 761 / 714 €
+
+    Obmedzenia: vekový profil starobného je vypožičaný z celkového príjmu (vrátane
+    vdovského, ktorý majú najmä starší); lognormálny tvar ostatných druhov nesedí na
+    krajoch; pri ostatných druhoch rozdiely medzi vekmi nie sú, kým neprídu reálne čísla.
+    """
+    def nacitaj(name):
+        with (ROOT / "data" / name).open(encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
+
+    vek = nacitaj("rrz_percentily_vek.csv")
+    perc = {(int(r["rok"]), r["miera"]): r for r in nacitaj("rrz_percentily.csv")
+            if r["pohlavie"] == "Spolu"}
+    druhy = {(int(r["rok"]), r["druh"], r["pohlad"]): r for r in nacitaj("rrz_davky_druh_vyvoj.csv")}
+    roky = sorted({int(r["rok"]) for r in vek})
+
+    rows = []
+    for rok in roky:
+        c = perc[(rok, "Celkový dôchodkový príjem")]
+        c_med, c_iqr = float(c["p50"]), math.log(float(c["p75"]) / float(c["p25"]))
+        profil = [(r["vekova_skupina"], float(r["p50"]) / c_med,
+                   math.log(float(r["p75"]) / float(r["p25"])) / c_iqr)
+                  for r in vek if int(r["rok"]) == rok]
+        for nazov, druh, pohlad, tvar in BOX_MIERY:
+            d = druhy[(rok, druh, pohlad)]
+            med, mean = float(d["median_eur"]), float(d["priemer_eur"])
+            if tvar:
+                t = perc[(rok, tvar)]
+                pomery = [float(t[k]) / float(t["p50"]) for k in BOX_P]
+                for veks, r_a, s_a in profil:
+                    rows.append([rok, nazov, veks, *[r2(med * r_a * q ** s_a) for q in pomery]])
+            else:
+                sigma = math.sqrt(2 * math.log(mean / med)) if mean > med * 1.001 else 0.25
+                for veks in BOX_VEKY[nazov]:
+                    rows.append([rok, nazov, veks, *[r2(med * math.exp(z * sigma)) for z in Z_BOX]])
+    write_csv("boxplot_vek_odhad.csv",
+              ["rok", "dochodok", "vekova_skupina", "p05", "p25", "p50", "p75", "p95"], rows)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 
 def main() -> int:
     print(f"model úmrtnosti: b3 = {B3:.5f}  (kotva e65 2023 = {E65_2023} r.)")
@@ -1190,6 +1279,7 @@ def main() -> int:
     gen_pilier2()
     gen_prechody()
     gen_rozklad_naklady_sd_odhad()
+    gen_boxplot_vek_odhad()
 
     print("\nvstupné súbory:")
     for name, n in WRITTEN:

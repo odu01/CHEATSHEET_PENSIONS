@@ -560,7 +560,9 @@ navzájom odpovedajú.
 ```
 
 Filter sa aplikuje len na datasety, ktoré daný stĺpec majú — karty z iných datasetov
-zostanú nedotknuté.
+zostanú nedotknuté. Ponuka sa berie z dát; keď má filter `"values"`, platí ten zoznam
+a jeho poradie — tak sa do ponuky dostanú aj hodnoty z datasetu pripojeného cez
+`append` (vzor: filter „Dôchodok“ na stránke *Rozptyl dôchodkov*).
 
 Dve veci, na ktoré si dať pozor:
 
