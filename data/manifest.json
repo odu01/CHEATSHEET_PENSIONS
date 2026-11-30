@@ -1606,6 +1606,348 @@
           "label": "Zmenilo sa"
         }
       }
+    },
+    "rrz_prac_decil_vek": {
+      "file": "data/rrz_prac_decil_vek.csv",
+      "label": "Pracujúci starobní dôchodcovia podľa decilu, veku a pohlavia",
+      "unit": "osôb a %",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Prac_pocet_decil_vek“ a „Prac_podiel_decil_vek“ (aj za mužov a ženy), výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Poberatelia starobného dôchodku okrem poberateľov aj iného dôchodku (cudzinový, výsluhový). Pracujúci v úzkej definícii: zamestnanec, SZČO, dohoda a ich kombinácie. Decily sú decily celkového dôchodkového príjmu poberateľov SD (vrátane napr. vdovského), hranice sú v datasete „Hranice decilov pracujúcich dôchodcov“. Veková skupina 55 – 59 (desiatky osôb) sa nepublikuje.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok (stav ku koncu roka, 2026 jún)"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie (Spolu, Muži, Ženy)"
+        },
+        "decil": {
+          "type": "string",
+          "label": "Decil celkového dôchodkového príjmu"
+        },
+        "vekova_skupina": {
+          "type": "string",
+          "label": "Veková skupina"
+        },
+        "poberatelia": {
+          "type": "int",
+          "label": "Počet poberateľov SD",
+          "measure": true
+        },
+        "podiel_pct": {
+          "type": "number",
+          "label": "Podiel pracujúcich (úzka definícia), %",
+          "measure": true,
+          "decimals": 1
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "poberatelia",
+          "where": {
+            "rok": 2026,
+            "pohlavie": "Spolu"
+          },
+          "equals": 1055680,
+          "tolerance": 0.0001,
+          "note": "Poberatelia SD v júni 2026 bez skupiny 55 – 59: 1 055 901 − 221."
+        }
+      ]
+    },
+    "rrz_prac_typ_decil": {
+      "file": "data/rrz_prac_typ_decil.csv",
+      "label": "Starobní dôchodcovia podľa typu práce a decilu dôchodkového príjmu",
+      "unit": "osôb",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Prac_pocet_typprace_decil“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Všetci poberatelia SD okrem poberateľov aj iného dôchodku, aj nepracujúci. Úzka definícia pracujúcich = zamestnanec, SZČO, dohoda a kombinácie; široká pridáva pracovný vzťah s nulovým vymeriavacím základom. „Iný vzťah“ (DPO, opatrovateľ, materská …) nie je ani v jednej.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "decil": {
+          "type": "string",
+          "label": "Decil celkového dôchodkového príjmu"
+        },
+        "typ_prace": {
+          "type": "string",
+          "label": "Typ práce"
+        },
+        "definicia": {
+          "type": "string",
+          "label": "Úzka definícia / Len v širokej definícii / Nepracuje / Iný vzťah"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet osôb",
+          "measure": true
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "rok": 2026,
+            "definicia": "Úzka definícia"
+          },
+          "equals": 126496,
+          "tolerance": 0.0001,
+          "note": "Pracujúci v úzkej definícii, jún 2026 — číslo z pomocnej tabuľky reportu."
+        },
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "rok": 2026
+          },
+          "equals": 1055901,
+          "tolerance": 0.0001,
+          "note": "Všetci poberatelia SD bez iného dôchodku, jún 2026."
+        }
+      ]
+    },
+    "rrz_prac_typ_vek": {
+      "file": "data/rrz_prac_typ_vek.csv",
+      "label": "Pracujúci starobní dôchodcovia podľa typu práce a veku",
+      "unit": "osôb",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Prac_pocet_typprace_vek“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Len pracujúci v úzkej definícii. Veková skupina 55 – 59 sa nepublikuje.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "vekova_skupina": {
+          "type": "string",
+          "label": "Veková skupina"
+        },
+        "typ_prace": {
+          "type": "string",
+          "label": "Typ práce"
+        },
+        "definicia": {
+          "type": "string",
+          "label": "Definícia"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet pracujúcich",
+          "measure": true
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "rok": 2026
+          },
+          "equals": 126412,
+          "tolerance": 0.0001,
+          "note": "Pracujúci v úzkej definícii bez skupiny 55 – 59: 126 496 − 84."
+        }
+      ]
+    },
+    "rrz_prac_matice": {
+      "file": "data/rrz_prac_matice.csv",
+      "label": "Matice pracujúcich dôchodcov: decil dôchodku × decil pracovného príjmu",
+      "unit": "%",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Prac_pocet_decildoch_decilprac“, „Prac_podiel_decildoch_decilprac“ a ich vekové varianty, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Podiel = percento všetkých pracujúcich dôchodcov danej skupiny (pohlavie, vek); bunky jednej matice dávajú spolu 100 %. Matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904) — 114 592 z 126 496 pracujúcich. Decily pracovného príjmu majú pevné hranice z reportu (D1 do 200 €) a nie sú rovnako početné.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie (Spolu, Muži, Ženy)"
+        },
+        "vekova_skupina": {
+          "type": "string",
+          "label": "Veková skupina (Všetky alebo päťročná skupina od 63 rokov)"
+        },
+        "decil_dochodku": {
+          "type": "string",
+          "label": "Decil celkového dôchodkového príjmu"
+        },
+        "decil_prace": {
+          "type": "string",
+          "label": "Decil pracovného príjmu"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet pracujúcich",
+          "measure": true
+        },
+        "podiel_pct": {
+          "type": "number",
+          "label": "Podiel na pracujúcich skupiny, %",
+          "measure": true,
+          "decimals": 2
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "podiel_pct",
+          "where": {
+            "rok": 2026,
+            "pohlavie": "Spolu",
+            "vekova_skupina": "Všetky"
+          },
+          "equals": 100,
+          "tolerance": 0.0005,
+          "note": "Bunky matice dávajú 100 %."
+        },
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "rok": 2026,
+            "pohlavie": "Spolu",
+            "vekova_skupina": "Všetky"
+          },
+          "equals": 114592,
+          "tolerance": 0.0001,
+          "note": "126 496 pracujúcich bez 11 904, ktorí pracujú len ako SZČO."
+        }
+      ]
+    },
+    "rrz_prac_decily": {
+      "file": "data/rrz_prac_decily.csv",
+      "label": "Hranice decilov pracujúcich dôchodcov",
+      "unit": "EUR",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, popisy decilov v hárkoch „Prac_*“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Dôchodkový príjem = celkový dôchodkový príjem poberateľa SD. Prázdna hranica = otvorené pásmo (D1 pracovného príjmu „do“, D10 „nad“).",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "druh_decilu": {
+          "type": "string",
+          "label": "Dôchodkový príjem / Pracovný príjem"
+        },
+        "decil": {
+          "type": "string",
+          "label": "Decil"
+        },
+        "poradie": {
+          "type": "int",
+          "label": "Poradie decilu"
+        },
+        "od_eur": {
+          "type": "number",
+          "label": "Od (€ mesačne)",
+          "decimals": 2
+        },
+        "do_eur": {
+          "type": "number",
+          "label": "Do (€ mesačne)",
+          "decimals": 2
+        }
+      }
+    },
+    "rrz_percentily": {
+      "file": "data/rrz_percentily.csv",
+      "label": "Percentily výšky dôchodku",
+      "unit": "EUR",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Data_decilove_rozdelenie“, „Popisne_statistiky“ (medián) a „Distribucia_SD_50“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Medián k-teho decilu je (10k − 5). percentil celého rozdelenia, takže 5., 15., …, 95. percentil sú presné. Medián (50. percentil) je z popisných štatistík reportu; pri celkovom dôchodkovom príjme, kde nie je, ide o priemer 45. a 55. percentilu. Riadky „pásma po 50 €“ sú z počtov reálnych SD v pásmach po 50 € (jún 2026) lineárnou interpoláciou vnútri pásma.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "miera": {
+          "type": "string",
+          "label": "Miera dôchodku"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "p05": {
+          "type": "number",
+          "label": "5. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p15": {
+          "type": "number",
+          "label": "15. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p25": {
+          "type": "number",
+          "label": "25. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p35": {
+          "type": "number",
+          "label": "35. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p45": {
+          "type": "number",
+          "label": "45. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p50": {
+          "type": "number",
+          "label": "Medián (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p55": {
+          "type": "number",
+          "label": "55. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p65": {
+          "type": "number",
+          "label": "65. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p75": {
+          "type": "number",
+          "label": "75. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p85": {
+          "type": "number",
+          "label": "85. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "p95": {
+          "type": "number",
+          "label": "95. percentil (€ mesačne)",
+          "measure": true,
+          "decimals": 1
+        },
+        "metoda": {
+          "type": "string",
+          "label": "Ako je percentil vypočítaný"
+        }
+      }
     }
   },
   "pages": [
@@ -1668,6 +2010,69 @@
         "rrz_decily_sirka"
       ],
       "group": "Rozdelenie"
+    },
+    {
+      "id": "rozptyl",
+      "label": "Rozptyl dôchodkov",
+      "group": "Rozdelenie",
+      "description": "Krabicové grafy (boxploty): nie priemer, ale rozpätie. Krabica je stredná polovica dôchodkov (25. – 75. percentil), čiara v nej medián, fúzy 5. a 95. percentil.",
+      "views": [
+        "box_miery",
+        "box_pohlavie"
+      ]
+    },
+    {
+      "id": "pracujuci",
+      "label": "Pracujúci dôchodcovia",
+      "group": "Rozdelenie",
+      "description": "Koľko starobných dôchodcov pracuje, v ktorom decile dôchodku a veku a v akom vzťahu — zamestnanci, SZČO, dohody. Údaje manažérskeho prehľadu RRZ za december 2024, december 2025 a jún 2026.",
+      "views": [
+        "prac_tiles",
+        "prac_podiel_decil",
+        "prac_podiel_vek",
+        "prac_typ_decil",
+        "prac_typ_vek"
+      ]
+    },
+    {
+      "id": "prac_matice",
+      "label": "Matice pracujúcich",
+      "group": "Rozdelenie",
+      "description": "Ako sa u pracujúcich dôchodcov stretáva výška dôchodku s výškou pracovného príjmu. Filtrom sa vyberie pohlavie a veková skupina, posuvníkom rok.",
+      "filters": [
+        {
+          "dataset": "rrz_prac_matice",
+          "column": "pohlavie",
+          "label": "Pohlavie",
+          "default": "Spolu",
+          "required": true,
+          "values": [
+            "Spolu",
+            "Muži",
+            "Ženy"
+          ]
+        },
+        {
+          "dataset": "rrz_prac_matice",
+          "column": "vekova_skupina",
+          "label": "Vek",
+          "default": "Všetky",
+          "required": true,
+          "values": [
+            "Všetky",
+            "63 – 64",
+            "65 – 69",
+            "70 – 74",
+            "75 – 79",
+            "80+"
+          ]
+        }
+      ],
+      "views": [
+        "prac_matica",
+        "prac_decily_doch",
+        "prac_decily_prac"
+      ]
     },
     {
       "id": "novopriznane",
@@ -4823,6 +5228,752 @@
         "pohlavie",
         "median_rokov",
         "priemer_rokov"
+      ]
+    },
+    "prac_tiles": {
+      "type": "tiles",
+      "title": "Pracujúci dôchodcovia v číslach",
+      "subtitle": "Starobní dôchodcovia bez cudzinového a výsluhového dôchodku, jún 2026. Úzka definícia: zamestnanec, SZČO, dohoda a ich kombinácie; široká pridáva pracovný vzťah s nulovým vymeriavacím základom.",
+      "dataset": "rrz_prac_decil_vek",
+      "span": 12,
+      "tileColumns": 5,
+      "tiles": [
+        {
+          "label": "Pracujúci dôchodcovia",
+          "dataset": "rrz_prac_typ_decil",
+          "value": "pocet",
+          "unit": "osôb",
+          "decimals": 0,
+          "note": "Úzka definícia, jún 2026.",
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "sort",
+              "by": "rok"
+            }
+          ],
+          "deltaNote": "od 12/2025",
+          "spark": false,
+          "tier": "primary"
+        },
+        {
+          "label": "Podiel pracujúcich",
+          "value": "podiel",
+          "unit": "%",
+          "decimals": 1,
+          "note": "Z poberateľov SD bez iného dôchodku.",
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Spolu"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            },
+            {
+              "kind": "sort",
+              "by": "rok"
+            }
+          ],
+          "deltaUnit": " p. b.",
+          "deltaNote": "od 12/2025",
+          "spark": false,
+          "tier": "primary"
+        },
+        {
+          "label": "Široká definícia",
+          "dataset": "rrz_prac_typ_decil",
+          "value": "pocet",
+          "unit": "osôb",
+          "decimals": 0,
+          "note": "Vrátane pracovného vzťahu s nulovým vymeriavacím základom.",
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": [
+                  "Úzka definícia",
+                  "Len v širokej definícii"
+                ]
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "sort",
+              "by": "rok"
+            }
+          ],
+          "deltaNote": "od 12/2025",
+          "spark": false,
+          "tier": "primary"
+        },
+        {
+          "label": "Pracujúci muži",
+          "value": "podiel",
+          "unit": "%",
+          "decimals": 1,
+          "note": "Podiel z poberateľov SD — mužov.",
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Muži"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            },
+            {
+              "kind": "sort",
+              "by": "rok"
+            }
+          ],
+          "deltaUnit": " p. b.",
+          "deltaNote": "od 12/2025",
+          "spark": false,
+          "tier": "primary"
+        },
+        {
+          "label": "Pracujúce ženy",
+          "value": "podiel",
+          "unit": "%",
+          "decimals": 1,
+          "note": "Podiel z poberateľov SD — žien.",
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Ženy"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            },
+            {
+              "kind": "sort",
+              "by": "rok"
+            }
+          ],
+          "deltaUnit": " p. b.",
+          "deltaNote": "od 12/2025",
+          "spark": false,
+          "tier": "primary"
+        }
+      ]
+    },
+    "prac_podiel_decil": {
+      "type": "bar-grouped",
+      "title": "Podiel pracujúcich podľa decilu dôchodku",
+      "subtitle": "S výškou dôchodku podiel pracujúcich rastie: v najnižšom decile pracuje 8,3 % mužov a 5,9 % žien, v najvyššom 25,5 % mužov a 29,0 % žien.",
+      "dataset": "rrz_prac_decil_vek",
+      "x": "decil",
+      "y": "podiel",
+      "series": "pohlavie",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "%",
+      "decimals": 1,
+      "yLabel": "% poberateľov SD v decile",
+      "size": "l",
+      "span": 7,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "pohlavie": [
+              "Muži",
+              "Ženy"
+            ]
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "pracujuci",
+          "expr": "n * p / 100",
+          "vars": {
+            "n": "poberatelia",
+            "p": "podiel_pct"
+          }
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "pohlavie",
+            "decil"
+          ],
+          "values": {
+            "poberatelia": "sum",
+            "pracujuci": "sum"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "podiel",
+          "expr": "a / b * 100",
+          "vars": {
+            "a": "pracujuci",
+            "b": "poberatelia"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "pohlavie",
+        "decil",
+        "poberatelia",
+        "pracujuci",
+        "podiel"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "pohlavie": "Pohlavie",
+        "decil": "Decil",
+        "poberatelia": "Poberatelia SD",
+        "pracujuci": "Pracujúci",
+        "podiel": "Podiel pracujúcich (%)"
+      },
+      "note": [
+        "Decil — desatina poberateľov SD podľa celkového dôchodkového príjmu (vrátane napr. vdovského); D1 najnižší. V júni 2026 má D1 do 476 €, D10 nad 1 112 €; hranice sú na stránke Matice pracujúcich.",
+        "Pracujúci — úzka definícia: zamestnanec, SZČO, dohoda a ich kombinácie."
+      ]
+    },
+    "prac_podiel_vek": {
+      "type": "bar-grouped",
+      "title": "Podiel pracujúcich podľa veku",
+      "subtitle": "Pracuje takmer tretina 63- až 64-ročných dôchodcov, po 70. roku zhruba desatina a po 80. roku menej než 3 % mužov a 1,2 % žien.",
+      "dataset": "rrz_prac_decil_vek",
+      "x": "vekova_skupina",
+      "y": "podiel",
+      "series": "pohlavie",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "%",
+      "decimals": 1,
+      "yLabel": "% poberateľov SD vo vekovej skupine",
+      "size": "l",
+      "span": 5,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "pohlavie": [
+              "Muži",
+              "Ženy"
+            ]
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "pracujuci",
+          "expr": "n * p / 100",
+          "vars": {
+            "n": "poberatelia",
+            "p": "podiel_pct"
+          }
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "pohlavie",
+            "vekova_skupina"
+          ],
+          "values": {
+            "poberatelia": "sum",
+            "pracujuci": "sum"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "podiel",
+          "expr": "a / b * 100",
+          "vars": {
+            "a": "pracujuci",
+            "b": "poberatelia"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "pohlavie",
+        "vekova_skupina",
+        "poberatelia",
+        "pracujuci",
+        "podiel"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "pohlavie": "Pohlavie",
+        "vekova_skupina": "Vek",
+        "poberatelia": "Poberatelia SD",
+        "pracujuci": "Pracujúci",
+        "podiel": "Podiel pracujúcich (%)"
+      },
+      "note": "Muži vo veku 60 – 62 rokov: v roku 2026 len okolo 800 poberateľov SD, ich podiel preto kolíše viac."
+    },
+    "prac_typ_decil": {
+      "type": "bar-stacked",
+      "title": "Ako pracujú: typ práce podľa decilu dôchodku",
+      "subtitle": "V dolných decilech prevládajú dohody, v hornom zamestnanecký pomer: v najvyššom decile je 17 607 zamestnancov z 28 243 pracujúcich, v najnižšom 2 347 zo 6 853.",
+      "dataset": "rrz_prac_typ_decil",
+      "x": "decil",
+      "y": "pocet",
+      "series": "typ_prace",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "osôb",
+      "decimals": 0,
+      "yLabel": "pracujúcich dôchodcov",
+      "size": "l",
+      "span": 7,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "definicia": [
+              "Úzka definícia",
+              "Len v širokej definícii"
+            ]
+          }
+        },
+        {
+          "kind": "rename",
+          "column": "typ_prace",
+          "map": {
+            "Zamestnanec + SZČO": "Kombinácie",
+            "Zamestnanec + dohoda": "Kombinácie",
+            "SZČO + dohoda": "Kombinácie",
+            "Zamestnanec + SZČO + dohoda": "Kombinácie"
+          }
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "decil",
+            "typ_prace"
+          ],
+          "value": "pocet",
+          "as": "sum"
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "decil",
+        "typ_prace",
+        "pocet"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "decil": "Decil",
+        "typ_prace": "Typ práce",
+        "pocet": "Počet"
+      },
+      "note": [
+        "Kombinácie — zamestnanec + SZČO, zamestnanec + dohoda, SZČO + dohoda a všetky tri.",
+        "Pracovný vzťah s nulovým VZ — patrí len do širokej definície; ostatné typy sú úzka definícia."
+      ]
+    },
+    "prac_typ_vek": {
+      "type": "bar-stacked",
+      "title": "Ako pracujú: typ práce podľa veku",
+      "subtitle": "Do 65 rokov sú to najmä zamestnanci (63 % pracujúcich 63- až 64-ročných), s vekom pribúdajú dohody — po 80. roku tvoria 68 %.",
+      "dataset": "rrz_prac_typ_vek",
+      "x": "vekova_skupina",
+      "y": "pocet",
+      "series": "typ_prace",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "osôb",
+      "decimals": 0,
+      "yLabel": "pracujúcich dôchodcov",
+      "size": "l",
+      "span": 5,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "definicia": [
+              "Úzka definícia"
+            ]
+          }
+        },
+        {
+          "kind": "rename",
+          "column": "typ_prace",
+          "map": {
+            "Zamestnanec + SZČO": "Kombinácie",
+            "Zamestnanec + dohoda": "Kombinácie",
+            "SZČO + dohoda": "Kombinácie",
+            "Zamestnanec + SZČO + dohoda": "Kombinácie"
+          }
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "vekova_skupina",
+            "typ_prace"
+          ],
+          "value": "pocet",
+          "as": "sum"
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "vekova_skupina",
+        "typ_prace",
+        "pocet"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "vekova_skupina": "Vek",
+        "typ_prace": "Typ práce",
+        "pocet": "Počet"
+      },
+      "note": "Len úzka definícia — pre pracovný vzťah s nulovým VZ report rozpad podľa veku nedáva."
+    },
+    "prac_matica": {
+      "type": "heatmap",
+      "title": "Dôchodok a pracovný príjem spolu",
+      "subtitle": "Za všetkých pracujúcich v júni 2026: najsilnejšia bunka je D10 × D10 — 5,2 % má zároveň najvyšší dôchodok aj najvyšší pracovný príjem; tretina (31,8 %) zarába do 200 € mesačne.",
+      "dataset": "rrz_prac_matice",
+      "x": "decil_dochodku",
+      "y": "decil_prace",
+      "value": "podiel_pct",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "%",
+      "decimals": 1,
+      "xLabel": "Decil dôchodkového príjmu →",
+      "yLabel": "Decil pracovného príjmu",
+      "size": "xl",
+      "span": 12,
+      "transform": [
+        {
+          "kind": "pageFilter"
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "pohlavie",
+        "vekova_skupina",
+        "decil_dochodku",
+        "decil_prace",
+        "pocet",
+        "podiel_pct"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "pohlavie": "Pohlavie",
+        "vekova_skupina": "Vek",
+        "decil_dochodku": "Decil dôchodku",
+        "decil_prace": "Decil pracovného príjmu",
+        "pocet": "Počet",
+        "podiel_pct": "Podiel (%)"
+      },
+      "note": [
+        "Podiel — percento všetkých pracujúcich dôchodcov zvolenej skupiny; bunky jednej matice dávajú spolu 100 %.",
+        "Bez SZČO — matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904 z 126 496).",
+        "Decily pracovného príjmu — majú pevné hranice z reportu (D1 do 200 € mesačne) a nie sú rovnako početné; decily dôchodku sú desatiny poberateľov SD podľa celkového dôchodkového príjmu."
+      ],
+      "frameCorner": "left"
+    },
+    "prac_decily_doch": {
+      "type": "table",
+      "title": "Hranice decilov dôchodkového príjmu",
+      "subtitle": "Celkový dôchodkový príjem poberateľov SD, jún 2026 — desatiny rovnako početné.",
+      "dataset": "rrz_prac_decily",
+      "span": 6,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "rok": 2026,
+            "druh_decilu": "Dôchodkový príjem"
+          }
+        },
+        {
+          "kind": "sort",
+          "by": "poradie"
+        }
+      ],
+      "tableColumns": [
+        "decil",
+        "od_eur",
+        "do_eur"
+      ],
+      "labels": {
+        "decil": "Decil",
+        "od_eur": "Od (€)",
+        "do_eur": "Do (€)"
+      }
+    },
+    "prac_decily_prac": {
+      "type": "table",
+      "title": "Hranice decilov pracovného príjmu",
+      "subtitle": "Pevné hranice z reportu, jún 2026 — desatiny nie sú rovnako početné.",
+      "dataset": "rrz_prac_decily",
+      "span": 6,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "rok": 2026,
+            "druh_decilu": "Pracovný príjem"
+          }
+        },
+        {
+          "kind": "sort",
+          "by": "poradie"
+        }
+      ],
+      "tableColumns": [
+        "decil",
+        "od_eur",
+        "do_eur"
+      ],
+      "labels": {
+        "decil": "Decil",
+        "od_eur": "Od (€)",
+        "do_eur": "Do (€)"
+      }
+    },
+    "box_miery": {
+      "type": "boxplot",
+      "title": "Tri miery výšky dôchodku",
+      "subtitle": "Polovica reálnych starobných dôchodkov ležala v júni 2026 medzi 535 a 848 €, deväť z desiatich medzi 407 a 1 248 €. Všetky SD majú dlhší dolný chvost (5. percentil 277 €) — sú v nich aj krátené dôchodky v súbehu.",
+      "dataset": "rrz_percentily",
+      "x": "miera",
+      "low": "p05",
+      "q1": "p25",
+      "median": "p50",
+      "q3": "p75",
+      "high": "p95",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "EUR",
+      "decimals": 0,
+      "yLabel": "EUR mesačne",
+      "size": "l",
+      "span": 7,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "miera": [
+              "Starobný dôchodok — všetci poberatelia",
+              "Reálny starobný dôchodok",
+              "Celkový dôchodkový príjem"
+            ]
+          }
+        },
+        {
+          "kind": "rename",
+          "column": "miera",
+          "map": {
+            "Starobný dôchodok — všetci poberatelia": "Všetky SD",
+            "Reálny starobný dôchodok": "Reálny SD",
+            "Celkový dôchodkový príjem": "Celkový príjem"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "miera",
+        "p05",
+        "p15",
+        "p25",
+        "p35",
+        "p45",
+        "p50",
+        "p55",
+        "p65",
+        "p75",
+        "p85",
+        "p95"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "miera": "Miera",
+        "pohlavie": "Pohlavie",
+        "p05": "5. percentil",
+        "p15": "15. percentil",
+        "p25": "25. percentil",
+        "p35": "35. percentil",
+        "p45": "45. percentil",
+        "p50": "Medián",
+        "p55": "55. percentil",
+        "p65": "65. percentil",
+        "p75": "75. percentil",
+        "p85": "85. percentil",
+        "p95": "95. percentil"
+      },
+      "note": [
+        "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), biela čiara medián, fúzy 5. a 95. percentil.",
+        "Fúzy — nie minimum a maximum ani Tukeyho 1,5 × IQR: report nedáva údaje jednotlivcov, len percentily. Maximum (4 148,60 € pri SD v roku 2024) by krabicu stlačilo na čiaru.",
+        "Miery — všetky SD: každý vyplácaný starobný dôchodok; reálny SD: nekrátený dôchodok poberateľa bez dôchodku z cudziny a výsluhového; celkový príjem: všetky dôchodky poberateľa SD spolu, napr. aj vdovský.",
+        "Presnosť — 5., 25., 75. a 95. percentil sú presné (mediány decilov); medián celkového príjmu je priemer 45. a 55. percentilu."
+      ],
+      "frameCorner": "left"
+    },
+    "box_pohlavie": {
+      "type": "boxplot",
+      "title": "Muži a ženy",
+      "subtitle": "Reálny starobný dôchodok v júni 2026: medián mužov 782 €, žien 595 €. Tri štvrtiny žien majú menej než 735 €, teda menej než polovica mužov.",
+      "dataset": "rrz_percentily",
+      "x": "pohlavie",
+      "series": "pohlavie",
+      "legend": false,
+      "low": "p05",
+      "q1": "p25",
+      "median": "p50",
+      "q3": "p75",
+      "high": "p95",
+      "unit": "EUR",
+      "decimals": 0,
+      "yLabel": "EUR mesačne",
+      "size": "l",
+      "span": 5,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "miera": "Reálny starobný dôchodok (pásma po 50 €)"
+          }
+        }
+      ],
+      "tableColumns": [
+        "pohlavie",
+        "p05",
+        "p15",
+        "p25",
+        "p35",
+        "p45",
+        "p50",
+        "p55",
+        "p65",
+        "p75",
+        "p85",
+        "p95"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "miera": "Miera",
+        "pohlavie": "Pohlavie",
+        "p05": "5. percentil",
+        "p15": "15. percentil",
+        "p25": "25. percentil",
+        "p35": "35. percentil",
+        "p45": "45. percentil",
+        "p50": "Medián",
+        "p55": "55. percentil",
+        "p65": "65. percentil",
+        "p75": "75. percentil",
+        "p85": "85. percentil",
+        "p95": "95. percentil"
+      },
+      "note": [
+        "Pásma po 50 € — percentily sú dopočítané z počtov dôchodkov v pásmach lineárnou interpoláciou. Pre všetkých spolu sa od presných percentilov vľavo líšia najviac o 2,3 €.",
+        "Definícia — reálny starobný dôchodok: nekrátený, poberateľ bez dôchodku z cudziny a výsluhového."
       ]
     }
   }

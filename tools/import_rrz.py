@@ -576,6 +576,267 @@ def rozklad_sd(ws) -> None:
               ["rok", "porovnanie", "faktor", "obdobie", "zmena_mil_eur", "je_spolu"], out)
 
 
+# ── pracujúci dôchodcovia (hárky Prac_* z výťahu) ──────────────────────────────
+
+POHLAVIA_PRAC = {"": "Spolu", "_muzi": "Muži", "_zeny": "Ženy"}
+POHLAVIE_SLOVO = {"spolu": "Spolu", "muzi": "Muži", "zeny": "Ženy"}
+TYP_PRACE = {
+    "nie je poistenec": ("Nepracuje", "Nepracuje"),
+    "len zamestnanec": ("Len zamestnanec", "Úzka definícia"),
+    "len SZCO": ("Len SZČO", "Úzka definícia"),
+    "len dohoda": ("Len dohoda", "Úzka definícia"),
+    "zamestnanec + SZCO": ("Zamestnanec + SZČO", "Úzka definícia"),
+    "zamestnanec + dohoda": ("Zamestnanec + dohoda", "Úzka definícia"),
+    "SZCO + dohoda": ("SZČO + dohoda", "Úzka definícia"),
+    "zamestnanec + SZCO + dohoda": ("Zamestnanec + SZČO + dohoda", "Úzka definícia"),
+    "pracovny vztah s nulovým VZ": ("Pracovný vzťah s nulovým VZ", "Len v širokej definícii"),
+    "iny vztah (DPO, opatrovatel, MD...)": ("Iný vzťah (DPO, opatrovateľ, MD …)", "Iný vzťah"),
+}
+
+
+def vek_label(v) -> str:
+    """„63-64" → „63 – 64", „80+" zostáva."""
+    return clean(v).replace("-", " – ")
+
+
+def prac_bloky(ws) -> list[dict]:
+    """Bloky hárku Prac_* z výťahu.
+
+    Vstup:  ws — hárok; hlavička bloku „Rok 2026 (stav 202606) | … | …" v stĺpci A,
+            pod ňou riadky „popis | čísla"
+    Výstup: list dict {rok (int), stav (str RRRR-MM), casti (list[str] — časti hlavičky
+            za rokom), stlpce (list[str]), riadky (list[(str, list[float|None])])}
+    Príklad: Prac_pocet_decil_vek → 3 bloky, každý s 10 riadkami decilov a 6 vekmi
+    """
+    out, cur = [], None
+    for r in ws.iter_rows(values_only=True):
+        a = clean(r[0]) if r and r[0] is not None else ""
+        m = re.match(r"Rok (\d{4}) \(stav (\d{4})(\d{2})\) \| (.+)$", a)
+        if m:
+            cur = {"rok": int(m.group(1)), "stav": f"{m.group(2)}-{m.group(3)}",
+                   "casti": [c.strip() for c in m.group(4).split("|")],
+                   "stlpce": [clean(v) for v in r[1:] if v is not None], "riadky": []}
+            out.append(cur)
+        elif cur and a:
+            cur["riadky"].append((a, [num(v) for v in r[1:1 + len(cur["stlpce"])]]))
+    if not out:
+        sys.exit(f"{ws.title}: vo výťahu nie je ani jeden blok „Rok …“ — vyrob výťah znova.")
+    return out
+
+
+def decil(text: str) -> tuple[str, float | None, float | None]:
+    """Kód a hranice decilu z popisu v reporte.
+
+    Vstup:  text — „Doch. D1 (11.00-448.00 €)", „Prac. D1 (do 199.50 €)" alebo
+            „Prac. D10 (nad 3155.61 €)"
+    Výstup: (kód „D1"…„D10", dolná hranica €, horná hranica €); otvorená strana je None
+    Príklad: decil("Prac. D10 (nad 3155.61 €)") → ("D10", 3155.61, None)
+    """
+    m = re.match(r"(?:Doch|Prac)\. (D\d+) \((.+?) ?€\)$", clean(text))
+    if not m:
+        sys.exit(f"Neznámy popis decilu „{text}“ — oprav funkciu decil().")
+    kod, rozsah = m.group(1), m.group(2).strip()
+    if rozsah.startswith("do "):
+        return kod, None, float(rozsah[3:])
+    if rozsah.startswith("nad "):
+        return kod, float(rozsah[4:]), None
+    od, do = rozsah.split("-")
+    return kod, float(od), float(do)
+
+
+def pracujuci(det) -> None:
+    """Pracujúci dôchodcovia → štyri CSV podľa granularity a jedno s hranicami decilov.
+
+      rrz_prac_decil_vek.csv  rok × pohlavie × decil × vek → poberatelia, podiel pracujúcich
+      rrz_prac_typ_decil.csv  rok × decil × typ práce → počet (aj nepracujúci)
+      rrz_prac_typ_vek.csv    rok × vek × typ práce → počet pracujúcich (úzka definícia)
+      rrz_prac_matice.csv     rok × pohlavie × vek × decil dôchodku × decil pracovného príjmu
+                              → počet a podiel na všetkých pracujúcich danej skupiny (%)
+      rrz_prac_decily.csv     rok × druh decilu × decil → hranice v €
+
+    Decil dôchodku je decil CELKOVÉHO dôchodkového príjmu poberateľov SD (vrátane
+    vdovského a pod.) — hárky ho volajú „decil starobného dôchodku", ale hranice sú
+    tie isté ako v rrz_decily.csv. Pracujúci sú v úzkej definícii.
+
+    Vstup:  det — výťah RRZ_detail_druhy.xlsx (openpyxl)
+    Výstup: žiadny; zapíše CSV. Hranice decilov sa kontrolujú: rovnaký decil v tom istom
+            roku musí mať vo všetkých hárkoch tie isté hranice, inak import spadne.
+    Príklad: 2026, Spolu, D10, 65 – 69 → 45 969 poberateľov, 31,9 % pracuje
+    """
+    hranice: dict[tuple, tuple] = {}
+
+    def zapis_decil(rok, druh, text):
+        kod, od, do = decil(text)
+        key = (rok, druh, kod)
+        if key in hranice and hranice[key] != (od, do):
+            sys.exit(f"Decil {kod} ({druh}, {rok}) má v hárkoch rôzne hranice: "
+                     f"{hranice[key]} a {(od, do)}")
+        hranice[key] = (od, do)
+        return kod
+
+    # 1. decil × vek × pohlavie
+    out = []
+    for suf, pohl in POHLAVIA_PRAC.items():
+        pocty = prac_bloky(det[f"Prac_pocet_decil_vek{suf}"])
+        podiely = prac_bloky(det[f"Prac_podiel_decil_vek{suf}"])
+        for bp, bq in zip(pocty, podiely):
+            if bp["rok"] != bq["rok"] or bp["stlpce"] != bq["stlpce"]:
+                sys.exit(f"Prac_*_decil_vek{suf}: bloky počtov a podielov si nesedia.")
+            for (lab, ns), (lab2, ps) in zip(bp["riadky"], bq["riadky"]):
+                kod = zapis_decil(bp["rok"], "Dôchodkový príjem", lab)
+                for vek, n, pct in zip(bp["stlpce"], ns, ps):
+                    out.append([bp["rok"], pohl, kod, vek_label(vek), int(n), r(pct, 1)])
+    write_csv("rrz_prac_decil_vek.csv",
+              ["rok", "pohlavie", "decil", "vekova_skupina", "poberatelia", "podiel_pct"], out)
+
+    # 2. typ práce × decil
+    out = []
+    for b in prac_bloky(det["Prac_pocet_typprace_decil"]):
+        kody = [zapis_decil(b["rok"], "Dôchodkový príjem", c) for c in b["stlpce"]]
+        for lab, ns in b["riadky"]:
+            if lab not in TYP_PRACE:
+                sys.exit(f"Prac_pocet_typprace_decil: neznámy typ práce „{lab}“ — oprav TYP_PRACE.")
+            typ, skup = TYP_PRACE[lab]
+            for kod, n in zip(kody, ns):
+                out.append([b["rok"], kod, typ, skup, int(n)])
+    write_csv("rrz_prac_typ_decil.csv", ["rok", "decil", "typ_prace", "definicia", "pocet"], out)
+
+    # 3. typ práce × vek
+    out = []
+    for b in prac_bloky(det["Prac_pocet_typprace_vek"]):
+        for lab, ns in b["riadky"]:
+            if lab not in TYP_PRACE:
+                sys.exit(f"Prac_pocet_typprace_vek: neznámy typ práce „{lab}“ — oprav TYP_PRACE.")
+            typ, skup = TYP_PRACE[lab]
+            for vek, n in zip(b["stlpce"], ns):
+                out.append([b["rok"], vek_label(vek), typ, skup, int(n)])
+    write_csv("rrz_prac_typ_vek.csv", ["rok", "vekova_skupina", "typ_prace", "definicia", "pocet"], out)
+
+    # 4. matice: všetky veky (decildoch_decilprac) a po vekových skupinách (vek_pohl)
+    out = []
+    for harok_n, harok_p in (("Prac_pocet_decildoch_decilprac", "Prac_podiel_decildoch_decilprac"),
+                             ("Prac_pocet_decilprac_vek_pohl", "Prac_podiel_decilprac_vek_pohl")):
+        for bp, bq in zip(prac_bloky(det[harok_n]), prac_bloky(det[harok_p])):
+            if bp["casti"] != bq["casti"] or bp["rok"] != bq["rok"]:
+                sys.exit(f"{harok_n}: bloky počtov a podielov si nesedia.")
+            skup = bp["casti"][0]
+            mv = re.match(r"Vek (.+), (spolu|muzi|zeny)$", skup)
+            if mv:
+                vek, pohl = vek_label(mv.group(1)), POHLAVIE_SLOVO[mv.group(2)]
+            elif skup.lower() in POHLAVIE_SLOVO:
+                vek, pohl = "Všetky", POHLAVIE_SLOVO[skup.lower()]
+            else:
+                sys.exit(f"{harok_n}: neznáma skupina „{skup}“.")
+            kody_d = [zapis_decil(bp["rok"], "Dôchodkový príjem", c) for c in bp["stlpce"]]
+            spolu = 0.0
+            for (lab, ns), (_, ps) in zip(bp["riadky"], bq["riadky"]):
+                kod_p = zapis_decil(bp["rok"], "Pracovný príjem", lab)
+                for kod_d, n, pct in zip(kody_d, ns, ps):
+                    out.append([bp["rok"], pohl, vek, kod_d, kod_p, int(n or 0), r(pct, 3)])
+                    spolu += pct or 0
+            if abs(spolu - 100) > 0.05:
+                sys.exit(f"{harok_p}: matica {bp['rok']} {skup} sa nesčíta na 100 % ({spolu:.2f}).")
+    write_csv("rrz_prac_matice.csv",
+              ["rok", "pohlavie", "vekova_skupina", "decil_dochodku", "decil_prace", "pocet", "podiel_pct"], out)
+
+    # 5. hranice decilov
+    poradie = {"Dôchodkový príjem": 0, "Pracovný príjem": 1}
+    out = [[rok, druh, kod, int(kod[1:]), r(od), r(do)]
+           for (rok, druh, kod), (od, do) in hranice.items()]
+    out.sort(key=lambda x: (x[0], poradie[x[1]], x[3]))
+    write_csv("rrz_prac_decily.csv", ["rok", "druh_decilu", "decil", "poradie", "od_eur", "do_eur"], out)
+
+
+# ── percentily na boxploty ────────────────────────────────────────────────────
+
+# Stĺpce hárku Data_decilove_rozdelenie (bez roka) → miera v CSV a blok Popisne_statistiky,
+# ktorý nesie presný medián tej istej miery (None = medián sa odhadne z decilov).
+MIERY_DECIL = {
+    "med_sd": ("Starobný dôchodok — všetci poberatelia", "Všetci poberatelia"),
+    "med_real": ("Reálny starobný dôchodok", "Nekrátené bez iného dôchodku"),
+    "med_celkovy": ("Celkový dôchodkový príjem", None),
+}
+PERCENTILY = [5, 15, 25, 35, 45, 50, 55, 65, 75, 85, 95]
+
+
+def percentil_z_histogramu(pasma: list[tuple[float, float]], p: float) -> float:
+    """Percentil z početností po pásmach lineárnou interpoláciou vnútri pásma.
+
+    Vstup:  pasma — list (dolná hranica €, počet), zoradený; šírka pásma = rozdiel
+            susedných hraníc (posledné pásmo ako predposledné), p — percentil 0–100
+    Výstup: float — € mesačne
+    Príklad: pásma po 50 €, p = 50 → hodnota, pod ktorou je polovica dôchodkov
+    """
+    total = sum(n for _, n in pasma)
+    ciel = total * p / 100
+    kum = 0.0
+    for i, (od, n) in enumerate(pasma):
+        sirka = (pasma[i + 1][0] - od) if i + 1 < len(pasma) else (od - pasma[i - 1][0])
+        if kum + n >= ciel and n > 0:
+            return od + sirka * (ciel - kum) / n
+        kum += n
+    return pasma[-1][0]
+
+
+def percentily(det) -> None:
+    """Percentily výšky dôchodku → rrz_percentily.csv (krabicové grafy).
+
+    Dva zdroje, rovnaké stĺpce:
+      • Data_decilove_rozdelenie — medián každého decilu je presne 5., 15., …, 95.
+        percentil celého rozdelenia (decil k pokrýva percentily 10k−10 až 10k);
+        medián (50. percentil) je z Popisne_statistiky, pri celkovom príjme, kde tam nie je,
+        priemer 45. a 55. percentilu
+      • Distribucia_SD_50 — reálny SD po pásmach 50 € podľa pohlavia, posledný mesiac;
+        percentily lineárnou interpoláciou vnútri pásma (chyba najviac pol pásma)
+
+    Vstup:  det — výťah RRZ_detail_druhy.xlsx
+    Výstup: žiadny; CSV s riadkom rok × miera × pohlavie a stĺpcami p05 … p95
+    Príklad: 2026, Reálny starobný dôchodok, Spolu → p25 = 535,1 €, p50 = 659,7 €, p75 = 847,7 €
+    """
+    # mediány z Popisne_statistiky: (rok, blok) → medián SD
+    mediany, blok = {}, None
+    for row in det["Popisne_statistiky"].iter_rows(values_only=True):
+        if row[0] == "Rok":
+            m = re.match(r"Pocet \((.+)\)$", clean(row[2]))
+            blok = DETAIL_POHLADY.get(m.group(1)) if m else None
+            if clean(row[4]) and not clean(row[4]).startswith("Median"):
+                sys.exit("Popisne_statistiky: stĺpec E nie je medián — vyrob výťah znova.")
+            continue
+        if isinstance(row[0], (int, float)) and clean(row[1]) == "Starobný dôchodok" and blok:
+            mediany[(int(row[0]), blok)] = num(row[4])
+
+    rows = list(det["Data_decilove_rozdelenie"].iter_rows(values_only=True))
+    head = [clean(v) for v in rows[0]]
+    if head[0] != "decil" or len(rows) != 11:
+        sys.exit("Data_decilove_rozdelenie: čaká sa hlavička „decil“ a 10 decilov.")
+    out = []
+    roky = sorted({int(h[-4:]) for h in head[1:]})
+    for rok in roky:
+        for pref, (miera, blok_med) in MIERY_DECIL.items():
+            col = head.index(f"{pref}{rok}")
+            dec = [num(r_[col]) for r_ in rows[1:]]          # p5, p15, …, p95
+            p = dict(zip([5, 15, 25, 35, 45, 55, 65, 75, 85, 95], dec))
+            if blok_med and (rok, blok_med) in mediany:
+                p[50] = mediany[(rok, blok_med)]
+                metoda = "mediány decilov; medián presný"
+            else:
+                p[50] = (p[45] + p[55]) / 2
+                metoda = "mediány decilov; medián ako priemer 45. a 55. percentilu"
+            out.append([rok, miera, "Spolu", *[r(p[k], 1) for k in PERCENTILY], metoda])
+
+    hist = list(det["Distribucia_SD_50"].iter_rows(values_only=True))
+    if [clean(v) for v in hist[0][:5]] != ["pasmo_od", "pasmo_stred", "muzi", "zeny", "spolu"]:
+        sys.exit("Distribucia_SD_50: hlavička nesedí — vyrob výťah znova.")
+    rok_hist = roky[-1]
+    for col, pohl in ((2, "Muži"), (3, "Ženy"), (4, "Spolu")):
+        pasma = [(float(h[0]), float(h[col] or 0)) for h in hist[1:] if isinstance(h[0], (int, float))]
+        out.append([rok_hist, "Reálny starobný dôchodok (pásma po 50 €)", pohl,
+                    *[r(percentil_z_histogramu(pasma, k), 1) for k in PERCENTILY],
+                    "histogram po 50 €; lineárna interpolácia v pásme"])
+    write_csv("rrz_percentily.csv",
+              ["rok", "miera", "pohlavie", *[f"p{k:02d}" for k in PERCENTILY], "metoda"], out)
+
+
 def main() -> None:
     if not SRC.exists():
         sys.exit(f"Chýba {SRC.relative_to(ROOT)} — vyrob ho: "
@@ -610,6 +871,8 @@ def main() -> None:
     davky_druh_vyvoj(det["Popisne_statistiky"])
     davky_mesacne(det["Poc_davok_podla_druhu_doch_mes"])
     rozklad_sd(det["Rozklad_zmeny_SD"])
+    pracujuci(det)
+    percentily(det)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")
     for name, n in written:

@@ -177,6 +177,23 @@ dôchodok sa tam dá dať, až keď príde rad v tejto definícii.
 Počty poberateľov zostávajú za všetkých poberateľov — reálna definícia je
 o výške dôchodku, nie o veľkosti systému.
 
+## Dávka 6 (zadané 2026-11, pracujúci dôchodcovia a boxploty)
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Pracujúci v číslach, podiel podľa decilu a veku (muži/ženy), typ práce podľa decilu a veku | hotové, hárky `Prac_*` | *Pracujúci dôchodcovia* | `data/rrz_prac_decil_vek.csv`, `rrz_prac_typ_decil.csv`, `rrz_prac_typ_vek.csv` |
+| Matice decil dôchodku × decil pracovného príjmu (spolu/muži/ženy × vek), hranice decilov | hotové | *Matice pracujúcich* | `data/rrz_prac_matice.csv`, `rrz_prac_decily.csv` |
+| Boxploty troch mier výšky dôchodku 2024 – 2026 a mužov a žien | hotové, z mediánov decilov a histogramu po 50 € | *Rozptyl dôchodkov* | `data/rrz_percentily.csv` |
+| Boxploty podľa veku a roku priznania (všetky druhy, POMB) | **chýbajú čísla** — v reporte sú len obrázky zo Staty | — | — |
+
+Decil v hárkoch `Prac_*` je decil **celkového dôchodkového príjmu** (hranice sedia
+s `rrz_decily.csv`), hoci ho hárky volajú „decil starobného dôchodku". Matice
+nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904 zo 126 496).
+
+Na chýbajúce boxploty stačí zo Staty tabuľka percentilov, napr.
+`collapse (p5) p05=suma (p25) p25=suma (p50) p50=suma (p75) p75=suma (p95) p95=suma, by(rok druh vekova_skupina)`
+— riadok = krabica; graf je už hotový typ `boxplot`.
+
 ---
 
 ## Čo treba dodať

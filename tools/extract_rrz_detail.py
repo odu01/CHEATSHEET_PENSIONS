@@ -19,6 +19,14 @@ nič viac, lebo repozitár je zároveň zverejnený web:
                                   stĺpce grafu) sa nepublikujú
   Mesacne_naklady_podla_druhu     len počet mesiacov v každom roku — hovorí, či je
                                   rozklad za celý rok, alebo za jeho začiatok
+  Data_decilove_rozdelenie        medián každého decilu (= 5., 15., …, 95. percentil)
+                                  troch mier dôchodku za 2024 – 2026 — z nich sú boxploty
+  Distribucia_SD_50               počet reálnych SD po pásmach 50 € podľa pohlavia,
+                                  posledný mesiac — boxplot mužov a žien
+  Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
+                                  podľa decilu × veku × pohlavia, typ práce podľa decilu
+                                  a veku, matice decil dôchodku × decil pracovného príjmu;
+                                  veková skupina 55 – 59 (desiatky osôb) sa vynecháva
 
     python3 tools/extract_rrz_detail.py <cesta_k_reportu.xlsx>
 
@@ -58,6 +66,18 @@ MESACNE_STLPCE = (
     "Vdovské/vdovecké dôchodkové dávky",
     "Sirotské dôchodkové dávky",
 )
+# Hárky o pracujúcich dôchodcoch — bloky „Rok … | …" pod sebou, prvý stĺpec prázdny.
+PRAC_HARKY = (
+    "Prac_pocet_decil_vek", "Prac_podiel_decil_vek",
+    "Prac_pocet_decil_vek_muzi", "Prac_podiel_decil_vek_muzi",
+    "Prac_pocet_decil_vek_zeny", "Prac_podiel_decil_vek_zeny",
+    "Prac_pocet_typprace_decil", "Prac_pocet_typprace_vek",
+    "Prac_pocet_decildoch_decilprac", "Prac_podiel_decildoch_decilprac",
+    "Prac_pocet_decilprac_vek_pohl", "Prac_podiel_decilprac_vek_pohl",
+)
+# Veková skupina s desiatkami osôb: podiely z nej sú šum a bunky sú malé.
+VYNECHAT_STLPCE = {"55-59"}
+
 # Stĺpce rozkladu v hárku Rocne_naklady_podla_druhu_doch v poradí, v akom sa
 # publikujú: rok, zmena spolu, 12 príspevkov (faktor × t−1/t) a kontrola reportu.
 ROZKLAD_STLPCE = (
@@ -79,15 +99,16 @@ ROZKLAD_STLPCE = (
 
 
 def popisne_bloky(ws) -> list[list]:
-    """Vyberie z hárku Popisne_statistiky publikované bloky, stĺpce A–D.
+    """Vyberie z hárku Popisne_statistiky publikované bloky, stĺpce A–E.
 
     Vstup:  ws — hárok openpyxl (read-only), bloky pod sebou, každý s hlavičkou
             „Rok | Typ dochodku | Pocet (…) | Priemer davok (…) | …"
-    Výstup: list riadkov (list[4]) — hlavička bloku, jeho dátové riadky a prázdny
-            riadok ako oddeľovač; poradie blokov ako v BLOKY
+    Výstup: list riadkov (list[5]) — hlavička bloku, jeho dátové riadky a prázdny
+            riadok ako oddeľovač; poradie blokov ako v BLOKY. Stĺpec E je medián —
+            stredná čiara boxplotov.
     Príklad: 3 bloky × (1 hlavička + 18 riadkov) → 60 riadkov vrátane oddeľovačov
     """
-    rows = [list(r[:4]) for r in ws.iter_rows(values_only=True)]
+    rows = [list(r[:5]) for r in ws.iter_rows(values_only=True)]
     out = []
     for blok in BLOKY:
         head = f"Pocet ({blok})"
@@ -100,7 +121,7 @@ def popisne_bloky(ws) -> list[list]:
             if not isinstance(r[0], (int, float)):
                 break
             out.append(r)
-        out.append([None] * 4)
+        out.append([None] * 5)
     return out
 
 
@@ -124,6 +145,41 @@ def mesacne_davky(ws) -> list[list]:
         if isinstance(r[idx[0]], datetime):
             out.append([r[i] for i in idx])
     return out
+
+
+def bloky_prac(ws) -> list[list]:
+    """Skopíruje hárok s blokmi pracujúcich dôchodcov bez prázdneho stĺpca A.
+
+    Vstup:  ws — hárok Prac_* (read-only); bloky s hlavičkou „Rok RRRR (stav RRRRMM) | …"
+            v stĺpci B, pod ňou riadky s popisom v B a číslami vpravo
+    Výstup: list riadkov — hlavičky a dátové riadky blokov; stĺpce, ktorých hlavička je
+            vo VYNECHAT_STLPCE, sa vynechajú vo všetkých riadkoch
+    Príklad: Prac_pocet_decil_vek → 3 bloky × (1 + 10 riadkov), 7 vekových skupín → 6
+    """
+    rows = [list(r[1:]) for r in ws.iter_rows(values_only=True)]
+    head = next((r for r in rows if isinstance(r[0], str) and r[0].startswith("Rok ")), None)
+    if head is None:
+        sys.exit(f"{ws.title}: nenašla sa hlavička bloku „Rok …“")
+    keep = [i for i, v in enumerate(head) if not (isinstance(v, str) and v.strip() in VYNECHAT_STLPCE)]
+    out = []
+    for r in rows:
+        if r and isinstance(r[0], str):
+            vals = [r[i] if i < len(r) else None for i in keep]
+            while vals and vals[-1] is None:
+                vals.pop()
+            out.append(vals)
+    return out
+
+
+def cela_tabulka(ws, stlpcov: int) -> list[list]:
+    """Prvých `stlpcov` stĺpcov hárku, riadky s aspoň jednou hodnotou.
+
+    Vstup:  ws — hárok (read-only), stlpcov (int) — koľko stĺpcov od A
+    Výstup: list riadkov (list[stlpcov])
+    Príklad: cela_tabulka(Data_decilove_rozdelenie, 10) → 11 riadkov (hlavička + D1–D10)
+    """
+    return [list(r[:stlpcov]) for r in ws.iter_rows(values_only=True)
+            if any(v is not None for v in r[:stlpcov])]
 
 
 def mesiacov_v_roku(ws) -> dict[int, int]:
@@ -191,7 +247,8 @@ def main(src: Path) -> None:
     """
     wb = openpyxl.load_workbook(src, data_only=True, read_only=True)
     for name in ("Popisne_statistiky", "Poc_davok_podla_druhu_doch_mes",
-                 "Rocne_naklady_podla_druhu_doch", "Mesacne_naklady_podla_druhu"):
+                 "Rocne_naklady_podla_druhu_doch", "Mesacne_naklady_podla_druhu",
+                 "Data_decilove_rozdelenie", "Distribucia_SD_50", *PRAC_HARKY):
         if name not in wb.sheetnames:
             sys.exit(f"V zošite chýba hárok {name}")
     mesiacov = mesiacov_v_roku(wb["Mesacne_naklady_podla_druhu"])
@@ -201,7 +258,11 @@ def main(src: Path) -> None:
                        ("Poc_davok_podla_druhu_doch_mes",
                         mesacne_davky(wb["Poc_davok_podla_druhu_doch_mes"])),
                        ("Rozklad_zmeny_SD",
-                        rozklad_sd(wb["Rocne_naklady_podla_druhu_doch"], mesiacov))):
+                        rozklad_sd(wb["Rocne_naklady_podla_druhu_doch"], mesiacov)),
+                       ("Data_decilove_rozdelenie",
+                        cela_tabulka(wb["Data_decilove_rozdelenie"], 10)),
+                       ("Distribucia_SD_50", cela_tabulka(wb["Distribucia_SD_50"], 5)),
+                       *((h, bloky_prac(wb[h])) for h in PRAC_HARKY)):
         ws = out.create_sheet(name)
         for r in rows:
             ws.append(r)

@@ -47,6 +47,7 @@ const REQUIRED = {
   mountain:        ['dataset', 'x', 'y'],
   sankey:          ['dataset', 'source', 'target', 'value', 'layers'],
   waterfall:       ['dataset', 'x', 'y'],
+  boxplot:         ['dataset', 'x', 'low', 'q1', 'median', 'q3', 'high'],
   surface3d:       ['dataset', 'x', 'y', 'z'],
   scatter3d:       ['dataset', 'x', 'y', 'z'],
   tiles:           ['tiles'],
@@ -60,7 +61,7 @@ const COLUMN_LIST_KEYS = ['layers'];
 // `size` is deliberately NOT here: in this manifest `size` is the card height
 // ("s"/"m"/"l"/"xl"). The bubble radius column is `radius`.
 const COLUMN_KEYS = ['x', 'y', 'z', 'value', 'series', 'label', 'totalFlag', 'period',
-                     'radius', 'frame', 'source', 'target'];
+                     'radius', 'frame', 'source', 'target', 'low', 'q1', 'median', 'q3', 'high'];
 
 /**
  * Columns a transform pipeline creates. They are legal targets even though they

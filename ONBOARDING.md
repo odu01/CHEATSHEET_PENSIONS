@@ -1,7 +1,7 @@
 # Prehľad dôchodkového systému — odovzdanie projektu
 
 Vitaj. Tento repozitár je **dátové rozhranie k slovenskému dôchodkovému (PAYGO)
-systému**: 18 stránok, 63 grafov a tabuliek, 42 datasetov. Je to statický web bez
+systému**: 21 stránok, 73 grafov a tabuliek, 48 datasetov. Je to statický web bez
 build stepu — koreň repozitára je priamo to, čo sa nasadí na GitHub Pages.
 
 Tento dokument je úvod pre človeka aj pre Clauda. Operatívne pravidlá projektu
@@ -23,7 +23,7 @@ preklep v názve stĺpca spadne pri `npm run validate`, nie až na webe.
 ```bash
 npm run serve      # http://localhost:8080
 npm run validate   # musí prejsť: manifest + vstupné súbory + paleta
-npm run shots      # vykreslí 18 stránok × 3 prostredia do screenshots/
+npm run shots      # vykreslí 21 stránok × 3 prostredia do screenshots/
 ```
 
 `npm run shots` potrebuje Playwright (`npm install`); ostatné nemá žiadne
@@ -57,9 +57,9 @@ Otvorené / na pokračovanie:
   pohlavia, podľa kategórie, doba poberania, II. pilier); na stránke Výdavky sú
   syntetické porovnania rozkladu nákladov pred rokom 2025. Evidencia zadaných
   ukazovateľov a čo k nim treba: `docs/POZADOVANE_UKAZOVATELE.md`.
-- Podrobné hárky manažérskeho reportu RRZ (pracujúci dôchodcovia po deciloch,
-  boxploty, kumulatívne distribúcie) zatiaľ zapracované nie sú — do projektu išli
-  hárky `statistiky` a `parametre`.
+- Pracujúci dôchodcovia (decily, vek, typ práce, matice) a boxploty z percentilov
+  sú zapracované (sekcia Rozdelenie). Boxploty podľa veku a roku priznania sú v
+  reporte len ako obrázky zo Staty — čakajú na tabuľku percentilov.
 
 ## Dokumentácia
 

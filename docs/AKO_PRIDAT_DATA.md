@@ -54,9 +54,11 @@ npm run data:rrz                                    # dopíše rrz_davky_druh_vy
                                                     #        rrz_rozklad_naklady_sd.csv
 ```
 
-Z hárku `Popisne_statistiky` ide len počet a priemer v troch definíciách (všetci,
-nekrátené bez INÝCH, sólo); medián, rozptyl, extrémy a bloky s výsluhovým či
-cudzinovým dôchodkom zostávajú v reporte. Z hárku `Rocne_naklady_podla_druhu_doch`
+Z hárku `Popisne_statistiky` ide len počet, priemer a medián v troch definíciách
+(všetci, nekrátené bez INÝCH, sólo); rozptyl, extrémy a bloky s výsluhovým či
+cudzinovým dôchodkom zostávajú v reporte. Ďalej idú hárky o pracujúcich
+dôchodcoch (`Prac_*`, bez vekovej skupiny 55 – 59), mediány decilov
+(`Data_decilove_rozdelenie`) a histogram reálneho SD po 50 € (`Distribucia_SD_50`). Z hárku `Rocne_naklady_podla_druhu_doch`
 ide len rozklad zmeny (rok, zmena spolu, 12 príspevkov) a z `Mesacne_naklady_podla_druhu`
 len počet mesiacov v každom roku — podľa neho import napíše k neúplnému roku rozsah
 („2025 → 2026 (I.–VI.)“). Po novom reporte si prečítaj podnadpis vodopádu na
@@ -182,6 +184,7 @@ A pridaj id do niektorej stránky:
 | `mountain` | rozdelenie ako plocha nad spojitou osou | `x`, `y` |
 | `sankey` | prechody medzi stavmi (prúdový diagram) | `source`, `target`, `value`, `layers` |
 | `waterfall` | rozklad zmeny na faktory | `x`, `y` (+ `totalFlag`, `period`) |
+| `boxplot` | rozpätie z hotových percentilov (krabica, medián, fúzy) | `x`, `low`, `q1`, `median`, `q3`, `high` |
 | `surface3d` | odozva na dva parametre | `x`, `y`, `z` |
 | `scatter3d` | tri merané dimenzie | `x`, `y`, `z` |
 | `tiles` | kľúčové čísla | `tiles` |
@@ -354,6 +357,26 @@ odznak a pri snímke, ktorá je celá z neho, napíše graf do plochy „Synteti
 dáta". Popis snímky to má mať aj v dátach („2022 → 2023 (syntetické)“), aby to
 nieslo aj tabuľku a CSV export. Rozloženie `"layout": "side"` dá legendu a
 poznámky vpravo od grafu.
+
+### Krabicový graf z percentilov
+
+Údaje jednotlivcov na webe nie sú, takže `boxplot` krabicu nepočíta — kreslí
+percentily, ktoré dodá dataset, jeden riadok = jedna krabica:
+
+```json
+"type": "boxplot", "dataset": "rrz_percentily", "x": "miera",
+"low": "p05", "q1": "p25", "median": "p50", "q3": "p75", "high": "p95", "frame": "rok"
+```
+
+Fúzy sú teda percentily, ktoré view pomenuje, nie Tukeyho 1,5 × IQR s odľahlými
+bodmi — poznámka pod grafom to musí povedať. `series` zafarbí krabice podľa entity
+(muži/ženy), bez nej sú všetky v jednej farbe. Bublina vypíše všetkých päť hodnôt
+s názvami z `labels`. Os je pri posuvníku pevná pre všetky snímky.
+
+Kde vziať percentily bez mikrodát: medián k-teho decilu je (10k − 5). percentil
+celého rozdelenia, takže z tabuľky mediánov decilov sú 5., 25., 75. a 95. percentil
+presné; z histogramu sa dajú dopočítať lineárnou interpoláciou v pásme
+(`percentil_z_histogramu` v `tools/import_rrz.py`).
 
 ### Pevné farby entít a hrúbka stĺpca
 
