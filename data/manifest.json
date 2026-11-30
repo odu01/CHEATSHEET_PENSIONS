@@ -1968,11 +1968,11 @@
     {
       "id": "vydavky",
       "label": "Výdavky",
-      "description": "Skladba výdavkov na dôchodky, podiel jednotlivých druhov na nákladoch a rozklad medziročnej zmeny nákladov na starobné dôchodky. Pozostalostné dôchodky (vdovský, vdovecký, sirotský) sú v grafoch výdavkov zlúčené do jednej kategórie — je to štandardné delenie a zároveň to drží počet farieb v overenom rozsahu.",
+      "description": "Skladba výdavkov na dôchodky, podiel jednotlivých druhov na výdavkoch a rozklad medziročnej zmeny nákladov na starobné dôchodky. Pozostalostné dôchodky (vdovský, vdovecký, sirotský) sú v grafoch výdavkov zlúčené do jednej kategórie — je to štandardné delenie a zároveň to drží počet farieb v overenom rozsahu.",
       "views": [
         "vydavky_skladba_mesacne",
         "vydavky_skladba_rocne",
-        "rrz_naklady_podiel",
+        "vydavky_podiel_druh",
         "naklady_sd_rozklad_wf"
       ],
       "group": "Výdavky a počty"
@@ -4732,39 +4732,6 @@
       "frameLabel": "Rok",
       "barMax": 60
     },
-    "rrz_naklady_podiel": {
-      "type": "bar",
-      "title": "Z čoho sa skladá euro na dôchodky",
-      "subtitle": "Podiel na celkových nákladoch za posledný celý rok (2025): starobný dôchodok 71,1 %, 13. dôchodok 7,2 %, štátne dávky 0,03 %.",
-      "dataset": "rrz_naklady_druh",
-      "x": "druh",
-      "y": "podiel_pct",
-      "series": "druh",
-      "legend": false,
-      "unit": "%",
-      "decimals": 2,
-      "size": "l",
-      "span": 5,
-      "transform": [
-        {
-          "kind": "filter",
-          "where": {
-            "rok": 2025
-          }
-        },
-        {
-          "kind": "sort",
-          "by": "podiel_pct",
-          "dir": "desc"
-        }
-      ],
-      "tableColumns": [
-        "druh",
-        "podiel_pct",
-        "naklady_mil_eur"
-      ],
-      "note": "Náklady z manažérskeho prehľadu RRZ majú iné vymedzenie a členenie než hotovostné výdavky Sociálnej poisťovne v grafe vedľa — starobný dôchodok 2025 je tu 8 837,5 mil. €, v hotovostných údajoch 9 316,2 mil. €. Podiely preto ber zo zdroja, z ktorého sú, a sumy medzi grafmi neporovnávaj."
-    },
     "rrz_decily_hranice": {
       "type": "column",
       "title": "Hranice decilov dôchodkového príjmu",
@@ -5974,6 +5941,93 @@
       "note": [
         "Pásma po 50 € — percentily sú dopočítané z počtov dôchodkov v pásmach lineárnou interpoláciou. Pre všetkých spolu sa od presných percentilov vľavo líšia najviac o 2,3 €.",
         "Definícia — reálny starobný dôchodok: nekrátený, poberateľ bez dôchodku z cudziny a výsluhového."
+      ]
+    },
+    "vydavky_podiel_druh": {
+      "type": "barrank",
+      "title": "Z čoho sa skladá euro na dôchodky",
+      "subtitle": "Starobný dôchodok tvorí 71 – 80 % výdavkov. Najnižší podiel mal v roku 2024 (70,7 %), keď pribudol 13. dôchodok (6,5 %) a predčasné dôchodky stúpli na 3,4 %.",
+      "dataset": "vydavky_mesacne",
+      "x": "druh",
+      "y": "podiel_pct",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "%",
+      "decimals": 1,
+      "xLabel": "% výdavkov na dôchodky v roku",
+      "size": "l",
+      "span": 5,
+      "transform": [
+        {
+          "kind": "year",
+          "from": "mesiac",
+          "into": "rok"
+        },
+        {
+          "kind": "filter",
+          "where": {
+            "rok": {
+              "gte": 2021
+            }
+          }
+        },
+        {
+          "kind": "year",
+          "from": "mesiac",
+          "into": "rok",
+          "partial": true
+        },
+        {
+          "kind": "rename",
+          "column": "druh",
+          "map": {
+            "Vdovský": "Pozostalostné",
+            "Vdovecký": "Pozostalostné",
+            "Sirotský": "Pozostalostné"
+          }
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "druh"
+          ],
+          "value": "vydavky_tis_eur",
+          "as": "sum"
+        },
+        {
+          "kind": "share",
+          "value": "vydavky_tis_eur",
+          "by": [
+            "rok"
+          ],
+          "into": "podiel_pct"
+        },
+        {
+          "kind": "derive",
+          "into": "mil_eur",
+          "expr": "v / 1000",
+          "vars": {
+            "v": "vydavky_tis_eur"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "druh",
+        "mil_eur",
+        "podiel_pct"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "druh": "Druh dôchodku",
+        "mil_eur": "Výdavky (mil. €)",
+        "podiel_pct": "Podiel (%)"
+      },
+      "note": [
+        "Zdroj — tie isté hotovostné výdavky Sociálnej poisťovne ako graf vľavo, takže podiely sedia na jeho stĺpce; posuvník prejde roky 2021 – 2026.",
+        "Neúplný rok — 2026 je len január – apríl a 13. dôchodok sa v ňom ešte nevyplácal (vypláca sa v decembri), preto je jeho podiel takmer nulový a ostatné druhy sú vyššie než v celom roku.",
+        "Rodičovský dôchodok — od novembra 2024 sa v hotovostných údajoch ako samostatná položka takmer nevykazuje."
       ]
     }
   }

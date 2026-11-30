@@ -226,6 +226,7 @@ strane view, takže jedno CSV môže živiť viacero grafov.
 | `pageFilter` | miesto, kde zaberie filter stránky | `{"kind":"pageFilter"}` |
 | `derive` | vypočíta nový stĺpec | `{"kind":"derive","into":"pomer","expr":"a / b * 100","vars":{"a":"dochodok","b":"mzda"}}` |
 | `year` | rok z mesačného dátumu; s `partial` dostane neúplný rok rozsah mesiacov („2026 (I.–IV.)“) | `{"kind":"year","from":"mesiac","into":"rok","partial":true}` |
+| `share` | podiel riadku na súčte skupiny v % | `{"kind":"share","value":"vydavky","by":["rok"],"into":"podiel_pct"}` |
 | `index` | prepočíta na základ = 100 | `{"kind":"index","value":"hodnota","by":["druh"],"on":"rok","at":2020}` |
 | `sort` | zoradí (`dir` môže byť pole podľa `by`) | `{"kind":"sort","by":["rok","mesiac"],"dir":["desc","asc"]}` |
 | `bin` | zoskupí čísla do pásiem | `{"kind":"bin","column":"vek","into":"vekova_skupina","width":5,"max":95,"maxLabel":"95+"}` |
@@ -498,6 +499,13 @@ Tri pravidlá, ktoré to drží poctivé — a sú v kóde, nie v dobrej vôli:
   prehrávaní je to jediné, čo hovorí, ktorý okamih je na obrazovke. Výnimka je
   `"frameMark": false` pri dlhých popisoch snímky (vodopád s porovnaním rokov) —
   hodnotu vtedy hlási posuvník a `npm run shots` to berie ako zámer, nie chybu.
+
+Snímka môže byť aj stĺpec, ktorý vyrobí transformácia — napr. rok z mesačného
+radu: `"frame": "rok"` s `{"kind":"year","from":"mesiac","into":"rok","partial":true}`.
+Kroky po posledný, ktorý stĺpec snímky vyrába, prebehnú cez všetky riadky naraz
+(preto tam patria len kroky po riadkoch: `year`, `filter`, `rename`), zvyšok pre
+každú snímku zvlášť. Neúplný rok („2026 (I.–IV.)“) sa zaradí za 2025. Vzor: „Z čoho
+sa skladá euro na dôchodky“ na stránke *Výdavky*.
 
 Doplnky: `trail` (bubbles) dokreslí cestu, po ktorej sa bublina dostala tam, kde
 je; `ghost` (mountain) nechá za sebou bledé obrysy predošlých snímok, takže na
