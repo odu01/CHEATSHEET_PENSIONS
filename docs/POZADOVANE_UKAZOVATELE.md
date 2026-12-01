@@ -66,7 +66,7 @@ vstupným súborom.
 | Graf | Stav | Stránka | Súbor |
 |---|---|---|---|
 | Prežitie generácií (koľko % ročníka sa dožilo veku) | syntetické | *Demografia* | `data/vstup/prezitie_kohort.csv` |
-| Nádej dožitia podľa už dosiahnutého veku | syntetické | *Demografia* | `data/vstup/nadej_dozitia_vek.csv` |
+| Nádej dožitia podľa už dosiahnutého veku | zrušené v dávke 10, súbor zmazaný | — | — |
 | Kumulatívna distribúcia výdavkov na dôchodky | zrušené v dávke 6, súbor zmazaný v dávke 7 | — | — |
 
 Kumulatívna distribúcia je to čítanie, ktoré sa vo zdravotníctve robí pre
@@ -274,6 +274,23 @@ posunuté lognormálne rozdelenie z priemeru, mediánu a smerodajnej odchýlky
 
 ---
 
+## Dávka 10 (zadané 2026-12, kategórie poberateľov, POMB, upratanie textov)
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Poberatelia mimo reálneho vymedzenia (krátení, s výsluhovým, s cudzinovým dôchodkom) | hotové, hárok `Popisne_statistiky` — **nahradilo syntetické kategórie** zrušené v dávke 8 | *Podľa veku, pohlavia a kategórie* | `data/rrz_kategorie.csv` |
+| Dôchodok zo SP podľa kategórie | hotové, ten istý hárok | *Podľa veku, pohlavia a kategórie* | `data/rrz_kategorie.csv` |
+| Priemerný POMB podľa roku priznania (SD aj pred solidarizáciou, invalidné) | hotové, hárky `Priem_POMB_R1` – `R3`, `Priem_POMB_odsolidariz_R1` – `R3` | *Mzdové body (POMB)* | `data/rrz_pomb.csv` |
+| Súčasní poberatelia podľa roku priznania | hotové, tie isté hárky | *Mzdové body (POMB)* | `data/rrz_pomb.csv` |
+| Koľko poberateľov zachytí ktorá definícia — pribudli všetci poberatelia (100 %) | hotové | *Počty* | `data/rrz_davky_druh_vyvoj.csv` |
+
+Zrušené: podiel žien podľa veku, nádej dožitia podľa dosiahnutého veku a dlaždice
+„Kto sa dožije dôchodku“ (*Demografia*; súbor `nadej_dozitia_vek.csv` zmazaný).
+Ďalší kandidát z reportu: priemerné ODP podľa roku priznania a pohlavia
+(`Priemer_ODP_podla_roku_priz_sd`).
+
+---
+
 ## Čo treba dodať
 
 Súbory už existujú a majú správnu hlavičku. Doplniť = prepísať v nich hodnoty a
@@ -291,7 +308,7 @@ Aktíva a sporitelia v jednom súbore, ale vo dvoch stĺpcoch — sú to rôzne
 jednotky, takže web ich dá do dvoch samostatných grafov. Na jednu os s dvoma
 mierkami sa nedajú (viď `docs/AKO_PRIDAT_DATA.md`, „Ako si vybrať").
 
-### 2. a 3. `data/vstup/prezitie_kohort.csv`, `data/vstup/nadej_dozitia_vek.csv`
+### 2. `data/vstup/prezitie_kohort.csv`
 
 Toto sú demografické tabuľky, nie dôchodková štatistika — zdrojom je ŠÚ SR
 (tabuľky života) alebo Human Mortality Database. `prezitie_kohort.csv` chce

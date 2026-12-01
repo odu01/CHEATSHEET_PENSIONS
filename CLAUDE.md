@@ -20,7 +20,7 @@ Prečo sú dáta rozdelené tak, ako sú: **`docs/DATOVA_ARCHITEKTURA.md`**.
 npm run serve         # http://localhost:8080
 npm run validate      # manifest + vstupné súbory + paleta + odtlačky  ← pred každým commitom
 npm run stamp         # po zmene app.js, lib/*.js alebo style.css: odtlačky v index.html
-npm run shots         # vykreslí 20 stránok × 3 prostredia, hľadá chyby
+npm run shots         # vykreslí 21 stránok × 3 prostredia, hľadá chyby
 npm run shots -- --check   # to isté bez ukladania PNG (beží aj v CI)
 
 npm run data          # zošity Sociálnej poisťovne  -> data/sp_*.csv
@@ -107,13 +107,15 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
   dôchodku z hárkov `Popisne_statistiky` a `Poc_davok_podla_druhu_doch_mes`
   (`npm run data:rrz:detail -- <report.xlsx>`, len počet, priemer, medián a
   smerodajná odchýlka v troch definíciách a šesť druhov, za mužov a ženy v reálnom
-  vymedzení a za všetkých poberateľov) spolu s rozkladom zmeny nákladov na starobné
+  vymedzení a za všetkých poberateľov, plus skupiny mimo reálneho vymedzenia —
+  krátení, s výsluhovým a s cudzinovým dôchodkom) spolu s rozkladom zmeny nákladov na starobné
   dôchodky, hárkami o pracujúcich dôchodcoch (`Prac_*`, bez vekovej skupiny
   55 – 59), mediánmi decilov, histogramom reálneho SD (na boxploty) a hárkami
   `New_*` s prílevom do každého druhu podľa pôvodu (prúdový diagram prechodov;
   v `New_INVnad70` nesie čísla stĺpec „x", nadpis stĺpca C je chybný), dĺžkou
   poberania odchádzajúcich, ODP, krátením za II. pilier podľa roku priznania a
-  poberateľmi podľa veku a druhu (priemery len z vekov či rokov s ≥ 10 osobami). Zvyšné
+  poberateľmi podľa veku a druhu a priemerným POMB podľa roku priznania (priemery
+  len z vekov, rokov či skupín s ≥ 10 osobami). Zvyšné
   hárky — aj boxploty zo Staty, ktoré sú v reporte len ako obrázky — sa zámerne
   nezverejňujú.
 - Report z 11/2026 má hárky premenované na `cheatsheet-statistiky` a

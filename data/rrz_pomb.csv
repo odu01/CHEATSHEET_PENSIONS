@@ -1,0 +1,516 @@
+rok,druh,rok_priznania,miera,pocet,pomb
+2024,Starobný,1970,Priemerný POMB,12,0.765
+2024,Starobný,1973,Priemerný POMB,10,0.648
+2024,Starobný,1974,Priemerný POMB,10,0.701
+2024,Starobný,1978,Priemerný POMB,10,0.549
+2024,Starobný,1979,Priemerný POMB,15,0.676
+2024,Starobný,1980,Priemerný POMB,14,0.652
+2024,Starobný,1981,Priemerný POMB,12,0.669
+2024,Starobný,1982,Priemerný POMB,17,0.756
+2024,Starobný,1983,Priemerný POMB,21,0.771
+2024,Starobný,1984,Priemerný POMB,22,0.753
+2024,Starobný,1985,Priemerný POMB,25,0.689
+2024,Starobný,1986,Priemerný POMB,29,0.743
+2024,Starobný,1987,Priemerný POMB,27,0.893
+2024,Starobný,1988,Priemerný POMB,47,0.974
+2024,Starobný,1989,Priemerný POMB,39,0.924
+2024,Starobný,1990,Priemerný POMB,71,0.992
+2024,Starobný,1991,Priemerný POMB,100,1.002
+2024,Starobný,1992,Priemerný POMB,117,0.939
+2024,Starobný,1993,Priemerný POMB,105,0.957
+2024,Starobný,1994,Priemerný POMB,86,0.94
+2024,Starobný,1995,Priemerný POMB,95,0.941
+2024,Starobný,1996,Priemerný POMB,108,0.857
+2024,Starobný,1997,Priemerný POMB,102,0.833
+2024,Starobný,1998,Priemerný POMB,121,0.838
+2024,Starobný,1999,Priemerný POMB,134,0.861
+2024,Starobný,2000,Priemerný POMB,121,0.827
+2024,Starobný,2001,Priemerný POMB,112,0.731
+2024,Starobný,2002,Priemerný POMB,89,0.822
+2024,Starobný,2003,Priemerný POMB,94,0.726
+2024,Starobný,2004,Priemerný POMB,29548,1.094
+2024,Starobný,2005,Priemerný POMB,34710,1.122
+2024,Starobný,2006,Priemerný POMB,32839,1.051
+2024,Starobný,2007,Priemerný POMB,34934,1.074
+2024,Starobný,2008,Priemerný POMB,30871,0.984
+2024,Starobný,2009,Priemerný POMB,31753,1.042
+2024,Starobný,2010,Priemerný POMB,44456,1.038
+2024,Starobný,2011,Priemerný POMB,20192,1.064
+2024,Starobný,2012,Priemerný POMB,37807,0.987
+2024,Starobný,2013,Priemerný POMB,39655,1.005
+2024,Starobný,2014,Priemerný POMB,40396,1.006
+2024,Starobný,2015,Priemerný POMB,50675,0.968
+2024,Starobný,2016,Priemerný POMB,45104,1.01
+2024,Starobný,2017,Priemerný POMB,51861,0.925
+2024,Starobný,2018,Priemerný POMB,37065,0.971
+2024,Starobný,2019,Priemerný POMB,48159,0.93
+2024,Starobný,2020,Priemerný POMB,51871,0.935
+2024,Starobný,2021,Priemerný POMB,59850,0.907
+2024,Starobný,2022,Priemerný POMB,55456,0.911
+2024,Starobný,2023,Priemerný POMB,63628,0.912
+2024,Starobný,2024,Priemerný POMB,22042,0.883
+2024,Starobný,2004,Pred solidarizáciou,29548,1.087
+2024,Starobný,2005,Pred solidarizáciou,34710,1.133
+2024,Starobný,2006,Pred solidarizáciou,32839,1.033
+2024,Starobný,2007,Pred solidarizáciou,34934,1.064
+2024,Starobný,2008,Pred solidarizáciou,30871,0.952
+2024,Starobný,2009,Pred solidarizáciou,31753,1.028
+2024,Starobný,2010,Pred solidarizáciou,44456,1.027
+2024,Starobný,2011,Pred solidarizáciou,20192,1.059
+2024,Starobný,2012,Pred solidarizáciou,37807,0.976
+2024,Starobný,2013,Pred solidarizáciou,39655,0.994
+2024,Starobný,2014,Pred solidarizáciou,40396,0.996
+2024,Starobný,2015,Pred solidarizáciou,50675,0.952
+2024,Starobný,2016,Pred solidarizáciou,45104,1.004
+2024,Starobný,2017,Pred solidarizáciou,51861,0.9
+2024,Starobný,2018,Pred solidarizáciou,37065,0.956
+2024,Starobný,2019,Pred solidarizáciou,48159,0.907
+2024,Starobný,2020,Pred solidarizáciou,51871,0.912
+2024,Starobný,2021,Pred solidarizáciou,59850,0.879
+2024,Starobný,2022,Pred solidarizáciou,55456,0.883
+2024,Starobný,2023,Pred solidarizáciou,63628,0.884
+2024,Starobný,2024,Pred solidarizáciou,22042,0.849
+2024,Invalidný do 70 %,1982,Priemerný POMB,22,0.614
+2024,Invalidný do 70 %,1983,Priemerný POMB,31,0.632
+2024,Invalidný do 70 %,1984,Priemerný POMB,43,0.606
+2024,Invalidný do 70 %,1985,Priemerný POMB,49,0.582
+2024,Invalidný do 70 %,1986,Priemerný POMB,51,0.582
+2024,Invalidný do 70 %,1987,Priemerný POMB,82,0.645
+2024,Invalidný do 70 %,1988,Priemerný POMB,131,0.645
+2024,Invalidný do 70 %,1989,Priemerný POMB,114,0.634
+2024,Invalidný do 70 %,1990,Priemerný POMB,142,0.681
+2024,Invalidný do 70 %,1991,Priemerný POMB,189,0.657
+2024,Invalidný do 70 %,1992,Priemerný POMB,195,0.614
+2024,Invalidný do 70 %,1993,Priemerný POMB,214,0.617
+2024,Invalidný do 70 %,1994,Priemerný POMB,199,0.605
+2024,Invalidný do 70 %,1995,Priemerný POMB,196,0.566
+2024,Invalidný do 70 %,1996,Priemerný POMB,272,0.536
+2024,Invalidný do 70 %,1997,Priemerný POMB,339,0.55
+2024,Invalidný do 70 %,1998,Priemerný POMB,356,0.555
+2024,Invalidný do 70 %,1999,Priemerný POMB,334,0.557
+2024,Invalidný do 70 %,2000,Priemerný POMB,374,0.576
+2024,Invalidný do 70 %,2001,Priemerný POMB,394,0.542
+2024,Invalidný do 70 %,2002,Priemerný POMB,349,0.579
+2024,Invalidný do 70 %,2003,Priemerný POMB,458,0.576
+2024,Invalidný do 70 %,2004,Priemerný POMB,1259,0.83
+2024,Invalidný do 70 %,2005,Priemerný POMB,1702,0.754
+2024,Invalidný do 70 %,2006,Priemerný POMB,2374,0.735
+2024,Invalidný do 70 %,2007,Priemerný POMB,2764,0.733
+2024,Invalidný do 70 %,2008,Priemerný POMB,3044,0.721
+2024,Invalidný do 70 %,2009,Priemerný POMB,3597,0.727
+2024,Invalidný do 70 %,2010,Priemerný POMB,6284,0.692
+2024,Invalidný do 70 %,2011,Priemerný POMB,5667,0.704
+2024,Invalidný do 70 %,2012,Priemerný POMB,6354,0.706
+2024,Invalidný do 70 %,2013,Priemerný POMB,6939,0.712
+2024,Invalidný do 70 %,2014,Priemerný POMB,7895,0.724
+2024,Invalidný do 70 %,2015,Priemerný POMB,8563,0.725
+2024,Invalidný do 70 %,2016,Priemerný POMB,9409,0.733
+2024,Invalidný do 70 %,2017,Priemerný POMB,9502,0.741
+2024,Invalidný do 70 %,2018,Priemerný POMB,10062,0.74
+2024,Invalidný do 70 %,2019,Priemerný POMB,10630,0.748
+2024,Invalidný do 70 %,2020,Priemerný POMB,10626,0.751
+2024,Invalidný do 70 %,2021,Priemerný POMB,10224,0.758
+2024,Invalidný do 70 %,2022,Priemerný POMB,11881,0.765
+2024,Invalidný do 70 %,2023,Priemerný POMB,11444,0.763
+2024,Invalidný do 70 %,2024,Priemerný POMB,4495,0.76
+2024,Invalidný nad 70 %,1969,Priemerný POMB,16,0.648
+2024,Invalidný nad 70 %,1970,Priemerný POMB,14,0.689
+2024,Invalidný nad 70 %,1971,Priemerný POMB,17,0.601
+2024,Invalidný nad 70 %,1972,Priemerný POMB,30,0.636
+2024,Invalidný nad 70 %,1973,Priemerný POMB,36,0.647
+2024,Invalidný nad 70 %,1974,Priemerný POMB,48,0.594
+2024,Invalidný nad 70 %,1975,Priemerný POMB,39,0.688
+2024,Invalidný nad 70 %,1976,Priemerný POMB,69,0.598
+2024,Invalidný nad 70 %,1977,Priemerný POMB,85,0.648
+2024,Invalidný nad 70 %,1978,Priemerný POMB,79,0.581
+2024,Invalidný nad 70 %,1979,Priemerný POMB,86,0.602
+2024,Invalidný nad 70 %,1980,Priemerný POMB,92,0.607
+2024,Invalidný nad 70 %,1981,Priemerný POMB,62,0.584
+2024,Invalidný nad 70 %,1982,Priemerný POMB,189,0.622
+2024,Invalidný nad 70 %,1983,Priemerný POMB,106,0.687
+2024,Invalidný nad 70 %,1984,Priemerný POMB,129,0.698
+2024,Invalidný nad 70 %,1985,Priemerný POMB,116,0.712
+2024,Invalidný nad 70 %,1986,Priemerný POMB,121,0.682
+2024,Invalidný nad 70 %,1987,Priemerný POMB,152,0.73
+2024,Invalidný nad 70 %,1988,Priemerný POMB,157,0.729
+2024,Invalidný nad 70 %,1989,Priemerný POMB,180,0.793
+2024,Invalidný nad 70 %,1990,Priemerný POMB,258,0.783
+2024,Invalidný nad 70 %,1991,Priemerný POMB,336,0.781
+2024,Invalidný nad 70 %,1992,Priemerný POMB,417,0.776
+2024,Invalidný nad 70 %,1993,Priemerný POMB,400,0.713
+2024,Invalidný nad 70 %,1994,Priemerný POMB,383,0.688
+2024,Invalidný nad 70 %,1995,Priemerný POMB,399,0.692
+2024,Invalidný nad 70 %,1996,Priemerný POMB,500,0.647
+2024,Invalidný nad 70 %,1997,Priemerný POMB,566,0.625
+2024,Invalidný nad 70 %,1998,Priemerný POMB,715,0.618
+2024,Invalidný nad 70 %,1999,Priemerný POMB,800,0.61
+2024,Invalidný nad 70 %,2000,Priemerný POMB,866,0.622
+2024,Invalidný nad 70 %,2001,Priemerný POMB,1012,0.618
+2024,Invalidný nad 70 %,2002,Priemerný POMB,886,0.594
+2024,Invalidný nad 70 %,2003,Priemerný POMB,1223,0.608
+2024,Invalidný nad 70 %,2004,Priemerný POMB,1663,0.816
+2024,Invalidný nad 70 %,2005,Priemerný POMB,2481,0.761
+2024,Invalidný nad 70 %,2006,Priemerný POMB,2816,0.755
+2024,Invalidný nad 70 %,2007,Priemerný POMB,2891,0.757
+2024,Invalidný nad 70 %,2008,Priemerný POMB,3082,0.768
+2024,Invalidný nad 70 %,2009,Priemerný POMB,3783,0.797
+2024,Invalidný nad 70 %,2010,Priemerný POMB,5124,0.711
+2024,Invalidný nad 70 %,2011,Priemerný POMB,4075,0.745
+2024,Invalidný nad 70 %,2012,Priemerný POMB,3990,0.75
+2024,Invalidný nad 70 %,2013,Priemerný POMB,4129,0.745
+2024,Invalidný nad 70 %,2014,Priemerný POMB,4475,0.743
+2024,Invalidný nad 70 %,2015,Priemerný POMB,4148,0.744
+2024,Invalidný nad 70 %,2016,Priemerný POMB,4100,0.752
+2024,Invalidný nad 70 %,2017,Priemerný POMB,4153,0.76
+2024,Invalidný nad 70 %,2018,Priemerný POMB,4368,0.765
+2024,Invalidný nad 70 %,2019,Priemerný POMB,4332,0.769
+2024,Invalidný nad 70 %,2020,Priemerný POMB,4429,0.771
+2024,Invalidný nad 70 %,2021,Priemerný POMB,4723,0.774
+2024,Invalidný nad 70 %,2022,Priemerný POMB,6648,0.797
+2024,Invalidný nad 70 %,2023,Priemerný POMB,5324,0.791
+2024,Invalidný nad 70 %,2024,Priemerný POMB,1654,0.783
+2025,Starobný,1970,Priemerný POMB,10,0.787
+2025,Starobný,1973,Priemerný POMB,10,0.648
+2025,Starobný,1979,Priemerný POMB,14,0.674
+2025,Starobný,1980,Priemerný POMB,14,0.652
+2025,Starobný,1981,Priemerný POMB,12,0.669
+2025,Starobný,1982,Priemerný POMB,17,0.756
+2025,Starobný,1983,Priemerný POMB,21,0.771
+2025,Starobný,1984,Priemerný POMB,20,0.751
+2025,Starobný,1985,Priemerný POMB,23,0.685
+2025,Starobný,1986,Priemerný POMB,26,0.708
+2025,Starobný,1987,Priemerný POMB,27,0.893
+2025,Starobný,1988,Priemerný POMB,44,0.944
+2025,Starobný,1989,Priemerný POMB,33,0.963
+2025,Starobný,1990,Priemerný POMB,67,0.988
+2025,Starobný,1991,Priemerný POMB,95,1.003
+2025,Starobný,1992,Priemerný POMB,110,0.941
+2025,Starobný,1993,Priemerný POMB,98,0.959
+2025,Starobný,1994,Priemerný POMB,83,0.922
+2025,Starobný,1995,Priemerný POMB,92,0.946
+2025,Starobný,1996,Priemerný POMB,98,0.848
+2025,Starobný,1997,Priemerný POMB,93,0.824
+2025,Starobný,1998,Priemerný POMB,113,0.843
+2025,Starobný,1999,Priemerný POMB,125,0.854
+2025,Starobný,2000,Priemerný POMB,112,0.816
+2025,Starobný,2001,Priemerný POMB,104,0.732
+2025,Starobný,2002,Priemerný POMB,85,0.819
+2025,Starobný,2003,Priemerný POMB,88,0.737
+2025,Starobný,2004,Priemerný POMB,28397,1.093
+2025,Starobný,2005,Priemerný POMB,33508,1.122
+2025,Starobný,2006,Priemerný POMB,31710,1.05
+2025,Starobný,2007,Priemerný POMB,33867,1.073
+2025,Starobný,2008,Priemerný POMB,29921,0.983
+2025,Starobný,2009,Priemerný POMB,30759,1.041
+2025,Starobný,2010,Priemerný POMB,43238,1.039
+2025,Starobný,2011,Priemerný POMB,19505,1.065
+2025,Starobný,2012,Priemerný POMB,36815,0.987
+2025,Starobný,2013,Priemerný POMB,38551,1.005
+2025,Starobný,2014,Priemerný POMB,39394,1.006
+2025,Starobný,2015,Priemerný POMB,49553,0.969
+2025,Starobný,2016,Priemerný POMB,44069,1.011
+2025,Starobný,2017,Priemerný POMB,50984,0.925
+2025,Starobný,2018,Priemerný POMB,36367,0.971
+2025,Starobný,2019,Priemerný POMB,47402,0.931
+2025,Starobný,2020,Priemerný POMB,51077,0.935
+2025,Starobný,2021,Priemerný POMB,59409,0.908
+2025,Starobný,2022,Priemerný POMB,55489,0.911
+2025,Starobný,2023,Priemerný POMB,77620,0.914
+2025,Starobný,2024,Priemerný POMB,39913,0.891
+2025,Starobný,2025,Priemerný POMB,18890,0.858
+2025,Starobný,2004,Pred solidarizáciou,28397,1.085
+2025,Starobný,2005,Pred solidarizáciou,33508,1.133
+2025,Starobný,2006,Pred solidarizáciou,31710,1.031
+2025,Starobný,2007,Pred solidarizáciou,33867,1.063
+2025,Starobný,2008,Pred solidarizáciou,29921,0.95
+2025,Starobný,2009,Pred solidarizáciou,30759,1.028
+2025,Starobný,2010,Pred solidarizáciou,43238,1.028
+2025,Starobný,2011,Pred solidarizáciou,19505,1.06
+2025,Starobný,2012,Pred solidarizáciou,36815,0.976
+2025,Starobný,2013,Pred solidarizáciou,38551,0.994
+2025,Starobný,2014,Pred solidarizáciou,39394,0.996
+2025,Starobný,2015,Pred solidarizáciou,49553,0.953
+2025,Starobný,2016,Pred solidarizáciou,44069,1.005
+2025,Starobný,2017,Pred solidarizáciou,50984,0.9
+2025,Starobný,2018,Pred solidarizáciou,36367,0.957
+2025,Starobný,2019,Pred solidarizáciou,47402,0.908
+2025,Starobný,2020,Pred solidarizáciou,51077,0.913
+2025,Starobný,2021,Pred solidarizáciou,59409,0.879
+2025,Starobný,2022,Pred solidarizáciou,55489,0.883
+2025,Starobný,2023,Pred solidarizáciou,77620,0.886
+2025,Starobný,2024,Pred solidarizáciou,39913,0.859
+2025,Starobný,2025,Pred solidarizáciou,18890,0.818
+2025,Invalidný do 70 %,1982,Priemerný POMB,13,0.68
+2025,Invalidný do 70 %,1983,Priemerný POMB,26,0.606
+2025,Invalidný do 70 %,1984,Priemerný POMB,35,0.6
+2025,Invalidný do 70 %,1985,Priemerný POMB,41,0.568
+2025,Invalidný do 70 %,1986,Priemerný POMB,46,0.574
+2025,Invalidný do 70 %,1987,Priemerný POMB,69,0.638
+2025,Invalidný do 70 %,1988,Priemerný POMB,123,0.644
+2025,Invalidný do 70 %,1989,Priemerný POMB,103,0.634
+2025,Invalidný do 70 %,1990,Priemerný POMB,123,0.663
+2025,Invalidný do 70 %,1991,Priemerný POMB,169,0.643
+2025,Invalidný do 70 %,1992,Priemerný POMB,174,0.598
+2025,Invalidný do 70 %,1993,Priemerný POMB,191,0.587
+2025,Invalidný do 70 %,1994,Priemerný POMB,190,0.591
+2025,Invalidný do 70 %,1995,Priemerný POMB,179,0.547
+2025,Invalidný do 70 %,1996,Priemerný POMB,247,0.526
+2025,Invalidný do 70 %,1997,Priemerný POMB,309,0.537
+2025,Invalidný do 70 %,1998,Priemerný POMB,321,0.542
+2025,Invalidný do 70 %,1999,Priemerný POMB,297,0.557
+2025,Invalidný do 70 %,2000,Priemerný POMB,328,0.561
+2025,Invalidný do 70 %,2001,Priemerný POMB,361,0.534
+2025,Invalidný do 70 %,2002,Priemerný POMB,323,0.563
+2025,Invalidný do 70 %,2003,Priemerný POMB,409,0.575
+2025,Invalidný do 70 %,2004,Priemerný POMB,1170,0.828
+2025,Invalidný do 70 %,2005,Priemerný POMB,1562,0.752
+2025,Invalidný do 70 %,2006,Priemerný POMB,2219,0.73
+2025,Invalidný do 70 %,2007,Priemerný POMB,2556,0.729
+2025,Invalidný do 70 %,2008,Priemerný POMB,2843,0.715
+2025,Invalidný do 70 %,2009,Priemerný POMB,3311,0.723
+2025,Invalidný do 70 %,2010,Priemerný POMB,5772,0.69
+2025,Invalidný do 70 %,2011,Priemerný POMB,5194,0.7
+2025,Invalidný do 70 %,2012,Priemerný POMB,5838,0.702
+2025,Invalidný do 70 %,2013,Priemerný POMB,6408,0.709
+2025,Invalidný do 70 %,2014,Priemerný POMB,7257,0.717
+2025,Invalidný do 70 %,2015,Priemerný POMB,7907,0.722
+2025,Invalidný do 70 %,2016,Priemerný POMB,8637,0.731
+2025,Invalidný do 70 %,2017,Priemerný POMB,8795,0.738
+2025,Invalidný do 70 %,2018,Priemerný POMB,9330,0.737
+2025,Invalidný do 70 %,2019,Priemerný POMB,9858,0.744
+2025,Invalidný do 70 %,2020,Priemerný POMB,9971,0.75
+2025,Invalidný do 70 %,2021,Priemerný POMB,10123,0.755
+2025,Invalidný do 70 %,2022,Priemerný POMB,11846,0.762
+2025,Invalidný do 70 %,2023,Priemerný POMB,12102,0.762
+2025,Invalidný do 70 %,2024,Priemerný POMB,10616,0.761
+2025,Invalidný do 70 %,2025,Priemerný POMB,4201,0.767
+2025,Invalidný nad 70 %,1969,Priemerný POMB,13,0.567
+2025,Invalidný nad 70 %,1970,Priemerný POMB,14,0.689
+2025,Invalidný nad 70 %,1971,Priemerný POMB,14,0.59
+2025,Invalidný nad 70 %,1972,Priemerný POMB,28,0.63
+2025,Invalidný nad 70 %,1973,Priemerný POMB,35,0.646
+2025,Invalidný nad 70 %,1974,Priemerný POMB,42,0.596
+2025,Invalidný nad 70 %,1975,Priemerný POMB,37,0.692
+2025,Invalidný nad 70 %,1976,Priemerný POMB,66,0.597
+2025,Invalidný nad 70 %,1977,Priemerný POMB,79,0.645
+2025,Invalidný nad 70 %,1978,Priemerný POMB,72,0.58
+2025,Invalidný nad 70 %,1979,Priemerný POMB,70,0.594
+2025,Invalidný nad 70 %,1980,Priemerný POMB,86,0.61
+2025,Invalidný nad 70 %,1981,Priemerný POMB,55,0.583
+2025,Invalidný nad 70 %,1982,Priemerný POMB,160,0.62
+2025,Invalidný nad 70 %,1983,Priemerný POMB,98,0.685
+2025,Invalidný nad 70 %,1984,Priemerný POMB,119,0.704
+2025,Invalidný nad 70 %,1985,Priemerný POMB,107,0.693
+2025,Invalidný nad 70 %,1986,Priemerný POMB,111,0.68
+2025,Invalidný nad 70 %,1987,Priemerný POMB,151,0.736
+2025,Invalidný nad 70 %,1988,Priemerný POMB,147,0.718
+2025,Invalidný nad 70 %,1989,Priemerný POMB,169,0.781
+2025,Invalidný nad 70 %,1990,Priemerný POMB,242,0.781
+2025,Invalidný nad 70 %,1991,Priemerný POMB,321,0.778
+2025,Invalidný nad 70 %,1992,Priemerný POMB,393,0.759
+2025,Invalidný nad 70 %,1993,Priemerný POMB,374,0.705
+2025,Invalidný nad 70 %,1994,Priemerný POMB,351,0.667
+2025,Invalidný nad 70 %,1995,Priemerný POMB,380,0.689
+2025,Invalidný nad 70 %,1996,Priemerný POMB,466,0.639
+2025,Invalidný nad 70 %,1997,Priemerný POMB,532,0.617
+2025,Invalidný nad 70 %,1998,Priemerný POMB,673,0.615
+2025,Invalidný nad 70 %,1999,Priemerný POMB,756,0.607
+2025,Invalidný nad 70 %,2000,Priemerný POMB,818,0.619
+2025,Invalidný nad 70 %,2001,Priemerný POMB,957,0.616
+2025,Invalidný nad 70 %,2002,Priemerný POMB,830,0.591
+2025,Invalidný nad 70 %,2003,Priemerný POMB,1148,0.603
+2025,Invalidný nad 70 %,2004,Priemerný POMB,1564,0.813
+2025,Invalidný nad 70 %,2005,Priemerný POMB,2401,0.755
+2025,Invalidný nad 70 %,2006,Priemerný POMB,2691,0.751
+2025,Invalidný nad 70 %,2007,Priemerný POMB,2761,0.752
+2025,Invalidný nad 70 %,2008,Priemerný POMB,2940,0.763
+2025,Invalidný nad 70 %,2009,Priemerný POMB,3589,0.791
+2025,Invalidný nad 70 %,2010,Priemerný POMB,4890,0.705
+2025,Invalidný nad 70 %,2011,Priemerný POMB,3915,0.741
+2025,Invalidný nad 70 %,2012,Priemerný POMB,3815,0.748
+2025,Invalidný nad 70 %,2013,Priemerný POMB,3921,0.738
+2025,Invalidný nad 70 %,2014,Priemerný POMB,4245,0.74
+2025,Invalidný nad 70 %,2015,Priemerný POMB,3984,0.739
+2025,Invalidný nad 70 %,2016,Priemerný POMB,3910,0.747
+2025,Invalidný nad 70 %,2017,Priemerný POMB,3930,0.754
+2025,Invalidný nad 70 %,2018,Priemerný POMB,4175,0.762
+2025,Invalidný nad 70 %,2019,Priemerný POMB,4142,0.764
+2025,Invalidný nad 70 %,2020,Priemerný POMB,4230,0.767
+2025,Invalidný nad 70 %,2021,Priemerný POMB,4510,0.768
+2025,Invalidný nad 70 %,2022,Priemerný POMB,6419,0.794
+2025,Invalidný nad 70 %,2023,Priemerný POMB,5750,0.788
+2025,Invalidný nad 70 %,2024,Priemerný POMB,4578,0.784
+2025,Invalidný nad 70 %,2025,Priemerný POMB,1584,0.788
+2026,Starobný,1979,Priemerný POMB,13,0.689
+2026,Starobný,1980,Priemerný POMB,14,0.652
+2026,Starobný,1981,Priemerný POMB,10,0.715
+2026,Starobný,1982,Priemerný POMB,17,0.756
+2026,Starobný,1983,Priemerný POMB,18,0.814
+2026,Starobný,1984,Priemerný POMB,18,0.738
+2026,Starobný,1985,Priemerný POMB,21,0.669
+2026,Starobný,1986,Priemerný POMB,24,0.699
+2026,Starobný,1987,Priemerný POMB,26,0.881
+2026,Starobný,1988,Priemerný POMB,41,0.943
+2026,Starobný,1989,Priemerný POMB,31,0.974
+2026,Starobný,1990,Priemerný POMB,62,1.008
+2026,Starobný,1991,Priemerný POMB,85,1.031
+2026,Starobný,1992,Priemerný POMB,103,0.939
+2026,Starobný,1993,Priemerný POMB,90,0.959
+2026,Starobný,1994,Priemerný POMB,79,0.933
+2026,Starobný,1995,Priemerný POMB,89,0.939
+2026,Starobný,1996,Priemerný POMB,93,0.84
+2026,Starobný,1997,Priemerný POMB,86,0.806
+2026,Starobný,1998,Priemerný POMB,108,0.838
+2026,Starobný,1999,Priemerný POMB,116,0.839
+2026,Starobný,2000,Priemerný POMB,106,0.81
+2026,Starobný,2001,Priemerný POMB,98,0.732
+2026,Starobný,2002,Priemerný POMB,78,0.816
+2026,Starobný,2003,Priemerný POMB,82,0.742
+2026,Starobný,2004,Priemerný POMB,27250,1.093
+2026,Starobný,2005,Priemerný POMB,32307,1.122
+2026,Starobný,2006,Priemerný POMB,30547,1.049
+2026,Starobný,2007,Priemerný POMB,32771,1.072
+2026,Starobný,2008,Priemerný POMB,28968,0.982
+2026,Starobný,2009,Priemerný POMB,29784,1.042
+2026,Starobný,2010,Priemerný POMB,42024,1.038
+2026,Starobný,2011,Priemerný POMB,18821,1.066
+2026,Starobný,2012,Priemerný POMB,35831,0.987
+2026,Starobný,2013,Priemerný POMB,37568,1.005
+2026,Starobný,2014,Priemerný POMB,38406,1.006
+2026,Starobný,2015,Priemerný POMB,48403,0.969
+2026,Starobný,2016,Priemerný POMB,43086,1.011
+2026,Starobný,2017,Priemerný POMB,50042,0.925
+2026,Starobný,2018,Priemerný POMB,35631,0.972
+2026,Starobný,2019,Priemerný POMB,46598,0.931
+2026,Starobný,2020,Priemerný POMB,50271,0.936
+2026,Starobný,2021,Priemerný POMB,58651,0.908
+2026,Starobný,2022,Priemerný POMB,54978,0.911
+2026,Starobný,2023,Priemerný POMB,80190,0.915
+2026,Starobný,2024,Priemerný POMB,43774,0.894
+2026,Starobný,2025,Priemerný POMB,28624,0.856
+2026,Starobný,2026,Priemerný POMB,9073,0.901
+2026,Starobný,2004,Pred solidarizáciou,27250,1.085
+2026,Starobný,2005,Pred solidarizáciou,32307,1.133
+2026,Starobný,2006,Pred solidarizáciou,30547,1.03
+2026,Starobný,2007,Pred solidarizáciou,32771,1.062
+2026,Starobný,2008,Pred solidarizáciou,28968,0.949
+2026,Starobný,2009,Pred solidarizáciou,29784,1.029
+2026,Starobný,2010,Pred solidarizáciou,42024,1.027
+2026,Starobný,2011,Pred solidarizáciou,18821,1.061
+2026,Starobný,2012,Pred solidarizáciou,35831,0.976
+2026,Starobný,2013,Pred solidarizáciou,37568,0.994
+2026,Starobný,2014,Pred solidarizáciou,38406,0.996
+2026,Starobný,2015,Pred solidarizáciou,48403,0.954
+2026,Starobný,2016,Pred solidarizáciou,43086,1.006
+2026,Starobný,2017,Pred solidarizáciou,50042,0.901
+2026,Starobný,2018,Pred solidarizáciou,35631,0.958
+2026,Starobný,2019,Pred solidarizáciou,46598,0.908
+2026,Starobný,2020,Pred solidarizáciou,50271,0.913
+2026,Starobný,2021,Pred solidarizáciou,58651,0.879
+2026,Starobný,2022,Pred solidarizáciou,54978,0.883
+2026,Starobný,2023,Pred solidarizáciou,80190,0.887
+2026,Starobný,2024,Pred solidarizáciou,43774,0.862
+2026,Starobný,2025,Pred solidarizáciou,28624,0.816
+2026,Starobný,2026,Pred solidarizáciou,9073,0.872
+2026,Invalidný do 70 %,1982,Priemerný POMB,11,0.673
+2026,Invalidný do 70 %,1983,Priemerný POMB,20,0.636
+2026,Invalidný do 70 %,1984,Priemerný POMB,31,0.609
+2026,Invalidný do 70 %,1985,Priemerný POMB,38,0.578
+2026,Invalidný do 70 %,1986,Priemerný POMB,45,0.568
+2026,Invalidný do 70 %,1987,Priemerný POMB,60,0.631
+2026,Invalidný do 70 %,1988,Priemerný POMB,117,0.641
+2026,Invalidný do 70 %,1989,Priemerný POMB,98,0.641
+2026,Invalidný do 70 %,1990,Priemerný POMB,113,0.662
+2026,Invalidný do 70 %,1991,Priemerný POMB,161,0.629
+2026,Invalidný do 70 %,1992,Priemerný POMB,162,0.593
+2026,Invalidný do 70 %,1993,Priemerný POMB,178,0.576
+2026,Invalidný do 70 %,1994,Priemerný POMB,182,0.578
+2026,Invalidný do 70 %,1995,Priemerný POMB,170,0.539
+2026,Invalidný do 70 %,1996,Priemerný POMB,232,0.513
+2026,Invalidný do 70 %,1997,Priemerný POMB,301,0.529
+2026,Invalidný do 70 %,1998,Priemerný POMB,305,0.535
+2026,Invalidný do 70 %,1999,Priemerný POMB,288,0.555
+2026,Invalidný do 70 %,2000,Priemerný POMB,316,0.56
+2026,Invalidný do 70 %,2001,Priemerný POMB,341,0.529
+2026,Invalidný do 70 %,2002,Priemerný POMB,304,0.56
+2026,Invalidný do 70 %,2003,Priemerný POMB,393,0.574
+2026,Invalidný do 70 %,2004,Priemerný POMB,1121,0.825
+2026,Invalidný do 70 %,2005,Priemerný POMB,1503,0.75
+2026,Invalidný do 70 %,2006,Priemerný POMB,2124,0.729
+2026,Invalidný do 70 %,2007,Priemerný POMB,2453,0.726
+2026,Invalidný do 70 %,2008,Priemerný POMB,2730,0.714
+2026,Invalidný do 70 %,2009,Priemerný POMB,3188,0.722
+2026,Invalidný do 70 %,2010,Priemerný POMB,5519,0.69
+2026,Invalidný do 70 %,2011,Priemerný POMB,4958,0.699
+2026,Invalidný do 70 %,2012,Priemerný POMB,5574,0.7
+2026,Invalidný do 70 %,2013,Priemerný POMB,6141,0.708
+2026,Invalidný do 70 %,2014,Priemerný POMB,6911,0.716
+2026,Invalidný do 70 %,2015,Priemerný POMB,7565,0.72
+2026,Invalidný do 70 %,2016,Priemerný POMB,8232,0.729
+2026,Invalidný do 70 %,2017,Priemerný POMB,8402,0.736
+2026,Invalidný do 70 %,2018,Priemerný POMB,8927,0.736
+2026,Invalidný do 70 %,2019,Priemerný POMB,9411,0.744
+2026,Invalidný do 70 %,2020,Priemerný POMB,9578,0.748
+2026,Invalidný do 70 %,2021,Priemerný POMB,9800,0.755
+2026,Invalidný do 70 %,2022,Priemerný POMB,11884,0.763
+2026,Invalidný do 70 %,2023,Priemerný POMB,11945,0.762
+2026,Invalidný do 70 %,2024,Priemerný POMB,11012,0.761
+2026,Invalidný do 70 %,2025,Priemerný POMB,8499,0.766
+2026,Invalidný do 70 %,2026,Priemerný POMB,747,0.765
+2026,Invalidný nad 70 %,1970,Priemerný POMB,13,0.702
+2026,Invalidný nad 70 %,1971,Priemerný POMB,14,0.59
+2026,Invalidný nad 70 %,1972,Priemerný POMB,26,0.622
+2026,Invalidný nad 70 %,1973,Priemerný POMB,31,0.645
+2026,Invalidný nad 70 %,1974,Priemerný POMB,40,0.603
+2026,Invalidný nad 70 %,1975,Priemerný POMB,30,0.707
+2026,Invalidný nad 70 %,1976,Priemerný POMB,60,0.596
+2026,Invalidný nad 70 %,1977,Priemerný POMB,75,0.647
+2026,Invalidný nad 70 %,1978,Priemerný POMB,66,0.58
+2026,Invalidný nad 70 %,1979,Priemerný POMB,65,0.588
+2026,Invalidný nad 70 %,1980,Priemerný POMB,79,0.608
+2026,Invalidný nad 70 %,1981,Priemerný POMB,47,0.575
+2026,Invalidný nad 70 %,1982,Priemerný POMB,148,0.626
+2026,Invalidný nad 70 %,1983,Priemerný POMB,94,0.674
+2026,Invalidný nad 70 %,1984,Priemerný POMB,105,0.717
+2026,Invalidný nad 70 %,1985,Priemerný POMB,101,0.689
+2026,Invalidný nad 70 %,1986,Priemerný POMB,101,0.675
+2026,Invalidný nad 70 %,1987,Priemerný POMB,140,0.721
+2026,Invalidný nad 70 %,1988,Priemerný POMB,136,0.712
+2026,Invalidný nad 70 %,1989,Priemerný POMB,160,0.776
+2026,Invalidný nad 70 %,1990,Priemerný POMB,229,0.772
+2026,Invalidný nad 70 %,1991,Priemerný POMB,303,0.771
+2026,Invalidný nad 70 %,1992,Priemerný POMB,355,0.753
+2026,Invalidný nad 70 %,1993,Priemerný POMB,356,0.697
+2026,Invalidný nad 70 %,1994,Priemerný POMB,332,0.662
+2026,Invalidný nad 70 %,1995,Priemerný POMB,360,0.684
+2026,Invalidný nad 70 %,1996,Priemerný POMB,443,0.636
+2026,Invalidný nad 70 %,1997,Priemerný POMB,514,0.615
+2026,Invalidný nad 70 %,1998,Priemerný POMB,644,0.608
+2026,Invalidný nad 70 %,1999,Priemerný POMB,725,0.602
+2026,Invalidný nad 70 %,2000,Priemerný POMB,772,0.614
+2026,Invalidný nad 70 %,2001,Priemerný POMB,917,0.61
+2026,Invalidný nad 70 %,2002,Priemerný POMB,794,0.587
+2026,Invalidný nad 70 %,2003,Priemerný POMB,1100,0.598
+2026,Invalidný nad 70 %,2004,Priemerný POMB,1485,0.81
+2026,Invalidný nad 70 %,2005,Priemerný POMB,2308,0.751
+2026,Invalidný nad 70 %,2006,Priemerný POMB,2590,0.745
+2026,Invalidný nad 70 %,2007,Priemerný POMB,2661,0.749
+2026,Invalidný nad 70 %,2008,Priemerný POMB,2841,0.759
+2026,Invalidný nad 70 %,2009,Priemerný POMB,3449,0.787
+2026,Invalidný nad 70 %,2010,Priemerný POMB,4661,0.702
+2026,Invalidný nad 70 %,2011,Priemerný POMB,3764,0.737
+2026,Invalidný nad 70 %,2012,Priemerný POMB,3662,0.745
+2026,Invalidný nad 70 %,2013,Priemerný POMB,3764,0.737
+2026,Invalidný nad 70 %,2014,Priemerný POMB,4082,0.737
+2026,Invalidný nad 70 %,2015,Priemerný POMB,3817,0.737
+2026,Invalidný nad 70 %,2016,Priemerný POMB,3724,0.747
+2026,Invalidný nad 70 %,2017,Priemerný POMB,3792,0.753
+2026,Invalidný nad 70 %,2018,Priemerný POMB,3975,0.76
+2026,Invalidný nad 70 %,2019,Priemerný POMB,3967,0.763
+2026,Invalidný nad 70 %,2020,Priemerný POMB,4047,0.764
+2026,Invalidný nad 70 %,2021,Priemerný POMB,4299,0.768
+2026,Invalidný nad 70 %,2022,Priemerný POMB,5988,0.791
+2026,Invalidný nad 70 %,2023,Priemerný POMB,5531,0.79
+2026,Invalidný nad 70 %,2024,Priemerný POMB,4653,0.782
+2026,Invalidný nad 70 %,2025,Priemerný POMB,3369,0.784
+2026,Invalidný nad 70 %,2026,Priemerný POMB,308,0.789

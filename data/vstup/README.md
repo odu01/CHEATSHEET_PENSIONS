@@ -39,7 +39,6 @@ Prázdnu hlavičku na začiatok vypíše `node tools/check-vstup.mjs --sablona <
 |---|---|---|---|
 | `pilier2.csv` | `pilier2` | mesiac | II. pilier |
 | `prezitie_kohort.csv` | `prezitie_kohort` | generácia × vek | Demografia |
-| `nadej_dozitia_vek.csv` | `nadej_dozitia_vek` | rok × dosiahnutý vek | Demografia |
 | `boxplot_vek_odhad.csv` | `boxplot_vek_odhad` | rok × dôchodok × veková skupina (p05 … p95) | Rozptyl dôchodkov (všetko okrem celkového príjmu) |
 | `kumulativ_odhad.csv` | `kumulativ_odhad` | rok × dôchodok × krivka × suma | Rozdelenie dôchodkov (všetko okrem celkového príjmu a SD všetci/reálny) |
 | `decily_odhad.csv` | `decily_odhad` | rok × dôchodok × decil (medián) | Rozdelenie dôchodkov (všetko okrem celkového príjmu a SD všetci/reálny) |
@@ -69,10 +68,6 @@ grafoch. Nikdy nie dve osi jedného grafu: eurá a osoby sa porovnávať nedajú
 
 **`prezitie_kohort.csv`** — `prezitie_pct` je podiel *pôvodnej* generácie, ktorý
 sa dožil daného veku (kohortná, nie periódová tabuľka). Vo veku 0 je vždy 100.
-
-**`nadej_dozitia_vek.csv`** — `nadej_dozitia_celkom` je **vek, ktorého sa človek
-priemerne dožije**, teda dosiahnutý vek + nádej dožitia. Nie zvyšok života; ten
-tvar grafu (klesajúce krivky) by hovoril niečo iné.
 
 ## Odkiaľ vzali čísla svoje rády
 

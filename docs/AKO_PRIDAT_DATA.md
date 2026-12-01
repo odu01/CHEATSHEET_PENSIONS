@@ -391,6 +391,9 @@ medián a smerodajná odchýlka, `tools/rozdelenie.py` nájde posunuté lognorm�
 rozdelenie s presne týmito momentmi a z neho percentily (pri reálnom SD chyba do
 18 €; pri rozdelení s dvoma vrcholmi viac — poznámka to musí povedať).
 
+Pri bublinách `"radiusNote": false` vypne automatickú vetu „Veľkosť bubliny: …“ —
+keď veľkosť vysvetľuje už poznámka „Ako čítať“.
+
 Keď filter stránky nechá kartu bez riadkov (výber, ku ktorému údaje nie sú), karta
 napíše „Pre tento výber nie sú údaje.“; vlastné znenie dá `"emptyText"` pri view.
 Vzor: rozpätie mužov a žien pri sólo poberateľoch na stránke *Rozptyl dôchodkov*.

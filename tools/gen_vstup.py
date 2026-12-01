@@ -304,22 +304,6 @@ def gen_prezitie_kohort() -> None:
     write_csv("prezitie_kohort.csv", ["kohorta", "vek", "prezitie_pct"], rows)
 
 
-VEKY_NADEJE = [0, 10, 45, 65, 80]
-
-
-def gen_nadej_dozitia() -> None:
-    """Nádej dožitia podľa dosiahnutého veku: kto sa dožil veku x, dožije sa
-    priemerne veku (x + e_x). Preto krivka pre vek 80 leží najvyššie — nie je
-    to chyba, je to prežitie tých, ktorí už prežili rizikový vek.
-    """
-    rows = []
-    for year in range(1970, 2025):
-        q, l = table(year, "spolu")
-        for age in VEKY_NADEJE:
-            rows.append([year, age, r2(age + ex(l, age))])
-    write_csv("nadej_dozitia_vek.csv", ["rok", "vek", "nadej_dozitia_celkom"], rows)
-
-
 
 
 def _months(first: str, last: str) -> list[str]:
@@ -789,7 +773,6 @@ def main() -> int:
               f"q0 = {q[0] * 1000:.1f} ‰")
 
     gen_prezitie_kohort()
-    gen_nadej_dozitia()
     gen_pilier2()
     gen_rozklad_naklady_sd_odhad()
     gen_boxplot_vek_odhad()

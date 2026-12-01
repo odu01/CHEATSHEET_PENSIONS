@@ -482,6 +482,12 @@ DETAIL_POHLADY = {
     "solo poberatelia": "Sólo poberatelia",
 }
 # Názvy druhov v Popisne_statistiky → názvy, aké nesie rrz_davky_druh.csv.
+# Bloky Popisne_statistiky so skupinami mimo reálneho vymedzenia → kategória na webe.
+KATEGORIE_BLOKY = {
+    "poberatelia kratenych dochodkov bez INYCH dochodkov": "Krátený pri súbehu",
+    "poberatelia nekratenych dochodkov s vysluhovym dochodkom": "S výsluhovým dôchodkom",
+    "poberatelia nekratenych dochodkov s cudzinovym dochodkom": "S dôchodkom z cudziny",
+}
 DETAIL_DRUHY = {
     "Starobný dôchodok": DRUHY[0], "Predčasný dôchodok": DRUHY[1],
     "Invalidný dôchodok do 70": DRUHY[2], "Invalidný dôchodok nad 70": DRUHY[3],
@@ -503,13 +509,15 @@ def davky_druh_vyvoj(ws) -> None:
     for row in ws.iter_rows(values_only=True):
         if row[0] == "Rok":
             m = re.match(r"Pocet \((.+)\)$", clean(row[2]))
-            if not m or m.group(1) not in DETAIL_POHLADY:
+            if not m or m.group(1) not in DETAIL_POHLADY | KATEGORIE_BLOKY:
                 sys.exit(f"Popisne_statistiky: neznámy blok „{clean(row[2])}“ — oprav DETAIL_POHLADY.")
-            pohlad = DETAIL_POHLADY[m.group(1)]
+            pohlad = DETAIL_POHLADY.get(m.group(1))     # skupiny mimo definícií → kategorie()
+            if pohlad is None:
+                continue
             if not clean(row[5]).startswith("Standardna odchylka"):
                 sys.exit("Popisne_statistiky: stĺpec F nie je smerodajná odchýlka — vyrob výťah znova.")
             continue
-        if not isinstance(row[0], (int, float)):
+        if not isinstance(row[0], (int, float)) or pohlad is None:
             continue
         typ = clean(row[1])
         if typ not in DETAIL_DRUHY:
@@ -1456,6 +1464,108 @@ def vek_druh(det) -> None:
     write_csv("rrz_vek_druh.csv", ["rok", "vek", "druh", "pohlavie", "pocet"], out)
 
 
+# Druh v Popisne_statistiky → názov na webe (rovnaký ako vo filtri stránky Podľa veku,
+# pohlavia a kategórie, rrz_vek_druh.csv).
+KATEGORIE_DRUH = {"Starobný dôchodok": "Starobný", "Predčasný dôchodok": "Predčasný",
+                  "Invalidný dôchodok do 70": "Invalidný do 70 %",
+                  "Invalidný dôchodok nad 70": "Invalidný nad 70 %",
+                  "Vdovský/Vdovecký dôchodok": "Vdovský/vdovecký",
+                  "Sirotský dôchodok": "Sirotský"}
+KATEGORIE = ["Reálny dôchodok", "Krátený pri súbehu", "S výsluhovým dôchodkom",
+             "S dôchodkom z cudziny", "Ostatné kombinácie"]
+
+
+def kategorie(det) -> None:
+    """Poberatelia každého druhu podľa kategórie a ich dôchodok zo SP → rrz_kategorie.csv.
+
+    Kategórie skladajú všetkých poberateľov druhu: reálny dôchodok (nekrátený, bez
+    iného dôchodku), krátený pri súbehu (bez výsluhového a cudzinového), nekrátený
+    s výsluhovým dôchodkom, nekrátený s dôchodkom z cudziny a zvyšok („ostatné
+    kombinácie“ = všetci − súčet; napr. krátený s výsluhovým). Priemer a medián sú
+    dávky druhu zo Sociálnej poisťovne, nie výsluhový ani cudzinový dôchodok.
+
+    Vstup:  det — výťah; hárok Popisne_statistiky (bloky všetci, nekrátené bez INÝCH,
+            krátené bez INÝCH, s výsluhovým, s cudzinovým)
+    Výstup: žiadny; CSV rok × druh × kategória → počet, podiel na všetkých (%), priemer,
+            medián (prázdne pri menej než 10 osobách a pri zvyšku)
+    Príklad: 2026, Starobný, S dôchodkom z cudziny → 46 584 osôb, priemer 536,94 €
+    Kontrola: zvyšok nesmie byť záporný.
+    """
+    data, blok = {}, None
+    for row in det["Popisne_statistiky"].iter_rows(values_only=True):
+        if row[0] == "Rok":
+            m = re.match(r"Pocet \((.+)\)$", clean(row[2]))
+            kod = m.group(1) if m else None
+            blok = ("Všetci" if kod == "vsetci poberatelia"
+                    else "Reálny dôchodok" if kod == "poberatelia nekratenych dochodkov bez INYCH dochodkov"
+                    else KATEGORIE_BLOKY.get(kod))
+            continue
+        if blok and isinstance(row[0], (int, float)):
+            data[(int(row[0]), KATEGORIE_DRUH[clean(row[1])], blok)] = (
+                int(num(row[2]) or 0), num(row[3]), num(row[4]))
+    out = []
+    for rok in sorted({k[0] for k in data}):
+        for druh in KATEGORIE_DRUH.values():
+            vsetci = data[(rok, druh, "Všetci")][0]
+            spolu = 0
+            for kat in KATEGORIE[:-1]:
+                n, priem, med = data[(rok, druh, kat)]
+                spolu += n
+                ok = n >= 10 and priem is not None
+                out.append([rok, druh, kat, n, r(100 * n / vsetci, 2),
+                            r(priem) if ok else None, r(med) if ok else None])
+            zvysok = vsetci - spolu
+            if zvysok < 0:
+                sys.exit(f"kategorie: {rok} {druh} — kategórie ({spolu}) sú väčšie než všetci ({vsetci}).")
+            out.append([rok, druh, KATEGORIE[-1], zvysok, r(100 * zvysok / vsetci, 2), None, None])
+    write_csv("rrz_kategorie.csv",
+              ["rok", "druh", "kategoria", "pocet", "podiel_pct", "priemer_eur", "median_eur"], out)
+
+
+# Hárok Priem_POMB_* → druh na webe.
+POMB_DRUH = {"Starobný dôchodok": "Starobný", "Invalidný dôchodok do 70": "Invalidný do 70 %",
+             "Invalidný dôchodok nad 70": "Invalidný nad 70 %"}
+
+
+def pomb(det) -> None:
+    """Priemerný POMB súčasných poberateľov podľa roku priznania → rrz_pomb.csv.
+
+    Tri stavy (hárky R1 – R3); rok stavu je posledný rok priznania v hárku. Starobný
+    dôchodok má aj POMB pred solidarizáciou (Priem_POMB_odsolidariz_R*).
+
+    Vstup:  det — výťah; Priem_POMB_R1 – R3 (rok priznania, druh, počet, priemerný POMB)
+            a Priem_POMB_odsolidariz_R1 – R3 (rok priznania, počet, POMB pred solidarizáciou);
+            len roky s aspoň 10 poberateľmi
+    Výstup: žiadny; CSV rok stavu × druh × rok priznania × miera → počet, POMB
+    Príklad: 2026, Starobný, 2024, Priemerný POMB → 43 774 poberateľov, 0,894
+    Kontrola: stavy musia byť tri po sebe idúce roky a počty pred a po solidarizácii
+    sa musia zhodovať.
+    """
+    out, roky = [], []
+    for i in (1, 2, 3):
+        rows = [r_ for r_ in list(det[f"Priem_POMB_R{i}"].iter_rows(values_only=True))[1:]
+                if isinstance(r_[0], (int, float))]
+        rok = int(max(r_[0] for r_ in rows))
+        roky.append(rok)
+        pocty = {}
+        for r_ in rows:
+            druh = POMB_DRUH[clean(r_[1])]
+            out.append([rok, druh, int(r_[0]), "Priemerný POMB", int(r_[2]), r(num(r_[3]), 3)])
+            if druh == "Starobný":
+                pocty[int(r_[0])] = int(r_[2])
+        for r_ in list(det[f"Priem_POMB_odsolidariz_R{i}"].iter_rows(values_only=True))[1:]:
+            if not isinstance(r_[0], (int, float)):
+                continue
+            if pocty.get(int(r_[0])) != int(r_[1]):
+                sys.exit(f"Priem_POMB_odsolidariz_R{i}: {int(r_[0])} — počet nesedí na Priem_POMB_R{i}.")
+            out.append([rok, "Starobný", int(r_[0]), "Pred solidarizáciou", int(r_[1]), r(num(r_[2]), 3)])
+    if roky != list(range(roky[0], roky[0] + 3)):
+        sys.exit(f"Priem_POMB_R1 – R3: roky stavu {roky} nie sú tri po sebe idúce.")
+    poradie_d = {d: i for i, d in enumerate(POMB_DRUH.values())}
+    out.sort(key=lambda x: (x[0], poradie_d[x[1]], x[3] != "Priemerný POMB", x[2]))
+    write_csv("rrz_pomb.csv", ["rok", "druh", "rok_priznania", "miera", "pocet", "pomb"], out)
+
+
 def vek_priemer(det) -> None:
     """Priemerný príjem zo SP podľa veku → rrz_vek_priemer.csv.
 
@@ -1522,6 +1632,8 @@ def main() -> None:
     znizenie_pilier2(det)
     vek_druh(det)
     vek_priemer(det)
+    kategorie(det)
+    pomb(det)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")
     for name, n in written:
