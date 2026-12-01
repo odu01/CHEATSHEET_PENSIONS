@@ -378,6 +378,10 @@ percentily, ktoré dodá dataset, jeden riadok = jedna krabica:
 "low": "p05", "q1": "p25", "median": "p50", "q3": "p75", "high": "p95", "frame": "rok"
 ```
 
+Keď je `series` iná než `x`, krabice sérií stoja v pásme kategórie vedľa seba —
+vzor: POMB pred a po solidarizácii pri každom roku priznania (stránka *Mzdové body*).
+Pri viac než 12 kategóriách sa štítok mediánu nekreslí a popisy osi sa riedia.
+
 Fúzy sú teda percentily, ktoré view pomenuje, nie Tukeyho 1,5 × IQR s odľahlými
 bodmi — poznámka pod grafom to musí povedať. `series` zafarbí krabice podľa entity
 (muži/ženy), bez nej sú všetky v jednej farbe. Bublina vypíše všetkých päť hodnôt

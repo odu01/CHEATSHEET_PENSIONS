@@ -28,6 +28,7 @@ npm run data:rrz      # manažérsky prehľad RRZ      -> data/rrz_*.csv, par_*.
 npm run data:rrz:detail -- <report.xlsx>   # vývoj podľa druhu -> data/zdroj/RRZ_detail_druhy.xlsx
 npm run vstup         # čo je v data/vstup/ a či to sedí na kontrakt
 npm run vstup:gen     # pregeneruje syntetické vstupné dáta z modelu
+python3 tools/odcitaj_boxploty_pomb.py <report.xlsx>   # boxploty POMB z obrázkov -> data/vstup/pomb_boxplot.csv
 ```
 
 `npm run validate` a `npm run shots --check` musia prejsť. CI ich beží tiež a

@@ -65,7 +65,8 @@
     "Z invalidného": "green",
     "Zmena stupňa invalidity": "green",
     "Priemerný POMB": "blue",
-    "Pred solidarizáciou": "navy"
+    "Pred solidarizáciou": "navy",
+    "Po solidarizácii": "blue"
   },
   "datasets": {
     "vydavky_mesacne": {
@@ -2557,6 +2558,67 @@
           "label": "Priemerný POMB"
         }
       }
+    },
+    "pomb_boxplot": {
+      "file": "data/vstup/pomb_boxplot.csv",
+      "label": "Percentily POMB pred a po solidarizácii podľa roku priznania",
+      "unit": "POMB",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „boxploty“ (obrázky zo Staty „Boxplot POMB starobných dôchodcov pred a po solidarizácii, podľa roku priznania“); percentily odčítané z obrázkov nástrojom tools/odcitaj_boxploty_pomb.py",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Odčítané z grafu, nie export čísel: presnosť asi ±0,01 POMB. Krabica je 25. – 75. percentil, čiara medián, fúzy 5. a 95. percentil. Priemerný POMB z tabuliek reportu leží pri každom roku priznania vnútri krabice. Len starobný dôchodok.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok stavu"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "rok_priznania": {
+          "type": "year",
+          "label": "Rok priznania"
+        },
+        "miera": {
+          "type": "string",
+          "label": "Miera"
+        },
+        "p05": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 2,
+          "label": "5. percentil"
+        },
+        "p25": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 2,
+          "label": "25. percentil"
+        },
+        "p50": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 2,
+          "label": "Medián"
+        },
+        "p75": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 2,
+          "label": "75. percentil"
+        },
+        "p95": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 2,
+          "label": "95. percentil"
+        }
+      }
     }
   },
   "pages": [
@@ -2820,7 +2882,7 @@
     {
       "id": "pomb",
       "label": "Mzdové body (POMB)",
-      "description": "Priemerný osobný mzdový bod (POMB) súčasných poberateľov podľa roku priznania dôchodku a vplyv solidarizácie na starobný dôchodok. Filter vyberá druh dôchodku pre oba grafy; zobrazuje sa posledný stav.",
+      "description": "Priemerný osobný mzdový bod (POMB) súčasných poberateľov podľa roku priznania dôchodku a vplyv solidarizácie na jeho úroveň a rozpätie pri starobnom dôchodku. Filter vyberá druh dôchodku pre oba grafy; zobrazuje sa posledný stav.",
       "filters": [
         {
           "dataset": "rrz_pomb",
@@ -2837,7 +2899,7 @@
       ],
       "views": [
         "pomb_trend",
-        "pomb_pocet"
+        "pomb_box"
       ],
       "group": "Dynamika"
     },
@@ -5848,7 +5910,7 @@
       "xLabel": "Rok priznania",
       "yLabel": "POMB (1 = priemerná mzda)",
       "size": "l",
-      "span": 7,
+      "span": 12,
       "transform": [
         {
           "kind": "latest",
@@ -5886,48 +5948,54 @@
         "Súčasní poberatelia — priemer za tých, ktorí dôchodok k poslednému stavu poberajú; roky priznania od 2004 (zákon č. 461/2003 Z. z.), posledný rok priznania je neúplný."
       ]
     },
-    "pomb_pocet": {
-      "type": "area",
-      "title": "Súčasní poberatelia podľa roku priznania",
-      "dataset": "rrz_pomb",
+    "pomb_box": {
+      "type": "boxplot",
+      "title": "Rozpätie POMB pred a po solidarizácii podľa roku priznania",
+      "subtitle": "Solidarizácia rozpätie POMB zužuje: dolné percentily zvyšuje, horné znižuje a medián mení len málo.",
+      "dataset": "pomb_boxplot",
       "x": "rok_priznania",
-      "y": "pocet",
-      "unit": "osôb",
-      "decimals": 0,
-      "xTickFormat": "year",
+      "series": "miera",
+      "low": "p05",
+      "q1": "p25",
+      "median": "p50",
+      "q3": "p75",
+      "high": "p95",
+      "unit": "POMB",
+      "decimals": 2,
       "xLabel": "Rok priznania",
-      "yLabel": "poberateľov",
+      "yLabel": "POMB (1 = priemerná mzda)",
       "size": "l",
-      "span": 5,
+      "span": 12,
       "transform": [
         {
           "kind": "latest",
           "column": "rok"
-        },
-        {
-          "kind": "filter",
-          "where": {
-            "rok_priznania": {
-              "gte": 2004
-            },
-            "miera": "Priemerný POMB"
-          }
         }
       ],
+      "emptyText": "Boxploty POMB pred a po solidarizácii uvádza report len pri starobnom dôchodku.",
       "tableColumns": [
         "rok",
-        "druh",
         "rok_priznania",
-        "pocet"
+        "miera",
+        "p05",
+        "p25",
+        "p50",
+        "p75",
+        "p95"
       ],
       "labels": {
         "rok": "Rok stavu",
-        "druh": "Druh dôchodku",
         "rok_priznania": "Rok priznania",
-        "pocet": "Počet poberateľov"
+        "miera": "Miera",
+        "p05": "5. percentil",
+        "p25": "25. percentil",
+        "p50": "Medián",
+        "p75": "75. percentil",
+        "p95": "95. percentil"
       },
       "note": [
-        "Počet ľudí, ktorí dôchodok k poslednému stavu poberajú, podľa roku priznania — váha jednotlivých rokov v priemernom POMB všetkých poberateľov. Posledný rok priznania je neúplný."
+        "Ako čítať — krabica je 25. – 75. percentil, čiara v nej medián, fúzy 5. a 95. percentil; pri každom roku priznania je vľavo POMB pred solidarizáciou a vpravo po nej.",
+        "Zdroj čísel — percentily sú odčítané z obrázkov boxplotov v reporte RRZ (Stata) s presnosťou asi ±0,01 POMB; priemerný POMB z tabuliek reportu leží pri každom roku priznania vnútri krabice."
       ]
     }
   }

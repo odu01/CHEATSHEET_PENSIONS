@@ -281,7 +281,8 @@ posunuté lognormálne rozdelenie z priemeru, mediánu a smerodajnej odchýlky
 | Poberatelia mimo reálneho vymedzenia (krátení, s výsluhovým, s cudzinovým dôchodkom) | hotové, hárok `Popisne_statistiky` — **nahradilo syntetické kategórie** zrušené v dávke 8 | *Podľa veku, pohlavia a kategórie* | `data/rrz_kategorie.csv` |
 | Dôchodok zo SP podľa kategórie | hotové, ten istý hárok | *Podľa veku, pohlavia a kategórie* | `data/rrz_kategorie.csv` |
 | Priemerný POMB podľa roku priznania (SD aj pred solidarizáciou, invalidné) | hotové, hárky `Priem_POMB_R1` – `R3`, `Priem_POMB_odsolidariz_R1` – `R3` | *Mzdové body (POMB)* | `data/rrz_pomb.csv` |
-| Súčasní poberatelia podľa roku priznania | hotové, tie isté hárky | *Mzdové body (POMB)* | `data/rrz_pomb.csv` |
+| Súčasní poberatelia podľa roku priznania | zrušené na želanie | — | — |
+| Boxploty POMB pred a po solidarizácii podľa roku priznania | hotové, **odčítané z obrázkov** v hárku `boxploty` (±0,01 POMB, `tools/odcitaj_boxploty_pomb.py`); samostatný obrázok „po solidarizácii“ nesedí na tabuľky reportu, berie sa kombinovaný | *Mzdové body (POMB)* | `data/vstup/pomb_boxplot.csv` |
 | Koľko poberateľov zachytí ktorá definícia — pribudli všetci poberatelia (100 %) | hotové | *Počty* | `data/rrz_davky_druh_vyvoj.csv` |
 
 Zrušené: podiel žien podľa veku, nádej dožitia podľa dosiahnutého veku a dlaždice

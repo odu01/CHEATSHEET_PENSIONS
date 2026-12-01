@@ -44,6 +44,12 @@ Prázdnu hlavičku na začiatok vypíše `node tools/check-vstup.mjs --sablona <
 | `decily_odhad.csv` | `decily_odhad` | rok × dôchodok × decil (medián) | Rozdelenie dôchodkov (všetko okrem celkového príjmu a SD všetci/reálny) |
 | `rozdelenie_pasma_odhad.csv` | `rozdelenie_pasma_odhad` | rok × dôchodok × pásmo 50 € | Rozdelenie dôchodkov — hora (všetko okrem celkového príjmu a SD všetci/reálny) |
 | `rozklad_naklady_sd_odhad.csv` | `rozklad_naklady_sd_odhad` | rok × faktor × obdobie príspevku | Výdavky (porovnania 2021 → 2022 až 2023 → 2024) |
+| `pomb_boxplot.csv` | `pomb_boxplot` | rok stavu × rok priznania × miera (p05 … p95) | Mzdové body (POMB) — **nie syntetické**: odčítané z obrázkov reportu |
+
+`pomb_boxplot.csv` nevyrába generátor. Percentily POMB pred a po solidarizácii sú
+v reporte RRZ len ako obrázky zo Staty (hárok `boxploty`) a odčíta ich
+`python3 tools/odcitaj_boxploty_pomb.py <report.xlsx>` s presnosťou asi ±0,01 POMB.
+Keď report začne percentily zapisovať do hárku, súbor sa nahradí importom do `data/`.
 
 Rozdelenia ostatných druhov (`boxplot_vek_odhad`, `decily_odhad`, `kumulativ_odhad`,
 `rozdelenie_pasma_odhad`) sú v reálnom vymedzení ako zvyšok webu. Medián, priemer
