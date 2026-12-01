@@ -287,8 +287,6 @@ hlavičku. Názvy hárkov ani texty hlavičiek preto nemeň:
 - V reporte 11/2026 sú hárky `statistiky` a `parametre` premenované na
   `cheatsheet-statistiky` a `cheatsheet-parametre`. Treba buď vrátiť pôvodné
   názvy, alebo dať vedieť, a import upravím.
-- Popis „september 2026“ stojí pri júnových číslach. Mesiac v popise má vzniknúť
-  z posledného mesiaca dát, nie byť napísaný natvrdo.
 - V `New_INVnad70` má stĺpec C chybný nadpis a čísla sú v stĺpci „x“.
 
 ---

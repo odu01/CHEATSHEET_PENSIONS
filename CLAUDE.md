@@ -120,5 +120,6 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
   hárky — aj boxploty zo Staty, ktoré sú v reporte len ako obrázky — sa zámerne
   nezverejňujú.
 - Report z 11/2026 má hárky premenované na `cheatsheet-statistiky` a
-  `cheatsheet-parametre` a popis „september 2026“ pri júnových číslach — hlavný
-  výťah sa z neho preto zatiaľ neobnovoval.
+  `cheatsheet-parametre` — hlavný výťah sa z neho preto zatiaľ neobnovoval.
+  Popis „september 2026“ pri júnových číslach je **zámer autorky reportu**, nie
+  chyba: neopravovať a neupozorňovať naň.
