@@ -633,6 +633,10 @@
             "type": "string",
             "description": "Názov ovládania času pre čítačky obrazovky."
           },
+          "emptyText": {
+            "type": "string",
+            "description": "Text karty, keď filter stránky nenechá žiadne riadky (výber, ku ktorému nie sú údaje). Predvolene „Pre tento výber nie sú údaje.“"
+          },
           "frameCorner": {
             "enum": [
               "left",

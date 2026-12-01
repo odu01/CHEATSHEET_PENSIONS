@@ -1,7 +1,7 @@
 # Prehľad dôchodkového systému — odovzdanie projektu
 
 Vitaj. Tento repozitár je **dátové rozhranie k slovenskému dôchodkovému (PAYGO)
-systému**: 20 stránok, 63 grafov a tabuliek, 60 datasetov. Je to statický web bez
+systému**: 20 stránok, 62 grafov a tabuliek, 62 datasetov. Je to statický web bez
 build stepu — koreň repozitára je priamo to, čo sa nasadí na GitHub Pages.
 
 Tento dokument je úvod pre človeka aj pre Clauda. Operatívne pravidlá projektu

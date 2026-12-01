@@ -105,8 +105,9 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
 - plný manažérsky report RRZ. V `data/zdroj/` sú dva výťahy: hárky `statistiky`
   a `parametre` (`npm run data:rrz:extract -- <report.xlsx>`) a vývoj podľa druhu
   dôchodku z hárkov `Popisne_statistiky` a `Poc_davok_podla_druhu_doch_mes`
-  (`npm run data:rrz:detail -- <report.xlsx>`, len počet, priemer a medián v troch
-  definíciách a šesť druhov) spolu s rozkladom zmeny nákladov na starobné
+  (`npm run data:rrz:detail -- <report.xlsx>`, len počet, priemer, medián a
+  smerodajná odchýlka v troch definíciách a šesť druhov, za mužov a ženy v reálnom
+  vymedzení a za všetkých poberateľov) spolu s rozkladom zmeny nákladov na starobné
   dôchodky, hárkami o pracujúcich dôchodcoch (`Prac_*`, bez vekovej skupiny
   55 – 59), mediánmi decilov, histogramom reálneho SD (na boxploty) a hárkami
   `New_*` s prílevom do každého druhu podľa pôvodu (prúdový diagram prechodov;

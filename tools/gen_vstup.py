@@ -36,6 +36,8 @@ import sys
 from bisect import bisect_right
 from pathlib import Path
 
+import rozdelenie          # tools/rozdelenie.py — percentily z priemeru, mediánu a SD
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "vstup"
 
@@ -550,18 +552,20 @@ def real_h1_2025(naklady: dict, real: dict) -> float:
 
 # Miera na webe → (druh, definícia) v rrz_davky_druh_vyvoj.csv a miera v rrz_percentily.csv,
 # ktorej reálny tvar rozdelenia (pomery percentilov k mediánu) sa použije; None =
-# vekový profil ani tvar nepoznáme, ide lognormálne rozdelenie a všetky veky rovnako.
+# vekový profil ani tvar nepoznáme, ide posunuté lognormálne rozdelenie z priemeru,
+# mediánu a smerodajnej odchýlky a všetky veky rovnako. Ostatné druhy sú v reálnom
+# vymedzení (nekrátené bez iného dôchodku) ako na celom webe.
 BOX_MIERY = [
     ("Starobný — všetci poberatelia", "Starobný dôchodok", "Všetci poberatelia",
      "Starobný dôchodok — všetci poberatelia"),
     ("Starobný — reálny", "Starobný dôchodok", "Nekrátené bez iného dôchodku",
      "Reálny starobný dôchodok"),
     ("Starobný — sólo", "Starobný dôchodok", "Sólo poberatelia", "Reálny starobný dôchodok"),
-    ("Predčasný", "Predčasný dôchodok", "Všetci poberatelia", None),
-    ("Invalidný do 70 %", "Invalidný dôchodok do 70 %", "Všetci poberatelia", None),
-    ("Invalidný nad 70 %", "Invalidný dôchodok nad 70 %", "Všetci poberatelia", None),
-    ("Vdovský/vdovecký", "Vdovský/vdovecký dôchodok", "Všetci poberatelia", None),
-    ("Sirotský", "Sirotský dôchodok", "Všetci poberatelia", None),
+    ("Predčasný", "Predčasný dôchodok", "Nekrátené bez iného dôchodku", None),
+    ("Invalidný do 70 %", "Invalidný dôchodok do 70 %", "Nekrátené bez iného dôchodku", None),
+    ("Invalidný nad 70 %", "Invalidný dôchodok nad 70 %", "Nekrátené bez iného dôchodku", None),
+    ("Vdovský/vdovecký", "Vdovský/vdovecký dôchodok", "Nekrátené bez iného dôchodku", None),
+    ("Sirotský", "Sirotský dôchodok", "Nekrátené bez iného dôchodku", None),
 ]
 BOX_P = ["p05", "p25", "p50", "p75", "p95"]
 # Vekové skupiny druhov, pre ktoré report rozpad výšky podľa veku nedáva.
@@ -572,7 +576,24 @@ BOX_VEKY = {
     "Vdovský/vdovecký": ["do 60", "60 – 69", "70 – 79", "80+"],
     "Sirotský": ["do 15", "15 – 26"],
 }
-Z_BOX = [-1.6449, -0.6745, 0.0, 0.6745, 1.6449]       # 5., 25., 50., 75., 95. percentil N(0, 1)
+
+
+def _z_momentov(d: dict, body: list[int]) -> list[float]:
+    """Percentily druhu z priemeru, mediánu a smerodajnej odchýlky v riadku rrz_davky_druh_vyvoj.
+
+    Vstup:  d — riadok CSV (priemer_eur, median_eur, sd_eur); body (list[int], n) — percentily
+    Výstup: list[float] dĺžky n — € mesačne
+    Príklad: _z_momentov({"priemer_eur": "740.13", "median_eur": "694.3", "sd_eur": "…"}, [50])
+             → [694.3]
+    Keď posunuté lognormálne rozdelenie neexistuje, padne generátor — tichý náhradný
+    tvar by na webe vyzeral ako odhad, ktorým nie je.
+    """
+    hodnoty = rozdelenie.percentily(float(d["priemer_eur"]), float(d["median_eur"]),
+                                    float(d["sd_eur"]), body)
+    if hodnoty is None:
+        sys.exit(f"{d['rok']} {d['druh']} ({d['pohlad']}): priemer, medián a SD nemajú "
+                 f"posunuté lognormálne rozdelenie.")
+    return hodnoty
 
 
 def gen_boxplot_vek_odhad() -> None:
@@ -588,17 +609,18 @@ def gen_boxplot_vek_odhad() -> None:
                         príjmu: medián skupiny M · r_a, r_a = medián skupiny / medián celku,
                         log-rozpätie × s_a, s_a = pomer log(p75/p25) skupiny a celku:
                         p_q = M · r_a · (p_q / p50)^s_a
-      ostatné druhy     lognormálne rozdelenie s mediánom M a priemerom μ,
-                        σ = √(2 · ln(μ / M)); profil podľa veku nepoznáme → všetky
-                        vekové skupiny rovnaké
+      ostatné druhy     reálne vymedzenie; posunuté lognormálne rozdelenie s priemerom,
+                        mediánom a smerodajnou odchýlkou druhu (tools/rozdelenie.py);
+                        profil podľa veku nepoznáme → všetky vekové skupiny rovnaké
 
     Vstup:  data/rrz_percentily_vek.csv, data/rrz_percentily.csv, data/rrz_davky_druh_vyvoj.csv
     Výstup: data/vstup/boxplot_vek_odhad.csv — rok × dôchodok × veková skupina → p05 … p95
     Príklad: 2026, Starobný — reálny, 65 – 69 → medián okolo 660 × 761 / 714 €
 
     Obmedzenia: vekový profil starobného je vypožičaný z celkového príjmu (vrátane
-    vdovského, ktorý majú najmä starší); lognormálny tvar ostatných druhov nesedí na
-    krajoch; pri ostatných druhoch rozdiely medzi vekmi nie sú, kým neprídu reálne čísla.
+    vdovského, ktorý majú najmä starší); tvar ostatných druhov je predpoklad (pri
+    reálnom SD sa od skutočných percentilov líši najviac o 18 €); pri ostatných druhoch
+    rozdiely medzi vekmi nie sú, kým neprídu reálne čísla.
     """
     def nacitaj(name):
         with (ROOT / "data" / name).open(encoding="utf-8") as fh:
@@ -619,22 +641,19 @@ def gen_boxplot_vek_odhad() -> None:
                   for r in vek if int(r["rok"]) == rok]
         for nazov, druh, pohlad, tvar in BOX_MIERY:
             d = druhy[(rok, druh, pohlad)]
-            med, mean = float(d["median_eur"]), float(d["priemer_eur"])
+            med = float(d["median_eur"])
             if tvar:
                 t = perc[(rok, tvar)]
                 pomery = [float(t[k]) / float(t["p50"]) for k in BOX_P]
                 for veks, r_a, s_a in profil:
                     rows.append([rok, nazov, veks, *[r2(med * r_a * q ** s_a) for q in pomery]])
             else:
-                sigma = math.sqrt(2 * math.log(mean / med)) if mean > med * 1.001 else 0.25
+                hodnoty = _z_momentov(d, [5, 25, 50, 75, 95])
                 for veks in BOX_VEKY[nazov]:
-                    rows.append([rok, nazov, veks, *[r2(med * math.exp(z * sigma)) for z in Z_BOX]])
+                    rows.append([rok, nazov, veks, *[r2(v) for v in hodnoty]])
     write_csv("boxplot_vek_odhad.csv",
               ["rok", "dochodok", "vekova_skupina", "p05", "p25", "p50", "p75", "p95"], rows)
 
-
-# z-skóre N(0, 1) pre 5., 15., …, 95. percentil — medián k-teho decilu
-Z_DECIL = [-1.6449, -1.0364, -0.6745, -0.3853, -0.1257, 0.1257, 0.3853, 0.6745, 1.0364, 1.6449]
 
 
 def gen_decily_odhad() -> None:
@@ -643,15 +662,16 @@ def gen_decily_odhad() -> None:
     Reálne sú tri miery (celkový príjem, SD všetci, SD reálny — data/rrz_decily_mediany.csv).
     Pre ostatné:
       Starobný — sólo   tvar reálneho SD (pomer mediánu decilu k mediánu celku) × medián sólo
-      ostatné druhy     lognormálne rozdelenie s mediánom M a priemerom μ druhu z reportu,
-                        σ = √(2 · ln(μ / M)); medián k-teho decilu = M · exp(z_(10k−5) · σ)
+      ostatné druhy     reálne vymedzenie; posunuté lognormálne rozdelenie s priemerom,
+                        mediánom a smerodajnou odchýlkou druhu z reportu
+                        (tools/rozdelenie.py); medián k-teho decilu = (10k − 5). percentil
 
     Vstup:  data/rrz_decily_mediany.csv, data/rrz_davky_druh_vyvoj.csv
     Výstup: data/vstup/decily_odhad.csv — rok × dôchodok × decil → medián decilu (€);
             vráti dict {(rok, dôchodok): [medián D1 … D10]} pre kumulatívnu distribúciu
     Príklad: 2026, Vdovský/vdovecký, D10 → okolo 700 €
-    Obmedzenia: lognormálny tvar nesedí na krajoch (dolné decily VD a SiD tvoria krátené
-    a pomerné dávky, ktoré model nepozná).
+    Obmedzenia: tvar rozdelenia je predpoklad — jednovrcholové, doprava zošikmené;
+    druhý vrchol (napr. pomerné dávky) model nepozná.
     """
     def nacitaj(name):
         with (ROOT / "data" / name).open(encoding="utf-8") as fh:
@@ -668,14 +688,13 @@ def gen_decily_odhad() -> None:
             if nazov in ("Starobný — všetci poberatelia", "Starobný — reálny"):
                 continue                                   # tie sú reálne
             d = druhy[(rok, druh, pohlad)]
-            med, mean = float(d["median_eur"]), float(d["priemer_eur"])
+            med = float(d["median_eur"])
             if tvar:
                 ref = real[(rok, "Starobný — reálny")]
                 ref_med = float(druhy[(rok, "Starobný dôchodok", "Nekrátené bez iného dôchodku")]["median_eur"])
                 hodnoty = [med * v / ref_med for v in ref]
             else:
-                sigma = math.sqrt(2 * math.log(mean / med)) if mean > med * 1.001 else 0.25
-                hodnoty = [med * math.exp(z * sigma) for z in Z_DECIL]
+                hodnoty = _z_momentov(d, [5, 15, 25, 35, 45, 55, 65, 75, 85, 95])
             mediany[(rok, nazov)] = hodnoty
             for i, v in enumerate(hodnoty, start=1):
                 rows.append([rok, nazov, f"D{i}", i, r2(v)])

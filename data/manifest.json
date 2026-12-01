@@ -33,6 +33,8 @@
     "Starobné": "blue",
     "Starobné dôchodky": "blue",
     "Reálne": "blue",
+    "Všetci poberatelia": "red",
+    "Sólo poberatelia": "green",
     "Starobný — reálny": "blue",
     "Starobný — všetci poberatelia": "blue",
     "Starobný — sólo": "blue",
@@ -58,7 +60,10 @@
     "Priemer": "blue",
     "Medián": "navy",
     "Vdovský, vdovecký a sirotský": "navy",
-    "Výsluhový a z cudziny": "other"
+    "Výsluhový a z cudziny": "other",
+    "Z predčasného": "red",
+    "Z invalidného": "green",
+    "Zmena stupňa invalidity": "green"
   },
   "datasets": {
     "vydavky_mesacne": {
@@ -676,7 +681,7 @@
       "unit": "osôb",
       "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Popisne_statistiky“ (spracované dáta Sociálnej poisťovne)",
       "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Počet a priemer v troch definíciách pre šesť druhov dôchodku. „Reálne“ je v reporte „nekrátené bez INÝCH dôchodkov“. Rok 2026 je stav k júnu.",
+      "note": "Počet, priemer, medián a smerodajná odchýlka v troch definíciách pre šesť druhov dôchodku. „Reálne“ je v reporte „nekrátené bez INÝCH dôchodkov“. Rok 2026 je stav k júnu.",
       "checks": [
         {
           "kind": "sum",
@@ -745,6 +750,12 @@
         "median_eur": {
           "type": "number",
           "label": "Medián dávky, EUR",
+          "measure": true,
+          "decimals": 2
+        },
+        "sd_eur": {
+          "type": "number",
+          "label": "Smerodajná odchýlka dávky, EUR",
           "measure": true,
           "decimals": 2
         }
@@ -1932,12 +1943,12 @@
       "file": "data/vstup/decily_odhad.csv",
       "label": "Medián dôchodku v decile — syntetické druhy",
       "unit": "EUR",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — medián a priemer každého druhu z reportu RRZ; starobný sólo s tvarom reálneho SD, ostatné druhy lognormálne",
+      "source": "Syntetické dáta (tools/gen_vstup.py) — medián a priemer každého druhu z reportu RRZ; starobný sólo s tvarom reálneho SD, ostatné druhy v reálnom vymedzení, posunuté lognormálne rozdelenie z priemeru, mediánu a smerodajnej odchýlky",
       "vintage": "december 2024, december 2025, jún 2026 (modelované)",
       "illustrative": true,
       "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
       "badgeNote": "Report RRZ má mediány decilov len pre celkový dôchodkový príjem, všetky SD a reálny SD. Ostatné druhy sú dopočítané z mediánu a priemeru druhu, kým neprídu reálne čísla.",
-      "note": "Medián druhu sedí na report; tvar rozdelenia je predpoklad (lognormálny), pri dolných decilech vdovských a sirotských dôchodkov nesedí.",
+      "note": "Medián druhu sedí na report; tvar rozdelenia je predpoklad (posunuté lognormálne rozdelenie s priemerom, mediánom a smerodajnou odchýlkou druhu). Druhý vrchol, napríklad pomerné dávky, model nepozná.",
       "columns": {
         "rok": {
           "type": "year",
@@ -2344,7 +2355,7 @@
       "file": "data/vstup/boxplot_vek_odhad.csv",
       "label": "Výška dôchodku podľa veku — syntetické percentily",
       "unit": "EUR",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — medián a priemer každého druhu z reportu RRZ (Popisne_statistiky), tvar rozdelenia starobného z reálnych percentilov a vekový profil z celkového dôchodkového príjmu; ostatné druhy lognormálne a bez vekového profilu",
+      "source": "Syntetické dáta (tools/gen_vstup.py) — medián a priemer každého druhu z reportu RRZ (Popisne_statistiky), tvar rozdelenia starobného z reálnych percentilov a vekový profil z celkového dôchodkového príjmu; ostatné druhy v reálnom vymedzení, posunuté lognormálne rozdelenie z priemeru, mediánu a smerodajnej odchýlky, bez vekového profilu",
       "vintage": "december 2024, december 2025, jún 2026 (modelované)",
       "illustrative": true,
       "badge": "Syntetické dáta: všetko okrem celkového príjmu",
@@ -2394,13 +2405,102 @@
           "decimals": 1
         }
       }
+    },
+    "rrz_percentily_pohlavie": {
+      "file": "data/rrz_percentily_pohlavie.csv",
+      "label": "Percentily výšky dôchodku mužov a žien",
+      "unit": "EUR",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Statistiky_doch_podla_pohlavia“, „Distribucia_SD_50“, „Prac_pocet_decil_vek_muzi/_zeny“ a „Data_decilove_rozdelenie“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Celkový dôchodkový príjem z počtov mužov a žien v deciloch celkového príjmu; reálny starobný dôchodok 2026 z počtov po pásmach 50 €; ostatné riadky sú odhad z priemeru, mediánu a smerodajnej odchýlky (posunuté lognormálne rozdelenie, tools/rozdelenie.py) — medián je presný. Ostatné druhy v reálnom vymedzení. Sólo poberatelia nie sú, report ich rozpad podľa pohlavia nemá.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "dochodok": {
+          "type": "string",
+          "label": "Dôchodok"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "p05": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 0,
+          "label": "5. percentil"
+        },
+        "p25": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 0,
+          "label": "25. percentil"
+        },
+        "p50": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 0,
+          "label": "Medián"
+        },
+        "p75": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 0,
+          "label": "75. percentil"
+        },
+        "p95": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 0,
+          "label": "95. percentil"
+        },
+        "metoda": {
+          "type": "string",
+          "label": "Metóda"
+        }
+      }
+    },
+    "rrz_novopriznane": {
+      "file": "data/rrz_novopriznane.csv",
+      "label": "Novopriznané dôchodky podľa pôvodu, mesačne",
+      "unit": "osôb",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „New_SD“, „New_PSD“, „New_INVdo70“, „New_INVnad70“, „New_VD“ a „New_SIR“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "február 2024 až jún 2026",
+      "note": "Nový poberateľ druhu je každý, kto ho v mesiaci poberá a v predošlom mesiaci nepoberal: noví v systéme aj prechody z iného druhu. Invalidné dôchodky do a nad 70 % sú spolu; prechod medzi stupňami je samostatný pôvod.",
+      "columns": {
+        "mesiac": {
+          "type": "month",
+          "label": "Mesiac"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "povod": {
+          "type": "string",
+          "label": "Pôvod"
+        },
+        "pocet": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Novopriznané"
+        }
+      }
     }
   },
   "pages": [
     {
       "id": "prehlad",
       "label": "Prehľad",
-      "description": "Základné ukazovatele dôchodkového systému SR k júnu 2026: výška, počet a štruktúra vyplácaných dôchodkov a ich vývoj od roku 2024. Priemerný starobný dôchodok sa uvádza v reálnom vymedzení, ktoré dáva najmenej skreslený obraz o výške dôchodkov.",
+      "description": "Základné ukazovatele dôchodkového systému SR k júnu 2026: výška, počet a štruktúra vyplácaných dôchodkov a ich vývoj od roku 2024. Ak nie je uvedené inak, priemerné dôchodky sa na webe uvádzajú v reálnom vymedzení — nekrátené, bez dôchodku z cudziny a výsluhového —, ktoré dáva najmenej skreslený obraz o ich výške.",
       "views": [
         "kpi_prehlad",
         "rrz_sd_vyvoj_pohlady"
@@ -2410,7 +2510,7 @@
     {
       "id": "vydavky",
       "label": "Výdavky",
-      "description": "Skladba výdavkov na dôchodky, podiel jednotlivých druhov na výdavkoch a rozklad medziročnej zmeny nákladov na starobné dôchodky. Vdovský, vdovecký a sirotský dôchodok sú v grafoch výdavkov spolu v jednej kategórii — drží to počet farieb v overenom rozsahu.",
+      "description": "Skladba výdavkov na dôchodky, podiel jednotlivých druhov na výdavkoch a rozklad medziročnej zmeny nákladov na starobné dôchodky.",
       "views": [
         "vydavky_skladba_mesacne",
         "vydavky_skladba_rocne",
@@ -2422,11 +2522,11 @@
     {
       "id": "pocty",
       "label": "Počty",
-      "description": "Koľko dôchodkov sa vypláca podľa druhu, koľko poberateľov zachytí ktorá definícia starobného dôchodku a prečo je dôchodkov viac než dôchodcov.",
+      "description": "Počet vyplácaných dôchodkov podľa druhu, súbeh viacerých dôchodkov u jedného poberateľa, podiel poberateľov zachytených jednotlivými definíciami a veková štruktúra vyplácaných dôchodkov.",
       "views": [
         "rrz_davky_pocet",
-        "rrz_sd_definicie_pocet",
         "pocty_sucasne",
+        "rrz_sd_definicie_pocet",
         "vek_druh_skladba"
       ],
       "group": "Výdavky a počty"
@@ -2434,10 +2534,9 @@
     {
       "id": "priemerne",
       "label": "Priemerné dôchodky",
-      "description": "Priemerná dávka podľa druhu dôchodku — spolu, za mužov a za ženy — v reálnom vymedzení (nekrátený, bez dôchodku z cudziny a výsluhového), rozpätie reálneho starobného dôchodku mužov a žien a priemerný príjem zo Sociálnej poisťovne podľa veku; stav 12/2024, 12/2025 a 06/2026.",
+      "description": "Priemerná dávka podľa druhu dôchodku a pohlavia a priemerný príjem zo Sociálnej poisťovne podľa veku; stav k 12/2024, 12/2025 a 06/2026.",
       "views": [
         "priemer_druh_pohlavie",
-        "box_pohlavie",
         "vek_priemer"
       ],
       "group": "Výdavky a počty"
@@ -2477,9 +2576,10 @@
       "id": "rozptyl",
       "label": "Rozptyl dôchodkov",
       "group": "Rozdelenie",
-      "description": "Krabicové grafy (boxploty): nie priemer, ale rozpätie. Krabica je stredná polovica dôchodkov (25. – 75. percentil), čiara v nej medián, fúzy 5. a 95. percentil. Filtrom sa vyberie miera alebo druh dôchodku, posuvníkom rok. Rozpätie mužov a žien je na stránke Priemerné dôchodky.",
+      "description": "Krabicové grafy (boxploty): nie priemer, ale rozpätie. Krabica je stredná polovica dôchodkov (25. – 75. percentil), čiara v nej medián, fúzy 5. a 95. percentil. Filter vyberá mieru alebo druh dôchodku pre oba grafy, posuvník rok.",
       "views": [
-        "box_vek"
+        "box_vek",
+        "box_pohlavie"
       ],
       "filters": [
         {
@@ -2560,14 +2660,20 @@
     {
       "id": "novopriznane",
       "label": "Novopriznané",
-      "description": "Výška novopriznaných dôchodkov proti už vyplácaným a koľko sa ich každý mesiac prizná. Filter druhu dôchodku platí pre oba grafy a je povinný: zobrazuje jeden druh naraz.",
+      "description": "Výška novopriznaných dôchodkov v porovnaní s vyplácanými a počet priznaní v jednotlivých mesiacoch. Filter druhu dôchodku platí pre oba grafy.",
       "filters": [
         {
           "dataset": "priemer_novo_vs_stav",
           "column": "druh",
           "label": "Druh dôchodku",
           "default": "Starobný",
-          "required": true
+          "required": true,
+          "values": [
+            "Starobný",
+            "Predčasný starobný",
+            "Invalidný",
+            "Vdovský a vdovecký"
+          ]
         }
       ],
       "views": [
@@ -2592,8 +2698,7 @@
       "views": [
         "prechody_sankey",
         "rrz_vstup_vystup_priemer",
-        "bublina_druhy",
-        "poradie_novo"
+        "bublina_druhy"
       ],
       "group": "Dynamika"
     },
@@ -2722,7 +2827,7 @@
     "kpi_prehlad": {
       "type": "tiles",
       "title": "Systém v číslach",
-      "subtitle": "Horný riadok: priemerný reálny dôchodok podľa druhu — nekrátený, bez dôchodku z cudziny a výsluhového (jún 2026). Dolný riadok: ďalšie ukazovatele RRZ k júnu 2026 a počet dôchodcov zo SP.",
+      "subtitle": "Stav k júnu 2026.",
       "dataset": "rrz_kpi",
       "span": 12,
       "tileColumns": 5,
@@ -2842,7 +2947,7 @@
           "value": "priemer_eur",
           "unit": "EUR",
           "decimals": 2,
-          "note": "Reálny priemer, jún 2026. Zahŕňa len 72 051 z 342 009 poberateľov — väčšine sa vdovský dôchodok pri súbehu kráti.",
+          "note": "Reálny priemer, jún 2026.",
           "transform": [
             {
               "kind": "filter",
@@ -2911,7 +3016,7 @@
           "dataset": "rrz_kpi",
           "value": "hodnota",
           "unit": "%",
-          "note": "Úzka definícia, podiel poberateľov SD, jún 2026.",
+          "note": "Podiel poberateľov starobného dôchodku s príjmom z práce, z ktorého sa platí poistné, jún 2026.",
           "decimals": 2,
           "transform": [
             {
@@ -2968,25 +3073,20 @@
         },
         {
           "label": "Počet dôchodcov spolu",
-          "dataset": "dochodcovia",
-          "value": "pocet",
+          "dataset": "rrz_sucasne_poberanie",
+          "value": "osoby",
           "unit": "osôb",
-          "note": "Osoby, nie dôchodky. Ročná štatistika SP, 12/2024.",
+          "note": "Osoby, ktoré poberajú aspoň jeden dôchodok (aj výsluhový, z cudziny či štátny), jún 2026.",
           "transform": [
             {
-              "kind": "filter",
-              "where": {
-                "kategoria": "Spolu"
-              }
-            },
-            {
-              "kind": "sort",
-              "by": "mesiac"
+              "kind": "latest",
+              "column": "mesiac"
             }
           ],
           "decimals": 0,
           "delta": false,
-          "spark": false
+          "spark": false,
+          "agg": "sum"
         }
       ],
       "emphasis": "lead"
@@ -2994,7 +3094,6 @@
     "vydavky_skladba_mesacne": {
       "type": "area-stacked",
       "title": "Skladba mesačných výdavkov",
-      "subtitle": "Špičky v novembri a decembri 2024 a 2025 sú vyplatenie 13. dôchodku.",
       "dataset": "vydavky_mesacne",
       "x": "mesiac",
       "y": "mil_eur",
@@ -3051,7 +3150,6 @@
     "vydavky_skladba_rocne": {
       "type": "bar-stacked",
       "title": "Výdavky podľa druhu dôchodku, ročne",
-      "subtitle": "Starobný dôchodok tvorí 71 – 80 % výdavkov, 13. dôchodok od roku 2024 pridáva 0,8 – 0,9 mld. € ročne. Stĺpec 2026 je len január – apríl.",
       "dataset": "vydavky_mesacne",
       "x": "rok",
       "y": "mil_eur",
@@ -3109,9 +3207,9 @@
         }
       ],
       "note": [
-        "Zdroj — súčet mesačných hotovostných výdavkov Sociálnej poisťovne, teda ten istý rad ako mesačný graf vyššie. Ročný zošit SP je zatiaľ len do roku 2024; za rok 2024 sa od súčtu mesiacov líši pri predčasnom dôchodku (461,3 oproti 434,4 mil. €).",
-        "Neúplný rok — posledný rok má v popise rozsah mesiacov, ktoré sú v dátach; s ďalším mesiacom sa posunie sám.",
-        "Rodičovský dôchodok — v hotovostných údajoch sa od novembra 2024 ako samostatná položka takmer nevykazuje (2025: 0,6 mil. €)."
+        "Zdroj — súčet mesačných hotovostných výdavkov Sociálnej poisťovne, teda ten istý rad ako mesačný graf vyššie. Ročný zošit SP je zatiaľ len do roku 2024 a za tento rok sa od súčtu mesiacov líši pri predčasnom dôchodku.",
+        "Neúplný rok — pri poslednom roku je v popise rozsah mesiacov dostupných v dátach.",
+        "Rodičovský dôchodok — vyplácal sa raz ročne v rokoch 2023 a 2024; od roku 2025 sa ako samostatná položka vykazujú len zvyškové sumy."
       ],
       "tableColumns": [
         "rok",
@@ -3127,7 +3225,7 @@
     "naklady_sd_rozklad_wf": {
       "type": "waterfall",
       "title": "Rozklad zmeny nákladov na starobné dôchodky",
-      "subtitle": "Rast nákladov ťahajú noví poberatelia a januárová valorizácia, úmrtia ho tlmia. Za rok 2025 náklady vzrástli o 420,9 mil. €, v prvom polroku 2026 o 238,9 mil. € oproti prvému polroku 2025. Porovnania pred rokom 2025 sú syntetické.",
+      "subtitle": "Rast nákladov ťahajú najmä noví poberatelia a paušálna valorizácia, tlmia ho úmrtia poberateľov. Valorizácia nových dôchodkov, prerušenie poberania a ostatné faktory majú len okrajový vplyv.",
       "dataset": "rozklad_naklady_sd",
       "append": [
         "rozklad_naklady_sd_odhad"
@@ -3149,9 +3247,8 @@
       "note": [
         "t−1 a t — každý faktor má dva príspevky: (t−1) z udalostí predošlého roka, ktoré sa v bežnom roku prejavia celých 12 mesiacov, a (t) z udalostí bežného roka. Dôchodok priznaný v júli 2024 sa v roku 2024 vyplácal 6 mesiacov, v roku 2025 celých 12.",
         "Paušálna valorizácia (t−1) — pri januárovej valorizácii je nula: valorizácia predošlého roka bola v jeho nákladoch už celých 12 mesiacov. Nenulová je len po zvýšení v priebehu roka — v syntetickom porovnaní 2023 → 2024 je to dobeh mimoriadneho zvýšenia od augusta 2023.",
-        "2025 → 2026 (I.–VI.) — rok 2026 je v reporte zatiaľ len január – jún, preto sa porovnáva prvý polrok 2026 s prvým polrokom 2025 (4 638,2 oproti 4 399,4 mil. €). Po doplnení ďalších mesiacov do reportu sa popis aj čísla obnovia.",
-        "Syntetické roky — 2021 → 2022 až 2023 → 2024 report RRZ nepočíta (jeho mesačné údaje začínajú v januári 2024). Sú dopočítané modelom z mesačných údajov SP, kalibrovaným na reálny rozklad 2024 → 2025; čo model nevysvetlí, je v ostatných faktoroch.",
-        "Os — je pre všetky porovnania rovnaká, takže polročná zmena vyzerá menšia, lebo menšia je."
+        "2025 → 2026 (I.–VI.) — rok 2026 je v reporte zatiaľ len január – jún, preto sa porovnáva prvý polrok 2026 s prvým polrokom 2025.",
+        "Syntetické roky — 2021 → 2022 až 2023 → 2024 report RRZ nepočíta (jeho mesačné údaje začínajú v januári 2024). Sú dopočítané modelom z mesačných údajov SP, kalibrovaným na reálny rozklad 2024 → 2025; čo model nevysvetlí, je v ostatných faktoroch."
       ],
       "tableColumns": [
         "porovnanie",
@@ -3173,7 +3270,7 @@
     "priemer_novo_vs_stav_trend": {
       "type": "line",
       "title": "Novopriznaný verzus vyplácaný dôchodok",
-      "subtitle": "Novopriznané dôchodky sú vyššie než priemer už vyplácaných — rozdiel ukazuje, ako rýchlo sa mení úroveň dávok.",
+      "subtitle": "Pri starobnom dôchodku (predvolený výber) sú novopriznané dôchodky počas celého obdobia vyššie ako priemer vyplácaných.",
       "dataset": "priemer_novo_vs_stav",
       "x": "mesiac",
       "y": "priemer_eur",
@@ -3197,13 +3294,13 @@
       ],
       "span": 12,
       "note": [
-        "Definícia — nie reálny dôchodok: priemery SP za všetkých poberateľov vrátane krátených dôchodkov."
+        "Definícia — nie reálny dôchodok: priemery SP za všetkých poberateľov vrátane krátených dôchodkov. Vdovský a vdovecký dôchodok sú spolu, priemer je vážený počtom dávok."
       ]
     },
     "sezonnost_3d": {
       "type": "surface3d",
       "title": "Mesačné výdavky ako 3D povrch: rok × mesiac",
-      "subtitle": "3D tu má zmysel, pretože ide o odozvu na dva parametre a hľadá sa tvar: rastúci trend po rokoch a hrebeň v mesiacoch s 13. dôchodkom. Presné čísla sú v tabuľke pod grafom — v priestore ich zakrýva perspektíva.",
+      "subtitle": "Výdavky ako funkcia roka a kalendárneho mesiaca: v smere rokov vidno dlhodobý rast, v smere mesiacov sezónny vrchol pri výplate 13. dôchodku. Perspektíva skresľuje porovnanie výšok, presné hodnoty sú preto v tabuľke pod grafom.",
       "dataset": "vydavky_grid",
       "x": "mesiac",
       "y": "rok",
@@ -3710,34 +3807,10 @@
       "trailCurve": "linear",
       "trailDots": true
     },
-    "poradie_novo": {
-      "type": "barrank",
-      "title": "Ktorý dôchodok sa v danom mesiaci priznával najviac",
-      "subtitle": "Stĺpce si počas prehrávania menia poradie. Farba drží druh dôchodku, nie pozíciu — inak by sa pri každej výmene prebarvili a nedalo by sa nič sledovať.",
-      "dataset": "novopriznane",
-      "x": "druh",
-      "y": "pocet",
-      "frame": "mesiac",
-      "unit": "dôchodkov",
-      "decimals": 0,
-      "xLabel": "novopriznaných dôchodkov za mesiac",
-      "size": "l",
-      "span": 12,
-      "tableColumns": [
-        "mesiac",
-        "druh",
-        "pocet"
-      ],
-      "labels": {
-        "mesiac": "Mesiac",
-        "druh": "Druh dôchodku",
-        "pocet": "Novopriznané"
-      }
-    },
     "hora_dochodky": {
       "type": "mountain",
       "title": "Ako sa rozdelenie dôchodkov posúvalo doprava",
-      "subtitle": "Reálny starobný dôchodok (predvolený výber): rozdelenie sa od decembra 2024 do júna 2026 posunulo doprava — medián zo 614 € na 660 €. Bledé obrysy sú predchádzajúce roky.",
+      "subtitle": "Reálny starobný dôchodok (predvolený výber): rozdelenie sa od decembra 2024 do júna 2026 posunulo doprava. Bledé obrysy sú predchádzajúce roky.",
       "dataset": "rrz_rozdelenie_pasma",
       "append": [
         "rozdelenie_pasma_odhad"
@@ -3770,7 +3843,7 @@
       },
       "note": [
         "Ako čítať — výška hory je podiel poberateľov v pásme 50 €; posun doprava znamená vyššie dôchodky. Ktorý dôchodok vidíš, hovorí legenda pod grafom (vyberá sa filtrom nad stránkou), rok posuvník.",
-        "Tvar — z tej istej distribúcie ako graf vyššie (mediány decilov): medzi mediánmi sa predpokladá rovnomerné rozdelenie, preto sú schody. Najnižších 5 % je rozprestretých od nuly po medián 1. decilu — skutočné dôchodky tak nízko nezačínajú, plochý chvost vľavo je dôsledok metódy. Ostatné druhy a sólo sú syntetické."
+        "Tvar — z tej istej distribúcie ako graf vyššie (mediány decilov): medzi mediánmi sa predpokladá rovnomerné rozdelenie, preto sú schody. Najnižších 5 % je rozprestretých od nuly po medián 1. decilu — skutočné dôchodky tak nízko nezačínajú, plochý chvost vľavo je dôsledok metódy. Ostatné druhy (v reálnom vymedzení) a sólo sú syntetické."
       ],
       "legend": true,
       "curve": "monotone-x"
@@ -3861,7 +3934,7 @@
     "rrz_davky_pocet": {
       "type": "barrank",
       "title": "Koľko dôchodkov sa vypláca",
-      "subtitle": "Starobných dôchodkov pribudlo od januára 2024 takmer 30 tisíc. Predčasných sa po zavedení nároku po 40 rokoch poistenia zvýšilo zo 16 667 na 42 859 (marec 2025) a do júna 2026 kleslo na 26 454.",
+      "subtitle": "Počet starobných dôchodkov od začiatku roka 2024 mierne rastie. Počet predčasných dôchodkov sa po zavedení nároku po 40 rokoch poistenia do marca 2025 viac ako zdvojnásobil a odvtedy klesá.",
       "dataset": "rrz_davky_mesacne",
       "x": "druh",
       "y": "pocet",
@@ -3882,73 +3955,182 @@
         "druh": "Druh dôchodku",
         "pocet": "Počet dávok"
       },
-      "note": "Všetci poberatelia daného druhu bez ohľadu na krátenie a súbeh — jeden človek môže byť v dvoch riadkoch naraz. Mesačne 01/2024 – 06/2026."
+      "note": [
+        "Všetci poberatelia daného druhu vrátane krátených dôchodkov a dôchodkov v súbehu; poberateľ viacerých dôchodkov je započítaný pri každom z nich."
+      ]
     },
     "rrz_sd_vyvoj_pohlady": {
-      "type": "bar",
+      "type": "bar-grouped",
       "title": "Tri definície jedného dôchodku",
-      "subtitle": "Reálny starobný dôchodok dosiahol v júni 2026 721,50 €, o 32,62 € viac ako priemer všetkých poberateľov a o 26,91 € menej ako priemer sólo poberateľov.",
-      "dataset": "rrz_sd_vyvoj",
-      "x": "pohlad",
+      "subtitle": "Definície sa výrazne rozchádzajú len pri starobnom a vdovskom/vdoveckom dôchodku, kde je súbeh s iným dôchodkom bežný; pri ostatných druhoch sú priemery takmer rovnaké.",
+      "dataset": "rrz_davky_druh_vyvoj",
+      "x": "druh",
       "y": "priemer_eur",
       "frame": "rok",
       "frameLabel": "Rok",
       "unit": "EUR",
       "decimals": 2,
-      "yLabel": "EUR mesačne",
       "size": "l",
       "span": 12,
       "layout": "side",
       "tableColumns": [
         "rok",
+        "druh",
         "pohlad",
         "pocet",
-        "priemer_eur"
+        "priemer_eur",
+        "median_eur"
       ],
       "labels": {
         "rok": "Rok",
+        "druh": "Druh dôchodku",
         "pohlad": "Definícia",
         "pocet": "Počet poberateľov",
-        "priemer_eur": "Priemerný dôchodok"
+        "priemer_eur": "Priemerný dôchodok",
+        "median_eur": "Medián dôchodku"
       },
       "note": [
-        "Všetci poberatelia — všetky vyplácané starobné dôchodky bez ohľadu na to, či sú krátené alebo vyplácané v súbehu s iným dôchodkom. Najširšie vymedzenie, v ktorom údaje štandardne vykazuje Sociálna poisťovňa.",
-        "Reálne (v reporte RRZ „nekrátené bez iného dôchodku“) — starobné dôchodky vyplácané v plnej sume poberateľom, ktorí nepoberajú dôchodok z cudziny ani výsluhový dôchodok.",
-        "Sólo poberatelia — nekrátené starobné dôchodky poberateľov bez akéhokoľvek ďalšieho dôchodku, teda aj bez vdovského či vdoveckého. Najužšie vymedzenie: v júni 2026 zahŕňa 769 666 z 1 125 948 poberateľov a vylúčením ovdovených dôchodcov vychyľuje priemer smerom nahor.",
-        "Prečo reálny dôchodok — vylučuje dve skupiny, u ktorých vyplácaný starobný dôchodok podhodnocuje skutočný dôchodkový príjem. Prvou sú poberatelia, ktorým sa starobný dôchodok pri súbehu s iným dôchodkom vypláca v polovičnej sume (§ 81 zákona č. 461/2003 Z. z.), najčastejšie staršie ženy, ktorých vdovský dôchodok prevyšuje vlastný starobný. Druhou sú poberatelia dôchodku z cudziny alebo výsluhového dôchodku, ktorých obdobie poistenia v slovenskom systéme je kratšie, keďže časť kariéry odpracovali v zahraničí alebo v ozbrojených zložkách. Zároveň zachováva 90 % poberateľov, preto ho web používa ako základný ukazovateľ priemerného starobného dôchodku.",
+        "Všetci poberatelia — všetky vyplácané dôchodky daného druhu bez ohľadu na krátenie a súbeh s iným dôchodkom. Najširšie vymedzenie, v ktorom údaje štandardne vykazuje Sociálna poisťovňa.",
+        "Reálne (v reporte RRZ „nekrátené bez iného dôchodku“) — dôchodky vyplácané v plnej sume poberateľom, ktorí nepoberajú dôchodok z cudziny ani výsluhový dôchodok.",
+        "Sólo poberatelia — nekrátené dôchodky poberateľov bez akéhokoľvek ďalšieho dôchodku, teda aj bez vdovského či vdoveckého. Najužšie vymedzenie; pri starobnom dôchodku vylúčením ovdovených dôchodcov vychyľuje priemer nahor.",
+        "Prečo reálny dôchodok — vyplácaná suma podhodnocuje dôchodkový príjem u poberateľov, ktorým sa dôchodok pri súbehu s iným dôchodkom kráti (§ 81 zákona č. 461/2003 Z. z.), a u poberateľov dôchodku z cudziny či výsluhového, ktorí majú v slovenskom systéme kratšie obdobie poistenia. Reálne vymedzenie obe skupiny vylučuje a pri starobnom dôchodku pritom zachováva deväť z desiatich poberateľov.",
         "Stav v decembri 2024, decembri 2025 a júni 2026."
       ],
-      "barMax": 60
+      "series": "pohlad",
+      "transform": [
+        {
+          "kind": "rename",
+          "column": "druh",
+          "map": {
+            "Starobný dôchodok": "Starobný",
+            "Predčasný dôchodok": "Predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný do 70 %",
+            "Invalidný dôchodok nad 70 %": "Invalidný nad 70 %",
+            "Vdovský/vdovecký dôchodok": "Vdovský/vdovecký",
+            "Sirotský dôchodok": "Sirotský"
+          }
+        }
+      ],
+      "yLabel": "EUR mesačne",
+      "frameMark": false
     },
     "rrz_sd_definicie_pocet": {
-      "type": "bar",
+      "type": "bar-grouped",
       "title": "Koľko poberateľov zachytí ktorá definícia",
-      "subtitle": "Reálne vymedzenie vynechá 10 % poberateľov, sólo 32 %; od roku 2024 sa to takmer nemení.",
-      "dataset": "rrz_sd_vyvoj",
-      "x": "pohlad",
-      "y": "pocet",
-      "unit": "osôb",
-      "decimals": 0,
+      "subtitle": "Reálne vymedzenie zachytí takmer všetkých poberateľov predčasného, invalidných a sirotského dôchodku a väčšinu poberateľov starobného. Pri vdovskom/vdoveckom dôchodku zachytí len menšinu, lebo väčšine sa pri súbehu so starobným kráti.",
+      "dataset": "rrz_davky_druh_vyvoj",
+      "x": "druh",
+      "y": "podiel_pct",
+      "series": "pohlad",
+      "unit": "%",
+      "decimals": 1,
+      "yLabel": "% všetkých poberateľov druhu",
       "size": "l",
-      "span": 6,
+      "span": 12,
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameMark": false,
+      "transform": [
+        {
+          "kind": "rename",
+          "column": "druh",
+          "map": {
+            "Starobný dôchodok": "Starobný",
+            "Predčasný dôchodok": "Predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný do 70 %",
+            "Invalidný dôchodok nad 70 %": "Invalidný nad 70 %",
+            "Vdovský/vdovecký dôchodok": "Vdovský/vdovecký",
+            "Sirotský dôchodok": "Sirotský"
+          }
+        },
+        {
+          "kind": "pivot",
+          "key": "pohlad",
+          "value": "pocet",
+          "by": [
+            "rok",
+            "druh"
+          ]
+        },
+        {
+          "kind": "derive",
+          "into": "realne",
+          "expr": "r / v * 100",
+          "vars": {
+            "r": "Reálne",
+            "v": "Všetci poberatelia"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "solo",
+          "expr": "s / v * 100",
+          "vars": {
+            "s": "Sólo poberatelia",
+            "v": "Všetci poberatelia"
+          }
+        },
+        {
+          "kind": "unpivot",
+          "keep": [
+            "rok",
+            "druh",
+            "Všetci poberatelia"
+          ],
+          "only": [
+            "realne",
+            "solo"
+          ],
+          "into": "pohlad",
+          "value": "podiel_pct"
+        },
+        {
+          "kind": "rename",
+          "column": "pohlad",
+          "map": {
+            "realne": "Reálne",
+            "solo": "Sólo poberatelia"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "pocet",
+          "expr": "p * v / 100",
+          "vars": {
+            "p": "podiel_pct",
+            "v": "Všetci poberatelia"
+          }
+        }
+      ],
       "tableColumns": [
         "rok",
+        "druh",
         "pohlad",
         "pocet",
-        "priemer_eur"
+        "Všetci poberatelia",
+        "podiel_pct"
       ],
       "labels": {
         "rok": "Rok",
+        "druh": "Druh dôchodku",
         "pohlad": "Definícia",
-        "pocet": "Počet poberateľov",
-        "priemer_eur": "Priemerný dôchodok"
+        "pocet": "Počet poberateľov v definícii",
+        "Všetci poberatelia": "Všetci poberatelia druhu",
+        "podiel_pct": "Podiel na všetkých poberateľoch (%)"
+      },
+      "columnFormats": {
+        "pocet": {
+          "unit": "osôb",
+          "decimals": 0
+        },
+        "Všetci poberatelia": {
+          "unit": "osôb",
+          "decimals": 0
+        }
       },
       "note": [
-        "Starobný dôchodok; stav v decembri 2024, decembri 2025 a júni 2026. Definície sú vysvetlené pri grafe „Tri definície jedného dôchodku“ na stránke Prehľad."
-      ],
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "barMax": 60
+        "Podiel na všetkých poberateľoch daného druhu, ktorí tvoria najširšie vymedzenie. Definície sú vysvetlené pri grafe „Tri definície jedného dôchodku“ na stránke Prehľad. Stav v decembri 2024, decembri 2025 a júni 2026."
+      ]
     },
     "rrz_vstup_vystup_priemer": {
       "type": "bar-grouped",
@@ -4437,8 +4619,8 @@
     "box_pohlavie": {
       "type": "boxplot",
       "title": "Rozpätie dôchodku mužov a žien",
-      "subtitle": "Reálny starobný dôchodok v júni 2026: medián mužov 782 €, žien 595 €. Tri štvrtiny žien majú menej než 735 €, teda menej než polovica mužov.",
-      "dataset": "rrz_percentily",
+      "subtitle": "Vyznačený je medián, fúzy sú 5. a 95. percentil.",
+      "dataset": "rrz_percentily_pohlavie",
       "x": "pohlavie",
       "series": "pohlavie",
       "legend": false,
@@ -4451,54 +4633,40 @@
       "decimals": 0,
       "yLabel": "EUR mesačne",
       "size": "l",
-      "span": 5,
-      "transform": [
-        {
-          "kind": "filter",
-          "where": {
-            "miera": "Reálny starobný dôchodok (pásma po 50 €)"
-          }
-        }
-      ],
+      "span": 4,
       "tableColumns": [
+        "rok",
+        "dochodok",
         "pohlavie",
         "p05",
-        "p15",
         "p25",
-        "p35",
-        "p45",
         "p50",
-        "p55",
-        "p65",
         "p75",
-        "p85",
-        "p95"
+        "p95",
+        "metoda"
       ],
       "labels": {
         "rok": "Rok",
-        "miera": "Miera",
+        "dochodok": "Dôchodok",
         "pohlavie": "Pohlavie",
         "p05": "5. percentil",
-        "p15": "15. percentil",
         "p25": "25. percentil",
-        "p35": "35. percentil",
-        "p45": "45. percentil",
         "p50": "Medián",
-        "p55": "55. percentil",
-        "p65": "65. percentil",
         "p75": "75. percentil",
-        "p85": "85. percentil",
-        "p95": "95. percentil"
+        "p95": "95. percentil",
+        "metoda": "Metóda"
       },
       "note": [
-        "Pásma po 50 € — percentily sú dopočítané z počtov dôchodkov v pásmach lineárnou interpoláciou. Pre všetkých spolu sa od presných percentilov vľavo líšia najviac o 2,3 €.",
-        "Definícia — reálny starobný dôchodok: nekrátený, poberateľ bez dôchodku z cudziny a výsluhového."
-      ]
+        "Zdroj percentilov — celkový dôchodkový príjem z počtov mužov a žien v deciloch príjmu, reálny starobný dôchodok v roku 2026 z počtov po pásmach 50 €. Ostatné sú odhad z priemeru, mediánu a smerodajnej odchýlky z reportu (posunuté lognormálne rozdelenie): medián je presný, pri reálnom starobnom dôchodku sa odhad od skutočných percentilov líši najviac o 18 €. Pri „všetkých poberateľoch“ je 5. percentil nadhodnotený, lebo krátené dávky model nepozná."
+      ],
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameCorner": "left",
+      "emptyText": "Pre sólo poberateľov report rozpad podľa pohlavia neuvádza."
     },
     "vydavky_podiel_druh": {
       "type": "barrank",
       "title": "Z čoho sa skladá euro na dôchodky",
-      "subtitle": "Starobný dôchodok tvorí 71 – 80 % výdavkov. Najnižší podiel mal v roku 2024 (70,7 %), keď pribudol 13. dôchodok (6,5 %) a predčasné dôchodky stúpli na 3,4 %.",
       "dataset": "vydavky_mesacne",
       "x": "druh",
       "y": "podiel_pct",
@@ -4577,15 +4745,15 @@
         "podiel_pct": "Podiel (%)"
       },
       "note": [
-        "Zdroj — tie isté hotovostné výdavky Sociálnej poisťovne ako graf vľavo, takže podiely sedia na jeho stĺpce; posuvník prejde roky 2021 – 2026.",
-        "Neúplný rok — 2026 je len január – apríl a 13. dôchodok sa v ňom ešte nevyplácal (vypláca sa v decembri), preto je jeho podiel takmer nulový a ostatné druhy sú vyššie než v celom roku.",
-        "Rodičovský dôchodok — od novembra 2024 sa v hotovostných údajoch ako samostatná položka takmer nevykazuje."
+        "Zdroj — tie isté hotovostné výdavky Sociálnej poisťovne ako graf vľavo, podiely teda zodpovedajú jeho stĺpcom.",
+        "Neúplný rok — rok 2026 obsahuje len január – apríl, keď sa 13. dôchodok ešte nevypláca (vypláca sa koncom roka); jeho podiel je preto takmer nulový a podiely ostatných druhov sú vyššie ako za celý rok.",
+        "Rodičovský dôchodok — vyplácal sa raz ročne v rokoch 2023 a 2024; od roku 2025 sa ako samostatná položka vykazujú len zvyškové sumy."
       ]
     },
     "box_vek": {
       "type": "boxplot",
       "title": "Výška dôchodku podľa veku",
-      "subtitle": "Celkový dôchodkový príjem (predvolený výber, jún 2026) je najvyšší u 65- až 69-ročných (medián 761 €) a najnižší u 60- až 62-ročných (634 €); najužšie rozpätie majú dôchodcovia nad 80 rokov — polovica z nich poberá 626 – 819 €.",
+      "subtitle": "Pri celkovom dôchodkovom príjme (predvolený výber) je medián najvyšší v skupine 65 – 69 rokov a najnižší pri 60 – 62 rokoch; najužšie rozpätie majú dôchodcovia nad 80 rokov.",
       "dataset": "rrz_percentily_vek",
       "append": [
         "boxplot_vek_odhad"
@@ -4603,7 +4771,7 @@
       "decimals": 0,
       "yLabel": "EUR mesačne",
       "size": "l",
-      "span": 12,
+      "span": 8,
       "tableColumns": [
         "rok",
         "dochodok",
@@ -4625,16 +4793,15 @@
         "p95": "95. percentil"
       },
       "note": [
-        "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), biela čiara medián, fúzy 5. a 95. percentil. Dôchodok sa vyberá filtrom nad stránkou, rok posuvníkom.",
+        "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), biela čiara medián, fúzy 5. a 95. percentil.",
         "Celkový dôchodkový príjem — jediná reálna miera: poskladaná z počtov poberateľov SD v deciloch príjmu a vekových skupinách; 5. a 95. percentil sú najmenej presné.",
-        "Ostatné miery a druhy — syntetické: medián sedí na report, rozdiely medzi vekmi pri starobnom sú vypožičané z celkového príjmu, pri ostatných druhoch nie sú žiadne. Ostatné druhy sú za všetkých poberateľov daného druhu.",
+        "Ostatné miery a druhy — syntetické: medián sedí na report, rozdiely medzi vekmi pri starobnom sú vypožičané z celkového príjmu, pri ostatných druhoch nie sú žiadne. Ostatné druhy sú v reálnom vymedzení, ich tvar je odhad z priemeru, mediánu a smerodajnej odchýlky.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: report nedáva údaje jednotlivcov."
       ]
     },
     "rozd_kumulativ": {
       "type": "line",
       "title": "Kumulatívna distribúcia výšky dôchodku",
-      "subtitle": "Reálny starobný dôchodok (predvolený výber): v júni 2026 malo 75,5 % poberateľov dôchodok nižší než polovica priemernej mzdy (853,50 €), 95,5 % nižší než tri štvrtiny a 98,8 % nižší než celá priemerná mzda (1 707 €).",
       "dataset": "rrz_kumulativ_prijem",
       "x": "prijem_eur",
       "y": "kum_podiel_pct",
@@ -4667,9 +4834,7 @@
         "kum_podiel_pct": "Kumulatívny podiel (%)"
       },
       "note": [
-        "Ako čítať — pre každú sumu na osi x krivka ukazuje, aké percento poberateľov má dôchodok (príjem) nižší. Prerušované čiary sú 50, 75 a 100 % priemernej mzdy (1 524 € v roku 2024, 1 620 € v 2025, 1 707 € v 2026). Dôchodok sa vyberá filtrom nad stránkou, rok posuvníkom.",
-        "Krivka — z mediánov decilov (celkový príjem aj z ich hraníc), nad 95. percentilom Paretov chvost. Bod na hranici mzdy je pri celkovom príjme hodnota reportu (za všetkých poberateľov SD, asi o 1 p. b. nad krivkou), pri ostatných mierach hodnota krivky.",
-        "Reálne — celkový dôchodkový príjem, starobný (všetci poberatelia) a starobný reálny. Ostatné druhy a sólo sú syntetické."
+        "Ako čítať — pre každú sumu na osi x krivka ukazuje, aké percento poberateľov má dôchodok (príjem) nižší. Prerušované čiary sú 50, 75 a 100 % priemernej mzdy (1 524 € v roku 2024, 1 620 € v 2025, 1 707 € v 2026)."
       ],
       "xTickFormat": "number",
       "append": [
@@ -4679,7 +4844,6 @@
     "rozd_decily": {
       "type": "column",
       "title": "Medián dôchodku v každom decile",
-      "subtitle": "Reálny starobný dôchodok (predvolený výber, jún 2026): medián najnižšieho decilu je 407 €, najvyššieho 1 248 € — 3,1-krát viac; päť stredných decilov sa zmestí medzi 535 a 759 €.",
       "dataset": "rrz_decily_mediany",
       "append": [
         "decily_odhad"
@@ -4704,8 +4868,7 @@
         "median_eur": "Medián v decile (€)"
       },
       "note": [
-        "Ako čítať — poberatelia sú zoradení podľa výšky dôchodku a rozdelení na desať rovnako početných skupín; stĺpec je medián v skupine. Dôchodok sa vyberá filtrom nad stránkou, rok posuvníkom.",
-        "Reálne — celkový dôchodkový príjem, starobný (všetci poberatelia) a starobný reálny. Ostatné druhy a sólo sú syntetické: medián druhu sedí na report, tvar rozdelenia je predpoklad."
+        "Ako čítať — poberatelia sú zoradení podľa výšky dôchodku a rozdelení na desať rovnako početných skupín; stĺpec je medián v skupine."
       ],
       "frame": "rok",
       "frameLabel": "Rok",
@@ -4714,7 +4877,6 @@
     "pocty_sucasne": {
       "type": "column",
       "title": "Súbeh dôchodkov: koľko dôchodkov poberá jeden človek",
-      "subtitle": "V júni 2026 poberalo 1 086 042 ľudí jeden dôchodok, 364 055 dva naraz (24,8 % dôchodcov), 15 547 tri a 85 štyri.",
       "dataset": "rrz_sucasne_poberanie",
       "x": "skupina",
       "y": "osoby",
@@ -4725,7 +4887,7 @@
       "decimals": 0,
       "yLabel": "osôb",
       "size": "m",
-      "span": 12,
+      "span": 6,
       "barMax": 96,
       "tableColumns": [
         "mesiac",
@@ -4738,7 +4900,7 @@
         "osoby": "Počet osôb"
       },
       "note": [
-        "Súbeh — človek poberá naraz viac dôchodkov, napríklad starobný a vdovský. Rátajú sa všetky druhy vrátane výsluhového, cudzinového a štátneho; mesačne 01/2024 – 06/2026."
+        "Súbeh — súčasné poberanie viacerých dôchodkov, napríklad starobného a vdovského. Zahŕňa všetky druhy dôchodkov vrátane výsluhového, dôchodku z cudziny a štátnych dávok."
       ]
     },
     "prac_a_podiel": {
@@ -5230,7 +5392,7 @@
     "priemer_druh_pohlavie": {
       "type": "bar-grouped",
       "title": "Priemerná dávka podľa druhu a pohlavia",
-      "subtitle": "Muži majú vyšší reálny priemer pri všetkých druhoch okrem vdovského a sirotského — pri starobnom 832 € oproti 645 € u žien. Vdovský dôchodok žien (473 €) prevyšuje vdovecký mužov (359 €), pri sirotskom sú rozdiely zanedbateľné.",
+      "subtitle": "Muži majú vyšší priemer pri všetkých druhoch okrem vdovského a sirotského: vdovský dôchodok žien prevyšuje vdovecký dôchodok mužov a pri sirotskom sú rozdiely zanedbateľné.",
       "dataset": "rrz_davky_druh_pohlavie",
       "x": "druh",
       "y": "priemer_eur",
@@ -5271,8 +5433,8 @@
         "priemer_eur": "Priemerná dávka (€)"
       },
       "note": [
-        "Definícia — reálny dôchodok pri každom druhu: nekrátený, poberateľ bez dôchodku z cudziny a výsluhového. Stav v decembri 2024, decembri 2025 a júni 2026.",
-        "Vdovský/vdovecký — v reálnom vymedzení len poberatelia bez iného dôchodku (72 tisíc z 342 tisíc); väčšina vdov a vdovcov má popri ňom starobný dôchodok a vdovský sa im kráti."
+        "Definícia — reálny dôchodok pri každom druhu. Stav v decembri 2024, decembri 2025 a júni 2026.",
+        "Vdovský/vdovecký — väčšina vdov a vdovcov má popri ňom starobný dôchodok a vdovský sa im kráti."
       ],
       "frameMark": false
     },
@@ -5486,7 +5648,7 @@
     "vek_druh_skladba": {
       "type": "area-stacked",
       "title": "Ktoré dôchodky sa vyplácajú v akom veku",
-      "subtitle": "Do 60 rokov tvoria väčšinu invalidné dôchodky, okolo 62 rokov sa vyrovnajú predčasné a starobné a od 63 prevláda starobný. S vekom pribúdajú vdovské a vdovecké — vo veku 85 rokov ich je 10 662 popri 17 495 starobných.",
+      "subtitle": "Do 60 rokov prevažujú invalidné dôchodky, okolo hranice dôchodkového veku sa vyrovnávajú predčasné a starobné a vo vyššom veku dominuje starobný dôchodok. S vekom rastie podiel vdovských a vdoveckých dôchodkov.",
       "dataset": "rrz_vek_druh",
       "x": "vek",
       "y": "pocet",
@@ -5536,14 +5698,14 @@
         "pocet": "Dôchodkov"
       },
       "note": [
-        "Ako čítať — výška vrstvy je počet dôchodkov daného druhu vo veku na osi x; vrstvy sa sčítajú na všetky dôchodky toho veku. Kto poberá dva dôchodky (napr. starobný a vdovský), je v dvoch vrstvách — graf počíta dôchodky, nie ľudí.",
-        "Skupiny — invalidný do 70 % aj nad 70 % spolu; sirotský je pri vdovskom a vdoveckom (sirotský sa poberá do 26 rokov, vdovský prevažne po 60, takže sa vo veku takmer neprekrývajú)."
+        "Dôchodky, nie osoby — poberateľ starobného a vdovského dôchodku je započítaný v oboch vrstvách.",
+        "Skupiny — invalidný dôchodok do 70 % a nad 70 % sú spolu; sirotský je zaradený k vdovskému a vdoveckému, keďže sa s ním vekovo takmer neprekrýva."
       ]
     },
     "vek_priemer": {
       "type": "line",
       "title": "Priemerný príjem zo Sociálnej poisťovne podľa veku",
-      "subtitle": "Pri dôchodkovom veku príjem skočí: 60-roční poberatelia majú v priemere 481 €, 65-roční 837 € (jún 2026). Potom s vekom klesá — 90-roční majú 708 €, lebo starším ročníkom bol dôchodok priznaný z nižších miezd.",
+      "subtitle": "Všetci poberatelia dôchodkov Sociálnej poisťovne; príjem je súčet všetkých dôchodkov, ktoré človek poberá (napríklad starobný a vdovský spolu).",
       "dataset": "rrz_vek_priemer",
       "x": "vek",
       "y": "priemer_eur",
@@ -5553,7 +5715,7 @@
       "yLabel": "EUR mesačne",
       "xTickFormat": "number",
       "size": "l",
-      "span": 7,
+      "span": 12,
       "frame": "rok",
       "frameLabel": "Rok",
       "tableColumns": [
@@ -5569,7 +5731,7 @@
         "priemer_eur": "Priemer (€)"
       },
       "note": [
-        "Čo je v čísle — všetci poberatelia dôchodkov Sociálnej poisťovne a súčet všetkých dôchodkov, ktoré človek poberá (napr. starobný a vdovský spolu). Do 26 rokov sú to sirotské dôchodky, medzi 30 a 60 prevažne invalidné. Veky s menej než 10 poberateľmi nie sú."
+        "Skladba — do 26 rokov ide o sirotské dôchodky, medzi 30 a 60 rokmi prevažne o invalidné. Veky s menej než 10 poberateľmi sa nezverejňujú."
       ]
     },
     "veky_podiel_zien": {
@@ -5655,30 +5817,33 @@
       ]
     },
     "novo_pocet_trend": {
-      "type": "line",
+      "type": "area-stacked",
       "title": "Koľko dôchodkov sa mesačne priznalo",
-      "subtitle": "Starobný dôchodok (predvolený výber): ročne sa ich prizná 30 – 50 tisíc, v roku 2025 to bolo 33 438 — najmenej od roku 2018. Pri predčasnom vidno vlnu v prvej polovici 2024 (v apríli 9 002) po zavedení nároku po 40 rokoch poistenia.",
-      "dataset": "novopriznane",
+      "dataset": "rrz_novopriznane",
       "x": "mesiac",
       "y": "pocet",
-      "unit": "dôchodkov",
+      "series": "povod",
+      "unit": "osôb",
       "decimals": 0,
       "xTickFormat": "month",
-      "yLabel": "novopriznaných za mesiac",
+      "yLabel": "nových poberateľov za mesiac",
       "size": "m",
       "span": 12,
       "tableColumns": [
         "mesiac",
         "druh",
+        "povod",
         "pocet"
       ],
       "labels": {
         "mesiac": "Mesiac",
         "druh": "Druh dôchodku",
-        "pocet": "Novopriznané"
+        "povod": "Pôvod",
+        "pocet": "Noví poberatelia"
       },
       "note": [
-        "Definícia — novopriznané dávky podľa Sociálnej poisťovne. Prechod z predčasného alebo invalidného na starobný sa tu za nové priznanie nepočíta, preto je starobných menej než v prúdovom diagrame na stránke Pohyb v čase (2025: 33 438 oproti 52 683)."
+        "Výpočet — podľa reportu RRZ: nový poberateľ druhu je každý, kto ho v mesiaci poberá a v predošlom mesiaci nepoberal. Patria sem noví v systéme aj prechody z iného druhu — nový starobný dôchodca je aj ten, komu sa predčasný alebo invalidný dôchodok zmenil na starobný. Sociálna poisťovňa takýto prechod za nové priznanie nepočíta, preto vykazuje menej novopriznaných starobných dôchodkov.",
+        "Invalidný — do 70 % aj nad 70 % spolu; zmena stupňa invalidity je samostatná vrstva."
       ]
     }
   }

@@ -1,0 +1,49 @@
+rok,dochodok,pohlavie,p05,p25,p50,p75,p95,metoda
+2024,Celkový dôchodkový príjem,Muži,427.6,602.4,741.4,918.2,1303.6,počty v deciloch celkového príjmu
+2024,Celkový dôchodkový príjem,Ženy,294.9,520.0,633.3,758.4,1070.4,počty v deciloch celkového príjmu
+2024,Starobný — všetci poberatelia,Muži,380.0,553.5,709.5,902.3,1262.5,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Starobný — všetci poberatelia,Ženy,264.7,410.2,538.0,693.1,976.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Starobný — reálny,Muži,442.2,588.1,727.7,909.7,1272.8,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Starobný — reálny,Ženy,364.3,457.2,554.2,690.1,986.8,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Predčasný,Muži,489.3,628.2,752.9,907.1,1195.0,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Predčasný,Ženy,459.1,529.2,606.8,721.1,986.7,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Invalidný do 70 %,Muži,164.5,229.0,296.9,392.6,603.2,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Invalidný do 70 %,Ženy,158.1,211.2,266.5,343.9,512.6,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Invalidný nad 70 %,Muži,351.1,428.6,518.8,657.2,996.0,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Invalidný nad 70 %,Ženy,327.7,404.4,486.1,602.6,862.5,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Vdovský/vdovecký,Muži,162.8,234.5,304.7,398.0,588.4,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Vdovský/vdovecký,Ženy,249.4,329.1,407.7,512.8,729.0,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Sirotský,Muži,83.5,132.8,184.5,257.3,417.3,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2024,Sirotský,Ženy,86.8,135.7,186.3,256.7,409.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Celkový dôchodkový príjem,Muži,435.8,618.0,763.8,948.2,1345.8,počty v deciloch celkového príjmu
+2025,Celkový dôchodkový príjem,Ženy,299.3,534.6,651.4,783.0,1109.3,počty v deciloch celkového príjmu
+2025,Starobný — všetci poberatelia,Muži,387.6,568.3,730.3,930.3,1302.9,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Starobný — všetci poberatelia,Ženy,270.8,421.3,553.9,715.3,1010.7,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Starobný — reálny,Muži,451.2,604.2,749.9,939.0,1314.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Starobný — reálny,Ženy,374.3,470.3,570.9,712.4,1022.4,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Predčasný,Muži,485.2,617.7,738.3,889.0,1174.3,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Predčasný,Ženy,463.4,527.1,600.0,710.7,977.0,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Invalidný do 70 %,Muži,164.6,234.7,307.6,409.4,630.5,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Invalidný do 70 %,Ženy,161.3,219.2,278.6,360.7,536.8,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Invalidný nad 70 %,Muži,354.2,436.5,532.0,678.6,1037.0,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Invalidný nad 70 %,Ženy,337.6,415.3,499.9,622.7,903.0,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Vdovský/vdovecký,Muži,171.0,243.0,314.9,412.0,614.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Vdovský/vdovecký,Ženy,250.3,338.4,423.1,534.0,756.4,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Sirotský,Muži,88.8,137.6,189.9,264.8,432.8,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2025,Sirotský,Ženy,89.3,140.0,192.8,266.8,428.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Celkový dôchodkový príjem,Muži,448.9,641.9,795.6,989.3,1404.2,počty v deciloch celkového príjmu
+2026,Celkový dôchodkový príjem,Ženy,311.2,556.2,678.1,817.2,1160.7,počty v deciloch celkového príjmu
+2026,Starobný — všetci poberatelia,Muži,400.3,590.3,760.4,970.0,1359.6,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Starobný — všetci poberatelia,Ženy,280.7,438.2,577.2,746.6,1057.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Starobný — reálny,Muži,453.6,636.7,781.7,978.0,1385.2,histogram po 50 €; lineárna interpolácia v pásme
+2026,Starobný — reálny,Ženy,385.1,501.9,594.7,735.3,1083.8,histogram po 50 €; lineárna interpolácia v pásme
+2026,Predčasný,Muži,494.8,628.5,750.6,903.7,1194.5,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Predčasný,Ženy,485.1,540.8,608.0,714.5,985.7,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Invalidný do 70 %,Muži,169.3,242.7,319.0,425.4,656.2,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Invalidný do 70 %,Ženy,166.0,227.3,289.9,376.0,559.7,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Invalidný nad 70 %,Muži,362.5,451.0,552.8,707.7,1082.4,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Invalidný nad 70 %,Ženy,348.5,430.8,520.2,649.6,944.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Vdovský/vdovecký,Muži,178.4,253.2,328.2,429.8,642.4,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Vdovský/vdovecký,Ženy,257.1,352.1,442.4,559.4,790.9,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Sirotský,Muži,89.8,140.9,195.3,272.7,445.1,"odhad z priemeru, mediánu a smerodajnej odchýlky"
+2026,Sirotský,Ženy,92.6,143.9,198.1,274.9,444.8,"odhad z priemeru, mediánu a smerodajnej odchýlky"

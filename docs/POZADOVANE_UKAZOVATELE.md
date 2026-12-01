@@ -243,7 +243,7 @@ druh (dnes je v reporte len pre reálny SD, `Distribucia_SD_50`).
 | Pyramída a podiel žien podľa veku s filtrom druhu dôchodku | hotové, hárok `Pocet_pober_podla_veku_druhu` — **nahradilo syntetické** `starobni_podla_veku.csv` | *Podľa veku a pohlavia* | `data/rrz_vek_druh.csv` |
 | Ktoré dôchodky sa vyplácajú v akom veku | hotové, ten istý hárok | *Počty* | `data/rrz_vek_druh.csv` |
 | Priemerný príjem zo SP podľa veku | hotové, hárok `Pocet_poberatelov_podla_veku` (veky s ≥ 10 poberateľmi) | *Priemerné dôchodky* | `data/rrz_vek_priemer.csv` |
-| Koľko dôchodkov sa mesačne priznalo, s filtrom druhu | hotové, mesačné údaje SP | *Novopriznané* | `data/sp_novopriznane_mesacne.csv` |
+| Koľko dôchodkov sa mesačne priznalo, s filtrom druhu | hotové; od dávky 9 podľa reportu RRZ (hárky `New_*`) | *Novopriznané* | `data/rrz_novopriznane.csv` |
 
 Zrušené: syntetická priemerná doba poberania 2000 – 2024 a tabuľka doby poberania
 (reálne sú priemer a medián 2024 – 2026), počet pracujúcich podľa decilu a pásma
@@ -254,6 +254,23 @@ Stále syntetické, lebo report ich nemá: aktíva a sporitelia II. piliera, pre
 generácií a nádej dožitia, rozklad nákladov pred 2024 → 2025, rozdelenie (decily,
 kumulatívna distribúcia, hora) pre ostatné druhy a sólo SD a boxploty podľa veku
 okrem celkového príjmu (v reporte len obrázky zo Staty).
+
+---
+
+## Dávka 9 (zadané 2026-12, reálne vymedzenie všade, texty kariet)
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Tri definície jedného dôchodku — všetkých šesť druhov | hotové, hárok `Popisne_statistiky` | *Prehľad* | `data/rrz_davky_druh_vyvoj.csv` |
+| Koľko poberateľov zachytí ktorá definícia — podiel podľa druhu | hotové, ten istý hárok | *Počty* | `data/rrz_davky_druh_vyvoj.csv` |
+| Počet dôchodcov spolu k poslednému mesiacu (namiesto ročnej štatistiky SP 12/2024) | hotové, hárok `Poc_sucasne_pober_doch_mesacne` | *Prehľad* | `data/rrz_sucasne_poberanie.csv` |
+| Rozpätie dôchodku mužov a žien s filtrom dôchodku (fúzy 5. a 95. percentil) | hotové: celkový príjem z decilov, reálny SD 2026 z pásiem, ostatné z priemeru, mediánu a SD (`Statistiky_doch_podla_pohlavia`); sólo nie je | *Rozptyl dôchodkov* | `data/rrz_percentily_pohlavie.csv` |
+| Koľko dôchodkov sa mesačne priznalo, podľa pôvodu (výpočet reportu RRZ) | hotové, hárky `New_*` — **nahradilo údaje SP** | *Novopriznané* | `data/rrz_novopriznane.csv` |
+
+Ostatné druhy v rozdelení a boxplotoch sú v reálnom vymedzení; syntetický tvar je
+posunuté lognormálne rozdelenie z priemeru, mediánu a smerodajnej odchýlky
+(`tools/rozdelenie.py`). Zrušené: poradie najčastejšie priznávaného dôchodku
+(*Pohyb v čase*).
 
 ---
 

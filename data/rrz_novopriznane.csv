@@ -1,0 +1,262 @@
+mesiac,druh,povod,pocet
+2024-02,Starobný,Noví v systéme,4954
+2024-02,Starobný,Z predčasného,539
+2024-02,Starobný,Z invalidného,1469
+2024-02,Predčasný starobný,Noví v systéme,6709
+2024-02,Predčasný starobný,Z invalidného,979
+2024-02,Invalidný,Noví v systéme,2932
+2024-02,Invalidný,Zmena stupňa invalidity,549
+2024-02,Vdovský a vdovecký,Noví v systéme,2629
+2024-02,Sirotský,Noví v systéme,1588
+2024-03,Starobný,Noví v systéme,2048
+2024-03,Starobný,Z predčasného,1033
+2024-03,Starobný,Z invalidného,733
+2024-03,Predčasný starobný,Noví v systéme,5466
+2024-03,Predčasný starobný,Z invalidného,937
+2024-03,Invalidný,Noví v systéme,1201
+2024-03,Invalidný,Zmena stupňa invalidity,529
+2024-03,Vdovský a vdovecký,Noví v systéme,1595
+2024-03,Sirotský,Noví v systéme,637
+2024-04,Starobný,Noví v systéme,2126
+2024-04,Starobný,Z predčasného,1141
+2024-04,Starobný,Z invalidného,811
+2024-04,Predčasný starobný,Noví v systéme,6007
+2024-04,Predčasný starobný,Z invalidného,1119
+2024-04,Invalidný,Noví v systéme,1230
+2024-04,Invalidný,Zmena stupňa invalidity,440
+2024-04,Vdovský a vdovecký,Noví v systéme,2223
+2024-04,Sirotský,Noví v systéme,425
+2024-05,Starobný,Noví v systéme,2821
+2024-05,Starobný,Z predčasného,1609
+2024-05,Starobný,Z invalidného,920
+2024-05,Predčasný starobný,Noví v systéme,5678
+2024-05,Predčasný starobný,Z invalidného,1196
+2024-05,Invalidný,Noví v systéme,1418
+2024-05,Invalidný,Zmena stupňa invalidity,425
+2024-05,Vdovský a vdovecký,Noví v systéme,2563
+2024-05,Sirotský,Noví v systéme,393
+2024-06,Starobný,Noví v systéme,4195
+2024-06,Starobný,Z predčasného,2026
+2024-06,Starobný,Z invalidného,1525
+2024-06,Predčasný starobný,Noví v systéme,2057
+2024-06,Predčasný starobný,Z invalidného,631
+2024-06,Invalidný,Noví v systéme,3393
+2024-06,Invalidný,Zmena stupňa invalidity,539
+2024-06,Vdovský a vdovecký,Noví v systéme,2390
+2024-06,Sirotský,Noví v systéme,567
+2024-07,Starobný,Noví v systéme,2648
+2024-07,Starobný,Z predčasného,1924
+2024-07,Starobný,Z invalidného,1279
+2024-07,Predčasný starobný,Noví v systéme,2708
+2024-07,Predčasný starobný,Z invalidného,532
+2024-07,Invalidný,Noví v systéme,2602
+2024-07,Invalidný,Zmena stupňa invalidity,513
+2024-07,Vdovský a vdovecký,Noví v systéme,1904
+2024-07,Sirotský,Noví v systéme,1527
+2024-08,Starobný,Noví v systéme,2557
+2024-08,Starobný,Z predčasného,1836
+2024-08,Starobný,Z invalidného,941
+2024-08,Predčasný starobný,Noví v systéme,1992
+2024-08,Predčasný starobný,Z invalidného,490
+2024-08,Invalidný,Noví v systéme,2092
+2024-08,Invalidný,Zmena stupňa invalidity,458
+2024-08,Vdovský a vdovecký,Noví v systéme,1680
+2024-08,Sirotský,Noví v systéme,2714
+2024-09,Starobný,Noví v systéme,2765
+2024-09,Starobný,Z predčasného,1709
+2024-09,Starobný,Z invalidného,1096
+2024-09,Predčasný starobný,Noví v systéme,738
+2024-09,Predčasný starobný,Z invalidného,131
+2024-09,Invalidný,Noví v systéme,1999
+2024-09,Invalidný,Zmena stupňa invalidity,557
+2024-09,Vdovský a vdovecký,Noví v systéme,1897
+2024-09,Sirotský,Noví v systéme,2486
+2024-10,Starobný,Noví v systéme,2840
+2024-10,Starobný,Z predčasného,1673
+2024-10,Starobný,Z invalidného,1130
+2024-10,Predčasný starobný,Noví v systéme,617
+2024-10,Predčasný starobný,Z invalidného,108
+2024-10,Invalidný,Noví v systéme,1761
+2024-10,Invalidný,Zmena stupňa invalidity,554
+2024-10,Vdovský a vdovecký,Noví v systéme,2053
+2024-10,Sirotský,Noví v systéme,876
+2024-11,Starobný,Noví v systéme,2199
+2024-11,Starobný,Z predčasného,1605
+2024-11,Starobný,Z invalidného,859
+2024-11,Predčasný starobný,Noví v systéme,468
+2024-11,Predčasný starobný,Z invalidného,119
+2024-11,Invalidný,Noví v systéme,1509
+2024-11,Invalidný,Zmena stupňa invalidity,444
+2024-11,Vdovský a vdovecký,Noví v systéme,1498
+2024-11,Sirotský,Noví v systéme,1082
+2024-12,Starobný,Noví v systéme,1719
+2024-12,Starobný,Z predčasného,1470
+2024-12,Starobný,Z invalidného,667
+2024-12,Predčasný starobný,Noví v systéme,493
+2024-12,Predčasný starobný,Z invalidného,132
+2024-12,Invalidný,Noví v systéme,1262
+2024-12,Invalidný,Zmena stupňa invalidity,346
+2024-12,Vdovský a vdovecký,Noví v systéme,1257
+2024-12,Sirotský,Noví v systéme,549
+2025-01,Starobný,Noví v systéme,1542
+2025-01,Starobný,Z predčasného,1676
+2025-01,Starobný,Z invalidného,613
+2025-01,Predčasný starobný,Noví v systéme,517
+2025-01,Predčasný starobný,Z invalidného,93
+2025-01,Invalidný,Noví v systéme,1072
+2025-01,Invalidný,Zmena stupňa invalidity,289
+2025-01,Vdovský a vdovecký,Noví v systéme,1210
+2025-01,Sirotský,Noví v systéme,394
+2025-02,Starobný,Noví v systéme,4038
+2025-02,Starobný,Z predčasného,1642
+2025-02,Starobný,Z invalidného,1345
+2025-02,Predčasný starobný,Noví v systéme,3256
+2025-02,Predčasný starobný,Z invalidného,500
+2025-02,Invalidný,Noví v systéme,2675
+2025-02,Invalidný,Zmena stupňa invalidity,547
+2025-02,Vdovský a vdovecký,Noví v systéme,2383
+2025-02,Sirotský,Noví v systéme,565
+2025-03,Starobný,Noví v systéme,2607
+2025-03,Starobný,Z predčasného,832
+2025-03,Starobný,Z invalidného,982
+2025-03,Predčasný starobný,Noví v systéme,2834
+2025-03,Predčasný starobný,Z invalidného,887
+2025-03,Invalidný,Noví v systéme,1315
+2025-03,Invalidný,Zmena stupňa invalidity,407
+2025-03,Vdovský a vdovecký,Noví v systéme,1570
+2025-03,Sirotský,Noví v systéme,238
+2025-04,Starobný,Noví v systéme,2463
+2025-04,Starobný,Z predčasného,950
+2025-04,Starobný,Z invalidného,815
+2025-04,Predčasný starobný,Noví v systéme,497
+2025-04,Predčasný starobný,Z invalidného,182
+2025-04,Invalidný,Noví v systéme,1922
+2025-04,Invalidný,Zmena stupňa invalidity,434
+2025-04,Vdovský a vdovecký,Noví v systéme,2515
+2025-04,Sirotský,Noví v systéme,309
+2025-05,Starobný,Noví v systéme,1960
+2025-05,Starobný,Z predčasného,1548
+2025-05,Starobný,Z invalidného,724
+2025-05,Predčasný starobný,Noví v systéme,283
+2025-05,Predčasný starobný,Z invalidného,81
+2025-05,Invalidný,Noví v systéme,1796
+2025-05,Invalidný,Zmena stupňa invalidity,439
+2025-05,Vdovský a vdovecký,Noví v systéme,2062
+2025-05,Sirotský,Noví v systéme,281
+2025-06,Starobný,Noví v systéme,1761
+2025-06,Starobný,Z predčasného,1433
+2025-06,Starobný,Z invalidného,574
+2025-06,Predčasný starobný,Noví v systéme,304
+2025-06,Predčasný starobný,Z invalidného,66
+2025-06,Invalidný,Noví v systéme,1746
+2025-06,Invalidný,Zmena stupňa invalidity,431
+2025-06,Vdovský a vdovecký,Noví v systéme,1975
+2025-06,Sirotský,Noví v systéme,300
+2025-07,Starobný,Noví v systéme,1677
+2025-07,Starobný,Z predčasného,2038
+2025-07,Starobný,Z invalidného,540
+2025-07,Predčasný starobný,Noví v systéme,326
+2025-07,Predčasný starobný,Z invalidného,56
+2025-07,Invalidný,Noví v systéme,1699
+2025-07,Invalidný,Zmena stupňa invalidity,408
+2025-07,Vdovský a vdovecký,Noví v systéme,1825
+2025-07,Sirotský,Noví v systéme,241
+2025-08,Starobný,Noví v systéme,1631
+2025-08,Starobný,Z predčasného,1999
+2025-08,Starobný,Z invalidného,596
+2025-08,Predčasný starobný,Noví v systéme,393
+2025-08,Predčasný starobný,Z invalidného,66
+2025-08,Invalidný,Noví v systéme,1544
+2025-08,Invalidný,Zmena stupňa invalidity,401
+2025-08,Vdovský a vdovecký,Noví v systéme,1657
+2025-08,Sirotský,Noví v systéme,201
+2025-09,Starobný,Noví v systéme,1649
+2025-09,Starobný,Z predčasného,2024
+2025-09,Starobný,Z invalidného,590
+2025-09,Predčasný starobný,Noví v systéme,241
+2025-09,Predčasný starobný,Z invalidného,48
+2025-09,Invalidný,Noví v systéme,1217
+2025-09,Invalidný,Zmena stupňa invalidity,269
+2025-09,Vdovský a vdovecký,Noví v systéme,1362
+2025-09,Sirotský,Noví v systéme,186
+2025-10,Starobný,Noví v systéme,2065
+2025-10,Starobný,Z predčasného,1901
+2025-10,Starobný,Z invalidného,758
+2025-10,Predčasný starobný,Noví v systéme,250
+2025-10,Predčasný starobný,Z invalidného,48
+2025-10,Invalidný,Noví v systéme,1201
+2025-10,Invalidný,Zmena stupňa invalidity,364
+2025-10,Vdovský a vdovecký,Noví v systéme,1497
+2025-10,Sirotský,Noví v systéme,220
+2025-11,Starobný,Noví v systéme,1686
+2025-11,Starobný,Z predčasného,1735
+2025-11,Starobný,Z invalidného,587
+2025-11,Predčasný starobný,Noví v systéme,176
+2025-11,Predčasný starobný,Z invalidného,35
+2025-11,Invalidný,Noví v systéme,1033
+2025-11,Invalidný,Zmena stupňa invalidity,251
+2025-11,Vdovský a vdovecký,Noví v systéme,1171
+2025-11,Sirotský,Noví v systéme,254
+2025-12,Starobný,Noví v systéme,1524
+2025-12,Starobný,Z predčasného,1655
+2025-12,Starobný,Z invalidného,523
+2025-12,Predčasný starobný,Noví v systéme,196
+2025-12,Predčasný starobný,Z invalidného,41
+2025-12,Invalidný,Noví v systéme,957
+2025-12,Invalidný,Zmena stupňa invalidity,223
+2025-12,Vdovský a vdovecký,Noví v systéme,1038
+2025-12,Sirotský,Noví v systéme,216
+2026-01,Starobný,Noví v systéme,1259
+2026-01,Starobný,Z predčasného,1495
+2026-01,Starobný,Z invalidného,416
+2026-01,Predčasný starobný,Noví v systéme,147
+2026-01,Predčasný starobný,Z invalidného,18
+2026-01,Invalidný,Noví v systéme,843
+2026-01,Invalidný,Zmena stupňa invalidity,185
+2026-01,Vdovský a vdovecký,Noví v systéme,843
+2026-01,Sirotský,Noví v systéme,167
+2026-02,Starobný,Noví v systéme,3738
+2026-02,Starobný,Z predčasného,1458
+2026-02,Starobný,Z invalidného,1108
+2026-02,Predčasný starobný,Noví v systéme,578
+2026-02,Predčasný starobný,Z invalidného,80
+2026-02,Invalidný,Noví v systéme,2495
+2026-02,Invalidný,Zmena stupňa invalidity,514
+2026-02,Vdovský a vdovecký,Noví v systéme,2102
+2026-02,Sirotský,Noví v systéme,372
+2026-03,Starobný,Noví v systéme,2236
+2026-03,Starobný,Z predčasného,1525
+2026-03,Starobný,Z invalidného,735
+2026-03,Predčasný starobný,Noví v systéme,694
+2026-03,Predčasný starobný,Z invalidného,119
+2026-03,Invalidný,Noví v systéme,1214
+2026-03,Invalidný,Zmena stupňa invalidity,398
+2026-03,Vdovský a vdovecký,Noví v systéme,1772
+2026-03,Sirotský,Noví v systéme,209
+2026-04,Starobný,Noví v systéme,2304
+2026-04,Starobný,Z predčasného,1469
+2026-04,Starobný,Z invalidného,789
+2026-04,Predčasný starobný,Noví v systéme,436
+2026-04,Predčasný starobný,Z invalidného,92
+2026-04,Invalidný,Noví v systéme,1375
+2026-04,Invalidný,Zmena stupňa invalidity,322
+2026-04,Vdovský a vdovecký,Noví v systéme,2036
+2026-04,Sirotský,Noví v systéme,201
+2026-05,Starobný,Noví v systéme,2632
+2026-05,Starobný,Z predčasného,664
+2026-05,Starobný,Z invalidného,859
+2026-05,Predčasný starobný,Noví v systéme,463
+2026-05,Predčasný starobný,Z invalidného,91
+2026-05,Invalidný,Noví v systéme,1434
+2026-05,Invalidný,Zmena stupňa invalidity,350
+2026-05,Vdovský a vdovecký,Noví v systéme,1864
+2026-05,Sirotský,Noví v systéme,213
+2026-06,Starobný,Noví v systéme,2692
+2026-06,Starobný,Z predčasného,654
+2026-06,Starobný,Z invalidného,902
+2026-06,Predčasný starobný,Noví v systéme,445
+2026-06,Predčasný starobný,Z invalidného,88
+2026-06,Invalidný,Noví v systéme,1602
+2026-06,Invalidný,Zmena stupňa invalidity,395
+2026-06,Vdovský a vdovecký,Noví v systéme,1854
+2026-06,Sirotský,Noví v systéme,234

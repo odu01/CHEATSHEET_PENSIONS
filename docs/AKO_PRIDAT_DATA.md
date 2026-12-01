@@ -222,7 +222,7 @@ strane view, takže jedno CSV môže živiť viacero grafov.
 | `unpivot` | široký → dlhý | `{"kind":"unpivot","keep":["rok"],"into":"druh","value":"hodnota"}` |
 | `pivot` | dlhý → široký | `{"kind":"pivot","key":"druh","value":"hodnota","by":["rok"]}` |
 | `rename` | premenuje HODNOTY v stĺpci | `{"kind":"rename","column":"druh","map":{"Vdovský":"Vdovský, vdovecký a sirotský"}}` |
-| `latest` | ponechá len riadky s najvyššou hodnotou stĺpca (graf „vždy k poslednému roku“ bez posuvníka) | `{"kind":"latest","column":"rok"}` |
+| `latest` | ponechá len riadky s najvyššou hodnotou stĺpca (graf „vždy k poslednému roku“ bez posuvníka; funguje aj s mesiacom — dlaždica „k poslednému mesiacu“) | `{"kind":"latest","column":"rok"}` |
 | `expand` | jeden riadok → riadok za každú vlastnosť | `{"kind":"expand","column":"kategoria","into":"znak","map":{"SP + II. pilier + cudzina":["Sporiteľ","Cudzina"]}}` |
 | `pageFilter` | miesto, kde zaberie filter stránky | `{"kind":"pageFilter"}` |
 | `derive` | vypočíta nový stĺpec | `{"kind":"derive","into":"pomer","expr":"a / b * 100","vars":{"a":"dochodok","b":"mzda"}}` |
@@ -386,7 +386,14 @@ s názvami z `labels`. Os je pri posuvníku pevná pre všetky snímky.
 Kde vziať percentily bez mikrodát: medián k-teho decilu je (10k − 5). percentil
 celého rozdelenia, takže z tabuľky mediánov decilov sú 5., 25., 75. a 95. percentil
 presné; z histogramu sa dajú dopočítať lineárnou interpoláciou v pásme
-(`percentil_z_histogramu` v `tools/import_rrz.py`).
+(`percentil_z_histogramu` v `tools/import_rrz.py`). Keď je k dispozícii len priemer,
+medián a smerodajná odchýlka, `tools/rozdelenie.py` nájde posunuté lognormálne
+rozdelenie s presne týmito momentmi a z neho percentily (pri reálnom SD chyba do
+18 €; pri rozdelení s dvoma vrcholmi viac — poznámka to musí povedať).
+
+Keď filter stránky nechá kartu bez riadkov (výber, ku ktorému údaje nie sú), karta
+napíše „Pre tento výber nie sú údaje.“; vlastné znenie dá `"emptyText"` pri view.
+Vzor: rozpätie mužov a žien pri sólo poberateľoch na stránke *Rozptyl dôchodkov*.
 
 ### Pevné farby entít a hrúbka stĺpca
 

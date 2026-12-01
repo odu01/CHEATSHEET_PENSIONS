@@ -46,6 +46,13 @@ Prázdnu hlavičku na začiatok vypíše `node tools/check-vstup.mjs --sablona <
 | `rozdelenie_pasma_odhad.csv` | `rozdelenie_pasma_odhad` | rok × dôchodok × pásmo 50 € | Rozdelenie dôchodkov — hora (všetko okrem celkového príjmu a SD všetci/reálny) |
 | `rozklad_naklady_sd_odhad.csv` | `rozklad_naklady_sd_odhad` | rok × faktor × obdobie príspevku | Výdavky (porovnania 2021 → 2022 až 2023 → 2024) |
 
+Rozdelenia ostatných druhov (`boxplot_vek_odhad`, `decily_odhad`, `kumulativ_odhad`,
+`rozdelenie_pasma_odhad`) sú v reálnom vymedzení ako zvyšok webu. Medián, priemer
+a smerodajná odchýlka druhu sú z reportu (`data/rrz_davky_druh_vyvoj.csv`), tvar je
+posunuté lognormálne rozdelenie s presne týmito tromi momentmi (`tools/rozdelenie.py`).
+Pri reálnom starobnom dôchodku sa takýto odhad od skutočných percentilov líši
+najviac o 18 €; pri druhoch s druhým vrcholom (pomerné dávky) bude chyba väčšia.
+
 Rozklad zmeny nákladov na starobné dôchodky sa importuje z reportu RRZ
 (`data/rrz_rozklad_naklady_sd.csv`, výťah `npm run data:rrz:detail`) za roky, ktoré
 report počíta — od 2024 → 2025. Skoršie porovnania sú v `rozklad_naklady_sd_odhad.csv`

@@ -6,10 +6,11 @@ rozpad podľa druhu dôchodku len za posledný mesiac. Vývoj za predchádzajúc
 dvoch iných hárkoch reportu. Tento skript z nich vyberie presne to, čo web zobrazuje —
 nič viac, lebo repozitár je zároveň zverejnený web:
 
-  Popisne_statistiky              rok × druh × definícia → počet, priemer
-                                  (len bloky „všetci poberatelia", „nekrátené bez INÝCH
-                                  dôchodkov" a „sólo"; medián, rozptyl, extrémy a bloky
-                                  s výsluhovým a cudzinovým dôchodkom sa nepublikujú)
+  Popisne_statistiky              rok × druh × definícia → počet, priemer, medián a
+                                  smerodajná odchýlka (len bloky „všetci poberatelia",
+                                  „nekrátené bez INÝCH dôchodkov" a „sólo"; extrémy,
+                                  šikmosť, špicatosť a bloky s výsluhovým a cudzinovým
+                                  dôchodkom sa nepublikujú)
   Poc_davok_podla_druhu_doch_mes  mesiac × druh → počet vyplácaných dávok
                                   (šesť druhov dôchodku; výsluhové a cudzinové dávky sa
                                   nepublikujú)
@@ -42,8 +43,9 @@ nič viac, lebo repozitár je zároveň zverejnený web:
                                   len stav; novopriznaní a odchádzajúci sa nepublikujú)
   Pocet_poberatelov_podla_veku    poberatelia a priemerný príjem zo SP podľa veku; len
                                   veky s aspoň 10 poberateľmi
-  Statistiky_doch_podla_pohlavia  počet a priemer podľa druhu za mužov a ženy, len bloky
-                                  „nekrátené bez INÝCH dôchodkov" (reálny dôchodok)
+  Statistiky_doch_podla_pohlavia  počet, priemer, medián a smerodajná odchýlka podľa
+                                  druhu za mužov a ženy, bloky „nekrátené bez INÝCH
+                                  dôchodkov" (reálny dôchodok) a „všetci poberatelia"
   Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
                                   podľa decilu × veku × pohlavia, typ práce podľa decilu
                                   a veku, matice decil dôchodku × decil pracovného príjmu;
@@ -123,16 +125,17 @@ ROZKLAD_STLPCE = (
 
 
 def popisne_bloky(ws) -> list[list]:
-    """Vyberie z hárku Popisne_statistiky publikované bloky, stĺpce A–E.
+    """Vyberie z hárku Popisne_statistiky publikované bloky, stĺpce A–F.
 
     Vstup:  ws — hárok openpyxl (read-only), bloky pod sebou, každý s hlavičkou
             „Rok | Typ dochodku | Pocet (…) | Priemer davok (…) | …"
-    Výstup: list riadkov (list[5]) — hlavička bloku, jeho dátové riadky a prázdny
+    Výstup: list riadkov (list[6]) — hlavička bloku, jeho dátové riadky a prázdny
             riadok ako oddeľovač; poradie blokov ako v BLOKY. Stĺpec E je medián —
-            stredná čiara boxplotov.
+            stredná čiara boxplotov, F smerodajná odchýlka (z priemeru, mediánu a nej
+            sa dopočítavajú percentily druhov, tools/rozdelenie.py).
     Príklad: 3 bloky × (1 hlavička + 18 riadkov) → 60 riadkov vrátane oddeľovačov
     """
-    rows = [list(r[:5]) for r in ws.iter_rows(values_only=True)]
+    rows = [list(r[:6]) for r in ws.iter_rows(values_only=True)]
     out = []
     for blok in BLOKY:
         head = f"Pocet ({blok})"
@@ -140,12 +143,14 @@ def popisne_bloky(ws) -> list[list]:
                       if r[0] == "Rok" and str(r[2] or "").strip() == head), None)
         if start is None:
             sys.exit(f"Popisne_statistiky: nenašiel sa blok s hlavičkou „{head}“")
+        if not str(rows[start][5] or "").startswith("Standardna odchylka"):
+            sys.exit("Popisne_statistiky: stĺpec F nie je smerodajná odchýlka.")
         out.append(rows[start])
         for r in rows[start + 1:]:
             if not isinstance(r[0], (int, float)):
                 break
             out.append(r)
-        out.append([None] * 5)
+        out.append([None] * 6)
     return out
 
 
@@ -196,26 +201,34 @@ def bloky_prac(ws) -> list[list]:
 
 
 def pohlavie_bloky(ws) -> list[list]:
-    """Z hárku Statistiky_doch_podla_pohlavia vyberie bloky mužov a žien v reálnom vymedzení.
+    """Z hárku Statistiky_doch_podla_pohlavia vyberie bloky mužov a žien.
 
     Vstup:  ws — hárok (read-only); bloky pod sebou s hlavičkou „Rok | Typ dochodku |
-            Pocet muzov (…) | Priemer davok (…) | …"
-    Výstup: list riadkov (list[4]) — hlavička bloku a jeho riadky, stĺpce A–D, pre bloky
-            „nekratenych dochodkov bez INYCH dochodkov"; bloky „vsetci poberatelia" nie
-    Príklad: 2 bloky × (1 + 18 riadkov) → 38 riadkov
+            Pocet muzov (…) | Priemer davok (…) | Median davok (…) | Standardna odchylka …"
+    Výstup: list riadkov (list[6]) — hlavička bloku a jeho riadky, stĺpce A–F, pre bloky
+            „nekratenych dochodkov bez INYCH dochodkov" (reálny dôchodok) a „vsetci
+            poberatelia"; iné bloky, ak by pribudli, nie
+    Príklad: 4 bloky × (1 + 18 riadkov) → 76 riadkov
     """
-    rows = [list(r[:4]) for r in ws.iter_rows(values_only=True)]
-    out, berem = [], False
+    rows = [list(r[:6]) for r in ws.iter_rows(values_only=True)]
+    out, berem, blokov = [], False, 0
     for r in rows:
         if r[0] == "Rok":
-            berem = "nekratenych dochodkov bez INYCH" in str(r[2] or "")
+            head = str(r[2] or "")
+            berem = "nekratenych dochodkov bez INYCH" in head or "vsetci poberatelia" in head
             if berem:
+                if not (str(r[4] or "").startswith("Median")
+                        and str(r[5] or "").startswith("Standardna odchylka")):
+                    sys.exit("Statistiky_doch_podla_pohlavia: stĺpce E a F nie sú medián a "
+                             "smerodajná odchýlka.")
                 out.append(r)
+                blokov += 1
             continue
         if berem and isinstance(r[0], (int, float)):
             out.append(r)
-    if len(out) < 4:
-        sys.exit("Statistiky_doch_podla_pohlavia: nenašli sa bloky „nekrátené bez INÝCH“.")
+    if blokov != 4:
+        sys.exit("Statistiky_doch_podla_pohlavia: čakajú sa štyri bloky (muži a ženy, "
+                 "„nekrátené bez INÝCH“ a „všetci poberatelia“).")
     return out
 
 

@@ -1,55 +1,55 @@
-rok,druh,pohlad,pocet,priemer_eur,median_eur
-2024,Starobný dôchodok,Všetci poberatelia,1113714,641.71,595.2
-2024,Predčasný dôchodok,Všetci poberatelia,39055,729.3,686.8
-2024,Invalidný dôchodok do 70 %,Všetci poberatelia,150366,304.24,276.6
-2024,Invalidný dôchodok nad 70 %,Všetci poberatelia,111914,545.69,495.9
-2024,Vdovský/vdovecký dôchodok,Všetci poberatelia,343352,234.78,186.4
-2024,Sirotský dôchodok,Všetci poberatelia,19976,207.85,184.5
-2024,Starobný dôchodok,Nekrátené bez iného dôchodku,1009390,671.37,613.8
-2024,Predčasný dôchodok,Nekrátené bez iného dôchodku,38621,732.26,688.9
-2024,Invalidný dôchodok do 70 %,Nekrátené bez iného dôchodku,142280,310.17,280.6
-2024,Invalidný dôchodok nad 70 %,Nekrátené bez iného dôchodku,107250,552.31,499.2
-2024,Vdovský/vdovecký dôchodok,Nekrátené bez iného dôchodku,73021,430.02,399.7
-2024,Sirotský dôchodok,Nekrátené bez iného dôchodku,19496,209.13,185.5
-2024,Starobný dôchodok,Sólo poberatelia,761893,697.06,645.6
-2024,Predčasný dôchodok,Sólo poberatelia,37122,734.47,691.3
-2024,Invalidný dôchodok do 70 %,Sólo poberatelia,141010,309.54,280.2
-2024,Invalidný dôchodok nad 70 %,Sólo poberatelia,102180,553.17,498.8
-2024,Vdovský/vdovecký dôchodok,Sólo poberatelia,27988,368.34,348.0
-2024,Sirotský dôchodok,Sólo poberatelia,19371,209.46,185.7
-2025,Starobný dôchodok,Všetci poberatelia,1124170,661.14,612.8
-2025,Predčasný dôchodok,Všetci poberatelia,30619,720.21,676.9
-2025,Invalidný dôchodok do 70 %,Všetci poberatelia,152296,316.31,286.8
-2025,Invalidný dôchodok nad 70 %,Všetci poberatelia,111441,562.61,510.2
-2025,Vdovský/vdovecký dôchodok,Všetci poberatelia,343512,241.69,191.4
-2025,Sirotský dôchodok,Všetci poberatelia,20246,215.14,190.2
-2025,Starobný dôchodok,Nekrátené bez iného dôchodku,1015508,692.17,632.9
-2025,Predčasný dôchodok,Nekrátené bez iného dôchodku,30190,723.79,679.5
-2025,Invalidný dôchodok do 70 %,Nekrátené bez iného dôchodku,143905,322.47,290.3
-2025,Invalidný dôchodok nad 70 %,Nekrátené bez iného dôchodku,106571,569.57,513.7
-2025,Vdovský/vdovecký dôchodok,Nekrátené bez iného dôchodku,72443,444.58,414.3
-2025,Sirotský dôchodok,Nekrátené bez iného dôchodku,19569,216.85,191.6
-2025,Starobný dôchodok,Sólo poberatelia,768399,718.34,665.7
-2025,Predčasný dôchodok,Sólo poberatelia,29060,725.67,682.0
-2025,Invalidný dôchodok do 70 %,Sólo poberatelia,142570,321.83,290.0
-2025,Invalidný dôchodok nad 70 %,Sólo poberatelia,101551,570.57,513.6
-2025,Vdovský/vdovecký dôchodok,Sólo poberatelia,27434,378.38,355.55
-2025,Sirotský dôchodok,Sólo poberatelia,19493,217.18,191.8
-2026,Starobný dôchodok,Všetci poberatelia,1125948,688.88,638.1
-2026,Predčasný dôchodok,Všetci poberatelia,26454,736.06,691.4
-2026,Invalidný dôchodok do 70 %,Všetci poberatelia,153315,328.7,298.3
-2026,Invalidný dôchodok nad 70 %,Všetci poberatelia,110361,585.08,530.5
-2026,Vdovský/vdovecký dôchodok,Všetci poberatelia,342009,251.9,199.1
-2026,Sirotský dôchodok,Všetci poberatelia,20056,221.46,195.2
-2026,Starobný dôchodok,Nekrátené bez iného dôchodku,1015460,721.5,659.7
-2026,Predčasný dôchodok,Nekrátené bez iného dôchodku,26059,740.13,694.3
-2026,Invalidný dôchodok do 70 %,Nekrátené bez iného dôchodku,144819,335.0,301.9
-2026,Invalidný dôchodok nad 70 %,Nekrátené bez iného dôchodku,105441,592.27,534.3
-2026,Vdovský/vdovecký dôchodok,Nekrátené bez iného dôchodku,72051,463.87,433.1
-2026,Sirotský dôchodok,Nekrátené bez iného dôchodku,19324,223.31,196.6
-2026,Starobný dôchodok,Sólo poberatelia,769666,748.41,693.5
-2026,Predčasný dôchodok,Sólo poberatelia,25158,741.72,696.35
-2026,Invalidný dôchodok do 70 %,Sólo poberatelia,143510,334.38,301.1
-2026,Invalidný dôchodok nad 70 %,Sólo poberatelia,100498,593.31,533.9
-2026,Vdovský/vdovecký dôchodok,Sólo poberatelia,27140,392.71,368.5
-2026,Sirotský dôchodok,Sólo poberatelia,19249,223.54,197.0
+rok,druh,pohlad,pocet,priemer_eur,median_eur,sd_eur
+2024,Starobný dôchodok,Všetci poberatelia,1113714,641.71,595.2,260.97
+2024,Predčasný dôchodok,Všetci poberatelia,39055,729.3,686.8,217.41
+2024,Invalidný dôchodok do 70 %,Všetci poberatelia,150366,304.24,276.6,133.79
+2024,Invalidný dôchodok nad 70 %,Všetci poberatelia,111914,545.69,495.9,206.64
+2024,Vdovský/vdovecký dôchodok,Všetci poberatelia,343352,234.78,186.4,133.71
+2024,Sirotský dôchodok,Všetci poberatelia,19976,207.85,184.5,107.65
+2024,Starobný dôchodok,Nekrátené bez iného dôchodku,1009390,671.37,613.8,246.84
+2024,Predčasný dôchodok,Nekrátené bez iného dôchodku,38621,732.26,688.9,215.65
+2024,Invalidný dôchodok do 70 %,Nekrátené bez iného dôchodku,142280,310.17,280.6,132.28
+2024,Invalidný dôchodok nad 70 %,Nekrátené bez iného dôchodku,107250,552.31,499.2,203.78
+2024,Vdovský/vdovecký dôchodok,Nekrátené bez iného dôchodku,73021,430.02,399.7,155.7
+2024,Sirotský dôchodok,Nekrátené bez iného dôchodku,19496,209.13,185.5,107.78
+2024,Starobný dôchodok,Sólo poberatelia,761893,697.06,645.6,260.15
+2024,Predčasný dôchodok,Sólo poberatelia,37122,734.47,691.3,216.41
+2024,Invalidný dôchodok do 70 %,Sólo poberatelia,141010,309.54,280.2,132.09
+2024,Invalidný dôchodok nad 70 %,Sólo poberatelia,102180,553.17,498.8,206.07
+2024,Vdovský/vdovecký dôchodok,Sólo poberatelia,27988,368.34,348.0,144.64
+2024,Sirotský dôchodok,Sólo poberatelia,19371,209.46,185.7,107.68
+2025,Starobný dôchodok,Všetci poberatelia,1124170,661.14,612.8,270.65
+2025,Predčasný dôchodok,Všetci poberatelia,30619,720.21,676.9,213.5
+2025,Invalidný dôchodok do 70 %,Všetci poberatelia,152296,316.31,286.8,140.89
+2025,Invalidný dôchodok nad 70 %,Všetci poberatelia,111441,562.61,510.2,219.0
+2025,Vdovský/vdovecký dôchodok,Všetci poberatelia,343512,241.69,191.4,139.04
+2025,Sirotský dôchodok,Všetci poberatelia,20246,215.14,190.2,112.74
+2025,Starobný dôchodok,Nekrátené bez iného dôchodku,1015508,692.17,632.9,256.26
+2025,Predčasný dôchodok,Nekrátené bez iného dôchodku,30190,723.79,679.5,211.47
+2025,Invalidný dôchodok do 70 %,Nekrátené bez iného dôchodku,143905,322.47,290.3,139.42
+2025,Invalidný dôchodok nad 70 %,Nekrátené bez iného dôchodku,106571,569.57,513.7,216.06
+2025,Vdovský/vdovecký dôchodok,Nekrátené bez iného dôchodku,72443,444.58,414.3,162.87
+2025,Sirotský dôchodok,Nekrátené bez iného dôchodku,19569,216.85,191.6,112.82
+2025,Starobný dôchodok,Sólo poberatelia,768399,718.34,665.7,269.68
+2025,Predčasný dôchodok,Sólo poberatelia,29060,725.67,682.0,212.12
+2025,Invalidný dôchodok do 70 %,Sólo poberatelia,142570,321.83,290.0,139.24
+2025,Invalidný dôchodok nad 70 %,Sólo poberatelia,101551,570.57,513.6,218.57
+2025,Vdovský/vdovecký dôchodok,Sólo poberatelia,27434,378.38,355.55,152.5
+2025,Sirotský dôchodok,Sólo poberatelia,19493,217.18,191.8,112.76
+2026,Starobný dôchodok,Všetci poberatelia,1125948,688.88,638.1,283.41
+2026,Predčasný dôchodok,Všetci poberatelia,26454,736.06,691.4,217.68
+2026,Invalidný dôchodok do 70 %,Všetci poberatelia,153315,328.7,298.3,147.12
+2026,Invalidný dôchodok nad 70 %,Všetci poberatelia,110361,585.08,530.5,229.78
+2026,Vdovský/vdovecký dôchodok,Všetci poberatelia,342009,251.9,199.1,145.64
+2026,Sirotský dôchodok,Všetci poberatelia,20056,221.46,195.2,117.0
+2026,Starobný dôchodok,Nekrátené bez iného dôchodku,1015460,721.5,659.7,268.55
+2026,Predčasný dôchodok,Nekrátené bez iného dôchodku,26059,740.13,694.3,215.18
+2026,Invalidný dôchodok do 70 %,Nekrátené bez iného dôchodku,144819,335.0,301.9,145.68
+2026,Invalidný dôchodok nad 70 %,Nekrátené bez iného dôchodku,105441,592.27,534.3,226.72
+2026,Vdovský/vdovecký dôchodok,Nekrátené bez iného dôchodku,72051,463.87,433.1,171.1
+2026,Sirotský dôchodok,Nekrátené bez iného dôchodku,19324,223.31,196.6,117.11
+2026,Starobný dôchodok,Sólo poberatelia,769666,748.41,693.5,282.41
+2026,Predčasný dôchodok,Sólo poberatelia,25158,741.72,696.35,215.79
+2026,Invalidný dôchodok do 70 %,Sólo poberatelia,143510,334.38,301.1,145.54
+2026,Invalidný dôchodok nad 70 %,Sólo poberatelia,100498,593.31,533.9,229.39
+2026,Vdovský/vdovecký dôchodok,Sólo poberatelia,27140,392.71,368.5,159.86
+2026,Sirotský dôchodok,Sólo poberatelia,19249,223.54,197.0,116.97
