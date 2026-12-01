@@ -29,6 +29,19 @@ nič viac, lebo repozitár je zároveň zverejnený web:
   New_SD, New_PSD, New_INVdo70,   noví poberatelia každého druhu po mesiacoch podľa pôvodu
   New_INVnad70, New_VD, New_SIR   (noví v systéme, z invalidného, z predčasného)
   Pocet_exitov_SD_mesacne         odchody starobných dôchodcov po mesiacoch
+  Poc_pober_podla_dlzky_poberania odchádzajúci poberatelia SD podľa dĺžky poberania
+                                  (roky) a pohlavia; súhrnná tabuľka vpravo sa nepublikuje
+                                  (priemer a medián sú v hlavnom výťahu)
+  Pocet_poberatelov_SD_podla_ODP  starobní a novopriznaní dôchodcovia podľa obdobia
+                                  dôchodkového poistenia (roky) a pohlavia → hárky
+                                  ODP_starobni a ODP_novopriznani
+  Znizenie_sd_percent_II_pilier   priemerné a mediánové % krátenia SD za II. pilier podľa
+                                  roku priznania; len roky s aspoň 10 krátenými dôchodkami
+                                  a bez súm v eurách
+  Pocet_pober_podla_veku_druhu    poberatelia podľa veku × druhu × pohlavia (osem druhov,
+                                  len stav; novopriznaní a odchádzajúci sa nepublikujú)
+  Pocet_poberatelov_podla_veku    poberatelia a priemerný príjem zo SP podľa veku; len
+                                  veky s aspoň 10 poberateľmi
   Statistiky_doch_podla_pohlavia  počet a priemer podľa druhu za mužov a ženy, len bloky
                                   „nekrátené bez INÝCH dôchodkov" (reálny dôchodok)
   Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
@@ -217,6 +230,30 @@ def cela_tabulka(ws, stlpcov: int) -> list[list]:
             if any(v is not None for v in r[:stlpcov])]
 
 
+def stlpce(ws, od: int, do: int, min_pocet: tuple[int, int] | None = None) -> list[list]:
+    """Stĺpce od … do (0-based, vrátane) hárku, riadky s aspoň jednou hodnotou.
+
+    Vstup:  ws — hárok (read-only); od, do (int) — prvý a posledný stĺpec;
+            min_pocet — (index stĺpca s počtom, minimum) alebo None; riadky s menším
+            počtom sa vynechajú (priemer z pár osôb sa nezverejňuje)
+    Výstup: list riadkov (list[do − od + 1]); hlavičky (text v stĺpci počtu) ostávajú
+    Príklad: stlpce(Pocet_poberatelov_SD_podla_ODP, 8, 13) → blok novopriznaných
+    """
+    out = []
+    for r in ws.iter_rows(values_only=True):
+        vals = list(r[od:do + 1])
+        vals += [None] * (do + 1 - od - len(vals))
+        if not any(v is not None for v in vals):
+            continue
+        if min_pocet:
+            i, n = min_pocet
+            v = vals[i]
+            if isinstance(v, (int, float)) and v < n:
+                continue
+        out.append(vals)
+    return out
+
+
 def mesiacov_v_roku(ws) -> dict[int, int]:
     """Koľko mesiacov má hárok mesačných nákladov v každom roku.
 
@@ -286,6 +323,9 @@ def main(src: Path) -> None:
                  "Data_decilove_rozdelenie", "Distribucia_SD_50",
                  "Poc_sucasne_pober_doch_mesacne", "Poc_SD_doch_prijem_nad_1000",
                  "Statistiky_doch_podla_pohlavia", "Pocet_exitov_SD_mesacne",
+                 "Poc_pober_podla_dlzky_poberania", "Pocet_poberatelov_SD_podla_ODP",
+                 "Znizenie_sd_percent_II_pilier", "Pocet_pober_podla_veku_druhu",
+                 "Pocet_poberatelov_podla_veku",
                  *NEW_HARKY, *PRAC_HARKY):
         if name not in wb.sheetnames:
             sys.exit(f"V zošite chýba hárok {name}")
@@ -308,6 +348,16 @@ def main(src: Path) -> None:
                         pohlavie_bloky(wb["Statistiky_doch_podla_pohlavia"])),
                        *((h, cela_tabulka(wb[h], 6)) for h in NEW_HARKY),
                        ("Pocet_exitov_SD_mesacne", cela_tabulka(wb["Pocet_exitov_SD_mesacne"], 2)),
+                       ("Poc_pober_podla_dlzky_poberania",
+                        stlpce(wb["Poc_pober_podla_dlzky_poberania"], 0, 3)),
+                       ("ODP_starobni", stlpce(wb["Pocet_poberatelov_SD_podla_ODP"], 0, 5)),
+                       ("ODP_novopriznani", stlpce(wb["Pocet_poberatelov_SD_podla_ODP"], 8, 13)),
+                       ("Znizenie_sd_II_pilier",
+                        stlpce(wb["Znizenie_sd_percent_II_pilier"], 0, 4, (2, 10))),
+                       ("Pocet_pober_podla_veku_druhu",
+                        stlpce(wb["Pocet_pober_podla_veku_druhu"], 0, 17)),
+                       ("Pocet_poberatelov_podla_veku",
+                        stlpce(wb["Pocet_poberatelov_podla_veku"], 0, 3, (2, 10))),
                        *((h, bloky_prac(wb[h])) for h in PRAC_HARKY)):
         ws = out.create_sheet(name)
         for r in rows:

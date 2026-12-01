@@ -56,7 +56,7 @@ a `badge` — generátor nad tým súborom stráca právo a CI prestane porovná
   `npm run validate` to meria, nehádaj. Entity, ktoré musia mať rovnakú farbu
   v každom grafe, sú v manifeste `colors` — starobný dôchodok (vo všetkých
   definíciách) je modrý, muži tmavomodrí, ženy červené. Druhy dôchodku majú farbu
-  rodiny: predčasný červený, invalidné zelené, pozostalostné tmavomodré,
+  rodiny: predčasný červený, invalidné zelené, vdovský, vdovecký a sirotský tmavomodré,
   rodičovský zlatý, 13. dôchodok fialový, štátne dávky sivé (`other`).
 - **Mriežka má 12 stĺpcov** a každý riadok stránky musí dať presne 12
   (`span` pri view). Validácia to odmietne.
@@ -110,7 +110,9 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
   dôchodky, hárkami o pracujúcich dôchodcoch (`Prac_*`, bez vekovej skupiny
   55 – 59), mediánmi decilov, histogramom reálneho SD (na boxploty) a hárkami
   `New_*` s prílevom do každého druhu podľa pôvodu (prúdový diagram prechodov;
-  v `New_INVnad70` nesie čísla stĺpec „x", nadpis stĺpca C je chybný). Zvyšné
+  v `New_INVnad70` nesie čísla stĺpec „x", nadpis stĺpca C je chybný), dĺžkou
+  poberania odchádzajúcich, ODP, krátením za II. pilier podľa roku priznania a
+  poberateľmi podľa veku a druhu (priemery len z vekov či rokov s ≥ 10 osobami). Zvyšné
   hárky — aj boxploty zo Staty, ktoré sú v reporte len ako obrázky — sa zámerne
   nezverejňujú.
 - Report z 11/2026 má hárky premenované na `cheatsheet-statistiky` a

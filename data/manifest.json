@@ -7,16 +7,6 @@
       "M": "Muži",
       "Z": "Ženy"
     },
-    "kategoria_dochodcu": {
-      "S": "Iba SP",
-      "P": "SP + II. pilier",
-      "C": "SP + cudzina",
-      "V": "SP + výsluhové",
-      "PC": "SP + II. pilier + cudzina",
-      "PV": "SP + II. pilier + výsluhové",
-      "CV": "SP + cudzina + výsluhové",
-      "PCV": "SP + všetky tri"
-    },
     "stav_dochodkovy": {
       "Pracujúci": "Pracujúci",
       "PN (nemocenské)": "PN (nemocenské)",
@@ -64,7 +54,11 @@
     "Vdovský a vdovecký": "navy",
     "Rodičovský": "gold",
     "13. dôchodok": "purple",
-    "Štátne dávky": "other"
+    "Štátne dávky": "other",
+    "Priemer": "blue",
+    "Medián": "navy",
+    "Vdovský, vdovecký a sirotský": "navy",
+    "Výsluhový a z cudziny": "other"
   },
   "datasets": {
     "vydavky_mesacne": {
@@ -465,150 +459,6 @@
           "type": "number"
         }
       }
-    },
-    "starobni_veky": {
-      "file": "data/vstup/starobni_podla_veku.csv",
-      "label": "Starobní dôchodcovia podľa veku, pohlavia a kategórie",
-      "unit": "osôb",
-      "note": "Jeden riadok = rok × vek × pohlavie × kategória. Kategórie sa neprekrývajú: kto má dve vlastnosti naraz, patrí do kombinovanej kategórie, takže súčet za vek dáva presne celok. Vlastnosti samotné sa prekrývať môžu a kombinácie sú zriedke — dohromady okolo pol percenta dôchodcov. Skupiny ako „všetci sporitelia\" si web dopočíta sám, aby sa nikto nepočítal dvakrát.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok, k ktorému je stav"
-        },
-        "vek": {
-          "type": "int",
-          "label": "Vek v celých rokoch"
-        },
-        "pohlavie": {
-          "type": "string",
-          "label": "Pohlavie (kód M/Z alebo slovom)",
-          "codelist": "pohlavie"
-        },
-        "kategoria": {
-          "type": "string",
-          "label": "Nepretínajúca sa kombinácia vlastností, kód: S / P / C / V / PC / PV / CV / PCV (význam kódov je v manifeste v „dimensions\")",
-          "codelist": "kategoria_dochodcu"
-        },
-        "pocet": {
-          "type": "int",
-          "label": "Počet starobných dôchodcov",
-          "measure": true,
-          "unit": "osôb"
-        },
-        "priemer_eur": {
-          "type": "number",
-          "label": "Priemerný starobný dôchodok z SP, EUR/mesiac",
-          "unit": "EUR",
-          "decimals": 2
-        }
-      },
-      "source": "Syntetické dáta (tools/gen_vstup.py) — počet dôchodkov a priemer za každý rok sú reálne decembrové hodnoty Sociálnej poisťovne (2024: 1 134 690 dôchodkov, 683,10 €); rozdelenie po vekoch je z modelu úmrtnosti, podiely vlastností a ich kombinácií sú odhad",
-      "vintage": "2015–2024 (úroveň reálna, rozdelenie modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta",
-      "badgeNote": "Modelové čísla kalibrované na zverejnené súčty SP. Rozdelenie po vekoch, pohlaviach a kategóriách zo SP dodané nie je — až príde, prepíše sa súbor data/vstup/starobni_podla_veku.csv. Najmenej isté sú kombinované kategórie: model ich berie ako nezávislé, len pri výsluhových a II. pilieri predpokladá, že sa vyskytujú spolu zriedkavejšie.",
-      "checks": [
-        {
-          "kind": "sum",
-          "column": "pocet",
-          "where": {
-            "rok": 2024
-          },
-          "equalsDataset": {
-            "dataset": "pocty_mesacne",
-            "column": "pocet",
-            "where": {
-              "mesiac": "2024-12",
-              "druh": "Starobný"
-            }
-          },
-          "tolerance": 0.01,
-          "note": "Súčet za rok 2024 musí dať zverejnený stav starobných dôchodkov."
-        }
-      ]
-    },
-    "doba_poberania": {
-      "file": "data/vstup/doba_poberania.csv",
-      "label": "Priemerná doba poberania starobného dôchodku",
-      "unit": "rokov",
-      "note": "Za dôchodcov, ktorí v danom roku zomreli. Ženy majú výrazne dlhšiu dobu poberania — nie preto, že žijú dlhšie, ale najmä preto, že do roku 2004 odchádzali do dôchodku už v 53–57 rokoch.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok úmrtia"
-        },
-        "pohlavie": {
-          "type": "string",
-          "label": "Muži / Ženy",
-          "codelist": "pohlavie"
-        },
-        "priemer_rokov": {
-          "type": "number",
-          "label": "Priemerná doba poberania, roky",
-          "unit": "rokov",
-          "decimals": 1
-        },
-        "pocet_zomretych": {
-          "type": "int",
-          "label": "Počet zomretých dôchodcov (váha priemeru)",
-          "measure": true,
-          "unit": "osôb"
-        }
-      },
-      "source": "Syntetické dáta (tools/gen_vstup.py) — z toho istého modelu úmrtnosti ako krivky prežitia generácií, v kombinácii s dôchodkovým vekom platným pre daný ročník; počet zomretých dôchodcov je odhad z celkovej úmrtnosti v SR",
-      "vintage": "2000–2024 (modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta",
-      "badgeNote": "Doba poberania je dopočítaná z modelu úmrtnosti a z dôchodkového veku, nie zo štatistiky zomretých dôchodcov. Reálne čísla vedie SP.",
-      "checks": [
-        {
-          "kind": "sum",
-          "column": "pocet_zomretych",
-          "where": {
-            "rok": 2024
-          },
-          "equals": 45500,
-          "tolerance": 0.03,
-          "note": "Musí sedieť s počtom úmrtí v matici prechodov — dva súbory, jedno číslo."
-        },
-        {
-          "kind": "sum",
-          "column": "priemer_rokov",
-          "where": {
-            "rok": 2024,
-            "pohlavie": "Muži"
-          },
-          "equalsDataset": {
-            "dataset": "rrz_doba_poberania",
-            "column": "priemer_rokov",
-            "where": {
-              "rok": 2024,
-              "pohlavie": "Muži"
-            }
-          },
-          "tolerance": 0.03,
-          "note": "Model sa v roku 2024 prekrýva s meraným údajom RRZ — tam musí sedieť."
-        },
-        {
-          "kind": "sum",
-          "column": "priemer_rokov",
-          "where": {
-            "rok": 2024,
-            "pohlavie": "Ženy"
-          },
-          "equalsDataset": {
-            "dataset": "rrz_doba_poberania",
-            "column": "priemer_rokov",
-            "where": {
-              "rok": 2024,
-              "pohlavie": "Ženy"
-            }
-          },
-          "tolerance": 0.03,
-          "note": "To isté za ženy."
-        }
-      ]
     },
     "pilier2": {
       "file": "data/vstup/pilier2.csv",
@@ -1100,13 +950,51 @@
         }
       }
     },
+    "rrz_znizenie_pilier2": {
+      "file": "data/rrz_znizenie_pilier2.csv",
+      "label": "Krátenie starobného dôchodku za II. pilier podľa roku priznania",
+      "unit": "%",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Znizenie_sd_percent_II_pilier“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "stav 2024, 2025 a 2026 (posledný dostupný mesiac roka)",
+      "note": "Len poberatelia, ktorým sa starobný dôchodok kráti za obdobie účasti v II. pilieri. Roky priznania s menej než 10 krátenými dôchodkami sa nezverejňujú.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Stav k roku"
+        },
+        "rok_priznania": {
+          "type": "year",
+          "label": "Rok priznania"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet krátených",
+          "measure": true,
+          "unit": "osôb"
+        },
+        "priemer_pct": {
+          "type": "number",
+          "label": "Priemerné zníženie (%)",
+          "measure": true,
+          "unit": "%",
+          "decimals": 2
+        },
+        "median_pct": {
+          "type": "number",
+          "label": "Mediánové zníženie (%)",
+          "measure": true,
+          "unit": "%",
+          "decimals": 2
+        }
+      }
+    },
     "rrz_doba_poberania": {
       "file": "data/rrz_doba_poberania.csv",
       "label": "Dĺžka poberania starobného dôchodku",
       "unit": "rokov",
       "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
       "vintage": "2024–2026",
-      "note": "Odchádzajúci poberatelia — koľko rokov dôchodok poberali, kým zanikol. Rok 2026 je január – jún.",
+      "note": "Odchádzajúci poberatelia — koľko rokov dôchodok poberali, kým zanikol. Rok 2026 je január – máj (posledný mesiac so známymi odchodmi).",
       "columns": {
         "rok": {
           "type": "year",
@@ -1130,6 +1018,103 @@
           "label": "Medián"
         }
       }
+    },
+    "rrz_doba_histogram": {
+      "file": "data/rrz_doba_histogram.csv",
+      "label": "Odchádzajúci poberatelia SD podľa dĺžky poberania",
+      "unit": "osôb",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Poc_pober_podla_dlzky_poberania“ a „Pocet_exitov_SD_mesacne“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "2024, 2025, 2026 (január – máj)",
+      "note": "Poberatelia, ktorým starobný dôchodok v danom roku zanikol (takmer výlučne úmrtím), podľa toho, koľko celých rokov ho poberali. Rok 2026 je január – máj — posledný mesiac so známymi odchodmi.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok odchodu"
+        },
+        "obdobie": {
+          "type": "string",
+          "label": "Obdobie"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "roky_poberania": {
+          "type": "int",
+          "label": "Dĺžka poberania (roky)"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet osôb",
+          "measure": true,
+          "unit": "osôb"
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "rok": 2025
+          },
+          "equals": 41982,
+          "tolerance": 0.0001,
+          "note": "Odchody zo SD za rok 2025 = hárok Pocet_exitov_SD_mesacne."
+        }
+      ]
+    },
+    "rrz_odp": {
+      "file": "data/rrz_odp.csv",
+      "label": "Starobní a novopriznaní dôchodcovia podľa obdobia dôchodkového poistenia",
+      "unit": "%",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_poberatelov_SD_podla_ODP“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "ODP = obdobie dôchodkového poistenia v celých rokoch. Podiel je v rámci pohlavia (súčet za mužov aj za ženy dá 100 %). Novopriznaní sú tí, ktorým bol starobný dôchodok priznaný v poslednom mesiaci roka (2026: jún) — 1 500 až 2 700 osôb, počtom zodpovedajú novým poberateľom „z neaktivity“, teda bez prechodov z predčasného a invalidného dôchodku.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "skupina": {
+          "type": "string",
+          "label": "Skupina"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "odp_rokov": {
+          "type": "int",
+          "label": "ODP (roky)"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet osôb",
+          "measure": true,
+          "unit": "osôb"
+        },
+        "podiel_pct": {
+          "type": "number",
+          "label": "Podiel v rámci pohlavia (%)",
+          "measure": true,
+          "unit": "%",
+          "decimals": 2
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "podiel_pct",
+          "where": {
+            "rok": 2026,
+            "skupina": "Starobní dôchodcovia",
+            "pohlavie": "Muži"
+          },
+          "equals": 100,
+          "tolerance": 0.001,
+          "note": "Podiely mužov sa sčítajú na 100 %."
+        }
+      ]
     },
     "rrz_naklady_druh": {
       "file": "data/rrz_naklady_druh.csv",
@@ -2240,6 +2225,82 @@
         }
       ]
     },
+    "rrz_vek_druh": {
+      "file": "data/rrz_vek_druh.csv",
+      "label": "Poberatelia podľa veku, druhu dôchodku a pohlavia",
+      "unit": "osôb",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_pober_podla_veku_druhu“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Počet poberateľov každého druhu dôchodku podľa veku v celých rokoch a pohlavia. Kto poberá dva dôchodky (napr. starobný a vdovský), je v oboch druhoch. Nulové kombinácie v súbore nie sú.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "vek": {
+          "type": "int",
+          "label": "Vek (celé roky)"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet poberateľov",
+          "measure": true,
+          "unit": "osôb"
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "pocet",
+          "where": {
+            "rok": 2026,
+            "druh": "Starobný"
+          },
+          "equals": 1149705,
+          "tolerance": 0.0001,
+          "note": "Starobní dôchodcovia v júni 2026 (muži 463 272, ženy 686 433)."
+        }
+      ]
+    },
+    "rrz_vek_priemer": {
+      "file": "data/rrz_vek_priemer.csv",
+      "label": "Priemerný príjem zo Sociálnej poisťovne podľa veku",
+      "unit": "EUR",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_poberatelov_podla_veku“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Všetci poberatelia dôchodkov SP bez ohľadu na druh; príjem je súčet všetkých dôchodkov, ktoré človek zo SP poberá. Veky s menej než 10 poberateľmi sa nezverejňujú.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "vek": {
+          "type": "int",
+          "label": "Vek (celé roky)"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet poberateľov",
+          "measure": true,
+          "unit": "osôb"
+        },
+        "priemer_eur": {
+          "type": "number",
+          "label": "Priemerný príjem zo SP (€ mesačne)",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 2
+        }
+      }
+    },
     "rrz_sucasne_poberanie": {
       "file": "data/rrz_sucasne_poberanie.csv",
       "label": "Koľko dôchodkov poberá jeden človek",
@@ -2349,7 +2410,7 @@
     {
       "id": "vydavky",
       "label": "Výdavky",
-      "description": "Skladba výdavkov na dôchodky, podiel jednotlivých druhov na výdavkoch a rozklad medziročnej zmeny nákladov na starobné dôchodky. Pozostalostné dôchodky (vdovský, vdovecký, sirotský) sú v grafoch výdavkov zlúčené do jednej kategórie — je to štandardné delenie a zároveň to drží počet farieb v overenom rozsahu.",
+      "description": "Skladba výdavkov na dôchodky, podiel jednotlivých druhov na výdavkoch a rozklad medziročnej zmeny nákladov na starobné dôchodky. Vdovský, vdovecký a sirotský dôchodok sú v grafoch výdavkov spolu v jednej kategórii — drží to počet farieb v overenom rozsahu.",
       "views": [
         "vydavky_skladba_mesacne",
         "vydavky_skladba_rocne",
@@ -2365,16 +2426,19 @@
       "views": [
         "rrz_davky_pocet",
         "rrz_sd_definicie_pocet",
-        "pocty_sucasne"
+        "pocty_sucasne",
+        "vek_druh_skladba"
       ],
       "group": "Výdavky a počty"
     },
     {
       "id": "priemerne",
       "label": "Priemerné dôchodky",
-      "description": "Priemerná dávka podľa druhu dôchodku — spolu, za mužov a za ženy — v reálnom vymedzení (nekrátený, bez dôchodku z cudziny a výsluhového), stav 12/2024, 12/2025 a 06/2026.",
+      "description": "Priemerná dávka podľa druhu dôchodku — spolu, za mužov a za ženy — v reálnom vymedzení (nekrátený, bez dôchodku z cudziny a výsluhového), rozpätie reálneho starobného dôchodku mužov a žien a priemerný príjem zo Sociálnej poisťovne podľa veku; stav 12/2024, 12/2025 a 06/2026.",
       "views": [
-        "priemer_druh_pohlavie"
+        "priemer_druh_pohlavie",
+        "box_pohlavie",
+        "vek_priemer"
       ],
       "group": "Výdavky a počty"
     },
@@ -2413,10 +2477,9 @@
       "id": "rozptyl",
       "label": "Rozptyl dôchodkov",
       "group": "Rozdelenie",
-      "description": "Krabicové grafy (boxploty): nie priemer, ale rozpätie. Krabica je stredná polovica dôchodkov (25. – 75. percentil), čiara v nej medián, fúzy 5. a 95. percentil. Filtrom sa vyberie miera alebo druh dôchodku, posuvníkom rok.",
+      "description": "Krabicové grafy (boxploty): nie priemer, ale rozpätie. Krabica je stredná polovica dôchodkov (25. – 75. percentil), čiara v nej medián, fúzy 5. a 95. percentil. Filtrom sa vyberie miera alebo druh dôchodku, posuvníkom rok. Rozpätie mužov a žien je na stránke Priemerné dôchodky.",
       "views": [
-        "box_vek",
-        "box_pohlavie"
+        "box_vek"
       ],
       "filters": [
         {
@@ -2442,14 +2505,12 @@
     {
       "id": "pracujuci",
       "label": "Pracujúci dôchodcovia",
-      "group": "Rozdelenie",
-      "description": "Koľko starobných dôchodcov pracuje, v ktorom decile dôchodku a veku a v akom vzťahu. Úzka definícia ráta len toho, kto má v mesiaci príjem z práce, z ktorého sa platí poistné (zamestnanec, SZČO, dohoda a ich kombinácie). Široká pridáva aj evidovaný pracovný vzťah s nulovým vymeriavacím základom — bez príjmu v danom mesiaci. Grafy zodpovedajú hárkom Analyza_A, B a C reportu RRZ, s posuvníkom rokov 2024 – 2026.",
+      "group": "Pracujúci",
+      "description": "Koľko starobných dôchodcov pracuje, v ktorom decile dôchodku a veku a v akom vzťahu. Úzka definícia ráta len toho, kto má v mesiaci príjem z práce, z ktorého sa platí poistné (zamestnanec, SZČO, dohoda a ich kombinácie). Široká pridáva aj evidovaný pracovný vzťah s nulovým vymeriavacím základom — bez príjmu v danom mesiaci. Grafy vychádzajú z hárkov Analyza_A, B a C reportu RRZ, s posuvníkom rokov 2024 – 2026.",
       "views": [
         "prac_a_podiel",
-        "prac_a_pocet",
         "prac_a_typ",
         "prac_c_pocet",
-        "prac_c_podiel",
         "prac_b_podiel",
         "prac_b_pocet",
         "prac_b_typ_podiel",
@@ -2459,8 +2520,8 @@
     {
       "id": "prac_matice",
       "label": "Matice pracujúcich",
-      "group": "Rozdelenie",
-      "description": "Ako sa u pracujúcich dôchodcov stretáva výška dôchodku s výškou pracovného príjmu. Filtrom sa vyberie pohlavie a veková skupina, posuvníkom rok.",
+      "group": "Pracujúci",
+      "description": "Ako sa u pracujúcich dôchodcov stretáva výška dôchodku s výškou pracovného príjmu. Filter pohlavia a vekovej skupiny platí pre maticu; tabuľky pod ňou sú hranice decilov za všetkých pracujúcich dôchodcov. Rok sa mení posuvníkom.",
       "filters": [
         {
           "dataset": "rrz_prac_matice",
@@ -2499,7 +2560,7 @@
     {
       "id": "novopriznane",
       "label": "Novopriznané",
-      "description": "Výška novopriznaných dôchodkov proti už vyplácaným a prichádzajúci a odchádzajúci starobní dôchodcovia. Filter druhu dôchodku platí pre prvú kartu a je povinný: zobrazuje jeden druh naraz.",
+      "description": "Výška novopriznaných dôchodkov proti už vyplácaným a koľko sa ich každý mesiac prizná. Filter druhu dôchodku platí pre oba grafy a je povinný: zobrazuje jeden druh naraz.",
       "filters": [
         {
           "dataset": "priemer_novo_vs_stav",
@@ -2511,8 +2572,7 @@
       ],
       "views": [
         "priemer_novo_vs_stav_trend",
-        "rrz_vstup_vystup_priemer",
-        "rrz_vstup_vystup_pocet"
+        "novo_pocet_trend"
       ],
       "group": "Výdavky a počty"
     },
@@ -2528,9 +2588,10 @@
     {
       "id": "pohyb",
       "label": "Pohyb v čase",
-      "description": "Tri grafy, ktoré nemajú statickú verziu: čas je v nich osou, ktorú si posúvaš, alebo prúdom, ktorý sa dá sledovať. Nič sa nespustí samo.",
+      "description": "Ako sa dôchodcovia v čase vymieňajú: kto prichádza a odkiaľ, kto odchádza, s akým dôchodkom, a ako sa posúvajú celé druhy dôchodku. Pri animovaných grafoch je čas posuvník alebo ▶ — nič sa nespustí samo.",
       "views": [
         "prechody_sankey",
+        "rrz_vstup_vystup_priemer",
         "bublina_druhy",
         "poradie_novo"
       ],
@@ -2550,39 +2611,42 @@
     },
     {
       "id": "veky_pohlavie",
-      "label": "Podľa veku, pohlavia a kategórie",
-      "description": "Starobní dôchodcovia po vekoch, podľa pohlavia a kategórie, rok po roku — posuvníkom alebo ▶. Filter vyberá vlastnosť dôchodcu pre pyramídu a priemer a berie ju marginálne: „sporiteľ v II. pilieri“ znamená všetkých sporiteľov, aj tých, ktorí majú navyše dôchodok z cudziny. Graf kategórií dole je naopak nepretínajúci sa rozpad, ktorý sa sčíta na celok. Čísla sú syntetické, kým SP nedodá rozpad po vekoch.",
+      "label": "Podľa veku a pohlavia",
+      "description": "Poberatelia každého druhu dôchodku podľa veku a pohlavia: veková štruktúra a to, ako sa s vekom mení podiel žien. Filter vyberá druh dôchodku pre oba grafy, rok sa prepína posuvníkom. Skladba dôchodkov podľa veku je na stránke Počty, priemerný príjem podľa veku na stránke Priemerné dôchodky.",
       "filters": [
         {
-          "dataset": "starobni_veky",
-          "column": "znak",
-          "label": "Vlastnosť dôchodcu",
-          "default": "Iba z SP",
+          "dataset": "rrz_vek_druh",
+          "column": "druh",
+          "label": "Druh dôchodku",
+          "default": "Starobný",
           "required": true,
           "values": [
-            "Iba z SP",
-            "Sporiteľ v II. pilieri",
-            "Dôchodok z cudziny",
-            "Výsluhový dôchodok"
+            "Starobný",
+            "Predčasný",
+            "Invalidný do 70 %",
+            "Invalidný nad 70 %",
+            "Vdovský/vdovecký",
+            "Sirotský",
+            "Výsluhový",
+            "Z cudziny"
           ]
         }
       ],
       "views": [
         "veky_pyramida",
-        "veky_priemer_pohlavie",
-        "veky_pocet_kategorie"
+        "veky_podiel_zien"
       ],
       "group": "Rozdelenie"
     },
     {
       "id": "doba_poberania",
-      "label": "Doba poberania",
-      "description": "Ako dlho poberali starobný dôchodok tí, ktorým zanikol. Prvá karta sú merané čísla z manažérskeho prehľadu RRZ za roky 2024 – 2026, za ňou je modelovaný rad od roku 2000, ktorý ukazuje, odkiaľ sa tam systém dostal.",
+      "label": "Doba poistenia a poberania",
+      "description": "Dve dĺžky jedného dôchodkového života: koľko rokov sa platilo poistné (obdobie dôchodkového poistenia, ODP) a koľko rokov sa dôchodok poberal, kým zanikol. Všetko podľa pohlavia, roky sa prepínajú posuvníkom.",
       "views": [
-        "rrz_doba_bars",
+        "doba_histogram",
         "rrz_doba_median",
-        "doba_poberania_trend",
-        "doba_poberania_tabulka"
+        "odp_starobni",
+        "odp_novopriznani"
       ],
       "group": "Dynamika"
     },
@@ -2591,8 +2655,9 @@
       "label": "II. pilier",
       "description": "Čo účasť v druhom pilieri robí s dôchodkom z prvého — a ako veľký ten druhý pilier je. Krátenie sú merané čísla RRZ, aktíva a sporitelia sú kotvené na zverejnené koncoročné stavy a medzi nimi modelované.",
       "views": [
-        "rrz_kratenie_pct",
+        "znizenie_pilier2",
         "rrz_kratenie_pocet",
+        "kratenie_uspora",
         "pilier2_aktiva",
         "pilier2_sporitelia"
       ],
@@ -2945,9 +3010,9 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Vdovský": "Pozostalostné",
-            "Vdovecký": "Pozostalostné",
-            "Sirotský": "Pozostalostné"
+            "Vdovský": "Vdovský, vdovecký a sirotský",
+            "Vdovecký": "Vdovský, vdovecký a sirotský",
+            "Sirotský": "Vdovský, vdovecký a sirotský"
           }
         },
         {
@@ -3020,9 +3085,9 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Vdovský": "Pozostalostné",
-            "Vdovecký": "Pozostalostné",
-            "Sirotský": "Pozostalostné"
+            "Vdovský": "Vdovský, vdovecký a sirotský",
+            "Vdovecký": "Vdovský, vdovecký a sirotský",
+            "Sirotský": "Vdovský, vdovecký a sirotský"
           }
         },
         {
@@ -3270,9 +3335,9 @@
     },
     "veky_pyramida": {
       "type": "pyramid",
-      "title": "Starobní dôchodcovia podľa veku a pohlavia",
-      "subtitle": "Počet dôchodcov s vybranou vlastnosťou, vrátane tých, ktorí majú aj ďalšiu. Vek je zoskupený do 5-ročných pásiem; roky sa prepínajú posuvníkom.",
-      "dataset": "starobni_veky",
+      "title": "Poberatelia podľa veku a pohlavia",
+      "subtitle": "Starobný dôchodok (predvolený výber): žien je o polovicu viac než mužov (686 tisíc oproti 463 tisícom v júni 2026) a medzi 85-ročnými a staršími 2,6-krát viac. Druh dôchodku sa vyberá filtrom nad stránkou, rok posuvníkom.",
+      "dataset": "rrz_vek_druh",
       "y": "vekova_skupina",
       "value": "pocet",
       "series": "pohlavie",
@@ -3281,43 +3346,6 @@
       "size": "xl",
       "span": 7,
       "transform": [
-        {
-          "kind": "expand",
-          "column": "kategoria",
-          "into": "znak",
-          "map": {
-            "Iba SP": [
-              "Iba z SP"
-            ],
-            "SP + II. pilier": [
-              "Sporiteľ v II. pilieri"
-            ],
-            "SP + cudzina": [
-              "Dôchodok z cudziny"
-            ],
-            "SP + výsluhové": [
-              "Výsluhový dôchodok"
-            ],
-            "SP + II. pilier + cudzina": [
-              "Sporiteľ v II. pilieri",
-              "Dôchodok z cudziny"
-            ],
-            "SP + II. pilier + výsluhové": [
-              "Sporiteľ v II. pilieri",
-              "Výsluhový dôchodok"
-            ],
-            "SP + cudzina + výsluhové": [
-              "Dôchodok z cudziny",
-              "Výsluhový dôchodok"
-            ],
-            "SP + všetky tri": [
-              "Sporiteľ v II. pilieri",
-              "Dôchodok z cudziny",
-              "Výsluhový dôchodok"
-            ]
-          },
-          "keepUnmapped": false
-        },
         {
           "kind": "pageFilter"
         },
@@ -3339,6 +3367,8 @@
           "as": "sum"
         }
       ],
+      "frame": "rok",
+      "frameLabel": "Rok",
       "tableColumns": [
         "vekova_skupina",
         "pohlavie",
@@ -3349,202 +3379,9 @@
         "pohlavie": "Pohlavie",
         "pocet": "Počet"
       },
-      "frame": "rok",
-      "frameLabel": "Rok"
-    },
-    "veky_priemer_pohlavie": {
-      "type": "line",
-      "title": "Priemerný dôchodok podľa veku",
-      "subtitle": "Priemerný dôchodok z SP u dôchodcov s vybranou vlastnosťou, po jednotlivých rokoch veku. Priemer je vážený počtom, nie priemerom priemerov.",
-      "dataset": "starobni_veky",
-      "x": "vek",
-      "y": "priemer_eur",
-      "series": "pohlavie",
-      "unit": "EUR",
-      "decimals": 0,
-      "xLabel": "Vek",
-      "yLabel": "EUR za mesiac",
-      "size": "m",
-      "labels": {
-        "vek": "Vek",
-        "pohlavie": "Pohlavie",
-        "priemer_eur": "Priemer"
-      },
-      "transform": [
-        {
-          "kind": "derive",
-          "into": "objem",
-          "expr": "n * p",
-          "vars": {
-            "n": "pocet",
-            "p": "priemer_eur"
-          }
-        },
-        {
-          "kind": "expand",
-          "column": "kategoria",
-          "into": "znak",
-          "map": {
-            "Iba SP": [
-              "Iba z SP"
-            ],
-            "SP + II. pilier": [
-              "Sporiteľ v II. pilieri"
-            ],
-            "SP + cudzina": [
-              "Dôchodok z cudziny"
-            ],
-            "SP + výsluhové": [
-              "Výsluhový dôchodok"
-            ],
-            "SP + II. pilier + cudzina": [
-              "Sporiteľ v II. pilieri",
-              "Dôchodok z cudziny"
-            ],
-            "SP + II. pilier + výsluhové": [
-              "Sporiteľ v II. pilieri",
-              "Výsluhový dôchodok"
-            ],
-            "SP + cudzina + výsluhové": [
-              "Dôchodok z cudziny",
-              "Výsluhový dôchodok"
-            ],
-            "SP + všetky tri": [
-              "Sporiteľ v II. pilieri",
-              "Dôchodok z cudziny",
-              "Výsluhový dôchodok"
-            ]
-          },
-          "keepUnmapped": false
-        },
-        {
-          "kind": "pageFilter"
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "vek",
-            "pohlavie"
-          ],
-          "values": {
-            "pocet": "sum",
-            "objem": "sum"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "priemer_eur",
-          "expr": "o / n",
-          "vars": {
-            "o": "objem",
-            "n": "pocet"
-          }
-        }
-      ],
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "span": 5,
       "note": [
-        "Definícia — nie reálny dôchodok: priemerný dôchodok zo SP v skupine vrátane krátených; úroveň podľa údajov SP, rozdelenie syntetické."
+        "Ako čítať — vľavo muži, vpravo ženy; každý pruh je päťročné vekové pásmo. Kto poberá dva dôchodky, je pri každom z nich. Stav ku koncu roka, 2026 jún."
       ]
-    },
-    "veky_pocet_kategorie": {
-      "type": "area-stacked",
-      "title": "Počet dôchodcov podľa veku a kategórie",
-      "subtitle": "Kategórie sa neprekrývajú — každý dôchodca je práve v jednej — takže sa sčítajú na všetkých starobných dôchodcov daného veku (muži aj ženy). Kombinované kategórie sú zlúčené do jednej.",
-      "dataset": "starobni_veky",
-      "x": "vek",
-      "y": "pocet",
-      "series": "kategoria",
-      "unit": "osôb",
-      "xLabel": "Vek",
-      "yLabel": "počet dôchodcov",
-      "size": "l",
-      "span": 12,
-      "labels": {
-        "rok": "Rok",
-        "vek": "Vek",
-        "kategoria": "Kategória",
-        "pocet": "Počet"
-      },
-      "transform": [
-        {
-          "kind": "rename",
-          "column": "kategoria",
-          "map": {
-            "SP + II. pilier + cudzina": "Dve a viac naraz",
-            "SP + II. pilier + výsluhové": "Dve a viac naraz",
-            "SP + cudzina + výsluhové": "Dve a viac naraz",
-            "SP + všetky tri": "Dve a viac naraz"
-          }
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "rok",
-            "vek",
-            "kategoria"
-          ],
-          "value": "pocet",
-          "as": "sum"
-        }
-      ],
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "tableColumns": [
-        "rok",
-        "vek",
-        "kategoria",
-        "pocet"
-      ],
-      "note": [
-        "Filter vlastnosti nad stránkou — na túto kartu sa nevzťahuje: kategórie sú celý rozpad, zatiaľ čo filter berie vlastnosť marginálne (sporiteľ v II. pilieri aj s dôchodkom z cudziny je v oboch skupinách).",
-        "Dáta — syntetické, kým Sociálna poisťovňa nedodá rozpad po vekoch."
-      ],
-      "ignoreFilters": [
-        "znak"
-      ]
-    },
-    "doba_poberania_trend": {
-      "type": "line",
-      "title": "Priemerná doba poberania starobného dôchodku",
-      "subtitle": "Modelovaný rad od roku 2000. V roku 2024, kde sa prekrýva s meraným údajom, sa od neho líši o 0,4 % u mužov a 0,9 % u žien — kontrolu drží `npm run vstup`.",
-      "dataset": "doba_poberania",
-      "x": "rok",
-      "y": "priemer_rokov",
-      "series": "pohlavie",
-      "unit": "rokov",
-      "decimals": 1,
-      "xTickFormat": "year",
-      "yLabel": "rokov",
-      "size": "m",
-      "span": 12,
-      "labels": {
-        "rok": "Rok",
-        "pohlavie": "Pohlavie",
-        "priemer_rokov": "Doba poberania"
-      }
-    },
-    "doba_poberania_tabulka": {
-      "type": "table",
-      "title": "Doba poberania a počet zomretých",
-      "dataset": "doba_poberania",
-      "tableColumns": [
-        "rok",
-        "pohlavie",
-        "priemer_rokov",
-        "pocet_zomretych"
-      ],
-      "unit": "rokov",
-      "sortKey": "rok",
-      "sortDir": "desc",
-      "labels": {
-        "rok": "Rok",
-        "pohlavie": "Pohlavie",
-        "priemer_rokov": "Doba poberania (rokov)",
-        "pocet_zomretych": "Zomretých"
-      },
-      "span": 12
     },
     "pilier2_aktiva": {
       "type": "area",
@@ -4124,44 +3961,11 @@
       "unit": "EUR",
       "decimals": 2,
       "size": "m",
-      "span": 6,
+      "span": 12,
       "xTickFormat": "year",
       "note": [
-        "Definícia — všetci novopriznaní a odchádzajúci poberatelia starobného dôchodku; reálne vymedzenie report pri tejto tabuľke neuvádza."
-      ]
-    },
-    "rrz_vstup_vystup_pocet": {
-      "type": "bar-grouped",
-      "title": "Koľko ľudí pribudlo a koľko odišlo",
-      "subtitle": "Rok 2026 je len január – jún, preto je stĺpec nižší; porovnávať sa dajú roky 2024 a 2025.",
-      "dataset": "rrz_vstup_vystup",
-      "x": "rok",
-      "y": "pocet",
-      "series": "smer",
-      "unit": "osôb",
-      "size": "m",
-      "span": 6,
-      "xTickFormat": "year"
-    },
-    "rrz_kratenie_pct": {
-      "type": "bar-grouped",
-      "title": "Priemerné krátenie za účasť v II. pilieri",
-      "subtitle": "O koľko percent je nižší dôchodok tým, ktorým sa kráti. Predčasný dôchodok sa kráti viac než starobný.",
-      "dataset": "rrz_kratenie",
-      "x": "rok",
-      "y": "kratenie_pct",
-      "series": "druh",
-      "unit": "%",
-      "decimals": 2,
-      "size": "m",
-      "span": 6,
-      "xTickFormat": "year",
-      "tableColumns": [
-        "rok",
-        "druh",
-        "kratenie_pct",
-        "kratenie_eur",
-        "pocet"
+        "Definícia — všetci novopriznaní a odchádzajúci poberatelia starobného dôchodku; reálne vymedzenie report pri tejto tabuľke neuvádza.",
+        "Počty prichádzajúcich a odchádzajúcich sú v prúdovom diagrame vyššie (prílev do starobného spolu a zomretí)."
       ]
     },
     "rrz_kratenie_pocet": {
@@ -4181,26 +3985,6 @@
         "druh",
         "pocet",
         "uspora_mil_eur"
-      ]
-    },
-    "rrz_doba_bars": {
-      "type": "bar-grouped",
-      "title": "Ako dlho sa dôchodok poberal — skutočné čísla",
-      "subtitle": "Priemer u poberateľov, ktorým starobný dôchodok v danom roku zanikol. Ženy ho poberali o deväť rokov dlhšie než muži.",
-      "dataset": "rrz_doba_poberania",
-      "x": "rok",
-      "y": "priemer_rokov",
-      "series": "pohlavie",
-      "unit": "rokov",
-      "decimals": 1,
-      "size": "m",
-      "span": 6,
-      "xTickFormat": "year",
-      "tableColumns": [
-        "rok",
-        "pohlavie",
-        "priemer_rokov",
-        "median_rokov"
       ]
     },
     "par_kpi": {
@@ -4526,8 +4310,8 @@
       "series": "pohlavie",
       "unit": "rokov",
       "decimals": 0,
-      "size": "m",
-      "span": 6,
+      "size": "l",
+      "span": 4,
       "xTickFormat": "year",
       "tableColumns": [
         "rok",
@@ -4610,7 +4394,11 @@
         "decil": "Decil",
         "od_eur": "Od (€)",
         "do_eur": "Do (€)"
-      }
+      },
+      "ignoreFilters": [
+        "pohlavie",
+        "vekova_skupina"
+      ]
     },
     "prac_decily_prac": {
       "type": "table",
@@ -4640,11 +4428,15 @@
         "decil": "Decil",
         "od_eur": "Od (€)",
         "do_eur": "Do (€)"
-      }
+      },
+      "ignoreFilters": [
+        "pohlavie",
+        "vekova_skupina"
+      ]
     },
     "box_pohlavie": {
       "type": "boxplot",
-      "title": "Muži a ženy",
+      "title": "Rozpätie dôchodku mužov a žien",
       "subtitle": "Reálny starobný dôchodok v júni 2026: medián mužov 782 €, žien 595 €. Tri štvrtiny žien majú menej než 735 €, teda menej než polovica mužov.",
       "dataset": "rrz_percentily",
       "x": "pohlavie",
@@ -4700,8 +4492,7 @@
       },
       "note": [
         "Pásma po 50 € — percentily sú dopočítané z počtov dôchodkov v pásmach lineárnou interpoláciou. Pre všetkých spolu sa od presných percentilov vľavo líšia najviac o 2,3 €.",
-        "Definícia — reálny starobný dôchodok: nekrátený, poberateľ bez dôchodku z cudziny a výsluhového.",
-        "Filter nad stránkou — na túto kartu sa nevzťahuje."
+        "Definícia — reálny starobný dôchodok: nekrátený, poberateľ bez dôchodku z cudziny a výsluhového."
       ]
     },
     "vydavky_podiel_druh": {
@@ -4742,9 +4533,9 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Vdovský": "Pozostalostné",
-            "Vdovecký": "Pozostalostné",
-            "Sirotský": "Pozostalostné"
+            "Vdovský": "Vdovský, vdovecký a sirotský",
+            "Vdovecký": "Vdovský, vdovecký a sirotský",
+            "Sirotský": "Vdovský, vdovecký a sirotský"
           }
         },
         {
@@ -4812,7 +4603,7 @@
       "decimals": 0,
       "yLabel": "EUR mesačne",
       "size": "l",
-      "span": 7,
+      "span": 12,
       "tableColumns": [
         "rok",
         "dochodok",
@@ -5054,96 +4845,9 @@
         "Úzka definícia — pracujúci je ten, kto má v danom mesiaci príjem z práce, z ktorého sa platí poistné: len zamestnanec, len SZČO, len dohoda alebo ich kombinácia. V júni 2026 je to 126 496 starobných dôchodcov (12,0 %).",
         "Široká definícia — úzka plus „pracovný vzťah s nulovým vymeriavacím základom“: vzťah je v Sociálnej poisťovni evidovaný, ale v danom mesiaci z neho nebol príjem, z ktorého by sa platilo poistné. Či človek v tom mesiaci naozaj pracoval, sa z dát povedať nedá. V júni 2026: 143 562 (13,6 %), teda o 17 066 viac.",
         "Ani v jednej — iný poistný vzťah (dobrovoľne poistení, opatrovatelia, materská a pod.): 370 osôb.",
-        "Ktorá definícia kde — úzku a širokú porovnávajú len prvé dva grafy; ostatné sú v úzkej definícii. Grafy pásiem pracovného príjmu sú navyše bez dôchodcov, ktorí pracujú len ako SZČO.",
+        "Ktorá definícia kde — úzku a širokú porovnáva len tento graf; ostatné sú v úzkej definícii. Graf pásiem pracovného príjmu je navyše bez dôchodcov, ktorí pracujú len ako SZČO.",
         "Decil — desatina poberateľov SD podľa celkového dôchodkového príjmu (D1 do 476 €, D10 nad 1 112 € v júni 2026); hranice sú na stránke Matice pracujúcich."
       ]
-    },
-    "prac_a_pocet": {
-      "type": "bar-grouped",
-      "title": "Počet pracujúcich podľa decilu dôchodkového príjmu",
-      "subtitle": "Najvyšší decil má 28 243 pracujúcich, vyše štyrikrát viac než najnižší (6 853). Pracovný vzťah s nulovým vymeriavacím základom pridáva 1 082 až 2 601 osôb na decil.",
-      "dataset": "rrz_prac_typ_decil",
-      "x": "decil",
-      "y": "hodnota",
-      "series": "definicia",
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "unit": "osôb",
-      "decimals": 0,
-      "yLabel": "pracujúcich dôchodcov",
-      "size": "l",
-      "span": 6,
-      "transform": [
-        {
-          "kind": "aggregate",
-          "by": [
-            "rok",
-            "decil",
-            "definicia"
-          ],
-          "value": "pocet",
-          "as": "sum"
-        },
-        {
-          "kind": "pivot",
-          "key": "definicia",
-          "value": "pocet",
-          "by": [
-            "rok",
-            "decil"
-          ]
-        },
-        {
-          "kind": "derive",
-          "into": "uzka",
-          "expr": "a",
-          "vars": {
-            "a": "Úzka definícia"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "siroka",
-          "expr": "a + b",
-          "vars": {
-            "a": "Úzka definícia",
-            "b": "Len v širokej definícii"
-          }
-        },
-        {
-          "kind": "unpivot",
-          "keep": [
-            "rok",
-            "decil"
-          ],
-          "only": [
-            "uzka",
-            "siroka"
-          ],
-          "into": "definicia",
-          "value": "hodnota"
-        },
-        {
-          "kind": "rename",
-          "column": "definicia",
-          "map": {
-            "uzka": "Úzka definícia",
-            "siroka": "Široká definícia"
-          }
-        }
-      ],
-      "tableColumns": [
-        "rok",
-        "decil",
-        "definicia",
-        "hodnota"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "decil": "Decil",
-        "definicia": "Definícia",
-        "hodnota": "Počet pracujúcich"
-      }
     },
     "prac_a_typ": {
       "type": "bar-stacked",
@@ -5257,81 +4961,6 @@
         "decil_dochodku",
         "decil_prace",
         "pocet"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "decil_dochodku": "Decil dôchodku",
-        "decil_prace": "Pásmo pracovného príjmu",
-        "pocet": "Počet",
-        "podiel": "Podiel (%)"
-      },
-      "note": "Bez dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904) — ich príjem sa v maticiach nesleduje. Pásma sú decily pracovného príjmu z reportu (P1 = D1 …); hranice platia pre jún 2026, v rokoch 2024 a 2025 sa líšia o niekoľko eur."
-    },
-    "prac_c_podiel": {
-      "type": "bar-stacked",
-      "title": "Pracovný príjem v piatich pásmach podľa decilu dôchodkového príjmu",
-      "subtitle": "V dolných decilech zarába do 200 € mesačne takmer polovica pracujúcich (47,7 % v najnižšom), v najvyššom decile má 45 % pracovný príjem nad 1 975 €.",
-      "dataset": "rrz_prac_matice",
-      "x": "decil_dochodku",
-      "y": "podiel",
-      "series": "decil_prace",
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "unit": "%",
-      "decimals": 1,
-      "yLabel": "% pracujúcich v decile",
-      "size": "l",
-      "span": 6,
-      "transform": [
-        {
-          "kind": "filter",
-          "where": {
-            "pohlavie": "Spolu",
-            "vekova_skupina": "Všetky"
-          }
-        },
-        {
-          "kind": "rename",
-          "column": "decil_prace",
-          "map": {
-            "D1": "P1: do 200 €",
-            "D2": "P2: 200 – 601 €",
-            "D3": "P3 – P4: 601 – 1 232 €",
-            "D4": "P3 – P4: 601 – 1 232 €",
-            "D5": "P5 – P7: 1 232 – 1 975 €",
-            "D6": "P5 – P7: 1 232 – 1 975 €",
-            "D7": "P5 – P7: 1 232 – 1 975 €",
-            "D8": "P8 – P10: nad 1 975 €",
-            "D9": "P8 – P10: nad 1 975 €",
-            "D10": "P8 – P10: nad 1 975 €"
-          }
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "rok",
-            "decil_dochodku",
-            "decil_prace"
-          ],
-          "value": "pocet",
-          "as": "sum"
-        },
-        {
-          "kind": "share",
-          "value": "pocet",
-          "by": [
-            "rok",
-            "decil_dochodku"
-          ],
-          "into": "podiel"
-        }
-      ],
-      "tableColumns": [
-        "rok",
-        "decil_dochodku",
-        "decil_prace",
-        "pocet",
-        "podiel"
       ],
       "labels": {
         "rok": "Rok",
@@ -5601,7 +5230,7 @@
     "priemer_druh_pohlavie": {
       "type": "bar-grouped",
       "title": "Priemerná dávka podľa druhu a pohlavia",
-      "subtitle": "Muži majú vyšší reálny priemer pri všetkých druhoch okrem pozostalostných — pri starobnom 832 € oproti 645 € u žien. Vdovský dôchodok žien (473 €) prevyšuje vdovecký mužov (359 €), pri sirotskom sú rozdiely zanedbateľné.",
+      "subtitle": "Muži majú vyšší reálny priemer pri všetkých druhoch okrem vdovského a sirotského — pri starobnom 832 € oproti 645 € u žien. Vdovský dôchodok žien (473 €) prevyšuje vdovecký mužov (359 €), pri sirotskom sú rozdiely zanedbateľné.",
       "dataset": "rrz_davky_druh_pohlavie",
       "x": "druh",
       "y": "priemer_eur",
@@ -5646,6 +5275,411 @@
         "Vdovský/vdovecký — v reálnom vymedzení len poberatelia bez iného dôchodku (72 tisíc z 342 tisíc); väčšina vdov a vdovcov má popri ňom starobný dôchodok a vdovský sa im kráti."
       ],
       "frameMark": false
+    },
+    "doba_histogram": {
+      "type": "mountain",
+      "title": "Po koľkých rokoch poberania starobný dôchodok zanikol",
+      "subtitle": "Muži, ktorým dôchodok v roku 2026 zanikol, ho poberali najčastejšie 13 – 19 rokov a takmer štvrtina menej než 10 rokov; ženy najčastejšie 33 – 35 rokov a takmer polovica (47,5 %) aspoň 30 rokov. Vrchol žien sa každý rok posunie o rok (2024: 33, 2026: 35 rokov) — odchádzajú ženy, ktoré išli do dôchodku v roku 1991.",
+      "dataset": "rrz_doba_histogram",
+      "x": "roky_poberania",
+      "y": "pocet",
+      "series": "pohlavie",
+      "curve": "step-after",
+      "frame": "obdobie",
+      "frameLabel": "Rok odchodu",
+      "frameMark": false,
+      "unit": "osôb",
+      "xUnit": "rokov",
+      "decimals": 0,
+      "xTickFormat": "number",
+      "xLabel": "Dĺžka poberania starobného dôchodku (roky)",
+      "yLabel": "počet odchádzajúcich",
+      "size": "l",
+      "span": 8,
+      "tableColumns": [
+        "obdobie",
+        "pohlavie",
+        "roky_poberania",
+        "pocet"
+      ],
+      "labels": {
+        "obdobie": "Rok odchodu",
+        "pohlavie": "Pohlavie",
+        "roky_poberania": "Roky poberania",
+        "pocet": "Osôb"
+      },
+      "note": [
+        "Ako čítať — výška je počet poberateľov, ktorým starobný dôchodok v danom roku zanikol (takmer vždy úmrtím) po toľkých rokoch poberania; plochy mužov a žien sa prekrývajú. Rok odchodu sa vyberá posuvníkom, 2026 je január – máj.",
+        "Prečo ženy dlhšie — do dôchodku išli skôr (pred rokom 2004 v 53 – 57 rokoch podľa počtu detí, muži v 60) a dožívajú sa vyššieho veku."
+      ]
+    },
+    "odp_starobni": {
+      "type": "line",
+      "title": "Starobní dôchodcovia podľa dĺžky poistenia",
+      "subtitle": "Muži majú najčastejšie 44 – 46 rokov poistenia (46 rokov: 18 % mužov) a 79 % z nich aspoň 40 rokov. Rozdelenie žien je plochšie s vrcholom pri 36 – 37 rokoch; aspoň 40 rokov má 45 % žien. Priemer v júni 2026: muži 41,8, ženy 38,4 roka.",
+      "dataset": "rrz_odp",
+      "x": "odp_rokov",
+      "y": "podiel_pct",
+      "series": "pohlavie",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameMark": false,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "skupina": "Starobní dôchodcovia"
+          }
+        }
+      ],
+      "unit": "%",
+      "decimals": 2,
+      "xTickFormat": "number",
+      "xLabel": "Obdobie dôchodkového poistenia (roky)",
+      "yLabel": "% mužov, resp. žien",
+      "size": "m",
+      "span": 6,
+      "tableColumns": [
+        "rok",
+        "pohlavie",
+        "odp_rokov",
+        "pocet",
+        "podiel_pct"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "pohlavie": "Pohlavie",
+        "odp_rokov": "ODP (roky)",
+        "pocet": "Osôb",
+        "podiel_pct": "Podiel (%)"
+      },
+      "note": [
+        "ODP — obdobie dôchodkového poistenia: roky, za ktoré sa platilo poistné (aj za štát, napr. pri starostlivosti o dieťa). Podiel je v rámci pohlavia. Stav ku koncu roka, 2026 jún."
+      ]
+    },
+    "odp_novopriznani": {
+      "type": "line",
+      "title": "Novopriznaní dôchodcovia podľa dĺžky poistenia",
+      "subtitle": "Noví starobní dôchodcovia majú jasný vrchol pri 46 – 47 rokoch poistenia (47 rokov: 27 % mužov a 22 % žien). Štvrtina mužov (23 %) a 14 % žien však má menej než 30 rokov.",
+      "dataset": "rrz_odp",
+      "x": "odp_rokov",
+      "y": "podiel_pct",
+      "series": "pohlavie",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameMark": false,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "skupina": "Novopriznaní dôchodcovia"
+          }
+        }
+      ],
+      "unit": "%",
+      "decimals": 2,
+      "xTickFormat": "number",
+      "xLabel": "Obdobie dôchodkového poistenia (roky)",
+      "yLabel": "% mužov, resp. žien",
+      "size": "m",
+      "span": 6,
+      "tableColumns": [
+        "rok",
+        "pohlavie",
+        "odp_rokov",
+        "pocet",
+        "podiel_pct"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "pohlavie": "Pohlavie",
+        "odp_rokov": "ODP (roky)",
+        "pocet": "Osôb",
+        "podiel_pct": "Podiel (%)"
+      },
+      "note": [
+        "Novopriznaní — starobný dôchodok priznaný v poslednom mesiaci roka (2026: jún), 1 500 – 2 700 osôb; počtom zodpovedajú novým poberateľom „z neaktivity“, teda bez prechodov z predčasného a invalidného dôchodku. Pri takom malom počte je krivka zubatá."
+      ]
+    },
+    "znizenie_pilier2": {
+      "type": "line",
+      "title": "Krátenie starobného dôchodku za II. pilier podľa roku priznania",
+      "subtitle": "Čím neskôr bol dôchodok priznaný, tým dlhšie bol človek v II. pilieri a tým viac sa mu kráti: pri priznaní v roku 2010 v priemere o 3,8 %, v roku 2020 o 8,1 % a v roku 2026 o 11,3 % (medián 11,6 %).",
+      "dataset": "rrz_znizenie_pilier2",
+      "x": "rok_priznania",
+      "y": "hodnota",
+      "series": "ukazovatel",
+      "transform": [
+        {
+          "kind": "latest",
+          "column": "rok"
+        },
+        {
+          "kind": "unpivot",
+          "keep": [
+            "rok",
+            "rok_priznania",
+            "pocet"
+          ],
+          "into": "ukazovatel",
+          "value": "hodnota",
+          "only": [
+            "priemer_pct",
+            "median_pct"
+          ]
+        },
+        {
+          "kind": "rename",
+          "column": "ukazovatel",
+          "map": {
+            "priemer_pct": "Priemer",
+            "median_pct": "Medián"
+          }
+        }
+      ],
+      "unit": "%",
+      "decimals": 2,
+      "xTickFormat": "year",
+      "xLabel": "Rok priznania dôchodku",
+      "yLabel": "zníženie dôchodku (%)",
+      "size": "m",
+      "span": 12,
+      "tableColumns": [
+        "rok",
+        "rok_priznania",
+        "pocet",
+        "ukazovatel",
+        "hodnota"
+      ],
+      "labels": {
+        "rok": "Stav k roku",
+        "rok_priznania": "Rok priznania",
+        "pocet": "Krátených",
+        "ukazovatel": "Ukazovateľ",
+        "hodnota": "Zníženie (%)"
+      },
+      "note": [
+        "Ako čítať — o koľko percent je nižší starobný dôchodok tým, ktorým sa kráti za obdobie účasti v II. pilieri, podľa roku, v ktorom im bol priznaný. Graf ukazuje vždy posledný dostupný stav (2026).",
+        "Medián nad priemerom — väčšina krátených má zníženie blízko typickej hodnoty, priemer sťahuje nadol menšina s krátkou účasťou v II. pilieri. Roky priznania s menej než 10 krátenými sa nezobrazujú."
+      ]
+    },
+    "kratenie_uspora": {
+      "type": "bar-stacked",
+      "title": "Koľko sa ušetrí na krátení za II. pilier",
+      "subtitle": "Krátenie starobných a predčasných dôchodkov za účasť v II. pilieri znížilo výdavky I. piliera v roku 2025 o 71 mil. €, z toho 57 mil. € pri starobných dôchodkoch. Rok 2026 je január – jún.",
+      "dataset": "rrz_kratenie",
+      "x": "rok",
+      "y": "uspora_mil_eur",
+      "series": "druh",
+      "unit": "mil. €",
+      "decimals": 1,
+      "xTickFormat": "year",
+      "size": "m",
+      "span": 6,
+      "tableColumns": [
+        "rok",
+        "druh",
+        "uspora_mil_eur",
+        "pocet"
+      ]
+    },
+    "vek_druh_skladba": {
+      "type": "area-stacked",
+      "title": "Ktoré dôchodky sa vyplácajú v akom veku",
+      "subtitle": "Do 60 rokov tvoria väčšinu invalidné dôchodky, okolo 62 rokov sa vyrovnajú predčasné a starobné a od 63 prevláda starobný. S vekom pribúdajú vdovské a vdovecké — vo veku 85 rokov ich je 10 662 popri 17 495 starobných.",
+      "dataset": "rrz_vek_druh",
+      "x": "vek",
+      "y": "pocet",
+      "series": "druh",
+      "unit": "dôchodkov",
+      "xLabel": "Vek",
+      "yLabel": "počet vyplácaných dôchodkov",
+      "size": "l",
+      "span": 12,
+      "transform": [
+        {
+          "kind": "rename",
+          "column": "druh",
+          "map": {
+            "Invalidný do 70 %": "Invalidný",
+            "Invalidný nad 70 %": "Invalidný",
+            "Vdovský/vdovecký": "Vdovský, vdovecký a sirotský",
+            "Sirotský": "Vdovský, vdovecký a sirotský",
+            "Výsluhový": "Výsluhový a z cudziny",
+            "Z cudziny": "Výsluhový a z cudziny"
+          }
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "vek",
+            "druh"
+          ],
+          "value": "pocet",
+          "as": "sum"
+        }
+      ],
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "xTickFormat": "number",
+      "tableColumns": [
+        "rok",
+        "vek",
+        "druh",
+        "pocet"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "vek": "Vek",
+        "druh": "Druh",
+        "pocet": "Dôchodkov"
+      },
+      "note": [
+        "Ako čítať — výška vrstvy je počet dôchodkov daného druhu vo veku na osi x; vrstvy sa sčítajú na všetky dôchodky toho veku. Kto poberá dva dôchodky (napr. starobný a vdovský), je v dvoch vrstvách — graf počíta dôchodky, nie ľudí.",
+        "Skupiny — invalidný do 70 % aj nad 70 % spolu; sirotský je pri vdovskom a vdoveckom (sirotský sa poberá do 26 rokov, vdovský prevažne po 60, takže sa vo veku takmer neprekrývajú)."
+      ]
+    },
+    "vek_priemer": {
+      "type": "line",
+      "title": "Priemerný príjem zo Sociálnej poisťovne podľa veku",
+      "subtitle": "Pri dôchodkovom veku príjem skočí: 60-roční poberatelia majú v priemere 481 €, 65-roční 837 € (jún 2026). Potom s vekom klesá — 90-roční majú 708 €, lebo starším ročníkom bol dôchodok priznaný z nižších miezd.",
+      "dataset": "rrz_vek_priemer",
+      "x": "vek",
+      "y": "priemer_eur",
+      "unit": "EUR",
+      "decimals": 0,
+      "xLabel": "Vek",
+      "yLabel": "EUR mesačne",
+      "xTickFormat": "number",
+      "size": "l",
+      "span": 7,
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "tableColumns": [
+        "rok",
+        "vek",
+        "pocet",
+        "priemer_eur"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "vek": "Vek",
+        "pocet": "Poberateľov",
+        "priemer_eur": "Priemer (€)"
+      },
+      "note": [
+        "Čo je v čísle — všetci poberatelia dôchodkov Sociálnej poisťovne a súčet všetkých dôchodkov, ktoré človek poberá (napr. starobný a vdovský spolu). Do 26 rokov sú to sirotské dôchodky, medzi 30 a 60 prevažne invalidné. Veky s menej než 10 poberateľmi nie sú."
+      ]
+    },
+    "veky_podiel_zien": {
+      "type": "line",
+      "title": "Podiel žien podľa veku",
+      "subtitle": "Starobný dôchodok (predvolený výber): medzi 62-ročnými poberateľmi je 92 % žien, lebo do dôchodku idú skôr; okolo 65 rokov sa podiel ustáli na 54 % a potom s vekom rastie — medzi 90-ročnými je žien 75 %, medzi storočnými 87 %.",
+      "dataset": "rrz_vek_druh",
+      "x": "vek",
+      "y": "podiel_zien",
+      "unit": "%",
+      "decimals": 1,
+      "xLabel": "Vek",
+      "yLabel": "% žien medzi poberateľmi",
+      "xTickFormat": "number",
+      "size": "xl",
+      "span": 5,
+      "transform": [
+        {
+          "kind": "pageFilter"
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "vek",
+            "pohlavie"
+          ],
+          "value": "pocet",
+          "as": "sum"
+        },
+        {
+          "kind": "pivot",
+          "key": "pohlavie",
+          "value": "pocet",
+          "by": [
+            "rok",
+            "vek"
+          ]
+        },
+        {
+          "kind": "derive",
+          "into": "spolu",
+          "expr": "m + z",
+          "vars": {
+            "m": "Muži",
+            "z": "Ženy"
+          }
+        },
+        {
+          "kind": "filter",
+          "where": {
+            "spolu": {
+              "gte": 100
+            }
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "podiel_zien",
+          "expr": "z / s * 100",
+          "vars": {
+            "z": "Ženy",
+            "s": "spolu"
+          }
+        }
+      ],
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "tableColumns": [
+        "rok",
+        "vek",
+        "Muži",
+        "Ženy",
+        "podiel_zien"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "vek": "Vek",
+        "podiel_zien": "Podiel žien (%)"
+      },
+      "note": [
+        "Len veky so 100 a viac poberateľmi — pri menšom počte podiel skáče náhodne. Druh dôchodku vyberá filter nad stránkou."
+      ]
+    },
+    "novo_pocet_trend": {
+      "type": "line",
+      "title": "Koľko dôchodkov sa mesačne priznalo",
+      "subtitle": "Starobný dôchodok (predvolený výber): ročne sa ich prizná 30 – 50 tisíc, v roku 2025 to bolo 33 438 — najmenej od roku 2018. Pri predčasnom vidno vlnu v prvej polovici 2024 (v apríli 9 002) po zavedení nároku po 40 rokoch poistenia.",
+      "dataset": "novopriznane",
+      "x": "mesiac",
+      "y": "pocet",
+      "unit": "dôchodkov",
+      "decimals": 0,
+      "xTickFormat": "month",
+      "yLabel": "novopriznaných za mesiac",
+      "size": "m",
+      "span": 12,
+      "tableColumns": [
+        "mesiac",
+        "druh",
+        "pocet"
+      ],
+      "labels": {
+        "mesiac": "Mesiac",
+        "druh": "Druh dôchodku",
+        "pocet": "Novopriznané"
+      },
+      "note": [
+        "Definícia — novopriznané dávky podľa Sociálnej poisťovne. Prechod z predčasného alebo invalidného na starobný sa tu za nové priznanie nepočíta, preto je starobných menej než v prúdovom diagrame na stránke Pohyb v čase (2025: 33 438 oproti 52 683)."
+      ]
     }
   }
 }

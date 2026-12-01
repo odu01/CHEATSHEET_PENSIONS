@@ -37,11 +37,13 @@ pripravený vstupný súbor, do ktorého sa reálne čísla len prepíšu:
 
 Všetkých osem prepne na reálne **jeden súbor**: `data/vstup/starobni_podla_veku.csv`.
 
+*Od dávky 8 (12/2026) je stránka z reálnych počtov podľa veku × druhu × pohlavia (hárok `Pocet_pober_podla_veku_druhu`). Vlastnosti „sporiteľ v II. pilieri“ podľa veku report nemá; výsluhový a cudzinový dôchodok sú teraz druhy vo filtri. Syntetický súbor je zmazaný.*
+
 ### Ostatné z dávky 1
 
 | Ukazovateľ | Stav | Súbor |
 |---|---|---|
-| Priemerná doba poberania dôchodku pre zomretých starobných dôchodcov | syntetické | `data/vstup/doba_poberania.csv` |
+| Priemerná doba poberania dôchodku pre zomretých starobných dôchodcov | reálne 2024 – 2026 (dávka 8), syntetický rad zmazaný | `data/rrz_doba_poberania.csv`, `data/rrz_doba_histogram.csv` |
 | Aktíva dôchodkového systému v II. pilieri | syntetické | `data/vstup/pilier2.csv` |
 | Počet sporiteľov v II. pilieri | syntetické | `data/vstup/pilier2.csv` |
 
@@ -230,72 +232,38 @@ druh (dnes je v reporte len pre reálny SD, `Distribucia_SD_50`).
 
 ---
 
+## Dávka 8 (zadané 2026-12, doba poberania, ODP, II. pilier, reálne vekové dáta)
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Po koľkých rokoch poberania SD zanikol — muži a ženy, posuvník rokov | hotové, hárok `Poc_pober_podla_dlzky_poberania`; 2026 január – máj | *Doba poistenia a poberania* | `data/rrz_doba_histogram.csv` |
+| Starobní a novopriznaní dôchodcovia podľa dĺžky ODP | hotové, hárok `Pocet_poberatelov_SD_podla_ODP` | *Doba poistenia a poberania* | `data/rrz_odp.csv` |
+| Krátenie SD za II. pilier podľa roku priznania (priemer, medián), vždy posledný stav | hotové, hárok `Znizenie_sd_percent_II_pilier` (roky s ≥ 10 krátenými) | *II. pilier* | `data/rrz_znizenie_pilier2.csv` |
+| Úspora z krátenia za II. pilier | hotové, z hlavného výťahu | *II. pilier* | `data/rrz_kratenie.csv` |
+| Pyramída a podiel žien podľa veku s filtrom druhu dôchodku | hotové, hárok `Pocet_pober_podla_veku_druhu` — **nahradilo syntetické** `starobni_podla_veku.csv` | *Podľa veku a pohlavia* | `data/rrz_vek_druh.csv` |
+| Ktoré dôchodky sa vyplácajú v akom veku | hotové, ten istý hárok | *Počty* | `data/rrz_vek_druh.csv` |
+| Priemerný príjem zo SP podľa veku | hotové, hárok `Pocet_poberatelov_podla_veku` (veky s ≥ 10 poberateľmi) | *Priemerné dôchodky* | `data/rrz_vek_priemer.csv` |
+| Koľko dôchodkov sa mesačne priznalo, s filtrom druhu | hotové, mesačné údaje SP | *Novopriznané* | `data/sp_novopriznane_mesacne.csv` |
+
+Zrušené: syntetická priemerná doba poberania 2000 – 2024 a tabuľka doby poberania
+(reálne sú priemer a medián 2024 – 2026), počet pracujúcich podľa decilu a pásma
+pracovného príjmu podľa decilu (stránka *Pracujúci*), graf počtu príchodov a
+odchodov (rovnaké čísla nesie prúdový diagram).
+
+Stále syntetické, lebo report ich nemá: aktíva a sporitelia II. piliera, prežitie
+generácií a nádej dožitia, rozklad nákladov pred 2024 → 2025, rozdelenie (decily,
+kumulatívna distribúcia, hora) pre ostatné druhy a sólo SD a boxploty podľa veku
+okrem celkového príjmu (v reporte len obrázky zo Staty).
+
+---
+
 ## Čo treba dodať
 
 Súbory už existujú a majú správnu hlavičku. Doplniť = prepísať v nich hodnoty a
 v manifeste zmazať `illustrative` a `badge`. Presný postup a kontrola:
 [../data/vstup/README.md](../data/vstup/README.md), `npm run vstup`.
 
-### 1. `data/vstup/starobni_podla_veku.csv`
-
-```csv
-rok,vek,pohlavie,kategoria,pocet,priemer_eur
-2024,62,Muži,Iba SP,8431,712.40
-2024,62,Muži,SP + II. pilier,1204,689.10
-2024,62,Muži,SP + II. pilier + cudzina,37,604.55
-```
-
-| Stĺpec | Typ | Význam |
-|---|---|---|
-| `rok` | letopočet | rok, ku ktorému je stav |
-| `vek` | celé číslo | vek v celých rokoch (5-ročné pásma si web dopočíta sám) |
-| `pohlavie` | text | `Muži` / `Ženy` |
-| `kategoria` | text | nepretínajúca sa kombinácia, osem hodnôt (tabuľka nižšie) |
-| `pocet` | celé číslo | počet starobných dôchodcov |
-| `priemer_eur` | číslo | priemerný starobný dôchodok z SP, EUR/mesiac |
-
-**Rozhodnuté (2026-08):** vlastnosti sa prekrývajú — dôchodca môže byť sporiteľ
-v II. pilieri a mať aj dôchodok z cudziny — a štyri pôvodné skupiny preto nedávajú
-100 %; chýbajú kombinácie, ktorých je úplné minimum. Súbor to rieši tak, že
-`kategoria` nesie **nepretínajúce sa kombinácie**:
-
-| kategória | čo znamená |
-|---|---|
-| `Iba SP` | žiadna ďalšia vlastnosť |
-| `SP + II. pilier` | sporiteľ, a nič ďalšie |
-| `SP + cudzina` | dôchodok z cudziny, a nič ďalšie |
-| `SP + výsluhové` | výsluhový dôchodok, a nič ďalšie |
-| `SP + II. pilier + cudzina` | oboje |
-| `SP + II. pilier + výsluhové` | oboje |
-| `SP + cudzina + výsluhové` | oboje |
-| `SP + všetky tri` | všetky tri |
-
-Osem kategórií sa sčíta presne na celok, takže sa dá počítať aj podiel aj súčet.
-Prekrývajúce sa čítanie, o ktoré bolo v zadaní („počet dôchodcov, ktorí sú
-sporiteľmi" = **všetci** sporitelia, aj tí s ďalšou vlastnosťou), si web dopočíta
-transformáciou `expand` — pyramída a priemer na stránke *Podľa veku, pohlavia
-a kategórie* ukazujú presne to a filter na nej vyberá vlastnosť, nie kategóriu.
-Graf kategórií pod nimi ukazuje nepretínajúci sa rozpad, ktorý sa sčíta.
-
-Ak kombinácie nebudú v dodaných dátach vôbec, stačí ich riadky vynechať — súčet
-potom bude o ten zlomok percenta nižší a nič sa nerozsype.
-
-Voliteľné, ak je to k dispozícii: `vek` môže ísť aj po 5-ročných pásmach —
-potom pošli namiesto `vek` stĺpec `vekova_skupina` a povedz mi to, upravím
-transformáciu.
-
-### 2. `data/vstup/doba_poberania.csv`
-
-```csv
-rok,pohlavie,priemer_rokov,pocet_zomretych
-2024,Muži,14.2,21503
-2024,Ženy,19.8,25871
-```
-
-Počet zomretých je dôležitý: bez neho sa priemery za viac rokov nedajú správne
-zvážiť a nedá sa povedať, či je zmena priemeru vecná alebo zložením.
-
-### 3. `data/vstup/pilier2.csv`
+### 1. `data/vstup/pilier2.csv`
 
 ```csv
 mesiac,aktiva_mil_eur,pocet_sporitelov
@@ -306,7 +274,7 @@ Aktíva a sporitelia v jednom súbore, ale vo dvoch stĺpcoch — sú to rôzne
 jednotky, takže web ich dá do dvoch samostatných grafov. Na jednu os s dvoma
 mierkami sa nedajú (viď `docs/AKO_PRIDAT_DATA.md`, „Ako si vybrať").
 
-### 4. a 5. `data/vstup/prezitie_kohort.csv`, `data/vstup/nadej_dozitia_vek.csv`
+### 2. a 3. `data/vstup/prezitie_kohort.csv`, `data/vstup/nadej_dozitia_vek.csv`
 
 Toto sú demografické tabuľky, nie dôchodková štatistika — zdrojom je ŠÚ SR
 (tabuľky života) alebo Human Mortality Database. `prezitie_kohort.csv` chce

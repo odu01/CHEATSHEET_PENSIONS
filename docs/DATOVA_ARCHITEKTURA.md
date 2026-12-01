@@ -3,6 +3,11 @@
 Prečo sú dáta rozdelené tak, ako sú, a čo z toho vyplýva pre dopĺňanie. Merané,
 nie odhadnuté — čísla nižšie sa dajú prepočítať skriptami v `tools/`.
 
+*Poznámka (12/2026): syntetické `starobni_podla_veku.csv` a `doba_poberania.csv`,
+na ktorých sú nižšie ukázané rozhodnutia, nahradili reálne dáta z reportu RRZ
+(`rrz_vek_druh.csv`, `rrz_doba_histogram.csv`). Príklady ostávajú ako zdôvodnenie;
+čísla veľkostí sú z času rozhodnutia.*
+
 ## Čo stránka naozaj stiahne
 
 | stránka | požiadaviek | spolu | z toho CSV |

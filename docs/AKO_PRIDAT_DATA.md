@@ -206,7 +206,7 @@ A pridaj id do niektorej stránky:
   identitu nesie tabuľka.
 - **Viac než 6 kategórií v skladanom grafe** → nezlučuj ich mechanicky do
   „Ostatné": sivá prejde limitom susednosti len vedľa červenej. Zlúč ich vecne.
-  Vzor: vdovský + vdovecký + sirotský = „Pozostalostné", čím z 8 druhov dôchodku
+  Vzor: vdovský + vdovecký + sirotský = „Vdovský, vdovecký a sirotský", čím z 8 druhov dôchodku
   vzniknú presne 4 zmysluplné kategórie plus rodičovský a 13. dôchodok.
 
 ## 5. Transformácie
@@ -221,7 +221,8 @@ strane view, takže jedno CSV môže živiť viacero grafov.
 | `aggregate` (viac mier) | zoskupí a spočíta niekoľko stĺpcov | `{"kind":"aggregate","by":["vek"],"values":{"pocet":"sum","objem":"sum"}}` |
 | `unpivot` | široký → dlhý | `{"kind":"unpivot","keep":["rok"],"into":"druh","value":"hodnota"}` |
 | `pivot` | dlhý → široký | `{"kind":"pivot","key":"druh","value":"hodnota","by":["rok"]}` |
-| `rename` | premenuje HODNOTY v stĺpci | `{"kind":"rename","column":"druh","map":{"Vdovský":"Pozostalostné"}}` |
+| `rename` | premenuje HODNOTY v stĺpci | `{"kind":"rename","column":"druh","map":{"Vdovský":"Vdovský, vdovecký a sirotský"}}` |
+| `latest` | ponechá len riadky s najvyššou hodnotou stĺpca (graf „vždy k poslednému roku“ bez posuvníka) | `{"kind":"latest","column":"rok"}` |
 | `expand` | jeden riadok → riadok za každú vlastnosť | `{"kind":"expand","column":"kategoria","into":"znak","map":{"SP + II. pilier + cudzina":["Sporiteľ","Cudzina"]}}` |
 | `pageFilter` | miesto, kde zaberie filter stránky | `{"kind":"pageFilter"}` |
 | `derive` | vypočíta nový stĺpec | `{"kind":"derive","into":"pomer","expr":"a / b * 100","vars":{"a":"dochodok","b":"mzda"}}` |
@@ -406,8 +407,8 @@ Entita s pevnou farbou ho dostane v každom grafe, ostatné série berú voľné
 v poradí.
 
 Druhy dôchodku majú farbu **rodiny**, nie jednotlivého druhu: starobný modrý,
-predčasný červený, invalidný (do aj nad 70 %) zelený, pozostalostné (vdovský/
-vdovecký, sirotský) tmavomodré, rodičovský zlatý, 13. dôchodok fialový. Druhov je
+predčasný červený, invalidný (do aj nad 70 %) zelený, vdovský/
+vdovecký a sirotský tmavomodré, rodičovský zlatý, 13. dôchodok fialový. Druhov je
 v reporte RRZ osem a slotov šesť, takže inak to nejde — a rodina čítaná farbou je
 aj to, čo grafy výdavkov SP zlučujú. Dve entity s rovnakým slotom v jednom grafe
 sú prípustné len takto, v rodine, a len tam, kde názov stojí pri stĺpci (`bar`,
@@ -533,7 +534,9 @@ konci prehrávania je celá cesta naraz na obrazovke. Pri ročných snímkach pa
 k `trail` aj `"trailCurve": "linear"` a `"trailDots": true` — vyhladená čiara cez
 pár bodov robí slučky, ktoré v dátach nie sú, a bodka ukáže krok jedného roka.
 `curve` (mountain) mení vyhladenie hory; pri schodovitých dátach `"monotone-x"`,
-ktoré neprestrelí. `"legend": true` (mountain) ukáže legendu aj pri jednej sérii —
+ktoré neprestrelí. Pri histograme (počty po celých rokoch) `"curve": "step-after"`; dve série
+(muži a ženy) sa prekrývajú priesvitne, nestohujú sa — vzor „Po koľkých rokoch
+poberania starobný dôchodok zanikol“. `"legend": true` (mountain) ukáže legendu aj pri jednej sérii —
 keď jej názov mení filter stránky, inak by nebolo vidno, čo graf práve kreslí.
 
 Kedy `frame` a kedy filter stránky: filter je pre rozmer, ktorý si čitateľ
@@ -659,9 +662,9 @@ hodnoty, tak sa vypíšu rovno:
 
 ```json
 "filters": [
-  { "dataset": "starobni_veky", "column": "kategoria", "label": "Kategória",
-    "values": ["Iba SP", "SP + II. pilier", "SP + cudzina", "SP + výsluhové"],
-    "default": "Iba SP", "required": true }
+  { "dataset": "rrz_vek_druh", "column": "druh", "label": "Druh dôchodku",
+    "values": ["Starobný", "Predčasný", "Invalidný do 70 %", "…"],
+    "default": "Starobný", "required": true }
 ]
 ```
 

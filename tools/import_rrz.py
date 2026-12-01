@@ -45,6 +45,7 @@ import csv
 import math
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -1174,6 +1175,127 @@ def rozdelenie_pasma(det) -> None:
     write_csv("rrz_rozdelenie_pasma.csv", ["rok", "dochodok", "od_eur", "podiel_pct"], out)
 
 
+
+def doba_histogram(det) -> None:
+    """Odchádzajúci poberatelia SD podľa dĺžky poberania → rrz_doba_histogram.csv.
+
+    Vstup:  det — výťah; hárok Poc_pober_podla_dlzky_poberania (rok, dĺžka v rokoch, muži,
+            ženy) a Pocet_exitov_SD_mesacne (koľko mesiacov má posledný rok)
+    Výstup: žiadny; CSV rok × pohlavie × dĺžka poberania → počet osôb; `obdobie` je popis
+            snímky, pri neúplnom roku s mesiacmi („2026 (I. – V.)“)
+    Príklad: 2025, Ženy, 29 rokov → počet žien, ktorým SD zanikol po 29 rokoch poberania
+    """
+    rows = list(det["Poc_pober_podla_dlzky_poberania"].iter_rows(values_only=True))
+    if not clean(rows[0][1]).startswith("Dĺžka poberania"):
+        sys.exit("Poc_pober_podla_dlzky_poberania: hlavička nesedí — vyrob výťah znova.")
+    mes = {}
+    for r_ in det["Pocet_exitov_SD_mesacne"].iter_rows(values_only=True):
+        if isinstance(r_[0], datetime):
+            mes[r_[0].year] = max(mes.get(r_[0].year, 0), r_[0].month)
+    out, spolu = [], {}
+    for r_ in rows[1:]:
+        if r_[0] is None:
+            continue
+        rok = int(r_[0])
+        m = mes.get(rok, 12)
+        obdobie = str(rok) if m == 12 else f"{rok} (I. – {RIMSKE[m]}.)"
+        for pohl, v in (("Muži", r_[2]), ("Ženy", r_[3])):
+            out.append([rok, obdobie, pohl, int(r_[1]), int(num(v))])
+            spolu[rok] = spolu.get(rok, 0) + int(num(v))
+    write_csv("rrz_doba_histogram.csv", ["rok", "obdobie", "pohlavie", "roky_poberania", "pocet"], out)
+
+
+def odp(det) -> None:
+    """Starobní a novopriznaní dôchodcovia podľa obdobia dôchodkového poistenia → rrz_odp.csv.
+
+    Vstup:  det — výťah; hárky ODP_starobni a ODP_novopriznani (rok, ODP v rokoch, počet
+            mužov, žien; podiely v reporte sú v rámci pohlavia)
+    Výstup: žiadny; CSV rok × skupina × pohlavie × ODP → počet a podiel v rámci pohlavia (%)
+    Príklad: 2026, Starobní dôchodcovia, Muži, 46 rokov → 18,1 % mužov
+    """
+    out = []
+    for harok, skupina in (("ODP_starobni", "Starobní dôchodcovia"),
+                           ("ODP_novopriznani", "Novopriznaní dôchodcovia")):
+        rows = list(det[harok].iter_rows(values_only=True))
+        if clean(rows[0][1]) != "ODP":
+            sys.exit(f"{harok}: hlavička nesedí — vyrob výťah znova.")
+        data = [r_ for r_ in rows[1:] if r_[0] is not None]
+        for i, pohl in ((2, "Muži"), (3, "Ženy")):
+            sucet = {}
+            for r_ in data:
+                sucet[r_[0]] = sucet.get(r_[0], 0) + int(num(r_[i]))
+            for r_ in data:
+                n = int(num(r_[i]))
+                pct = n / sucet[r_[0]] * 100
+                if abs(pct - num(r_[i + 2])) > 0.01:
+                    sys.exit(f"{harok}: podiel {pohl} {r_[0]} / {r_[1]} nesedí s reportom.")
+                out.append([int(r_[0]), skupina, pohl, int(r_[1]), n, round(pct, 3)])
+    write_csv("rrz_odp.csv", ["rok", "skupina", "pohlavie", "odp_rokov", "pocet", "podiel_pct"], out)
+
+
+def znizenie_pilier2(det) -> None:
+    """Krátenie SD za účasť v II. pilieri podľa roku priznania → rrz_znizenie_pilier2.csv.
+
+    Vstup:  det — výťah; hárok Znizenie_sd_II_pilier (rok stavu, rok priznania, počet
+            krátených, priemerné a mediánové % zníženia; len roky s ≥ 10 krátenými)
+    Výstup: žiadny; CSV rok × rok priznania → počet, priemer a medián zníženia (%)
+    Príklad: 2026, priznaný 2026 → priemer 11,33 %, medián 11,58 %
+    """
+    rows = list(det["Znizenie_sd_II_pilier"].iter_rows(values_only=True))
+    if not clean(rows[0][3]).startswith("Priemerné percentuálne krátenie"):
+        sys.exit("Znizenie_sd_II_pilier: hlavička nesedí — vyrob výťah znova.")
+    out = [[int(r_[0]), int(r_[1]), int(num(r_[2])), r(num(r_[3]), 3), r(num(r_[4]), 3)]
+           for r_ in rows[1:] if r_[0] is not None]
+    write_csv("rrz_znizenie_pilier2.csv",
+              ["rok", "rok_priznania", "pocet", "priemer_pct", "median_pct"], out)
+
+
+# Stĺpce hárku Pocet_pober_podla_veku_druhu: druh → (stĺpec mužov; ženy sú hneď vedľa)
+VEK_DRUHY = [("Starobný", 2), ("Predčasný", 4), ("Invalidný do 70 %", 6),
+             ("Invalidný nad 70 %", 8), ("Vdovský/vdovecký", 10), ("Sirotský", 12),
+             ("Výsluhový", 14), ("Z cudziny", 16)]
+
+
+def vek_druh(det) -> None:
+    """Poberatelia podľa veku, druhu dôchodku a pohlavia → rrz_vek_druh.csv.
+
+    Vstup:  det — výťah; hárok Pocet_pober_podla_veku_druhu (rok, vek, osem druhov × muži,
+            ženy; stav ku koncu roka, 2026 jún)
+    Výstup: žiadny; CSV rok × vek × druh × pohlavie → počet poberateľov (nulové riadky sa
+            vynechávajú)
+    Príklad: 2026, 66 rokov, Starobný, Ženy → počet žien so starobným dôchodkom vo veku 66
+    """
+    rows = list(det["Pocet_pober_podla_veku_druhu"].iter_rows(values_only=True))
+    if not clean(rows[0][2]).startswith("Počet poberateľov starobného") or clean(rows[1][2]) != "Muži":
+        sys.exit("Pocet_pober_podla_veku_druhu: hlavička nesedí — vyrob výťah znova.")
+    out = []
+    for r_ in rows[2:]:
+        if not isinstance(r_[0], (int, float)):
+            continue
+        for druh, i in VEK_DRUHY:
+            for pohl, v in (("Muži", r_[i]), ("Ženy", r_[i + 1])):
+                n = int(num(v) or 0)
+                if n:
+                    out.append([int(r_[0]), int(r_[1]), druh, pohl, n])
+    write_csv("rrz_vek_druh.csv", ["rok", "vek", "druh", "pohlavie", "pocet"], out)
+
+
+def vek_priemer(det) -> None:
+    """Priemerný príjem zo SP podľa veku → rrz_vek_priemer.csv.
+
+    Vstup:  det — výťah; hárok Pocet_poberatelov_podla_veku (rok, vek, počet poberateľov,
+            priemerný príjem zo SP; všetky druhy spolu, len veky s ≥ 10 poberateľmi)
+    Výstup: žiadny; CSV rok × vek → počet poberateľov, priemerný príjem (€ mesačne)
+    Príklad: 2026, 75 rokov → priemerný príjem 75-ročného poberateľa zo SP
+    """
+    rows = list(det["Pocet_poberatelov_podla_veku"].iter_rows(values_only=True))
+    if not clean(rows[0][3]).startswith("Priemerný príjem"):
+        sys.exit("Pocet_poberatelov_podla_veku: hlavička nesedí — vyrob výťah znova.")
+    out = [[int(r_[0]), int(r_[1]), int(num(r_[2])), r(num(r_[3]), 2)]
+           for r_ in rows[1:] if isinstance(r_[0], (int, float))]
+    write_csv("rrz_vek_priemer.csv", ["rok", "vek", "pocet", "priemer_eur"], out)
+
+
 def main() -> None:
     if not SRC.exists():
         sys.exit(f"Chýba {SRC.relative_to(ROOT)} — vyrob ho: "
@@ -1217,6 +1339,11 @@ def main() -> None:
     prechody(det)
     rozdelenie_pasma(det)
     sucasne_poberanie(det)
+    doba_histogram(det)
+    odp(det)
+    znizenie_pilier2(det)
+    vek_druh(det)
+    vek_priemer(det)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")
     for name, n in written:

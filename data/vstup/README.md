@@ -37,8 +37,6 @@ Prázdnu hlavičku na začiatok vypíše `node tools/check-vstup.mjs --sablona <
 
 | súbor | dataset | riadok = | stránka |
 |---|---|---|---|
-| `starobni_podla_veku.csv` | `starobni_veky` | rok × vek × pohlavie × kategória | Podľa veku, pohlavia a kategórie |
-| `doba_poberania.csv` | `doba_poberania` | rok úmrtia × pohlavie | Doba poberania |
 | `pilier2.csv` | `pilier2` | mesiac | II. pilier |
 | `prezitie_kohort.csv` | `prezitie_kohort` | generácia × vek | Demografia |
 | `nadej_dozitia_vek.csv` | `nadej_dozitia_vek` | rok × dosiahnutý vek | Demografia |
@@ -58,24 +56,6 @@ importu, nie sem: tento súbor sa potom zmaže spolu s jeho datasetom a `append`
 Presné stĺpce, typy a významy sú v manifeste (`data/manifest.json`, kľúč
 `columns`) a vypíše ich `npm run vstup`. Tu sú len tie veci, ktoré sa z hlavičky
 nevyčítajú:
-
-**`starobni_podla_veku.csv`** — vlastnosti dôchodcu sa prekrývajú (sporiteľ môže
-mať aj dôchodok z Česka), preto `kategoria` nesie **nepretínajúce sa kombinácie**:
-
-```
-Iba SP · SP + II. pilier · SP + cudzina · SP + výsluhové
-SP + II. pilier + cudzina · SP + II. pilier + výsluhové
-SP + cudzina + výsluhové · SP + všetky tri
-```
-
-Každý dôchodca je teda v súbore presne raz a súčet za vek dáva celok. Skupiny ako
-„všetci sporitelia" (aj tí s ďalšou vlastnosťou) si web dopočíta sám — v súbore
-nemajú vlastné riadky, inak by sa niekto počítal dvakrát. Kombinovaných kategórií
-je zlomok percenta; ak ich v dodaných dátach nebudete mať, vynechajte ich riadky.
-`priemer_eur` je vždy len dôchodok z SP, nie spolu s cudzím či výsluhovým.
-
-**`doba_poberania.csv`** — `pocet_zomretych` je váha priemeru. Bez neho sa roky
-nedajú správne spriemerovať, preto je v kontrakte.
 
 **`pilier2.csv`** — aktíva a sporitelia zostávajú v dvoch stĺpcoch a v dvoch
 grafoch. Nikdy nie dve osi jedného grafu: eurá a osoby sa porovnávať nedajú.
