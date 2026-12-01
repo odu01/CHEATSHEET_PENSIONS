@@ -71,6 +71,7 @@ Otvorené / na pokračovanie:
 | `docs/AKO_PRIDAT_DATA.md` | ako pridať dáta a graf, všetky typy grafov a transformácií |
 | `docs/DATOVA_ARCHITEKTURA.md` | prečo sú dáta rozdelené tak, ako sú (vrátane prepočtu „jedna veľká kocka?") |
 | `docs/POZADOVANE_UKAZOVATELE.md` | evidencia zadaní a ich stavu |
+| `docs/STATA_EXPORT_PRE_WEB.md` | zadanie pre Stata export (nové hárky `Web_*`, hárky, ktoré sa nesmú meniť) |
 | `docs/ZDROJOVE_DATA.md` | čo presne je v ktorom zošite |
 | `docs/VIZUALNY_AUDIT.md` | posledná vizuálna kontrola a jej nálezy |
 | `data/vstup/README.md` | ako doplniť reálne čísla do vstupných súborov |

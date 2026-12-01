@@ -217,6 +217,9 @@ na GitHub Pages. Žiadny build.
   „jedna veľká kocka verzus tabuľka na každý jav" na skutočných dátach
 - **[docs/POZADOVANE_UKAZOVATELE.md](docs/POZADOVANE_UKAZOVATELE.md)** — čo má web
   zobrazovať, čo je hotové, čo čaká na dáta a v akom tvare ich dodať
+- **[docs/STATA_EXPORT_PRE_WEB.md](docs/STATA_EXPORT_PRE_WEB.md)** — zadanie pre
+  Stata do-file (aj na vloženie do AI): ktoré agregáty z mikrodát nahradia všetky
+  syntetické a odhadnuté dáta a ktoré hárky reportu sa nesmú zmeniť
 - **[docs/ZDROJOVE_DATA.md](docs/ZDROJOVE_DATA.md)** — zdrojové zošity, čo z čoho
   vzniklo, sedem pascí v týchto dátach a čo dáta ešte neobsahujú
 - **[docs/ZHODNOTENIE_PRISTUPU.md](docs/ZHODNOTENIE_PRISTUPU.md)** — zhodnotenie

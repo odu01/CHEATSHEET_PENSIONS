@@ -294,6 +294,11 @@ Zrušené: podiel žien podľa veku, nádej dožitia podľa dosiahnutého veku a
 
 ## Čo treba dodať
 
+**Z mikrodát (Stata):** tri hárky `Web_percentily`, `Web_pasma50` a
+`Web_POMB_percentily` nahradia všetky syntetické rozdelenia a odhady. Presné
+zadanie, aj na vloženie do AI, je v [STATA_EXPORT_PRE_WEB.md](STATA_EXPORT_PRE_WEB.md).
+Nižšie sú dáta, ktoré z mikrodát nevzniknú.
+
 Súbory už existujú a majú správnu hlavičku. Doplniť = prepísať v nich hodnoty a
 v manifeste zmazať `illustrative` a `badge`. Presný postup a kontrola:
 [../data/vstup/README.md](../data/vstup/README.md), `npm run vstup`.
