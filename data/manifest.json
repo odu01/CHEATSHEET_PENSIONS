@@ -66,7 +66,8 @@
     "Zmena stupňa invalidity": "green",
     "Priemerný POMB": "blue",
     "Pred solidarizáciou": "navy",
-    "Po solidarizácii": "blue"
+    "Po solidarizácii": "blue",
+    "Priemerný reálny starobný dôchodok": "blue"
   },
   "datasets": {
     "vydavky_mesacne": {
@@ -2619,6 +2620,82 @@
           "label": "95. percentil"
         }
       }
+    },
+    "rrz_nahradovy_pomer": {
+      "file": "data/rrz_nahradovy_pomer.csv",
+      "label": "Náhradový pomer podľa druhu dôchodku",
+      "unit": "%",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Popisne_statistiky“ (priemerný reálny dôchodok) a „Poc_SD_doch_prijem_nad_1000“ (priemerná mzda), výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "vintage": "december 2024, december 2025, jún 2026",
+      "note": "Pomer priemerného reálneho dôchodku k priemernej mzde (benefit ratio), nie pomer dôchodku jednotlivca k jeho poslednej mzde. Priemerná mzda je tá, ktorú report používa pri hraniciach 50, 75 a 100 % priemernej mzdy.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "priemer_eur": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 2,
+          "label": "Priemerný reálny dôchodok"
+        },
+        "priemerna_mzda_eur": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 0,
+          "label": "Priemerná mzda"
+        },
+        "pomer_pct": {
+          "type": "number",
+          "measure": true,
+          "unit": "%",
+          "decimals": 1,
+          "label": "Náhradový pomer"
+        }
+      }
+    },
+    "rrz_rast_davok": {
+      "file": "data/rrz_rast_davok.csv",
+      "label": "Valorizácia, aktuálna dôchodková hodnota, mzda a priemerný dôchodok — medziročný rast",
+      "unit": "%",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „parametre“ (valorizácia, ADH), „Poc_SD_doch_prijem_nad_1000“ (priemerná mzda) a „Popisne_statistiky“ (priemerný reálny starobný dôchodok)",
+      "vintage": "2025, 2026",
+      "note": "Rast priemerného reálneho starobného dôchodku je zmena stavu december oproti decembru; 2026 jún oproti decembru 2025. Valorizácia za rok 2024 sa v reporte neuvádza (mimoriadne úpravy), preto rad začína rokom 2025.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "ukazovatel": {
+          "type": "string",
+          "label": "Ukazovateľ"
+        },
+        "hodnota_predtym": {
+          "type": "number",
+          "measure": true,
+          "decimals": 2,
+          "label": "Predošlý rok"
+        },
+        "hodnota": {
+          "type": "number",
+          "measure": true,
+          "decimals": 2,
+          "label": "Daný rok"
+        },
+        "rast_pct": {
+          "type": "number",
+          "measure": true,
+          "unit": "%",
+          "decimals": 1,
+          "label": "Medziročný rast"
+        }
+      }
     }
   },
   "pages": [
@@ -2659,9 +2736,11 @@
     {
       "id": "priemerne",
       "label": "Priemerné dôchodky",
-      "description": "Priemerná dávka podľa druhu dôchodku a pohlavia a priemerný príjem zo Sociálnej poisťovne podľa veku; stav k 12/2024, 12/2025 a 06/2026.",
+      "description": "Priemerná dávka podľa druhu dôchodku a pohlavia, jej pomer k priemernej mzde, rast v porovnaní s valorizáciou a mzdami a priemerný príjem zo Sociálnej poisťovne podľa veku; stav k 12/2024, 12/2025 a 06/2026.",
       "views": [
         "priemer_druh_pohlavie",
+        "nahradovy_pomer",
+        "valorizacia_rast",
         "vek_priemer"
       ],
       "group": "Výdavky a počty"
@@ -5996,6 +6075,85 @@
       "note": [
         "Ako čítať — krabica je 25. – 75. percentil, čiara v nej medián, fúzy 5. a 95. percentil; pri každom roku priznania je vľavo POMB pred solidarizáciou a vpravo po nej.",
         "Zdroj čísel — percentily sú odčítané z obrázkov boxplotov v reporte RRZ (Stata) s presnosťou asi ±0,01 POMB; priemerný POMB z tabuliek reportu leží pri každom roku priznania vnútri krabice."
+      ]
+    },
+    "nahradovy_pomer": {
+      "type": "bar-grouped",
+      "title": "Náhradový pomer: priemerný dôchodok v pomere k priemernej mzde",
+      "subtitle": "Priemerné dôchodky rastú pomalšie ako priemerná mzda, preto ich pomer k mzde klesá pri všetkých druhoch.",
+      "dataset": "rrz_nahradovy_pomer",
+      "x": "druh",
+      "y": "pomer_pct",
+      "series": "rok",
+      "unit": "%",
+      "decimals": 1,
+      "yLabel": "% priemernej mzdy",
+      "size": "l",
+      "span": 7,
+      "transform": [
+        {
+          "kind": "rename",
+          "column": "druh",
+          "map": {
+            "Starobný dôchodok": "Starobný",
+            "Predčasný dôchodok": "Predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný do 70 %",
+            "Invalidný dôchodok nad 70 %": "Invalidný nad 70 %",
+            "Vdovský/vdovecký dôchodok": "Vdovský/vdovecký",
+            "Sirotský dôchodok": "Sirotský"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "druh",
+        "priemer_eur",
+        "priemerna_mzda_eur",
+        "pomer_pct"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "druh": "Druh dôchodku",
+        "priemer_eur": "Priemerný reálny dôchodok (€)",
+        "priemerna_mzda_eur": "Priemerná mzda (€)",
+        "pomer_pct": "Náhradový pomer (%)"
+      },
+      "note": [
+        "Náhradový pomer — priemerný reálny dôchodok daného druhu delený priemernou mzdou v hospodárstve; nie pomer dôchodku jednotlivca k jeho poslednej mzde.",
+        "Stav — dôchodok v decembri 2024, decembri 2025 a júni 2026, mzda priemer za rok podľa reportu RRZ."
+      ]
+    },
+    "valorizacia_rast": {
+      "type": "bar-grouped",
+      "title": "Valorizácia, mzdy a priemerný dôchodok",
+      "subtitle": "Valorizácia zvyšuje vyplácané dôchodky pomalšie, ako rastú mzdy. Priemerný dôchodok rastie rýchlejšie ako valorizácia, lebo noví dôchodcovia majú vyššie dôchodky ako tí, ktorí zo systému odchádzajú.",
+      "dataset": "rrz_rast_davok",
+      "x": "rok",
+      "y": "rast_pct",
+      "series": "ukazovatel",
+      "unit": "%",
+      "decimals": 1,
+      "yLabel": "medziročný rast, %",
+      "size": "l",
+      "span": 5,
+      "tableColumns": [
+        "rok",
+        "ukazovatel",
+        "hodnota_predtym",
+        "hodnota",
+        "rast_pct"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "ukazovatel": "Ukazovateľ",
+        "hodnota_predtym": "Predošlý rok",
+        "hodnota": "Daný rok",
+        "rast_pct": "Rast (%)"
+      },
+      "note": [
+        "Valorizácia dôchodkov — štandardné zvýšenie vyplácaných dôchodkov od januára; rovná sa dôchodcovskej inflácii za január – september predošlého roka.",
+        "Aktuálna dôchodková hodnota — hodnota bodu pre novopriznané dôchodky; rastie o 95 % nárastu priemernej mzdy za 3. štvrťrok predošlého roka.",
+        "Priemerný reálny starobný dôchodok — zmena stavu december oproti decembru; 2026 jún oproti decembru 2025."
       ]
     }
   }

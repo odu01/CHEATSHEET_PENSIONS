@@ -282,7 +282,7 @@ def decily(ws) -> None:
 
 # ── hárok `parametre` ────────────────────────────────────────────────────────
 
-def veliciny(ws) -> None:
+def veliciny(ws) -> dict:
     top = find(ws, "Výpočtové veličiny a valorizačné parametre")
     head = top + 2
     expect(ws, head, 1, "Ukazovateľ", "výpočtové veličiny")
@@ -304,6 +304,7 @@ def veliciny(ws) -> None:
     cols = [k for k, _ in keys.values()]
     write_csv("par_veliciny.csv", ["rok"] + cols,
               [[rok] + [data[rok].get(c, "") for c in cols] for rok in roky])
+    return data
 
 
 def dochodkovy_vek(ws) -> None:
@@ -495,7 +496,7 @@ DETAIL_DRUHY = {
 }
 
 
-def davky_druh_vyvoj(ws) -> None:
+def davky_druh_vyvoj(ws) -> list:
     """Počet a priemer podľa roku, druhu a definície → rrz_davky_druh_vyvoj.csv.
 
     Vstup:  ws — hárok Popisne_statistiky z výťahu; bloky pod sebou, každý s hlavičkou
@@ -531,6 +532,7 @@ def davky_druh_vyvoj(ws) -> None:
     out.sort(key=lambda x: (x[0], porder[x[2]], order[x[1]]))
     write_csv("rrz_davky_druh_vyvoj.csv",
               ["rok", "druh", "pohlad", "pocet", "priemer_eur", "median_eur", "sd_eur"], out)
+    return out
 
 
 def davky_mesacne(ws) -> None:
@@ -1566,6 +1568,59 @@ def pomb(det) -> None:
     write_csv("rrz_pomb.csv", ["rok", "druh", "rok_priznania", "miera", "pocet", "pomb"], out)
 
 
+def primeranost(det, velic: dict, druhy_vyvoj: list) -> None:
+    """Náhradový pomer a rast dôchodkov proti valorizácii a mzdám → dva CSV.
+
+      rrz_nahradovy_pomer.csv  rok × druh → priemerný reálny dôchodok, priemerná mzda,
+                               pomer v % (priemer / mzda · 100)
+      rrz_rast_davok.csv       rok × ukazovateľ → hodnota v predošlom a v danom roku
+                               a medziročný rast v %: štandardná valorizácia, aktuálna
+                               dôchodková hodnota, priemerná mzda, priemerný reálny SD
+
+    Náhradový pomer tu znamená pomer priemerného vyplácaného dôchodku k priemernej mzde
+    (benefit ratio), nie pomer dôchodku jednotlivca k jeho poslednej mzde.
+
+    Vstup:  det — výťah (Poc_SD_doch_prijem_nad_1000: priemerná mzda za rok);
+            velic — {rok: {adh_eur, valorizacia_pct, …}} z veliciny();
+            druhy_vyvoj — riadky rrz_davky_druh_vyvoj (rok, druh, definícia, počet,
+            priemer, …) z davky_druh_vyvoj()
+    Výstup: žiadny; zapíše dve CSV
+    Príklad: 2026, Starobný dôchodok → 721,50 / 1 707 € = 42,27 %
+    Obmedzenie: priemer je stav ku koncu roka (2026 jún), mzda priemer za rok podľa
+    reportu; rast priemerného dôchodku v roku 2026 je jún oproti decembru 2025.
+    """
+    mzda = {}
+    for r_ in list(det["Poc_SD_doch_prijem_nad_1000"].iter_rows(values_only=True))[1:]:
+        if isinstance(r_[8], (int, float)) and isinstance(r_[10], (int, float)):
+            rok, m = int(r_[8]), num(r_[10])
+            if rok in mzda and mzda[rok] != m:
+                sys.exit(f"Poc_SD_doch_prijem_nad_1000: {rok} má dve rôzne priemerné mzdy.")
+            mzda[rok] = m
+    realne = {(x[0], x[1]): x[4] for x in druhy_vyvoj if x[2] == "Nekrátené bez iného dôchodku"}
+    out = []
+    for (rok, druh), priem in sorted(realne.items(), key=lambda k: (k[0][0], DRUHY.index(k[0][1]))):
+        if rok not in mzda:
+            sys.exit(f"Poc_SD_doch_prijem_nad_1000: chýba priemerná mzda za rok {rok}.")
+        out.append([rok, druh, priem, r(mzda[rok]), r(100 * priem / mzda[rok], 2)])
+    write_csv("rrz_nahradovy_pomer.csv",
+              ["rok", "druh", "priemer_eur", "priemerna_mzda_eur", "pomer_pct"], out)
+
+    roky = sorted(mzda)
+    rast = []
+    for prev, rok in zip(roky, roky[1:]):
+        val = velic.get(rok, {}).get("valorizacia_pct")
+        if val not in ("", None):
+            rast.append([rok, "Valorizácia dôchodkov", None, None, r(val, 2)])
+        a0, a1 = velic[prev]["adh_eur"], velic[rok]["adh_eur"]
+        rast.append([rok, "Aktuálna dôchodková hodnota", a0, a1, r(100 * (a1 / a0 - 1), 2)])
+        rast.append([rok, "Priemerná mzda", r(mzda[prev]), r(mzda[rok]),
+                     r(100 * (mzda[rok] / mzda[prev] - 1), 2)])
+        s0, s1 = realne[(prev, DRUHY[0])], realne[(rok, DRUHY[0])]
+        rast.append([rok, "Priemerný reálny starobný dôchodok", s0, s1, r(100 * (s1 / s0 - 1), 2)])
+    write_csv("rrz_rast_davok.csv",
+              ["rok", "ukazovatel", "hodnota_predtym", "hodnota", "rast_pct"], rast)
+
+
 def vek_priemer(det) -> None:
     """Priemerný príjem zo SP podľa veku → rrz_vek_priemer.csv.
 
@@ -1599,7 +1654,7 @@ def main() -> None:
     naklady(st)
     decily(st)
 
-    veliciny(par)
+    velic = veliciny(par)
     dochodkovy_vek(par)
     minimalny_dochodok(par)
     trinasty(par)
@@ -1613,7 +1668,7 @@ def main() -> None:
         sys.exit(f"Chýba {SRC_DETAIL.relative_to(ROOT)} — vyrob ho: "
                  f"python3 tools/extract_rrz_detail.py <report.xlsx>")
     det = openpyxl.load_workbook(SRC_DETAIL, data_only=True)
-    davky_druh_vyvoj(det["Popisne_statistiky"])
+    druhy_vyvoj = davky_druh_vyvoj(det["Popisne_statistiky"])
     davky_mesacne(det["Poc_davok_podla_druhu_doch_mes"])
     rozklad_sd(det["Rozklad_zmeny_SD"])
     pracujuci(det)
@@ -1634,6 +1689,7 @@ def main() -> None:
     vek_priemer(det)
     kategorie(det)
     pomb(det)
+    primeranost(det, velic, druhy_vyvoj)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")
     for name, n in written:

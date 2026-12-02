@@ -292,6 +292,18 @@ Zrušené: podiel žien podľa veku, nádej dožitia podľa dosiahnutého veku a
 
 ---
 
+## Dávka 11 (zadané 2026-12, primeranosť dôchodkov)
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Náhradový pomer: priemerný reálny dôchodok podľa druhu ako % priemernej mzdy | hotové, `Popisne_statistiky` + priemerná mzda z `Poc_SD_doch_prijem_nad_1000`; 2024 – 2026 | *Priemerné dôchodky* | `data/rrz_nahradovy_pomer.csv` |
+| Valorizácia, aktuálna dôchodková hodnota, priemerná mzda a priemerný reálny SD — medziročný rast | hotové, hárok `parametre` + tie isté hárky; 2025 – 2026 | *Priemerné dôchodky* | `data/rrz_rast_davok.csv` |
+
+Dlhší rad (od roku 2012) by potreboval priemernú mzdu a infláciu zo ŠÚ SR alebo
+Eurostatu; sieťová politika prostredia tieto hostiteľa zatiaľ blokuje.
+
+---
+
 ## Čo treba dodať
 
 **Z mikrodát (Stata):** tri hárky `Web_percentily`, `Web_pasma50` a
