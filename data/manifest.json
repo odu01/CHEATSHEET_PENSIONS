@@ -191,106 +191,6 @@
         }
       ]
     },
-    "rozklad_naklady_sd_odhad": {
-      "file": "data/vstup/rozklad_naklady_sd_odhad.csv",
-      "label": "Rozklad zmeny nákladov na starobné dôchodky — syntetické roky",
-      "unit": "mil. EUR",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — model z mesačných údajov Sociálnej poisťovne o starobných dôchodkoch (počty, priemery, novopriznané) kalibrovaný na reálny rozklad RRZ 2024 → 2025 a I. polroka 2026",
-      "vintage": "2021 → 2022 až 2023 → 2024 (modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta: porovnania do 2023 → 2024",
-      "badgeNote": "Rozklad pred rokom 2025 v reporte RRZ nie je — jeho mesačné údaje začínajú v januári 2024. Tieto hodnoty sú z modelu, nie zo štatistiky. Porovnania 2024 → 2025 a 2025 → 2026 sú reálne.",
-      "note": "Náklady roka sú počet × priemer starobných dôchodkov zo SP prepočítané na úroveň nákladov RRZ (rok 2024 je reálne číslo RRZ). Paušálna valorizácia = januárový skok priemerného dôchodku SP × náklady predošlého roka; v roku 2023 k nej pribudlo mimoriadne zvýšenie od augusta (+10,7 % priemeru SP) a jeho dobeh je v roku 2024 príspevkom t−1. Noví poberatelia sú z novopriznaných dôchodkov SP bez prechodov z predčasného dôchodku. Úmrtia a prerušenia sa menia len s objemom nákladov — nadúmrtnosť rokov 2021 a 2022 v modeli nie je. Ostatné faktory sú zvyšok do zmeny spolu.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok t (bežný rok rozkladu)"
-        },
-        "porovnanie": {
-          "type": "string",
-          "label": "Porovnávané roky (s označením syntetické)"
-        },
-        "faktor": {
-          "type": "string",
-          "label": "Faktor zmeny nákladov"
-        },
-        "obdobie": {
-          "type": "string",
-          "label": "Obdobie, z ktorého príspevok pochádza",
-          "codes": {
-            "t-1": "z predošlého roka (t−1)",
-            "t": "z bežného roka (t)",
-            "spolu": "spolu"
-          }
-        },
-        "zmena_mil_eur": {
-          "type": "number",
-          "label": "Príspevok k zmene nákladov, mil. €",
-          "measure": true,
-          "decimals": 2
-        },
-        "je_spolu": {
-          "type": "bool",
-          "label": "1 = riadok so zmenou spolu"
-        }
-      },
-      "checks": [
-        {
-          "kind": "sum",
-          "column": "zmena_mil_eur",
-          "where": {
-            "rok": 2022,
-            "je_spolu": 0
-          },
-          "equalsDataset": {
-            "dataset": "rozklad_naklady_sd_odhad",
-            "column": "zmena_mil_eur",
-            "where": {
-              "rok": 2022,
-              "je_spolu": 1
-            }
-          },
-          "tolerance": 0.001,
-          "note": "Príspevky faktorov za rok 2022 sa musia sčítať na zmenu spolu."
-        },
-        {
-          "kind": "sum",
-          "column": "zmena_mil_eur",
-          "where": {
-            "rok": 2023,
-            "je_spolu": 0
-          },
-          "equalsDataset": {
-            "dataset": "rozklad_naklady_sd_odhad",
-            "column": "zmena_mil_eur",
-            "where": {
-              "rok": 2023,
-              "je_spolu": 1
-            }
-          },
-          "tolerance": 0.001,
-          "note": "Príspevky faktorov za rok 2023 sa musia sčítať na zmenu spolu."
-        },
-        {
-          "kind": "sum",
-          "column": "zmena_mil_eur",
-          "where": {
-            "rok": 2024,
-            "je_spolu": 0
-          },
-          "equalsDataset": {
-            "dataset": "rozklad_naklady_sd_odhad",
-            "column": "zmena_mil_eur",
-            "where": {
-              "rok": 2024,
-              "je_spolu": 1
-            }
-          },
-          "tolerance": 0.001,
-          "note": "Príspevky faktorov za rok 2024 sa musia sčítať na zmenu spolu."
-        }
-      ]
-    },
     "vydavky_grid": {
       "file": "data/sp_vydavky_rok_mesiac.csv",
       "label": "Výdavky na dôchodky, mriežka rok × mesiac",
@@ -382,28 +282,6 @@
           "type": "month"
         },
         "druh": {
-          "type": "string"
-        },
-        "priemer_eur": {
-          "type": "number"
-        }
-      }
-    },
-    "priemer_novo_vs_stav": {
-      "file": "data/sp_priemer_novo_vs_stav.csv",
-      "label": "Priemerný dôchodok: novopriznaný vs. vyplácaný",
-      "unit": "EUR",
-      "source": "Sociálna poisťovňa — mesačné údaje",
-      "vintage": "2014-01 až 2026-04",
-      "note": "Obe rady v EUR za mesiac, preto patria na jednu os.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "druh": {
-          "type": "string"
-        },
-        "kategoria": {
           "type": "string"
         },
         "priemer_eur": {
@@ -1055,9 +933,9 @@
       "file": "data/rrz_odp.csv",
       "label": "Starobní a novopriznaní dôchodcovia podľa obdobia dôchodkového poistenia",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_poberatelov_SD_podla_ODP“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_poberatelov_SD_podla_ODP“, výťah data/zdroj/RRZ_detail_druhy.xlsx; novopriznaní: Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_ODP_novopriznani_rok“",
       "vintage": "december 2024, december 2025, jún 2026",
-      "note": "ODP = obdobie dôchodkového poistenia v celých rokoch. Podiel je v rámci pohlavia (súčet za mužov aj za ženy dá 100 %). Novopriznaní sú tí, ktorým bol starobný dôchodok priznaný v poslednom mesiaci roka (2026: jún) — 1 500 až 2 700 osôb, počtom zodpovedajú novým poberateľom „z neaktivity“, teda bez prechodov z predčasného a invalidného dôchodku.",
+      "note": "Starobní: stav ku koncu roka (2026 jún) z reportu. Novopriznaní: noví poberatelia starobného dôchodku „z neaktivity“ (bez prechodov z predčasného a invalidného) za celý rok; 2024 bez januára, 2026 január – september. Podiel je v rámci pohlavia.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1740,109 +1618,21 @@
         }
       }
     },
-    "rrz_percentily": {
-      "file": "data/rrz_percentily.csv",
-      "label": "Percentily výšky dôchodku",
-      "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Data_decilove_rozdelenie“, „Popisne_statistiky“ (medián) a „Distribucia_SD_50“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Medián k-teho decilu je (10k − 5). percentil celého rozdelenia, takže 5., 15., …, 95. percentil sú presné. Medián (50. percentil) je z popisných štatistík reportu; pri celkovom dôchodkovom príjme, kde nie je, ide o priemer 45. a 55. percentilu. Riadky „pásma po 50 €“ sú z počtov reálnych SD v pásmach po 50 € (jún 2026) lineárnou interpoláciou vnútri pásma.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok"
-        },
-        "miera": {
-          "type": "string",
-          "label": "Miera dôchodku"
-        },
-        "pohlavie": {
-          "type": "string",
-          "label": "Pohlavie"
-        },
-        "p05": {
-          "type": "number",
-          "label": "5. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p15": {
-          "type": "number",
-          "label": "15. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p25": {
-          "type": "number",
-          "label": "25. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p35": {
-          "type": "number",
-          "label": "35. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p45": {
-          "type": "number",
-          "label": "45. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p50": {
-          "type": "number",
-          "label": "Medián (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p55": {
-          "type": "number",
-          "label": "55. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p65": {
-          "type": "number",
-          "label": "65. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p75": {
-          "type": "number",
-          "label": "75. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p85": {
-          "type": "number",
-          "label": "85. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p95": {
-          "type": "number",
-          "label": "95. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "metoda": {
-          "type": "string",
-          "label": "Ako je percentil vypočítaný"
-        }
-      }
-    },
     "rrz_percentily_vek": {
       "file": "data/rrz_percentily_vek.csv",
       "label": "Celkový dôchodkový príjem podľa veku — percentily",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Prac_pocet_decil_vek“ (poberatelia SD podľa decilu a veku) a „Data_decilove_rozdelenie“ (mediány decilov), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Percentily každej vekovej skupiny sú poskladané z počtov poberateľov SD v deciloch celkového dôchodkového príjmu: vnútri decilu lomená čiara cez dolnú hranicu, medián decilu a hornú hranicu, horná polovica D10 s Paretovým chvostom (α z mediánov D9 a D10). Predpoklad: tvar rozdelenia vnútri decilu je pre všetky veky rovnaký; chyba je najväčšia pri 5. a 95. percentile. Poberatelia SD bez cudzinového a výsluhového dôchodku, bez vekovej skupiny 55 – 59.",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_percentily“ (vekové skupiny)",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Percentily výšky dôchodku vo vekových skupinách; vek v celých rokoch k mesiacu stavu. Percentily len pri skupinách s aspoň 50 osobami. Ostatné druhy v reálnom vymedzení.",
       "columns": {
         "rok": {
           "type": "year",
           "label": "Rok (stav 12/2024, 12/2025, 06/2026)"
+        },
+        "stav": {
+          "type": "int",
+          "label": "Stav (RRRRMM)"
         },
         "dochodok": {
           "type": "string",
@@ -1851,6 +1641,12 @@
         "vekova_skupina": {
           "type": "string",
           "label": "Veková skupina"
+        },
+        "pocet": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Počet poberateľov"
         },
         "p05": {
           "type": "number",
@@ -1888,48 +1684,17 @@
       "file": "data/rrz_decily_mediany.csv",
       "label": "Medián dôchodku v každom decile",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Data_decilove_rozdelenie“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Medián každej desatiny poberateľov podľa výšky danej miery.",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_percentily“ (p05, p15, …, p95)",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Medián k-teho decilu je (10k − 5). percentil celého rozdelenia. Deväť dôchodkov (celkový príjem, starobný v troch definíciách, ostatné druhy v reálnom vymedzení), všetko reálne údaje. Percentil podľa predvolenej definície Staty.",
       "columns": {
         "rok": {
           "type": "year",
           "label": "Rok"
         },
-        "dochodok": {
-          "type": "string",
-          "label": "Miera alebo druh dôchodku"
-        },
-        "decil": {
-          "type": "string",
-          "label": "Decil"
-        },
-        "poradie": {
+        "stav": {
           "type": "int",
-          "label": "Poradie decilu"
-        },
-        "median_eur": {
-          "type": "number",
-          "label": "Medián v decile (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        }
-      }
-    },
-    "decily_odhad": {
-      "file": "data/vstup/decily_odhad.csv",
-      "label": "Medián dôchodku v decile — syntetické druhy",
-      "unit": "EUR",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — medián a priemer každého druhu z reportu RRZ; starobný sólo s tvarom reálneho SD, ostatné druhy v reálnom vymedzení, posunuté lognormálne rozdelenie z priemeru, mediánu a smerodajnej odchýlky",
-      "vintage": "december 2024, december 2025, jún 2026 (modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
-      "badgeNote": "Report RRZ má mediány decilov len pre celkový dôchodkový príjem, všetky SD a reálny SD. Ostatné druhy sú dopočítané z mediánu a priemeru druhu, kým neprídu reálne čísla.",
-      "note": "Medián druhu sedí na report; tvar rozdelenia je predpoklad (posunuté lognormálne rozdelenie s priemerom, mediánom a smerodajnou odchýlkou druhu). Druhý vrchol, napríklad pomerné dávky, model nepozná.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok"
+          "label": "Stav (RRRRMM)"
         },
         "dochodok": {
           "type": "string",
@@ -1955,13 +1720,17 @@
       "file": "data/rrz_kumulativ_prijem.csv",
       "label": "Kumulatívna distribúcia výšky dôchodku",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Prac_pocet_decil_vek“ (hranice decilov), „Data_decilove_rozdelenie“ (mediány) a „Poc_SD_doch_prijem_nad_1000“ (hranice priemernej mzdy), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Krivka je poskladaná z mediánov decilov: v mediáne k-teho decilu je (10k − 5) % poberateľov, medzi bodmi lomená čiara, nad 95. percentilom Paretov chvost (α z mediánov D9 a D10) do 2 000 €; celkový dôchodkový príjem má navyše hranice decilov. Hranice 50 / 75 / 100 % priemernej mzdy: pri celkovom príjme podiel z reportu (za všetkých poberateľov SD, od krivky asi o 1 p. b. vyšší), pri ostatných mierach hodnota krivky.",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_pasma50“; hranice priemernej mzdy z manažérskeho prehľadu RRZ, hárok „Poc_SD_doch_prijem_nad_1000“",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Krivka z počtov poberateľov v pásmach po 50 €: bod na hornej hranici pásma je podiel poberateľov s nižšou sumou; nad 2 000 € krivka nepokračuje. Podiel pod hranicou priemernej mzdy je lineárna interpolácia v pásme (pri celkovom príjme sa od podielu v reporte líši najviac o 0,5 p. b.).",
       "columns": {
         "rok": {
           "type": "year",
           "label": "Rok"
+        },
+        "stav": {
+          "type": "int",
+          "label": "Stav (RRRRMM)"
         },
         "dochodok": {
           "type": "string",
@@ -1989,13 +1758,13 @@
           "kind": "sum",
           "column": "kum_podiel_pct",
           "where": {
-            "rok": 2026,
+            "rok": 2024,
             "dochodok": "Celkový dôchodkový príjem",
             "krivka": "50 % priemernej mzdy"
           },
-          "equals": 71.78,
-          "tolerance": 0.001,
-          "note": "Podiel dôchodcov pod polovicou priemernej mzdy v júni 2026 podľa reportu."
+          "equals": 67.369,
+          "tolerance": 0.01,
+          "note": "Podiel pod polovicou priemernej mzdy v decembri 2024 podľa reportu."
         }
       ]
     },
@@ -2067,13 +1836,17 @@
       "file": "data/rrz_rozdelenie_pasma.csv",
       "label": "Rozdelenie výšky dôchodku po pásmach 50 €",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, z tej istej kumulatívnej distribúcie ako „Kumulatívna distribúcia výšky dôchodku“ (mediány a hranice decilov), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Podiel poberateľov v pásme = rozdiel kumulatívnej distribúcie na jeho okrajoch. Medzi mediánmi decilov sa predpokladá rovnomerné rozdelenie, preto je tvar schodovitý.",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_pasma50“",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Počet poberateľov v pásmach po 50 € (0 – 49,99 €, …, 1 950 – 1 999,99 €, 2 000 € a viac) a podiel na všetkých poberateľoch daného dôchodku. Reálne údaje pre všetkých deväť dôchodkov.",
       "columns": {
         "rok": {
           "type": "year",
           "label": "Rok"
+        },
+        "stav": {
+          "type": "int",
+          "label": "Stav (RRRRMM)"
         },
         "dochodok": {
           "type": "string",
@@ -2084,79 +1857,17 @@
           "label": "Pásmo od (€)",
           "measure": false
         },
-        "podiel_pct": {
-          "type": "number",
-          "label": "Podiel poberateľov v pásme (%)",
+        "pocet": {
+          "type": "int",
           "measure": true,
-          "decimals": 2
-        }
-      }
-    },
-    "rozdelenie_pasma_odhad": {
-      "file": "data/vstup/rozdelenie_pasma_odhad.csv",
-      "label": "Rozdelenie po pásmach — syntetické druhy",
-      "unit": "%",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — zo syntetických mediánov decilov (decily_odhad.csv) rovnakou konštrukciou ako reálne rozdelenie",
-      "vintage": "december 2024, december 2025, jún 2026 (modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
-      "badgeNote": "Rozdelenie ostatných druhov a sólo SD je dopočítané zo syntetických mediánov decilov.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok"
-        },
-        "dochodok": {
-          "type": "string",
-          "label": "Miera alebo druh dôchodku"
-        },
-        "od_eur": {
-          "type": "number",
-          "label": "Pásmo od (€)",
-          "measure": false
+          "unit": "osôb",
+          "label": "Počet poberateľov"
         },
         "podiel_pct": {
           "type": "number",
           "label": "Podiel poberateľov v pásme (%)",
           "measure": true,
           "decimals": 2
-        }
-      }
-    },
-    "kumulativ_odhad": {
-      "file": "data/vstup/kumulativ_odhad.csv",
-      "label": "Kumulatívna distribúcia — syntetické druhy",
-      "unit": "%",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — z mediánov decilov v data/vstup/decily_odhad.csv rovnakou konštrukciou ako reálna krivka",
-      "vintage": "december 2024, december 2025, jún 2026 (modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
-      "badgeNote": "Kumulatívna distribúcia ostatných druhov a sólo SD je dopočítaná zo syntetických mediánov decilov; reálne sú len celkový dôchodkový príjem, všetky SD a reálny SD.",
-      "note": "Hranice priemernej mzdy majú sumu z reportu a podiel z krivky.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok"
-        },
-        "dochodok": {
-          "type": "string",
-          "label": "Miera alebo druh dôchodku"
-        },
-        "krivka": {
-          "type": "string",
-          "label": "Krivka alebo hranica"
-        },
-        "prijem_eur": {
-          "type": "number",
-          "label": "Mesačná suma (€)",
-          "decimals": 1,
-          "measure": false
-        },
-        "kum_podiel_pct": {
-          "type": "number",
-          "label": "Kumulatívny podiel dôchodcov (%)",
-          "measure": true,
-          "decimals": 1
         }
       }
     },
@@ -2217,9 +1928,9 @@
       "file": "data/rrz_vek_druh.csv",
       "label": "Poberatelia podľa veku, druhu dôchodku a pohlavia",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_pober_podla_veku_druhu“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Počet poberateľov každého druhu dôchodku podľa veku v celých rokoch a pohlavia. Kto poberá dva dôchodky (napr. starobný a vdovský), je v oboch druhoch. Nulové kombinácie v súbore nie sú.",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_vek_stav_odchody“",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Poberatelia k poslednému mesiacu roka (stav) a odchody počas roka (posledné pozorovanie pred posledným mesiacom, najmä úmrtia). Report RRZ v hárku „Pocet_pober_podla_veku_druhu“ ráta oboje spolu.",
       "columns": {
         "rok": {
           "type": "year",
@@ -2239,9 +1950,15 @@
         },
         "pocet": {
           "type": "int",
-          "label": "Počet poberateľov",
+          "label": "Poberatelia k stavu",
           "measure": true,
           "unit": "osôb"
+        },
+        "odchody": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Odchody počas roka"
         }
       },
       "checks": [
@@ -2249,12 +1966,20 @@
           "kind": "sum",
           "column": "pocet",
           "where": {
-            "rok": 2026,
+            "rok": 2025,
             "druh": "Starobný"
           },
-          "equals": 1149705,
+          "equalsDataset": {
+            "dataset": "rrz_davky_druh_vyvoj",
+            "column": "pocet",
+            "where": {
+              "rok": 2025,
+              "druh": "Starobný dôchodok",
+              "pohlad": "Všetci poberatelia"
+            }
+          },
           "tolerance": 0.0001,
-          "note": "Starobní dôchodcovia v júni 2026 (muži 463 272, ženy 686 433)."
+          "note": "Stav k decembru 2025 musí sedieť na Popisne_statistiky."
         }
       ]
     },
@@ -2328,72 +2053,21 @@
         }
       ]
     },
-    "boxplot_vek_odhad": {
-      "file": "data/vstup/boxplot_vek_odhad.csv",
-      "label": "Výška dôchodku podľa veku — syntetické percentily",
-      "unit": "EUR",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — medián a priemer každého druhu z reportu RRZ (Popisne_statistiky), tvar rozdelenia starobného z reálnych percentilov a vekový profil z celkového dôchodkového príjmu; ostatné druhy v reálnom vymedzení, posunuté lognormálne rozdelenie z priemeru, mediánu a smerodajnej odchýlky, bez vekového profilu",
-      "vintage": "december 2024, december 2025, jún 2026 (modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta: všetko okrem celkového príjmu",
-      "badgeNote": "Report RRZ má boxploty podľa veku len ako obrázky zo Staty. Reálny je len celkový dôchodkový príjem (z decilov × vekových skupín); ostatné miery a druhy sú dopočítané, kým neprídu percentily zo Staty.",
-      "note": "Medián každej miery sedí na report; rozdiely medzi vekovými skupinami pri starobnom sú vypožičané z celkového dôchodkového príjmu a pri ostatných druhoch nie sú žiadne (rozdelenie podľa veku nepoznáme). Formát súboru je zároveň zadanie pre export zo Staty: riadok = krabica (rok, dôchodok, veková skupina, p05 … p95).",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok (stav 12/2024, 12/2025, 06/2026)"
-        },
-        "dochodok": {
-          "type": "string",
-          "label": "Miera alebo druh dôchodku"
-        },
-        "vekova_skupina": {
-          "type": "string",
-          "label": "Veková skupina"
-        },
-        "p05": {
-          "type": "number",
-          "label": "5. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p25": {
-          "type": "number",
-          "label": "25. percentil",
-          "measure": true,
-          "decimals": 1
-        },
-        "p50": {
-          "type": "number",
-          "label": "Medián",
-          "measure": true,
-          "decimals": 1
-        },
-        "p75": {
-          "type": "number",
-          "label": "75. percentil",
-          "measure": true,
-          "decimals": 1
-        },
-        "p95": {
-          "type": "number",
-          "label": "95. percentil",
-          "measure": true,
-          "decimals": 1
-        }
-      }
-    },
     "rrz_percentily_pohlavie": {
       "file": "data/rrz_percentily_pohlavie.csv",
       "label": "Percentily výšky dôchodku mužov a žien",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Statistiky_doch_podla_pohlavia“, „Distribucia_SD_50“, „Prac_pocet_decil_vek_muzi/_zeny“ a „Data_decilove_rozdelenie“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Celkový dôchodkový príjem z počtov mužov a žien v deciloch celkového príjmu; reálny starobný dôchodok 2026 z počtov po pásmach 50 €; ostatné riadky sú odhad z priemeru, mediánu a smerodajnej odchýlky (posunuté lognormálne rozdelenie, tools/rozdelenie.py) — medián je presný. Ostatné druhy v reálnom vymedzení. Sólo poberatelia nie sú, report ich rozpad podľa pohlavia nemá.",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_percentily“ (muži, ženy)",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Percentily výšky dôchodku mužov a žien pre všetkých deväť dôchodkov vrátane sólo poberateľov. Ostatné druhy v reálnom vymedzení.",
       "columns": {
         "rok": {
           "type": "year",
           "label": "Rok"
+        },
+        "stav": {
+          "type": "int",
+          "label": "Stav (RRRRMM)"
         },
         "dochodok": {
           "type": "string",
@@ -2402,6 +2076,12 @@
         "pohlavie": {
           "type": "string",
           "label": "Pohlavie"
+        },
+        "pocet": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Počet poberateľov"
         },
         "p05": {
           "type": "number",
@@ -2437,10 +2117,6 @@
           "unit": "EUR",
           "decimals": 0,
           "label": "95. percentil"
-        },
-        "metoda": {
-          "type": "string",
-          "label": "Metóda"
         }
       }
     },
@@ -2521,106 +2197,6 @@
         }
       }
     },
-    "rrz_pomb": {
-      "file": "data/rrz_pomb.csv",
-      "label": "Priemerný POMB podľa roku priznania",
-      "unit": "POMB",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Priem_POMB_R1“ – „R3“ a „Priem_POMB_odsolidariz_R1“ – „R3“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Priemerný osobný mzdový bod súčasných poberateľov podľa roku, v ktorom im bol dôchodok priznaný; tri stavy. Pred solidarizáciou len pri starobnom dôchodku. Roky priznania s menej než 10 poberateľmi sa nezverejňujú.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok stavu"
-        },
-        "druh": {
-          "type": "string",
-          "label": "Druh dôchodku"
-        },
-        "rok_priznania": {
-          "type": "year",
-          "label": "Rok priznania"
-        },
-        "miera": {
-          "type": "string",
-          "label": "Miera"
-        },
-        "pocet": {
-          "type": "int",
-          "measure": true,
-          "unit": "osôb",
-          "label": "Počet poberateľov"
-        },
-        "pomb": {
-          "type": "number",
-          "measure": true,
-          "unit": "POMB",
-          "decimals": 3,
-          "label": "Priemerný POMB"
-        }
-      }
-    },
-    "pomb_boxplot": {
-      "file": "data/vstup/pomb_boxplot.csv",
-      "label": "Percentily POMB pred a po solidarizácii podľa roku priznania",
-      "unit": "POMB",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „boxploty“ (obrázky zo Staty „Boxplot POMB starobných dôchodcov pred a po solidarizácii, podľa roku priznania“); percentily odčítané z obrázkov nástrojom tools/odcitaj_boxploty_pomb.py",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Odčítané z grafu, nie export čísel: presnosť asi ±0,01 POMB. Krabica je 25. – 75. percentil, čiara medián, fúzy 5. a 95. percentil. Priemerný POMB z tabuliek reportu leží pri každom roku priznania vnútri krabice. Len starobný dôchodok.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok stavu"
-        },
-        "druh": {
-          "type": "string",
-          "label": "Druh dôchodku"
-        },
-        "rok_priznania": {
-          "type": "year",
-          "label": "Rok priznania"
-        },
-        "miera": {
-          "type": "string",
-          "label": "Miera"
-        },
-        "p05": {
-          "type": "number",
-          "measure": true,
-          "unit": "POMB",
-          "decimals": 2,
-          "label": "5. percentil"
-        },
-        "p25": {
-          "type": "number",
-          "measure": true,
-          "unit": "POMB",
-          "decimals": 2,
-          "label": "25. percentil"
-        },
-        "p50": {
-          "type": "number",
-          "measure": true,
-          "unit": "POMB",
-          "decimals": 2,
-          "label": "Medián"
-        },
-        "p75": {
-          "type": "number",
-          "measure": true,
-          "unit": "POMB",
-          "decimals": 2,
-          "label": "75. percentil"
-        },
-        "p95": {
-          "type": "number",
-          "measure": true,
-          "unit": "POMB",
-          "decimals": 2,
-          "label": "95. percentil"
-        }
-      }
-    },
     "rrz_nahradovy_pomer": {
       "file": "data/rrz_nahradovy_pomer.csv",
       "label": "Náhradový pomer podľa druhu dôchodku",
@@ -2694,6 +2270,124 @@
           "unit": "%",
           "decimals": 1,
           "label": "Medziročný rast"
+        }
+      }
+    },
+    "rrz_novopriznani_priemer": {
+      "file": "data/rrz_novopriznani_priemer.csv",
+      "label": "Novopriznané a vyplácané dávky v reálnom vymedzení, mesačne",
+      "unit": "EUR",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_novopriznani_mesacne“",
+      "vintage": "február 2024 až september 2026",
+      "note": "Noví v mesiaci podľa definície hárkov New_* (aj prechody z iného druhu). Priemer novopriznaných a priemer všetkých vyplácaných dávok druhu, oba v reálnom vymedzení (nekrátená dávka, poberateľ bez výsluhového a cudzinového dôchodku).",
+      "columns": {
+        "mesiac": {
+          "type": "month",
+          "label": "Mesiac"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "pocet_novych": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Noví poberatelia"
+        },
+        "pocet_realne": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Z toho v reálnom vymedzení"
+        },
+        "priemer_novych_eur": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 2,
+          "label": "Priemer novopriznaných"
+        },
+        "priemer_vyplacanych_eur": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 2,
+          "label": "Priemer vyplácaných"
+        }
+      }
+    },
+    "rrz_pomb_percentily": {
+      "file": "data/rrz_pomb_percentily.csv",
+      "label": "POMB súčasných poberateľov podľa roku priznania",
+      "unit": "POMB",
+      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_POMB_percentily“",
+      "vintage": "2024, 2025, 2026 (do septembra)",
+      "note": "Poberatelia, ktorí dávku v roku poberali, aj tí, čo počas roka odišli (ako hárky Priem_POMB_* reportu). Pred solidarizáciou len starobný dôchodok. Priemer pri aspoň 10 osobách, percentily pri aspoň 50.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "rok_priznania": {
+          "type": "year",
+          "label": "Rok priznania"
+        },
+        "miera": {
+          "type": "string",
+          "label": "Miera"
+        },
+        "pocet": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Počet poberateľov"
+        },
+        "priemer": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 3,
+          "label": "Priemerný POMB"
+        },
+        "p05": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 3,
+          "label": "5. percentil"
+        },
+        "p25": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 3,
+          "label": "25. percentil"
+        },
+        "p50": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 3,
+          "label": "Medián"
+        },
+        "p75": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 3,
+          "label": "75. percentil"
+        },
+        "p95": {
+          "type": "number",
+          "measure": true,
+          "unit": "POMB",
+          "decimals": 3,
+          "label": "95. percentil"
         }
       }
     }
@@ -2864,19 +2558,21 @@
     {
       "id": "novopriznane",
       "label": "Novopriznané",
-      "description": "Výška novopriznaných dôchodkov v porovnaní s vyplácanými a počet priznaní v jednotlivých mesiacoch. Filter druhu dôchodku platí pre oba grafy.",
+      "description": "Výška novopriznaných dôchodkov v porovnaní s vyplácanými, obe v reálnom vymedzení, a počet priznaní v jednotlivých mesiacoch. Filter druhu dôchodku platí pre oba grafy.",
       "filters": [
         {
-          "dataset": "priemer_novo_vs_stav",
+          "dataset": "rrz_novopriznani_priemer",
           "column": "druh",
           "label": "Druh dôchodku",
           "default": "Starobný",
           "required": true,
           "values": [
             "Starobný",
-            "Predčasný starobný",
-            "Invalidný",
-            "Vdovský a vdovecký"
+            "Predčasný",
+            "Invalidný do 70 %",
+            "Invalidný nad 70 %",
+            "Vdovský/vdovecký",
+            "Sirotský"
           ]
         }
       ],
@@ -2964,7 +2660,7 @@
       "description": "Priemerný osobný mzdový bod (POMB) súčasných poberateľov podľa roku priznania dôchodku a vplyv solidarizácie na jeho úroveň a rozpätie pri starobnom dôchodku. Filter vyberá druh dôchodku pre oba grafy; zobrazuje sa posledný stav.",
       "filters": [
         {
-          "dataset": "rrz_pomb",
+          "dataset": "rrz_pomb_percentily",
           "column": "druh",
           "label": "Druh dôchodku",
           "default": "Starobný",
@@ -3454,9 +3150,6 @@
       "title": "Rozklad zmeny nákladov na starobné dôchodky",
       "subtitle": "Rast nákladov ťahajú najmä noví poberatelia a paušálna valorizácia, tlmia ho úmrtia poberateľov. Valorizácia nových dôchodkov, prerušenie poberania a ostatné faktory majú len okrajový vplyv.",
       "dataset": "rozklad_naklady_sd",
-      "append": [
-        "rozklad_naklady_sd_odhad"
-      ],
       "x": "faktor",
       "y": "zmena_mil_eur",
       "period": "obdobie",
@@ -3473,9 +3166,8 @@
       "minWidth": 560,
       "note": [
         "t−1 a t — každý faktor má dva príspevky: (t−1) z udalostí predošlého roka, ktoré sa v bežnom roku prejavia celých 12 mesiacov, a (t) z udalostí bežného roka. Dôchodok priznaný v júli 2024 sa v roku 2024 vyplácal 6 mesiacov, v roku 2025 celých 12.",
-        "Paušálna valorizácia (t−1) — pri januárovej valorizácii je nula: valorizácia predošlého roka bola v jeho nákladoch už celých 12 mesiacov. Nenulová je len po zvýšení v priebehu roka — v syntetickom porovnaní 2023 → 2024 je to dobeh mimoriadneho zvýšenia od augusta 2023.",
-        "2025 → 2026 (I.–VI.) — rok 2026 je v reporte zatiaľ len január – jún, preto sa porovnáva prvý polrok 2026 s prvým polrokom 2025.",
-        "Syntetické roky — 2021 → 2022 až 2023 → 2024 report RRZ nepočíta (jeho mesačné údaje začínajú v januári 2024). Sú dopočítané modelom z mesačných údajov SP, kalibrovaným na reálny rozklad 2024 → 2025; čo model nevysvetlí, je v ostatných faktoroch."
+        "Paušálna valorizácia (t−1) — pri januárovej valorizácii je nula: valorizácia predošlého roka bola v jeho nákladoch už celých 12 mesiacov. Nenulová by bola len po zvýšení dôchodkov v priebehu predošlého roka.",
+        "2025 → 2026 (I.–VI.) — rok 2026 je v reporte zatiaľ len január – jún, preto sa porovnáva prvý polrok 2026 s prvým polrokom 2025."
       ],
       "tableColumns": [
         "porovnanie",
@@ -3497,31 +3189,63 @@
     "priemer_novo_vs_stav_trend": {
       "type": "line",
       "title": "Novopriznaný verzus vyplácaný dôchodok",
-      "dataset": "priemer_novo_vs_stav",
+      "dataset": "rrz_novopriznani_priemer",
       "x": "mesiac",
       "y": "priemer_eur",
       "series": "kategoria",
       "unit": "EUR",
-      "decimals": 0,
+      "decimals": 2,
       "xTickFormat": "month",
       "yLabel": "EUR za mesiac",
       "size": "m",
       "labels": {
         "mesiac": "Mesiac",
-        "kategoria": "Kategória",
         "druh": "Druh dôchodku",
-        "priemer_eur": "Priemer"
+        "kategoria": "Kategória",
+        "priemer_eur": "Priemer (€)",
+        "pocet_realne": "Novopriznaní v reálnom vymedzení"
       },
       "tableColumns": [
         "mesiac",
         "druh",
         "kategoria",
-        "priemer_eur"
+        "priemer_eur",
+        "pocet_realne"
       ],
       "span": 12,
       "note": [
-        "Definícia — nie reálny dôchodok: priemery SP za všetkých poberateľov vrátane krátených dôchodkov. Vdovský a vdovecký dôchodok sú spolu, priemer je vážený počtom dávok."
-      ]
+        "Definícia — reálne vymedzenie: nekrátená dávka, poberateľ bez výsluhového a cudzinového dôchodku. Novopriznaní podľa definície reportu RRZ (noví v mesiaci vrátane prechodov z iného druhu); vyplácané sú všetky dávky druhu v tom istom mesiaci."
+      ],
+      "transform": [
+        {
+          "kind": "unpivot",
+          "keep": [
+            "mesiac",
+            "druh",
+            "pocet_realne"
+          ],
+          "only": [
+            "priemer_novych_eur",
+            "priemer_vyplacanych_eur"
+          ],
+          "into": "kategoria",
+          "value": "priemer_eur"
+        },
+        {
+          "kind": "rename",
+          "column": "kategoria",
+          "map": {
+            "priemer_novych_eur": "Novopriznané",
+            "priemer_vyplacanych_eur": "Vyplácané"
+          }
+        }
+      ],
+      "columnFormats": {
+        "priemer_eur": {
+          "unit": "EUR",
+          "decimals": 2
+        }
+      }
     },
     "sezonnost_3d": {
       "type": "surface3d",
@@ -3703,7 +3427,7 @@
         "pocet": "Počet"
       },
       "note": [
-        "Ako čítať — vľavo muži, vpravo ženy; každý pruh je päťročné vekové pásmo. Kto poberá dva dôchodky, je pri každom z nich. Stav ku koncu roka, 2026 jún."
+        "Ako čítať — vľavo muži, vpravo ženy; každý pruh je päťročné vekové pásmo. Kto poberá dva dôchodky, je pri každom z nich. Stav k poslednému mesiacu roka (2026: september); kto počas roka odišiel, sa nepočíta."
       ]
     },
     "pilier2_aktiva": {
@@ -3929,9 +3653,6 @@
       "type": "mountain",
       "title": "Ako sa rozdelenie dôchodkov posúvalo doprava",
       "dataset": "rrz_rozdelenie_pasma",
-      "append": [
-        "rozdelenie_pasma_odhad"
-      ],
       "x": "od_eur",
       "y": "podiel_pct",
       "series": "dochodok",
@@ -3960,10 +3681,20 @@
       },
       "note": [
         "Ako čítať — dôchodky sú rozdelené do pásiem po 50 €: 0 – 50 €, 50 – 100 €, 100 – 150 € atď. Na vodorovnej osi je výška mesačného dôchodku, na zvislej podiel poberateľov, ktorých dôchodok spadá do daného pásma — napríklad bod nad 600 € je podiel tých, čo poberajú 600 až 650 €. Najvyšší bod hory je najčastejšia výška dôchodku; posun hory doprava znamená, že dôchodky sú vyššie. Bledé obrysy sú predchádzajúce roky.",
-        "Tvar — z tej istej distribúcie ako grafy vyššie (mediány decilov): medzi mediánmi sa predpokladá rovnomerné rozdelenie, preto sú schody. Najnižších 5 % je rozprestretých od nuly po medián 1. decilu — skutočné dôchodky tak nízko nezačínajú, plochý chvost vľavo je dôsledok metódy. Ostatné druhy a sólo sú syntetické."
+        "Pásma — počty poberateľov v pásmach po 50 € z údajov Sociálnej poisťovne; pásmo 2 000 € a viac sa nezobrazuje."
       ],
       "legend": true,
-      "curve": "monotone-x"
+      "curve": "monotone-x",
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "od_eur": {
+              "lte": 1950
+            }
+          }
+        }
+      ]
     },
     "prechody_sankey": {
       "type": "sankey",
@@ -4760,12 +4491,12 @@
         "rok",
         "dochodok",
         "pohlavie",
+        "pocet",
         "p05",
         "p25",
         "p50",
         "p75",
-        "p95",
-        "metoda"
+        "p95"
       ],
       "labels": {
         "rok": "Rok",
@@ -4776,13 +4507,12 @@
         "p50": "Medián",
         "p75": "75. percentil",
         "p95": "95. percentil",
-        "metoda": "Metóda"
+        "pocet": "Počet poberateľov"
       },
       "note": [],
       "frame": "rok",
       "frameLabel": "Rok",
-      "frameCorner": "left",
-      "emptyText": "Pre sólo poberateľov report rozpad podľa pohlavia neuvádza."
+      "frameCorner": "left"
     },
     "vydavky_podiel_druh": {
       "type": "barrank",
@@ -4874,9 +4604,6 @@
       "type": "boxplot",
       "title": "Výška dôchodku podľa veku",
       "dataset": "rrz_percentily_vek",
-      "append": [
-        "boxplot_vek_odhad"
-      ],
       "x": "vekova_skupina",
       "low": "p05",
       "q1": "p25",
@@ -4895,6 +4622,7 @@
         "rok",
         "dochodok",
         "vekova_skupina",
+        "pocet",
         "p05",
         "p25",
         "p50",
@@ -4909,7 +4637,8 @@
         "p25": "25. percentil",
         "p50": "Medián",
         "p75": "75. percentil",
-        "p95": "95. percentil"
+        "p95": "95. percentil",
+        "pocet": "Počet poberateľov"
       },
       "note": [
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), biela čiara medián, fúzy 5. a 95. percentil.",
@@ -4953,18 +4682,12 @@
       "note": [
         "Ako čítať — pre každú sumu na osi x krivka ukazuje, aké percento poberateľov má dôchodok (príjem) nižší. Prerušované čiary sú 50, 75 a 100 % priemernej mzdy (1 524 € v roku 2024, 1 620 € v 2025, 1 707 € v 2026)."
       ],
-      "xTickFormat": "number",
-      "append": [
-        "kumulativ_odhad"
-      ]
+      "xTickFormat": "number"
     },
     "rozd_decily": {
       "type": "column",
       "title": "Medián dôchodku v každom decile",
       "dataset": "rrz_decily_mediany",
-      "append": [
-        "decily_odhad"
-      ],
       "x": "decil",
       "y": "median_eur",
       "unit": "EUR",
@@ -5637,7 +5360,7 @@
     "odp_novopriznani": {
       "type": "line",
       "title": "Novopriznaní dôchodcovia podľa dĺžky poistenia",
-      "subtitle": "Noví starobní dôchodcovia majú jasný vrchol pri 46 – 47 rokoch poistenia (47 rokov: 27 % mužov a 22 % žien). Štvrtina mužov (23 %) a 14 % žien však má menej než 30 rokov.",
+      "subtitle": "Noví starobní dôchodcovia majú najčastejšie 46 – 47 rokov poistenia, no zhruba pätina mužov a šestina žien má menej než 30 rokov.",
       "dataset": "rrz_odp",
       "x": "odp_rokov",
       "y": "podiel_pct",
@@ -5675,7 +5398,7 @@
         "podiel_pct": "Podiel (%)"
       },
       "note": [
-        "Novopriznaní — starobný dôchodok priznaný v poslednom mesiaci roka (2026: jún), zodpovedajúci novým poberateľom „z neaktivity“, teda bez prechodov z predčasného a invalidného dôchodku."
+        "Novopriznaní — noví poberatelia starobného dôchodku „z neaktivity“, teda bez prechodov z predčasného a invalidného dôchodku, za celý rok; 2024 bez januára, 2026 január – september."
       ]
     },
     "znizenie_pilier2": {
@@ -5874,7 +5597,7 @@
       },
       "note": [
         "Výpočet — podľa reportu RRZ: nový poberateľ druhu je každý, kto ho v mesiaci poberá a v predošlom mesiaci nepoberal. Patria sem noví v systéme aj prechody z iného druhu — nový starobný dôchodca je aj ten, komu sa predčasný alebo invalidný dôchodok zmenil na starobný. Sociálna poisťovňa takýto prechod za nové priznanie nepočíta, preto vykazuje menej novopriznaných starobných dôchodkov.",
-        "Invalidný — do 70 % aj nad 70 % spolu; zmena stupňa invalidity je samostatná vrstva."
+        "Invalidné — prechod z druhého stupňa invalidity (do 70 % ↔ nad 70 %) je samostatná vrstva."
       ]
     },
     "kat_mimo": {
@@ -5979,9 +5702,9 @@
       "type": "line",
       "title": "Priemerný POMB podľa roku priznania",
       "subtitle": "Pri starobnom dôchodku je priemerný POMB u novších rokov priznania nižší, pri invalidných od roku 2010 mierne rastie. Solidarizácia priemerný POMB starobných dôchodcov zvyšuje.",
-      "dataset": "rrz_pomb",
+      "dataset": "rrz_pomb_percentily",
       "x": "rok_priznania",
-      "y": "pomb",
+      "y": "priemer",
       "series": "miera",
       "unit": "POMB",
       "decimals": 3,
@@ -6010,28 +5733,28 @@
         "rok_priznania",
         "miera",
         "pocet",
-        "pomb"
+        "priemer"
       ],
       "labels": {
-        "rok": "Rok stavu",
+        "rok": "Rok",
         "druh": "Druh dôchodku",
         "rok_priznania": "Rok priznania",
         "miera": "Miera",
         "pocet": "Počet poberateľov",
-        "pomb": "Priemerný POMB"
+        "priemer": "Priemerný POMB"
       },
       "emptyText": "Pre tento výber nie sú údaje.",
       "note": [
         "POMB — priemerný osobný mzdový bod: pomer zárobkov poistenca k priemernej mzde v hospodárstve, spriemerovaný za obdobie poistenia (1 = priemerná mzda). Spolu s obdobím poistenia a aktuálnou dôchodkovou hodnotou určuje výšku dôchodku.",
-        "Pred solidarizáciou — POMB bez úpravy, ktorá z nadpriemerného mzdového bodu započítava len časť a podpriemerný zvyšuje (parametre na stránke Výpočet dôchodku); report ho uvádza len pri starobnom dôchodku.",
-        "Súčasní poberatelia — priemer za tých, ktorí dôchodok k poslednému stavu poberajú; roky priznania od 2004 (zákon č. 461/2003 Z. z.), posledný rok priznania je neúplný."
+        "Pred solidarizáciou — POMB bez úpravy, ktorá z nadpriemerného mzdového bodu započítava len časť a podpriemerný zvyšuje (parametre na stránke Výpočet dôchodku); údaje ho obsahujú len pri starobnom dôchodku.",
+        "Poberatelia — priemer za tých, ktorí dôchodok v roku poberali, aj tých, čo počas roka odišli; zobrazuje sa posledný rok, roky priznania od 2004 (zákon č. 461/2003 Z. z.), posledný rok priznania je neúplný."
       ]
     },
     "pomb_box": {
       "type": "boxplot",
       "title": "Rozpätie POMB pred a po solidarizácii podľa roku priznania",
-      "subtitle": "Solidarizácia rozpätie POMB zužuje: dolné percentily zvyšuje, horné znižuje a medián mení len málo.",
-      "dataset": "pomb_boxplot",
+      "subtitle": "Solidarizácia rozpätie POMB starobných dôchodcov zužuje: dolné percentily zvyšuje, horné znižuje a medián mení len málo. Pri invalidných dôchodkoch POMB pred solidarizáciou nie je k dispozícii.",
+      "dataset": "rrz_pomb_percentily",
       "x": "rok_priznania",
       "series": "miera",
       "low": "p05",
@@ -6040,7 +5763,7 @@
       "q3": "p75",
       "high": "p95",
       "unit": "POMB",
-      "decimals": 2,
+      "decimals": 3,
       "xLabel": "Rok priznania",
       "yLabel": "POMB (1 = priemerná mzda)",
       "size": "l",
@@ -6051,11 +5774,12 @@
           "column": "rok"
         }
       ],
-      "emptyText": "Boxploty POMB pred a po solidarizácii uvádza report len pri starobnom dôchodku.",
       "tableColumns": [
         "rok",
+        "druh",
         "rok_priznania",
         "miera",
+        "pocet",
         "p05",
         "p25",
         "p50",
@@ -6063,9 +5787,11 @@
         "p95"
       ],
       "labels": {
-        "rok": "Rok stavu",
+        "rok": "Rok",
+        "druh": "Druh dôchodku",
         "rok_priznania": "Rok priznania",
         "miera": "Miera",
+        "pocet": "Počet poberateľov",
         "p05": "5. percentil",
         "p25": "25. percentil",
         "p50": "Medián",
@@ -6073,8 +5799,7 @@
         "p95": "95. percentil"
       },
       "note": [
-        "Ako čítať — krabica je 25. – 75. percentil, čiara v nej medián, fúzy 5. a 95. percentil; pri každom roku priznania je vľavo POMB pred solidarizáciou a vpravo po nej.",
-        "Zdroj čísel — percentily sú odčítané z obrázkov boxplotov v reporte RRZ (Stata) s presnosťou asi ±0,01 POMB; priemerný POMB z tabuliek reportu leží pri každom roku priznania vnútri krabice."
+        "Ako čítať — krabica je 25. – 75. percentil, čiara v nej medián, fúzy 5. a 95. percentil; pri každom roku priznania je vľavo POMB pred solidarizáciou a vpravo po nej (len starobný dôchodok)."
       ]
     },
     "nahradovy_pomer": {

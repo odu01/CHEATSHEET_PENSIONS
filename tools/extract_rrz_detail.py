@@ -145,8 +145,7 @@ def popisne_bloky(ws) -> list[list]:
             „Rok | Typ dochodku | Pocet (…) | Priemer davok (…) | …"
     Výstup: list riadkov (list[6]) — hlavička bloku, jeho dátové riadky a prázdny
             riadok ako oddeľovač; poradie blokov ako v BLOKY. Stĺpec E je medián —
-            stredná čiara boxplotov, F smerodajná odchýlka (z priemeru, mediánu a nej
-            sa dopočítavajú percentily druhov, tools/rozdelenie.py).
+            stredná čiara boxplotov, F smerodajná odchýlka (v tabuľke dávok podľa druhu).
     Príklad: 3 bloky × (1 hlavička + 18 riadkov) → 60 riadkov vrátane oddeľovačov
     """
     rows = [list(r[:6]) for r in ws.iter_rows(values_only=True)]

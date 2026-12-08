@@ -39,31 +39,10 @@ Prázdnu hlavičku na začiatok vypíše `node tools/check-vstup.mjs --sablona <
 |---|---|---|---|
 | `pilier2.csv` | `pilier2` | mesiac | II. pilier |
 | `prezitie_kohort.csv` | `prezitie_kohort` | generácia × vek | Demografia |
-| `boxplot_vek_odhad.csv` | `boxplot_vek_odhad` | rok × dôchodok × veková skupina (p05 … p95) | Rozptyl dôchodkov (všetko okrem celkového príjmu) |
-| `kumulativ_odhad.csv` | `kumulativ_odhad` | rok × dôchodok × krivka × suma | Rozdelenie dôchodkov (všetko okrem celkového príjmu a SD všetci/reálny) |
-| `decily_odhad.csv` | `decily_odhad` | rok × dôchodok × decil (medián) | Rozdelenie dôchodkov (všetko okrem celkového príjmu a SD všetci/reálny) |
-| `rozdelenie_pasma_odhad.csv` | `rozdelenie_pasma_odhad` | rok × dôchodok × pásmo 50 € | Rozdelenie dôchodkov — hora (všetko okrem celkového príjmu a SD všetci/reálny) |
-| `rozklad_naklady_sd_odhad.csv` | `rozklad_naklady_sd_odhad` | rok × faktor × obdobie príspevku | Výdavky (porovnania 2021 → 2022 až 2023 → 2024) |
-| `pomb_boxplot.csv` | `pomb_boxplot` | rok stavu × rok priznania × miera (p05 … p95) | Mzdové body (POMB) — **nie syntetické**: odčítané z obrázkov reportu |
 
-`pomb_boxplot.csv` nevyrába generátor. Percentily POMB pred a po solidarizácii sú
-v reporte RRZ len ako obrázky zo Staty (hárok `boxploty`) a odčíta ich
-`python3 tools/odcitaj_boxploty_pomb.py <report.xlsx>` s presnosťou asi ±0,01 POMB.
-Keď report začne percentily zapisovať do hárku, súbor sa nahradí importom do `data/`.
-
-Rozdelenia ostatných druhov (`boxplot_vek_odhad`, `decily_odhad`, `kumulativ_odhad`,
-`rozdelenie_pasma_odhad`) sú v reálnom vymedzení ako zvyšok webu. Medián, priemer
-a smerodajná odchýlka druhu sú z reportu (`data/rrz_davky_druh_vyvoj.csv`), tvar je
-posunuté lognormálne rozdelenie s presne týmito tromi momentmi (`tools/rozdelenie.py`).
-Pri reálnom starobnom dôchodku sa takýto odhad od skutočných percentilov líši
-najviac o 18 €; pri druhoch s druhým vrcholom (pomerné dávky) bude chyba väčšia.
-
-Rozklad zmeny nákladov na starobné dôchodky sa importuje z reportu RRZ
-(`data/rrz_rozklad_naklady_sd.csv`, výťah `npm run data:rrz:detail`) za roky, ktoré
-report počíta — od 2024 → 2025. Skoršie porovnania sú v `rozklad_naklady_sd_odhad.csv`
-z modelu (`gen_rozklad_naklady_sd_odhad` v `tools/gen_vstup.py`) a vodopád ich k
-reálnym pridáva cez `append`. Keď RRZ dodá skoršie roky, patria do reportu a
-importu, nie sem: tento súbor sa potom zmaže spolu s jeho datasetom a `append`.
+Ostatné syntetické súbory (rozdelenia ostatných druhov, boxploty podľa veku, rozklad
+nákladov pred rokom 2024) nahradil export Staty pre web — `data/zdroj/RRZ_web_agregaty.xlsx`,
+`tools/extract_rrz_web.py` — a boli zmazané.
 
 Presné stĺpce, typy a významy sú v manifeste (`data/manifest.json`, kľúč
 `columns`) a vypíše ich `npm run vstup`. Tu sú len tie veci, ktoré sa z hlavičky

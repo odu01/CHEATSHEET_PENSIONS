@@ -1,2798 +1,2803 @@
-rok,vek,druh,pohlavie,pocet
-2024,0,Sirotský,Muži,8
-2024,0,Sirotský,Ženy,4
-2024,0,Z cudziny,Muži,1
-2024,1,Sirotský,Muži,22
-2024,1,Sirotský,Ženy,22
-2024,2,Sirotský,Muži,45
-2024,2,Sirotský,Ženy,46
-2024,2,Z cudziny,Muži,1
-2024,2,Z cudziny,Ženy,1
-2024,3,Sirotský,Muži,62
-2024,3,Sirotský,Ženy,76
-2024,3,Z cudziny,Muži,1
-2024,3,Z cudziny,Ženy,2
-2024,4,Sirotský,Muži,94
-2024,4,Sirotský,Ženy,90
-2024,4,Z cudziny,Muži,2
-2024,4,Z cudziny,Ženy,6
-2024,5,Sirotský,Muži,127
-2024,5,Sirotský,Ženy,110
-2024,5,Z cudziny,Muži,5
-2024,5,Z cudziny,Ženy,3
-2024,6,Sirotský,Muži,188
-2024,6,Sirotský,Ženy,168
-2024,6,Z cudziny,Muži,3
-2024,6,Z cudziny,Ženy,9
-2024,7,Sirotský,Muži,250
-2024,7,Sirotský,Ženy,200
-2024,7,Z cudziny,Muži,4
-2024,7,Z cudziny,Ženy,4
-2024,8,Sirotský,Muži,252
-2024,8,Sirotský,Ženy,241
-2024,8,Z cudziny,Ženy,6
-2024,9,Sirotský,Muži,322
-2024,9,Sirotský,Ženy,298
-2024,9,Z cudziny,Muži,9
-2024,9,Z cudziny,Ženy,7
-2024,10,Sirotský,Muži,368
-2024,10,Sirotský,Ženy,366
-2024,10,Z cudziny,Muži,13
-2024,10,Z cudziny,Ženy,8
-2024,11,Sirotský,Muži,425
-2024,11,Sirotský,Ženy,440
-2024,11,Z cudziny,Muži,10
-2024,11,Z cudziny,Ženy,7
-2024,12,Sirotský,Muži,526
-2024,12,Sirotský,Ženy,460
-2024,12,Výsluhový,Ženy,1
-2024,12,Z cudziny,Muži,14
-2024,12,Z cudziny,Ženy,7
-2024,13,Sirotský,Muži,610
-2024,13,Sirotský,Ženy,616
-2024,13,Výsluhový,Ženy,1
-2024,13,Z cudziny,Muži,7
-2024,13,Z cudziny,Ženy,12
-2024,14,Sirotský,Muži,684
-2024,14,Sirotský,Ženy,693
-2024,14,Z cudziny,Muži,16
-2024,14,Z cudziny,Ženy,21
-2024,15,Sirotský,Muži,816
-2024,15,Sirotský,Ženy,780
-2024,15,Výsluhový,Ženy,1
-2024,15,Z cudziny,Muži,17
-2024,15,Z cudziny,Ženy,16
-2024,16,Sirotský,Muži,898
-2024,16,Sirotský,Ženy,851
-2024,16,Z cudziny,Muži,20
-2024,16,Z cudziny,Ženy,18
-2024,17,Sirotský,Muži,917
-2024,17,Sirotský,Ženy,853
-2024,17,Výsluhový,Ženy,1
-2024,17,Z cudziny,Muži,17
-2024,17,Z cudziny,Ženy,13
-2024,18,Invalidný do 70 %,Muži,35
-2024,18,Invalidný do 70 %,Ženy,29
-2024,18,Invalidný nad 70 %,Muži,106
-2024,18,Invalidný nad 70 %,Ženy,64
-2024,18,Sirotský,Muži,982
-2024,18,Sirotský,Ženy,979
-2024,18,Výsluhový,Ženy,1
-2024,18,Z cudziny,Muži,15
-2024,18,Z cudziny,Ženy,19
-2024,19,Invalidný do 70 %,Muži,192
-2024,19,Invalidný do 70 %,Ženy,120
-2024,19,Invalidný nad 70 %,Muži,297
-2024,19,Invalidný nad 70 %,Ženy,210
-2024,19,Sirotský,Muži,901
-2024,19,Sirotský,Ženy,904
-2024,19,Výsluhový,Muži,1
-2024,19,Z cudziny,Muži,19
-2024,19,Z cudziny,Ženy,22
-2024,20,Invalidný do 70 %,Muži,233
-2024,20,Invalidný do 70 %,Ženy,169
-2024,20,Invalidný nad 70 %,Muži,428
-2024,20,Invalidný nad 70 %,Ženy,230
-2024,20,Sirotský,Muži,587
-2024,20,Sirotský,Ženy,678
-2024,20,Z cudziny,Muži,16
-2024,20,Z cudziny,Ženy,20
-2024,21,Invalidný do 70 %,Muži,240
-2024,21,Invalidný do 70 %,Ženy,219
-2024,21,Invalidný nad 70 %,Muži,377
-2024,21,Invalidný nad 70 %,Ženy,252
-2024,21,Vdovský/vdovecký,Ženy,1
-2024,21,Sirotský,Muži,509
-2024,21,Sirotský,Ženy,718
-2024,21,Výsluhový,Muži,1
-2024,21,Z cudziny,Muži,16
-2024,21,Z cudziny,Ženy,26
-2024,22,Invalidný do 70 %,Muži,347
-2024,22,Invalidný do 70 %,Ženy,278
-2024,22,Invalidný nad 70 %,Muži,384
-2024,22,Invalidný nad 70 %,Ženy,239
-2024,22,Sirotský,Muži,407
-2024,22,Sirotský,Ženy,602
-2024,22,Z cudziny,Muži,11
-2024,22,Z cudziny,Ženy,13
-2024,23,Invalidný do 70 %,Muži,327
-2024,23,Invalidný do 70 %,Ženy,286
-2024,23,Invalidný nad 70 %,Muži,407
-2024,23,Invalidný nad 70 %,Ženy,283
-2024,23,Sirotský,Muži,434
-2024,23,Sirotský,Ženy,674
-2024,23,Výsluhový,Muži,1
-2024,23,Výsluhový,Ženy,1
-2024,23,Z cudziny,Muži,20
-2024,23,Z cudziny,Ženy,27
-2024,24,Invalidný do 70 %,Muži,399
-2024,24,Invalidný do 70 %,Ženy,311
-2024,24,Invalidný nad 70 %,Muži,475
-2024,24,Invalidný nad 70 %,Ženy,280
-2024,24,Sirotský,Muži,394
-2024,24,Sirotský,Ženy,639
-2024,24,Výsluhový,Muži,1
-2024,24,Výsluhový,Ženy,4
-2024,24,Z cudziny,Muži,11
-2024,24,Z cudziny,Ženy,17
-2024,25,Invalidný do 70 %,Muži,383
-2024,25,Invalidný do 70 %,Ženy,361
-2024,25,Invalidný nad 70 %,Muži,442
-2024,25,Invalidný nad 70 %,Ženy,319
-2024,25,Vdovský/vdovecký,Ženy,4
-2024,25,Sirotský,Muži,365
-2024,25,Sirotský,Ženy,464
-2024,25,Výsluhový,Muži,1
-2024,25,Výsluhový,Ženy,2
-2024,25,Z cudziny,Muži,7
-2024,25,Z cudziny,Ženy,17
-2024,26,Invalidný do 70 %,Muži,438
-2024,26,Invalidný do 70 %,Ženy,385
-2024,26,Invalidný nad 70 %,Muži,429
-2024,26,Invalidný nad 70 %,Ženy,343
-2024,26,Vdovský/vdovecký,Muži,1
-2024,26,Vdovský/vdovecký,Ženy,4
-2024,26,Sirotský,Muži,1
-2024,26,Sirotský,Ženy,1
-2024,26,Z cudziny,Muži,2
-2024,26,Z cudziny,Ženy,1
-2024,27,Invalidný do 70 %,Muži,512
-2024,27,Invalidný do 70 %,Ženy,404
-2024,27,Invalidný nad 70 %,Muži,508
-2024,27,Invalidný nad 70 %,Ženy,318
-2024,27,Vdovský/vdovecký,Muži,1
-2024,27,Vdovský/vdovecký,Ženy,12
-2024,27,Sirotský,Ženy,6
-2024,27,Z cudziny,Muži,4
-2024,27,Z cudziny,Ženy,2
-2024,28,Invalidný do 70 %,Muži,554
-2024,28,Invalidný do 70 %,Ženy,404
-2024,28,Invalidný nad 70 %,Muži,475
-2024,28,Invalidný nad 70 %,Ženy,373
-2024,28,Vdovský/vdovecký,Muži,2
-2024,28,Vdovský/vdovecký,Ženy,16
-2024,28,Sirotský,Ženy,5
-2024,28,Z cudziny,Muži,1
-2024,28,Z cudziny,Ženy,1
-2024,29,Invalidný do 70 %,Muži,546
-2024,29,Invalidný do 70 %,Ženy,437
-2024,29,Invalidný nad 70 %,Muži,511
-2024,29,Invalidný nad 70 %,Ženy,355
-2024,29,Vdovský/vdovecký,Muži,1
-2024,29,Vdovský/vdovecký,Ženy,18
-2024,29,Sirotský,Ženy,14
-2024,29,Z cudziny,Muži,6
-2024,29,Z cudziny,Ženy,3
-2024,30,Invalidný do 70 %,Muži,599
-2024,30,Invalidný do 70 %,Ženy,490
-2024,30,Invalidný nad 70 %,Muži,570
-2024,30,Invalidný nad 70 %,Ženy,391
-2024,30,Vdovský/vdovecký,Muži,2
-2024,30,Vdovský/vdovecký,Ženy,17
-2024,30,Sirotský,Muži,1
-2024,30,Sirotský,Ženy,6
-2024,30,Z cudziny,Muži,9
-2024,30,Z cudziny,Ženy,7
-2024,31,Invalidný do 70 %,Muži,690
-2024,31,Invalidný do 70 %,Ženy,539
-2024,31,Invalidný nad 70 %,Muži,614
-2024,31,Invalidný nad 70 %,Ženy,488
-2024,31,Vdovský/vdovecký,Muži,3
-2024,31,Vdovský/vdovecký,Ženy,29
-2024,31,Sirotský,Muži,2
-2024,31,Sirotský,Ženy,10
-2024,31,Z cudziny,Muži,6
-2024,31,Z cudziny,Ženy,2
-2024,32,Invalidný do 70 %,Muži,771
-2024,32,Invalidný do 70 %,Ženy,630
-2024,32,Invalidný nad 70 %,Muži,646
-2024,32,Invalidný nad 70 %,Ženy,467
-2024,32,Vdovský/vdovecký,Muži,8
-2024,32,Vdovský/vdovecký,Ženy,40
-2024,32,Sirotský,Muži,3
-2024,32,Sirotský,Ženy,21
-2024,32,Z cudziny,Muži,11
-2024,32,Z cudziny,Ženy,11
-2024,33,Invalidný do 70 %,Muži,824
-2024,33,Invalidný do 70 %,Ženy,668
-2024,33,Invalidný nad 70 %,Muži,728
-2024,33,Invalidný nad 70 %,Ženy,517
-2024,33,Vdovský/vdovecký,Muži,5
-2024,33,Vdovský/vdovecký,Ženy,45
-2024,33,Sirotský,Muži,2
-2024,33,Sirotský,Ženy,29
-2024,33,Z cudziny,Muži,14
-2024,33,Z cudziny,Ženy,12
-2024,34,Invalidný do 70 %,Muži,861
-2024,34,Invalidný do 70 %,Ženy,680
-2024,34,Invalidný nad 70 %,Muži,681
-2024,34,Invalidný nad 70 %,Ženy,528
-2024,34,Vdovský/vdovecký,Muži,14
-2024,34,Vdovský/vdovecký,Ženy,67
-2024,34,Sirotský,Muži,5
-2024,34,Sirotský,Ženy,36
-2024,34,Z cudziny,Muži,12
-2024,34,Z cudziny,Ženy,17
-2024,35,Invalidný do 70 %,Muži,811
-2024,35,Invalidný do 70 %,Ženy,747
-2024,35,Invalidný nad 70 %,Muži,741
-2024,35,Invalidný nad 70 %,Ženy,570
-2024,35,Vdovský/vdovecký,Muži,15
-2024,35,Vdovský/vdovecký,Ženy,67
-2024,35,Sirotský,Muži,11
-2024,35,Sirotský,Ženy,43
-2024,35,Z cudziny,Muži,26
-2024,35,Z cudziny,Ženy,14
-2024,36,Invalidný do 70 %,Muži,818
-2024,36,Invalidný do 70 %,Ženy,787
-2024,36,Invalidný nad 70 %,Muži,750
-2024,36,Invalidný nad 70 %,Ženy,577
-2024,36,Vdovský/vdovecký,Muži,21
-2024,36,Vdovský/vdovecký,Ženy,95
-2024,36,Sirotský,Muži,7
-2024,36,Sirotský,Ženy,46
-2024,36,Z cudziny,Muži,23
-2024,36,Z cudziny,Ženy,24
-2024,37,Invalidný do 70 %,Muži,924
-2024,37,Invalidný do 70 %,Ženy,811
-2024,37,Invalidný nad 70 %,Muži,775
-2024,37,Invalidný nad 70 %,Ženy,642
-2024,37,Vdovský/vdovecký,Muži,22
-2024,37,Vdovský/vdovecký,Ženy,99
-2024,37,Sirotský,Muži,11
-2024,37,Sirotský,Ženy,61
-2024,37,Výsluhový,Ženy,1
-2024,37,Z cudziny,Muži,34
-2024,37,Z cudziny,Ženy,33
-2024,38,Invalidný do 70 %,Muži,974
-2024,38,Invalidný do 70 %,Ženy,939
-2024,38,Invalidný nad 70 %,Muži,851
-2024,38,Invalidný nad 70 %,Ženy,668
-2024,38,Vdovský/vdovecký,Muži,30
-2024,38,Vdovský/vdovecký,Ženy,142
-2024,38,Sirotský,Muži,11
-2024,38,Sirotský,Ženy,63
-2024,38,Výsluhový,Ženy,1
-2024,38,Z cudziny,Muži,49
-2024,38,Z cudziny,Ženy,30
-2024,39,Invalidný do 70 %,Muži,1045
-2024,39,Invalidný do 70 %,Ženy,964
-2024,39,Invalidný nad 70 %,Muži,944
-2024,39,Invalidný nad 70 %,Ženy,762
-2024,39,Vdovský/vdovecký,Muži,36
-2024,39,Vdovský/vdovecký,Ženy,157
-2024,39,Sirotský,Muži,9
-2024,39,Sirotský,Ženy,64
-2024,39,Výsluhový,Muži,1
-2024,39,Z cudziny,Muži,67
-2024,39,Z cudziny,Ženy,67
-2024,40,Invalidný do 70 %,Muži,1131
-2024,40,Invalidný do 70 %,Ženy,1094
-2024,40,Invalidný nad 70 %,Muži,974
-2024,40,Invalidný nad 70 %,Ženy,819
-2024,40,Vdovský/vdovecký,Muži,44
-2024,40,Vdovský/vdovecký,Ženy,175
-2024,40,Sirotský,Muži,12
-2024,40,Sirotský,Ženy,83
-2024,40,Z cudziny,Muži,64
-2024,40,Z cudziny,Ženy,80
-2024,41,Invalidný do 70 %,Muži,1155
-2024,41,Invalidný do 70 %,Ženy,1224
-2024,41,Invalidný nad 70 %,Muži,993
-2024,41,Invalidný nad 70 %,Ženy,825
-2024,41,Vdovský/vdovecký,Muži,46
-2024,41,Vdovský/vdovecký,Ženy,225
-2024,41,Sirotský,Muži,14
-2024,41,Sirotský,Ženy,85
-2024,41,Výsluhový,Muži,1
-2024,41,Z cudziny,Muži,67
-2024,41,Z cudziny,Ženy,66
-2024,42,Invalidný do 70 %,Muži,1384
-2024,42,Invalidný do 70 %,Ženy,1314
-2024,42,Invalidný nad 70 %,Muži,981
-2024,42,Invalidný nad 70 %,Ženy,925
-2024,42,Vdovský/vdovecký,Muži,72
-2024,42,Vdovský/vdovecký,Ženy,249
-2024,42,Sirotský,Muži,22
-2024,42,Sirotský,Ženy,67
-2024,42,Výsluhový,Muži,2
-2024,42,Výsluhový,Ženy,1
-2024,42,Z cudziny,Muži,81
-2024,42,Z cudziny,Ženy,93
-2024,43,Invalidný do 70 %,Muži,1441
-2024,43,Invalidný do 70 %,Ženy,1409
-2024,43,Invalidný nad 70 %,Muži,1064
-2024,43,Invalidný nad 70 %,Ženy,913
-2024,43,Vdovský/vdovecký,Muži,82
-2024,43,Vdovský/vdovecký,Ženy,253
-2024,43,Sirotský,Muži,16
-2024,43,Sirotský,Ženy,94
-2024,43,Z cudziny,Muži,84
-2024,43,Z cudziny,Ženy,88
-2024,44,Invalidný do 70 %,Muži,1546
-2024,44,Invalidný do 70 %,Ženy,1609
-2024,44,Invalidný nad 70 %,Muži,1086
-2024,44,Invalidný nad 70 %,Ženy,988
-2024,44,Vdovský/vdovecký,Muži,101
-2024,44,Vdovský/vdovecký,Ženy,350
-2024,44,Sirotský,Muži,30
-2024,44,Sirotský,Ženy,101
-2024,44,Výsluhový,Muži,2
-2024,44,Výsluhový,Ženy,1
-2024,44,Z cudziny,Muži,95
-2024,44,Z cudziny,Ženy,55
-2024,45,Invalidný do 70 %,Muži,1809
-2024,45,Invalidný do 70 %,Ženy,1886
-2024,45,Invalidný nad 70 %,Muži,1170
-2024,45,Invalidný nad 70 %,Ženy,1157
-2024,45,Vdovský/vdovecký,Muži,100
-2024,45,Vdovský/vdovecký,Ženy,383
-2024,45,Sirotský,Muži,21
-2024,45,Sirotský,Ženy,84
-2024,45,Výsluhový,Ženy,1
-2024,45,Z cudziny,Muži,100
-2024,45,Z cudziny,Ženy,98
-2024,46,Invalidný do 70 %,Muži,1883
-2024,46,Invalidný do 70 %,Ženy,2049
-2024,46,Invalidný nad 70 %,Muži,1235
-2024,46,Invalidný nad 70 %,Ženy,1200
-2024,46,Vdovský/vdovecký,Muži,114
-2024,46,Vdovský/vdovecký,Ženy,457
-2024,46,Sirotský,Muži,21
-2024,46,Sirotský,Ženy,88
-2024,46,Výsluhový,Ženy,2
-2024,46,Z cudziny,Muži,109
-2024,46,Z cudziny,Ženy,107
-2024,47,Invalidný do 70 %,Muži,2099
-2024,47,Invalidný do 70 %,Ženy,2189
-2024,47,Invalidný nad 70 %,Muži,1341
-2024,47,Invalidný nad 70 %,Ženy,1195
-2024,47,Vdovský/vdovecký,Muži,152
-2024,47,Vdovský/vdovecký,Ženy,513
-2024,47,Sirotský,Muži,28
-2024,47,Sirotský,Ženy,93
-2024,47,Výsluhový,Ženy,1
-2024,47,Z cudziny,Muži,136
-2024,47,Z cudziny,Ženy,91
-2024,48,Invalidný do 70 %,Muži,2204
-2024,48,Invalidný do 70 %,Ženy,2528
-2024,48,Invalidný nad 70 %,Muži,1418
-2024,48,Invalidný nad 70 %,Ženy,1286
-2024,48,Vdovský/vdovecký,Muži,156
-2024,48,Vdovský/vdovecký,Ženy,540
-2024,48,Sirotský,Muži,29
-2024,48,Sirotský,Ženy,88
-2024,48,Výsluhový,Muži,1
-2024,48,Výsluhový,Ženy,1
-2024,48,Z cudziny,Muži,147
-2024,48,Z cudziny,Ženy,138
-2024,49,Invalidný do 70 %,Muži,2357
-2024,49,Invalidný do 70 %,Ženy,2694
-2024,49,Invalidný nad 70 %,Muži,1455
-2024,49,Invalidný nad 70 %,Ženy,1417
-2024,49,Vdovský/vdovecký,Muži,193
-2024,49,Vdovský/vdovecký,Ženy,585
-2024,49,Sirotský,Muži,21
-2024,49,Sirotský,Ženy,69
-2024,49,Výsluhový,Muži,2
-2024,49,Výsluhový,Ženy,1
-2024,49,Z cudziny,Muži,144
-2024,49,Z cudziny,Ženy,94
-2024,50,Invalidný do 70 %,Muži,2506
-2024,50,Invalidný do 70 %,Ženy,2991
-2024,50,Invalidný nad 70 %,Muži,1488
-2024,50,Invalidný nad 70 %,Ženy,1487
-2024,50,Vdovský/vdovecký,Muži,187
-2024,50,Vdovský/vdovecký,Ženy,680
-2024,50,Sirotský,Muži,22
-2024,50,Sirotský,Ženy,55
-2024,50,Výsluhový,Muži,3
-2024,50,Výsluhový,Ženy,2
-2024,50,Z cudziny,Muži,171
-2024,50,Z cudziny,Ženy,123
-2024,51,Invalidný do 70 %,Muži,2636
-2024,51,Invalidný do 70 %,Ženy,3147
-2024,51,Invalidný nad 70 %,Muži,1551
-2024,51,Invalidný nad 70 %,Ženy,1523
-2024,51,Vdovský/vdovecký,Muži,168
-2024,51,Vdovský/vdovecký,Ženy,723
-2024,51,Sirotský,Muži,13
-2024,51,Sirotský,Ženy,51
-2024,51,Výsluhový,Muži,11
-2024,51,Výsluhový,Ženy,2
-2024,51,Z cudziny,Muži,176
-2024,51,Z cudziny,Ženy,107
-2024,52,Invalidný do 70 %,Muži,2627
-2024,52,Invalidný do 70 %,Ženy,3224
-2024,52,Invalidný nad 70 %,Muži,1550
-2024,52,Invalidný nad 70 %,Ženy,1580
-2024,52,Vdovský/vdovecký,Muži,223
-2024,52,Vdovský/vdovecký,Ženy,1043
-2024,52,Sirotský,Muži,15
-2024,52,Sirotský,Ženy,35
-2024,52,Výsluhový,Muži,11
-2024,52,Výsluhový,Ženy,7
-2024,52,Z cudziny,Muži,197
-2024,52,Z cudziny,Ženy,128
-2024,53,Invalidný do 70 %,Muži,2746
-2024,53,Invalidný do 70 %,Ženy,3397
-2024,53,Invalidný nad 70 %,Muži,1599
-2024,53,Invalidný nad 70 %,Ženy,1595
-2024,53,Vdovský/vdovecký,Muži,249
-2024,53,Vdovský/vdovecký,Ženy,1158
-2024,53,Sirotský,Muži,8
-2024,53,Sirotský,Ženy,53
-2024,53,Výsluhový,Muži,20
-2024,53,Výsluhový,Ženy,7
-2024,53,Z cudziny,Muži,216
-2024,53,Z cudziny,Ženy,161
-2024,54,Invalidný do 70 %,Muži,2898
-2024,54,Invalidný do 70 %,Ženy,3445
-2024,54,Invalidný nad 70 %,Muži,1632
-2024,54,Invalidný nad 70 %,Ženy,1516
-2024,54,Vdovský/vdovecký,Muži,281
-2024,54,Vdovský/vdovecký,Ženy,1419
-2024,54,Sirotský,Muži,11
-2024,54,Sirotský,Ženy,23
-2024,54,Výsluhový,Muži,14
-2024,54,Výsluhový,Ženy,11
-2024,54,Z cudziny,Muži,205
-2024,54,Z cudziny,Ženy,141
-2024,55,Starobný,Muži,5
-2024,55,Predčasný,Muži,1
-2024,55,Predčasný,Ženy,1
-2024,55,Invalidný do 70 %,Muži,3162
-2024,55,Invalidný do 70 %,Ženy,3749
-2024,55,Invalidný nad 70 %,Muži,1647
-2024,55,Invalidný nad 70 %,Ženy,1721
-2024,55,Vdovský/vdovecký,Muži,324
-2024,55,Vdovský/vdovecký,Ženy,1618
-2024,55,Sirotský,Muži,8
-2024,55,Sirotský,Ženy,22
-2024,55,Výsluhový,Muži,21
-2024,55,Výsluhový,Ženy,10
-2024,55,Z cudziny,Muži,201
-2024,55,Z cudziny,Ženy,156
-2024,56,Starobný,Muži,21
-2024,56,Predčasný,Muži,92
-2024,56,Predčasný,Ženy,37
-2024,56,Invalidný do 70 %,Muži,3291
-2024,56,Invalidný do 70 %,Ženy,3832
-2024,56,Invalidný nad 70 %,Muži,1802
-2024,56,Invalidný nad 70 %,Ženy,1703
-2024,56,Vdovský/vdovecký,Muži,372
-2024,56,Vdovský/vdovecký,Ženy,1773
-2024,56,Sirotský,Muži,13
-2024,56,Sirotský,Ženy,12
-2024,56,Výsluhový,Muži,20
-2024,56,Výsluhový,Ženy,9
-2024,56,Z cudziny,Muži,244
-2024,56,Z cudziny,Ženy,175
-2024,57,Starobný,Muži,68
-2024,57,Predčasný,Muži,393
-2024,57,Predčasný,Ženy,154
-2024,57,Invalidný do 70 %,Muži,3482
-2024,57,Invalidný do 70 %,Ženy,4181
-2024,57,Invalidný nad 70 %,Muži,2022
-2024,57,Invalidný nad 70 %,Ženy,1968
-2024,57,Vdovský/vdovecký,Muži,388
-2024,57,Vdovský/vdovecký,Ženy,2052
-2024,57,Sirotský,Muži,5
-2024,57,Sirotský,Ženy,7
-2024,57,Výsluhový,Muži,24
-2024,57,Výsluhový,Ženy,14
-2024,57,Z cudziny,Muži,245
-2024,57,Z cudziny,Ženy,197
-2024,58,Starobný,Muži,102
-2024,58,Starobný,Ženy,1
-2024,58,Predčasný,Muži,868
-2024,58,Predčasný,Ženy,454
-2024,58,Invalidný do 70 %,Muži,3697
-2024,58,Invalidný do 70 %,Ženy,4703
-2024,58,Invalidný nad 70 %,Muži,2379
-2024,58,Invalidný nad 70 %,Ženy,2182
-2024,58,Vdovský/vdovecký,Muži,502
-2024,58,Vdovský/vdovecký,Ženy,2610
-2024,58,Sirotský,Muži,5
-2024,58,Sirotský,Ženy,13
-2024,58,Výsluhový,Muži,30
-2024,58,Výsluhový,Ženy,10
-2024,58,Z cudziny,Muži,286
-2024,58,Z cudziny,Ženy,180
-2024,59,Starobný,Muži,369
-2024,59,Starobný,Ženy,11
-2024,59,Predčasný,Muži,1974
-2024,59,Predčasný,Ženy,1233
-2024,59,Invalidný do 70 %,Muži,3910
-2024,59,Invalidný do 70 %,Ženy,5020
-2024,59,Invalidný nad 70 %,Muži,2542
-2024,59,Invalidný nad 70 %,Ženy,2372
-2024,59,Vdovský/vdovecký,Muži,580
-2024,59,Vdovský/vdovecký,Ženy,2988
-2024,59,Sirotský,Muži,4
-2024,59,Sirotský,Ženy,6
-2024,59,Výsluhový,Muži,200
-2024,59,Výsluhový,Ženy,28
-2024,59,Z cudziny,Muži,310
-2024,59,Z cudziny,Ženy,227
-2024,60,Starobný,Muži,663
-2024,60,Starobný,Ženy,29
-2024,60,Predčasný,Muži,3631
-2024,60,Predčasný,Ženy,3061
-2024,60,Invalidný do 70 %,Muži,4162
-2024,60,Invalidný do 70 %,Ženy,5041
-2024,60,Invalidný nad 70 %,Muži,2849
-2024,60,Invalidný nad 70 %,Ženy,2693
-2024,60,Vdovský/vdovecký,Muži,651
-2024,60,Vdovský/vdovecký,Ženy,3535
-2024,60,Sirotský,Muži,5
-2024,60,Sirotský,Ženy,4
-2024,60,Výsluhový,Muži,448
-2024,60,Výsluhový,Ženy,62
-2024,60,Z cudziny,Muži,374
-2024,60,Z cudziny,Ženy,293
-2024,61,Starobný,Muži,758
-2024,61,Starobný,Ženy,46
-2024,61,Predčasný,Muži,5869
-2024,61,Predčasný,Ženy,7325
-2024,61,Invalidný do 70 %,Muži,3978
-2024,61,Invalidný do 70 %,Ženy,4475
-2024,61,Invalidný nad 70 %,Muži,2967
-2024,61,Invalidný nad 70 %,Ženy,2720
-2024,61,Vdovský/vdovecký,Muži,737
-2024,61,Vdovský/vdovecký,Ženy,3873
-2024,61,Sirotský,Muži,1
-2024,61,Sirotský,Ženy,4
-2024,61,Výsluhový,Muži,546
-2024,61,Výsluhový,Ženy,47
-2024,61,Z cudziny,Muži,392
-2024,61,Z cudziny,Ženy,480
-2024,62,Starobný,Muži,1232
-2024,62,Starobný,Ženy,16865
-2024,62,Predčasný,Muži,9208
-2024,62,Predčasný,Ženy,3259
-2024,62,Invalidný do 70 %,Muži,3083
-2024,62,Invalidný do 70 %,Ženy,2065
-2024,62,Invalidný nad 70 %,Muži,2957
-2024,62,Invalidný nad 70 %,Ženy,1846
-2024,62,Vdovský/vdovecký,Muži,820
-2024,62,Vdovský/vdovecký,Ženy,4225
-2024,62,Sirotský,Ženy,1
-2024,62,Výsluhový,Muži,586
-2024,62,Výsluhový,Ženy,75
-2024,62,Z cudziny,Muži,427
-2024,62,Z cudziny,Ženy,669
-2024,63,Starobný,Muži,20240
-2024,63,Starobný,Ženy,32975
-2024,63,Predčasný,Muži,1681
-2024,63,Predčasný,Ženy,138
-2024,63,Invalidný do 70 %,Muži,1335
-2024,63,Invalidný do 70 %,Ženy,241
-2024,63,Invalidný nad 70 %,Muži,1852
-2024,63,Invalidný nad 70 %,Ženy,649
-2024,63,Vdovský/vdovecký,Muži,1018
-2024,63,Vdovský/vdovecký,Ženy,5171
-2024,63,Výsluhový,Muži,726
-2024,63,Výsluhový,Ženy,88
-2024,63,Z cudziny,Muži,488
-2024,63,Z cudziny,Ženy,1181
-2024,64,Starobný,Muži,29754
-2024,64,Starobný,Ženy,34023
-2024,64,Invalidný do 70 %,Muži,93
-2024,64,Invalidný do 70 %,Ženy,66
-2024,64,Invalidný nad 70 %,Muži,567
-2024,64,Invalidný nad 70 %,Ženy,437
-2024,64,Vdovský/vdovecký,Muži,1204
-2024,64,Vdovský/vdovecký,Ženy,5526
-2024,64,Výsluhový,Muži,807
-2024,64,Výsluhový,Ženy,127
-2024,64,Z cudziny,Muži,705
-2024,64,Z cudziny,Ženy,1379
-2024,65,Starobný,Muži,29331
-2024,65,Starobný,Ženy,33380
-2024,65,Invalidný do 70 %,Muži,58
-2024,65,Invalidný do 70 %,Ženy,40
-2024,65,Invalidný nad 70 %,Muži,520
-2024,65,Invalidný nad 70 %,Ženy,463
-2024,65,Vdovský/vdovecký,Muži,1280
-2024,65,Vdovský/vdovecký,Ženy,6013
-2024,65,Sirotský,Muži,1
-2024,65,Výsluhový,Muži,818
-2024,65,Výsluhový,Ženy,102
-2024,65,Z cudziny,Muži,1153
-2024,65,Z cudziny,Ženy,1638
-2024,66,Starobný,Muži,29987
-2024,66,Starobný,Ženy,35074
-2024,66,Invalidný do 70 %,Muži,66
-2024,66,Invalidný do 70 %,Ženy,58
-2024,66,Invalidný nad 70 %,Muži,447
-2024,66,Invalidný nad 70 %,Ženy,495
-2024,66,Vdovský/vdovecký,Muži,1471
-2024,66,Vdovský/vdovecký,Ženy,6888
-2024,66,Výsluhový,Muži,821
-2024,66,Výsluhový,Ženy,147
-2024,66,Z cudziny,Muži,1589
-2024,66,Z cudziny,Ženy,2056
-2024,67,Starobný,Muži,30321
-2024,67,Starobný,Ženy,35803
-2024,67,Invalidný do 70 %,Muži,52
-2024,67,Invalidný do 70 %,Ženy,54
-2024,67,Invalidný nad 70 %,Muži,418
-2024,67,Invalidný nad 70 %,Ženy,552
-2024,67,Vdovský/vdovecký,Muži,1736
-2024,67,Vdovský/vdovecký,Ženy,7780
-2024,67,Výsluhový,Muži,1074
-2024,67,Výsluhový,Ženy,216
-2024,67,Z cudziny,Muži,1813
-2024,67,Z cudziny,Ženy,2185
-2024,68,Starobný,Muži,29930
-2024,68,Starobný,Ženy,36550
-2024,68,Invalidný do 70 %,Muži,54
-2024,68,Invalidný do 70 %,Ženy,63
-2024,68,Invalidný nad 70 %,Muži,357
-2024,68,Invalidný nad 70 %,Ženy,705
-2024,68,Vdovský/vdovecký,Muži,1869
-2024,68,Vdovský/vdovecký,Ženy,8602
-2024,68,Výsluhový,Muži,1150
-2024,68,Výsluhový,Ženy,259
-2024,68,Z cudziny,Muži,1855
-2024,68,Z cudziny,Ženy,2074
-2024,69,Starobný,Muži,29162
-2024,69,Starobný,Ženy,35806
-2024,69,Invalidný do 70 %,Muži,33
-2024,69,Invalidný do 70 %,Ženy,62
-2024,69,Invalidný nad 70 %,Muži,328
-2024,69,Invalidný nad 70 %,Ženy,987
-2024,69,Vdovský/vdovecký,Muži,2066
-2024,69,Vdovský/vdovecký,Ženy,9426
-2024,69,Výsluhový,Muži,1149
-2024,69,Výsluhový,Ženy,310
-2024,69,Z cudziny,Muži,1834
-2024,69,Z cudziny,Ženy,1915
-2024,70,Starobný,Muži,27734
-2024,70,Starobný,Ženy,34408
-2024,70,Invalidný do 70 %,Muži,22
-2024,70,Invalidný do 70 %,Ženy,50
-2024,70,Invalidný nad 70 %,Muži,404
-2024,70,Invalidný nad 70 %,Ženy,1066
-2024,70,Vdovský/vdovecký,Muži,2125
-2024,70,Vdovský/vdovecký,Ženy,9909
-2024,70,Výsluhový,Muži,1217
-2024,70,Výsluhový,Ženy,308
-2024,70,Z cudziny,Muži,1704
-2024,70,Z cudziny,Ženy,1718
-2024,71,Starobný,Muži,26361
-2024,71,Starobný,Ženy,33539
-2024,71,Invalidný do 70 %,Muži,28
-2024,71,Invalidný do 70 %,Ženy,63
-2024,71,Invalidný nad 70 %,Muži,544
-2024,71,Invalidný nad 70 %,Ženy,1070
-2024,71,Vdovský/vdovecký,Muži,2285
-2024,71,Vdovský/vdovecký,Ženy,10444
-2024,71,Výsluhový,Muži,1139
-2024,71,Výsluhový,Ženy,329
-2024,71,Z cudziny,Muži,1624
-2024,71,Z cudziny,Ženy,1564
-2024,72,Starobný,Muži,24799
-2024,72,Starobný,Ženy,33055
-2024,72,Invalidný do 70 %,Muži,22
-2024,72,Invalidný do 70 %,Ženy,48
-2024,72,Invalidný nad 70 %,Muži,786
-2024,72,Invalidný nad 70 %,Ženy,1113
-2024,72,Vdovský/vdovecký,Muži,2293
-2024,72,Vdovský/vdovecký,Ženy,11233
-2024,72,Výsluhový,Muži,1035
-2024,72,Výsluhový,Ženy,320
-2024,72,Z cudziny,Muži,1443
-2024,72,Z cudziny,Ženy,1394
-2024,73,Starobný,Muži,23289
-2024,73,Starobný,Ženy,32165
-2024,73,Invalidný do 70 %,Muži,28
-2024,73,Invalidný do 70 %,Ženy,19
-2024,73,Invalidný nad 70 %,Muži,718
-2024,73,Invalidný nad 70 %,Ženy,1026
-2024,73,Vdovský/vdovecký,Muži,2411
-2024,73,Vdovský/vdovecký,Ženy,11846
-2024,73,Výsluhový,Muži,969
-2024,73,Výsluhový,Ženy,347
-2024,73,Z cudziny,Muži,1297
-2024,73,Z cudziny,Ženy,1188
-2024,74,Starobný,Muži,21469
-2024,74,Starobný,Ženy,30196
-2024,74,Invalidný do 70 %,Muži,25
-2024,74,Invalidný do 70 %,Ženy,14
-2024,74,Invalidný nad 70 %,Muži,420
-2024,74,Invalidný nad 70 %,Ženy,911
-2024,74,Vdovský/vdovecký,Muži,2321
-2024,74,Vdovský/vdovecký,Ženy,12139
-2024,74,Výsluhový,Muži,741
-2024,74,Výsluhový,Ženy,351
-2024,74,Z cudziny,Muži,1052
-2024,74,Z cudziny,Ženy,1065
-2024,75,Starobný,Muži,18742
-2024,75,Starobný,Ženy,26748
-2024,75,Invalidný do 70 %,Muži,17
-2024,75,Invalidný do 70 %,Ženy,11
-2024,75,Invalidný nad 70 %,Muži,371
-2024,75,Invalidný nad 70 %,Ženy,1111
-2024,75,Vdovský/vdovecký,Muži,2354
-2024,75,Vdovský/vdovecký,Ženy,11667
-2024,75,Výsluhový,Muži,633
-2024,75,Výsluhový,Ženy,261
-2024,75,Z cudziny,Muži,887
-2024,75,Z cudziny,Ženy,796
-2024,76,Starobný,Muži,17334
-2024,76,Starobný,Ženy,25466
-2024,76,Invalidný do 70 %,Muži,14
-2024,76,Invalidný do 70 %,Ženy,10
-2024,76,Invalidný nad 70 %,Muži,378
-2024,76,Invalidný nad 70 %,Ženy,1300
-2024,76,Vdovský/vdovecký,Muži,2346
-2024,76,Vdovský/vdovecký,Ženy,12026
-2024,76,Výsluhový,Muži,620
-2024,76,Výsluhový,Ženy,236
-2024,76,Z cudziny,Muži,704
-2024,76,Z cudziny,Ženy,753
-2024,77,Starobný,Muži,15477
-2024,77,Starobný,Ženy,25108
-2024,77,Invalidný do 70 %,Muži,16
-2024,77,Invalidný nad 70 %,Muži,313
-2024,77,Invalidný nad 70 %,Ženy,7
-2024,77,Vdovský/vdovecký,Muži,2329
-2024,77,Vdovský/vdovecký,Ženy,12249
-2024,77,Výsluhový,Muži,399
-2024,77,Výsluhový,Ženy,216
-2024,77,Z cudziny,Muži,620
-2024,77,Z cudziny,Ženy,660
-2024,78,Starobný,Muži,12301
-2024,78,Starobný,Ženy,21011
-2024,78,Invalidný do 70 %,Muži,16
-2024,78,Invalidný nad 70 %,Muži,267
-2024,78,Vdovský/vdovecký,Muži,1904
-2024,78,Vdovský/vdovecký,Ženy,10856
-2024,78,Výsluhový,Muži,266
-2024,78,Výsluhový,Ženy,174
-2024,78,Z cudziny,Muži,477
-2024,78,Z cudziny,Ženy,544
-2024,79,Starobný,Muži,10813
-2024,79,Starobný,Ženy,18777
-2024,79,Invalidný nad 70 %,Muži,1
-2024,79,Invalidný nad 70 %,Ženy,1
-2024,79,Vdovský/vdovecký,Muži,1758
-2024,79,Vdovský/vdovecký,Ženy,10511
-2024,79,Výsluhový,Muži,180
-2024,79,Výsluhový,Ženy,146
-2024,79,Z cudziny,Muži,365
-2024,79,Z cudziny,Ženy,443
-2024,80,Starobný,Muži,10198
-2024,80,Starobný,Ženy,18975
-2024,80,Vdovský/vdovecký,Muži,1958
-2024,80,Vdovský/vdovecký,Ženy,11399
-2024,80,Výsluhový,Muži,166
-2024,80,Výsluhový,Ženy,132
-2024,80,Z cudziny,Muži,328
-2024,80,Z cudziny,Ženy,436
-2024,81,Starobný,Muži,8953
-2024,81,Starobný,Ženy,16773
-2024,81,Vdovský/vdovecký,Muži,1839
-2024,81,Vdovský/vdovecký,Ženy,10640
-2024,81,Výsluhový,Muži,133
-2024,81,Výsluhový,Ženy,119
-2024,81,Z cudziny,Muži,251
-2024,81,Z cudziny,Ženy,349
-2024,82,Starobný,Muži,8088
-2024,82,Starobný,Ženy,16070
-2024,82,Vdovský/vdovecký,Muži,1839
-2024,82,Vdovský/vdovecký,Ženy,10731
-2024,82,Výsluhový,Muži,75
-2024,82,Výsluhový,Ženy,115
-2024,82,Z cudziny,Muži,226
-2024,82,Z cudziny,Ženy,304
-2024,83,Starobný,Muži,7193
-2024,83,Starobný,Ženy,14963
-2024,83,Invalidný nad 70 %,Muži,2
-2024,83,Vdovský/vdovecký,Muži,1744
-2024,83,Vdovský/vdovecký,Ženy,10574
-2024,83,Výsluhový,Muži,63
-2024,83,Výsluhový,Ženy,123
-2024,83,Z cudziny,Muži,169
-2024,83,Z cudziny,Ženy,253
-2024,84,Starobný,Muži,6319
-2024,84,Starobný,Ženy,13574
-2024,84,Vdovský/vdovecký,Muži,1752
-2024,84,Vdovský/vdovecký,Ženy,10142
-2024,84,Výsluhový,Muži,53
-2024,84,Výsluhový,Ženy,111
-2024,84,Z cudziny,Muži,107
-2024,84,Z cudziny,Ženy,211
-2024,85,Starobný,Muži,5156
-2024,85,Starobný,Ženy,11785
-2024,85,Invalidný nad 70 %,Muži,1
-2024,85,Invalidný nad 70 %,Ženy,1
-2024,85,Vdovský/vdovecký,Muži,1545
-2024,85,Vdovský/vdovecký,Ženy,9078
-2024,85,Výsluhový,Muži,24
-2024,85,Výsluhový,Ženy,107
-2024,85,Z cudziny,Muži,97
-2024,85,Z cudziny,Ženy,156
-2024,86,Starobný,Muži,4226
-2024,86,Starobný,Ženy,10315
-2024,86,Vdovský/vdovecký,Muži,1374
-2024,86,Vdovský/vdovecký,Ženy,8303
-2024,86,Výsluhový,Muži,35
-2024,86,Výsluhový,Ženy,106
-2024,86,Z cudziny,Muži,72
-2024,86,Z cudziny,Ženy,91
-2024,87,Starobný,Muži,3482
-2024,87,Starobný,Ženy,8721
-2024,87,Invalidný nad 70 %,Muži,1
-2024,87,Vdovský/vdovecký,Muži,1217
-2024,87,Vdovský/vdovecký,Ženy,7123
-2024,87,Výsluhový,Muži,29
-2024,87,Výsluhový,Ženy,119
-2024,87,Z cudziny,Muži,66
-2024,87,Z cudziny,Ženy,63
-2024,88,Starobný,Muži,2845
-2024,88,Starobný,Ženy,7644
-2024,88,Vdovský/vdovecký,Muži,1153
-2024,88,Vdovský/vdovecký,Ženy,6381
-2024,88,Výsluhový,Muži,35
-2024,88,Výsluhový,Ženy,113
-2024,88,Z cudziny,Muži,31
-2024,88,Z cudziny,Ženy,55
-2024,89,Starobný,Muži,2324
-2024,89,Starobný,Ženy,6441
-2024,89,Vdovský/vdovecký,Muži,947
-2024,89,Vdovský/vdovecký,Ženy,5536
-2024,89,Výsluhový,Muži,18
-2024,89,Výsluhový,Ženy,86
-2024,89,Z cudziny,Muži,29
-2024,89,Z cudziny,Ženy,30
-2024,90,Starobný,Muži,1962
-2024,90,Starobný,Ženy,5311
-2024,90,Vdovský/vdovecký,Muži,901
-2024,90,Vdovský/vdovecký,Ženy,4644
-2024,90,Výsluhový,Muži,22
-2024,90,Výsluhový,Ženy,82
-2024,90,Z cudziny,Muži,12
-2024,90,Z cudziny,Ženy,18
-2024,91,Starobný,Muži,1575
-2024,91,Starobný,Ženy,4388
-2024,91,Vdovský/vdovecký,Muži,749
-2024,91,Vdovský/vdovecký,Ženy,3856
-2024,91,Výsluhový,Muži,25
-2024,91,Výsluhový,Ženy,71
-2024,91,Z cudziny,Muži,4
-2024,91,Z cudziny,Ženy,13
-2024,92,Starobný,Muži,1241
-2024,92,Starobný,Ženy,3767
-2024,92,Invalidný do 70 %,Ženy,1
-2024,92,Vdovský/vdovecký,Muži,648
-2024,92,Vdovský/vdovecký,Ženy,3345
-2024,92,Výsluhový,Muži,17
-2024,92,Výsluhový,Ženy,66
-2024,92,Z cudziny,Muži,9
-2024,92,Z cudziny,Ženy,4
-2024,93,Starobný,Muži,851
-2024,93,Starobný,Ženy,2726
-2024,93,Vdovský/vdovecký,Muži,466
-2024,93,Vdovský/vdovecký,Ženy,2436
-2024,93,Výsluhový,Muži,6
-2024,93,Výsluhový,Ženy,58
-2024,93,Z cudziny,Muži,4
-2024,93,Z cudziny,Ženy,11
-2024,94,Starobný,Muži,594
-2024,94,Starobný,Ženy,1991
-2024,94,Vdovský/vdovecký,Muži,362
-2024,94,Vdovský/vdovecký,Ženy,1800
-2024,94,Výsluhový,Muži,13
-2024,94,Výsluhový,Ženy,39
-2024,94,Z cudziny,Muži,2
-2024,94,Z cudziny,Ženy,2
-2024,95,Starobný,Muži,397
-2024,95,Starobný,Ženy,1415
-2024,95,Vdovský/vdovecký,Muži,250
-2024,95,Vdovský/vdovecký,Ženy,1310
-2024,95,Výsluhový,Muži,13
-2024,95,Výsluhový,Ženy,23
-2024,95,Z cudziny,Muži,1
-2024,95,Z cudziny,Ženy,4
-2024,96,Starobný,Muži,253
-2024,96,Starobný,Ženy,971
-2024,96,Vdovský/vdovecký,Muži,160
-2024,96,Vdovský/vdovecký,Ženy,883
-2024,96,Výsluhový,Muži,5
-2024,96,Výsluhový,Ženy,18
-2024,96,Z cudziny,Ženy,3
-2024,97,Starobný,Muži,164
-2024,97,Starobný,Ženy,629
-2024,97,Vdovský/vdovecký,Muži,118
-2024,97,Vdovský/vdovecký,Ženy,580
-2024,97,Výsluhový,Muži,4
-2024,97,Výsluhový,Ženy,16
-2024,97,Z cudziny,Muži,1
-2024,97,Z cudziny,Ženy,1
-2024,98,Starobný,Muži,90
-2024,98,Starobný,Ženy,395
-2024,98,Vdovský/vdovecký,Muži,62
-2024,98,Vdovský/vdovecký,Ženy,370
-2024,98,Výsluhový,Muži,2
-2024,98,Výsluhový,Ženy,5
-2024,98,Z cudziny,Muži,2
-2024,99,Starobný,Muži,57
-2024,99,Starobný,Ženy,270
-2024,99,Vdovský/vdovecký,Muži,43
-2024,99,Vdovský/vdovecký,Ženy,256
-2024,99,Výsluhový,Ženy,1
-2024,100,Starobný,Muži,46
-2024,100,Starobný,Ženy,159
-2024,100,Vdovský/vdovecký,Muži,32
-2024,100,Vdovský/vdovecký,Ženy,159
-2024,100,Výsluhový,Muži,1
-2024,100,Výsluhový,Ženy,1
-2024,101,Starobný,Muži,20
-2024,101,Starobný,Ženy,82
-2024,101,Vdovský/vdovecký,Muži,16
-2024,101,Vdovský/vdovecký,Ženy,79
-2024,101,Výsluhový,Ženy,2
-2024,102,Starobný,Muži,10
-2024,102,Starobný,Ženy,51
-2024,102,Vdovský/vdovecký,Muži,9
-2024,102,Vdovský/vdovecký,Ženy,45
-2024,102,Výsluhový,Muži,1
-2024,102,Z cudziny,Ženy,1
-2024,103,Starobný,Muži,5
-2024,103,Starobný,Ženy,28
-2024,103,Vdovský/vdovecký,Muži,2
-2024,103,Vdovský/vdovecký,Ženy,28
-2024,104,Starobný,Muži,2
-2024,104,Starobný,Ženy,9
-2024,104,Vdovský/vdovecký,Muži,1
-2024,104,Vdovský/vdovecký,Ženy,10
-2024,105,Starobný,Muži,1
-2024,105,Starobný,Ženy,2
-2024,105,Vdovský/vdovecký,Muži,1
-2024,105,Vdovský/vdovecký,Ženy,3
-2024,106,Starobný,Ženy,1
-2024,106,Vdovský/vdovecký,Ženy,1
-2024,109,Starobný,Ženy,1
-2025,0,Sirotský,Muži,5
-2025,0,Sirotský,Ženy,3
-2025,1,Sirotský,Muži,20
-2025,1,Sirotský,Ženy,21
-2025,1,Z cudziny,Muži,1
-2025,2,Sirotský,Muži,40
-2025,2,Sirotský,Ženy,38
-2025,2,Z cudziny,Muži,1
-2025,3,Sirotský,Muži,75
-2025,3,Sirotský,Ženy,63
-2025,3,Z cudziny,Muži,4
-2025,3,Z cudziny,Ženy,2
-2025,4,Sirotský,Muži,94
-2025,4,Sirotský,Ženy,111
-2025,4,Z cudziny,Muži,4
-2025,4,Z cudziny,Ženy,5
-2025,5,Sirotský,Muži,128
-2025,5,Sirotský,Ženy,123
-2025,5,Z cudziny,Muži,7
-2025,5,Z cudziny,Ženy,12
-2025,6,Sirotský,Muži,175
-2025,6,Sirotský,Ženy,152
-2025,6,Z cudziny,Muži,8
-2025,6,Z cudziny,Ženy,4
-2025,7,Sirotský,Muži,240
-2025,7,Sirotský,Ženy,207
-2025,7,Z cudziny,Muži,11
-2025,7,Z cudziny,Ženy,12
-2025,8,Sirotský,Muži,307
-2025,8,Sirotský,Ženy,249
-2025,8,Z cudziny,Muži,13
-2025,8,Z cudziny,Ženy,9
-2025,9,Sirotský,Muži,303
-2025,9,Sirotský,Ženy,306
-2025,9,Z cudziny,Muži,3
-2025,9,Z cudziny,Ženy,11
-2025,10,Sirotský,Muži,398
-2025,10,Sirotský,Ženy,364
-2025,10,Z cudziny,Muži,21
-2025,10,Z cudziny,Ženy,13
-2025,11,Sirotský,Muži,442
-2025,11,Sirotský,Ženy,434
-2025,11,Z cudziny,Muži,18
-2025,11,Z cudziny,Ženy,19
-2025,12,Sirotský,Muži,504
-2025,12,Sirotský,Ženy,534
-2025,12,Z cudziny,Muži,15
-2025,12,Z cudziny,Ženy,19
-2025,13,Sirotský,Muži,611
-2025,13,Sirotský,Ženy,530
-2025,13,Výsluhový,Ženy,1
-2025,13,Z cudziny,Muži,25
-2025,13,Z cudziny,Ženy,16
-2025,14,Sirotský,Muži,697
-2025,14,Sirotský,Ženy,689
-2025,14,Výsluhový,Ženy,1
-2025,14,Z cudziny,Muži,10
-2025,14,Z cudziny,Ženy,22
-2025,15,Sirotský,Muži,781
-2025,15,Sirotský,Ženy,811
-2025,15,Z cudziny,Muži,26
-2025,15,Z cudziny,Ženy,35
-2025,16,Sirotský,Muži,973
-2025,16,Sirotský,Ženy,901
-2025,16,Výsluhový,Ženy,1
-2025,16,Z cudziny,Muži,29
-2025,16,Z cudziny,Ženy,23
-2025,17,Sirotský,Muži,975
-2025,17,Sirotský,Ženy,906
-2025,17,Z cudziny,Muži,33
-2025,17,Z cudziny,Ženy,26
-2025,18,Invalidný do 70 %,Muži,43
-2025,18,Invalidný do 70 %,Ženy,26
-2025,18,Invalidný nad 70 %,Muži,95
-2025,18,Invalidný nad 70 %,Ženy,58
-2025,18,Sirotský,Muži,1046
-2025,18,Sirotský,Ženy,987
-2025,18,Výsluhový,Ženy,1
-2025,18,Z cudziny,Muži,26
-2025,18,Z cudziny,Ženy,22
-2025,19,Invalidný do 70 %,Muži,158
-2025,19,Invalidný do 70 %,Ženy,126
-2025,19,Invalidný nad 70 %,Muži,344
-2025,19,Invalidný nad 70 %,Ženy,178
-2025,19,Vdovský/vdovecký,Ženy,1
-2025,19,Sirotský,Muži,1044
-2025,19,Sirotský,Ženy,1029
-2025,19,Výsluhový,Muži,1
-2025,19,Výsluhový,Ženy,2
-2025,19,Z cudziny,Muži,27
-2025,19,Z cudziny,Ženy,28
-2025,20,Invalidný do 70 %,Muži,273
-2025,20,Invalidný do 70 %,Ženy,198
-2025,20,Invalidný nad 70 %,Muži,346
-2025,20,Invalidný nad 70 %,Ženy,239
-2025,20,Sirotský,Muži,653
-2025,20,Sirotský,Ženy,734
-2025,20,Z cudziny,Muži,24
-2025,20,Z cudziny,Ženy,29
-2025,21,Invalidný do 70 %,Muži,293
-2025,21,Invalidný do 70 %,Ženy,213
-2025,21,Invalidný nad 70 %,Muži,466
-2025,21,Invalidný nad 70 %,Ženy,254
-2025,21,Sirotský,Muži,494
-2025,21,Sirotský,Ženy,669
-2025,21,Z cudziny,Muži,11
-2025,21,Z cudziny,Ženy,19
-2025,22,Invalidný do 70 %,Muži,280
-2025,22,Invalidný do 70 %,Ženy,268
-2025,22,Invalidný nad 70 %,Muži,393
-2025,22,Invalidný nad 70 %,Ženy,258
-2025,22,Vdovský/vdovecký,Ženy,1
-2025,22,Sirotský,Muži,481
-2025,22,Sirotský,Ženy,703
-2025,22,Výsluhový,Muži,1
-2025,22,Z cudziny,Muži,13
-2025,22,Z cudziny,Ženy,27
-2025,23,Invalidný do 70 %,Muži,377
-2025,23,Invalidný do 70 %,Ženy,305
-2025,23,Invalidný nad 70 %,Muži,402
-2025,23,Invalidný nad 70 %,Ženy,257
-2025,23,Vdovský/vdovecký,Ženy,2
-2025,23,Sirotský,Muži,417
-2025,23,Sirotský,Ženy,634
-2025,23,Z cudziny,Muži,14
-2025,23,Z cudziny,Ženy,23
-2025,24,Invalidný do 70 %,Muži,358
-2025,24,Invalidný do 70 %,Ženy,317
-2025,24,Invalidný nad 70 %,Muži,427
-2025,24,Invalidný nad 70 %,Ženy,290
-2025,24,Vdovský/vdovecký,Muži,1
-2025,24,Sirotský,Muži,417
-2025,24,Sirotský,Ženy,671
-2025,24,Výsluhový,Muži,1
-2025,24,Výsluhový,Ženy,2
-2025,24,Z cudziny,Muži,18
-2025,24,Z cudziny,Ženy,25
-2025,25,Invalidný do 70 %,Muži,434
-2025,25,Invalidný do 70 %,Ženy,333
-2025,25,Invalidný nad 70 %,Muži,503
-2025,25,Invalidný nad 70 %,Ženy,298
-2025,25,Vdovský/vdovecký,Muži,2
-2025,25,Sirotský,Muži,367
-2025,25,Sirotský,Ženy,475
-2025,25,Výsluhový,Muži,2
-2025,25,Výsluhový,Ženy,4
-2025,25,Z cudziny,Muži,12
-2025,25,Z cudziny,Ženy,13
-2025,26,Invalidný do 70 %,Muži,409
-2025,26,Invalidný do 70 %,Ženy,391
-2025,26,Invalidný nad 70 %,Muži,464
-2025,26,Invalidný nad 70 %,Ženy,337
-2025,26,Vdovský/vdovecký,Muži,1
-2025,26,Vdovský/vdovecký,Ženy,5
-2025,26,Sirotský,Muži,1
-2025,26,Z cudziny,Ženy,2
-2025,27,Invalidný do 70 %,Muži,472
-2025,27,Invalidný do 70 %,Ženy,404
-2025,27,Invalidný nad 70 %,Muži,457
-2025,27,Invalidný nad 70 %,Ženy,364
-2025,27,Vdovský/vdovecký,Muži,2
-2025,27,Vdovský/vdovecký,Ženy,5
-2025,27,Z cudziny,Muži,3
-2025,27,Z cudziny,Ženy,1
-2025,28,Invalidný do 70 %,Muži,537
-2025,28,Invalidný do 70 %,Ženy,437
-2025,28,Invalidný nad 70 %,Muži,524
-2025,28,Invalidný nad 70 %,Ženy,336
-2025,28,Vdovský/vdovecký,Muži,2
-2025,28,Vdovský/vdovecký,Ženy,14
-2025,28,Z cudziny,Muži,6
-2025,28,Z cudziny,Ženy,1
-2025,29,Invalidný do 70 %,Muži,586
-2025,29,Invalidný do 70 %,Ženy,437
-2025,29,Invalidný nad 70 %,Muži,484
-2025,29,Invalidný nad 70 %,Ženy,393
-2025,29,Vdovský/vdovecký,Muži,4
-2025,29,Vdovský/vdovecký,Ženy,20
-2025,29,Z cudziny,Muži,3
-2025,29,Z cudziny,Ženy,2
-2025,30,Invalidný do 70 %,Muži,577
-2025,30,Invalidný do 70 %,Ženy,481
-2025,30,Invalidný nad 70 %,Muži,534
-2025,30,Invalidný nad 70 %,Ženy,362
-2025,30,Vdovský/vdovecký,Muži,3
-2025,30,Vdovský/vdovecký,Ženy,19
-2025,30,Výsluhový,Muži,1
-2025,30,Z cudziny,Muži,8
-2025,30,Z cudziny,Ženy,5
-2025,31,Invalidný do 70 %,Muži,650
-2025,31,Invalidný do 70 %,Ženy,521
-2025,31,Invalidný nad 70 %,Muži,573
-2025,31,Invalidný nad 70 %,Ženy,417
-2025,31,Vdovský/vdovecký,Muži,4
-2025,31,Vdovský/vdovecký,Ženy,25
-2025,31,Z cudziny,Muži,12
-2025,31,Z cudziny,Ženy,10
-2025,32,Invalidný do 70 %,Muži,722
-2025,32,Invalidný do 70 %,Ženy,570
-2025,32,Invalidný nad 70 %,Muži,640
-2025,32,Invalidný nad 70 %,Ženy,501
-2025,32,Vdovský/vdovecký,Muži,6
-2025,32,Vdovský/vdovecký,Ženy,35
-2025,32,Z cudziny,Muži,8
-2025,32,Z cudziny,Ženy,4
-2025,33,Invalidný do 70 %,Muži,818
-2025,33,Invalidný do 70 %,Ženy,665
-2025,33,Invalidný nad 70 %,Muži,668
-2025,33,Invalidný nad 70 %,Ženy,501
-2025,33,Vdovský/vdovecký,Muži,10
-2025,33,Vdovský/vdovecký,Ženy,48
-2025,33,Z cudziny,Muži,16
-2025,33,Z cudziny,Ženy,14
-2025,34,Invalidný do 70 %,Muži,880
-2025,34,Invalidný do 70 %,Ženy,714
-2025,34,Invalidný nad 70 %,Muži,753
-2025,34,Invalidný nad 70 %,Ženy,529
-2025,34,Vdovský/vdovecký,Muži,8
-2025,34,Vdovský/vdovecký,Ženy,56
-2025,34,Z cudziny,Muži,18
-2025,34,Z cudziny,Ženy,20
-2025,35,Invalidný do 70 %,Muži,897
-2025,35,Invalidný do 70 %,Ženy,726
-2025,35,Invalidný nad 70 %,Muži,689
-2025,35,Invalidný nad 70 %,Ženy,558
-2025,35,Vdovský/vdovecký,Muži,19
-2025,35,Vdovský/vdovecký,Ženy,75
-2025,35,Z cudziny,Muži,15
-2025,35,Z cudziny,Ženy,20
-2025,36,Invalidný do 70 %,Muži,851
-2025,36,Invalidný do 70 %,Ženy,799
-2025,36,Invalidný nad 70 %,Muži,759
-2025,36,Invalidný nad 70 %,Ženy,588
-2025,36,Vdovský/vdovecký,Muži,20
-2025,36,Vdovský/vdovecký,Ženy,86
-2025,36,Sirotský,Ženy,1
-2025,36,Z cudziny,Muži,27
-2025,36,Z cudziny,Ženy,17
-2025,37,Invalidný do 70 %,Muži,870
-2025,37,Invalidný do 70 %,Ženy,842
-2025,37,Invalidný nad 70 %,Muži,770
-2025,37,Invalidný nad 70 %,Ženy,598
-2025,37,Vdovský/vdovecký,Muži,26
-2025,37,Vdovský/vdovecký,Ženy,108
-2025,37,Z cudziny,Muži,32
-2025,37,Z cudziny,Ženy,24
-2025,38,Invalidný do 70 %,Muži,979
-2025,38,Invalidný do 70 %,Ženy,865
-2025,38,Invalidný nad 70 %,Muži,799
-2025,38,Invalidný nad 70 %,Ženy,683
-2025,38,Vdovský/vdovecký,Muži,31
-2025,38,Vdovský/vdovecký,Ženy,116
-2025,38,Výsluhový,Ženy,1
-2025,38,Z cudziny,Muži,47
-2025,38,Z cudziny,Ženy,31
-2025,39,Invalidný do 70 %,Muži,1001
-2025,39,Invalidný do 70 %,Ženy,993
-2025,39,Invalidný nad 70 %,Muži,875
-2025,39,Invalidný nad 70 %,Ženy,693
-2025,39,Vdovský/vdovecký,Muži,37
-2025,39,Vdovský/vdovecký,Ženy,165
-2025,39,Sirotský,Ženy,1
-2025,39,Z cudziny,Muži,55
-2025,39,Z cudziny,Ženy,40
-2025,40,Invalidný do 70 %,Muži,1096
-2025,40,Invalidný do 70 %,Ženy,1057
-2025,40,Invalidný nad 70 %,Muži,974
-2025,40,Invalidný nad 70 %,Ženy,798
-2025,40,Vdovský/vdovecký,Muži,45
-2025,40,Vdovský/vdovecký,Ženy,179
-2025,40,Z cudziny,Muži,79
-2025,40,Z cudziny,Ženy,71
-2025,41,Invalidný do 70 %,Muži,1200
-2025,41,Invalidný do 70 %,Ženy,1175
-2025,41,Invalidný nad 70 %,Muži,995
-2025,41,Invalidný nad 70 %,Ženy,889
-2025,41,Vdovský/vdovecký,Muži,50
-2025,41,Vdovský/vdovecký,Ženy,199
-2025,41,Sirotský,Ženy,1
-2025,41,Z cudziny,Muži,82
-2025,41,Z cudziny,Ženy,86
-2025,42,Invalidný do 70 %,Muži,1249
-2025,42,Invalidný do 70 %,Ženy,1307
-2025,42,Invalidný nad 70 %,Muži,1013
-2025,42,Invalidný nad 70 %,Ženy,874
-2025,42,Vdovský/vdovecký,Muži,62
-2025,42,Vdovský/vdovecký,Ženy,237
-2025,42,Výsluhový,Muži,1
-2025,42,Z cudziny,Muži,82
-2025,42,Z cudziny,Ženy,78
-2025,43,Invalidný do 70 %,Muži,1479
-2025,43,Invalidný do 70 %,Ženy,1417
-2025,43,Invalidný nad 70 %,Muži,1008
-2025,43,Invalidný nad 70 %,Ženy,949
-2025,43,Vdovský/vdovecký,Muži,88
-2025,43,Vdovský/vdovecký,Ženy,279
-2025,43,Sirotský,Ženy,1
-2025,43,Výsluhový,Muži,2
-2025,43,Z cudziny,Muži,100
-2025,43,Z cudziny,Ženy,107
-2025,44,Invalidný do 70 %,Muži,1535
-2025,44,Invalidný do 70 %,Ženy,1499
-2025,44,Invalidný nad 70 %,Muži,1092
-2025,44,Invalidný nad 70 %,Ženy,968
-2025,44,Vdovský/vdovecký,Muži,88
-2025,44,Vdovský/vdovecký,Ženy,271
-2025,44,Z cudziny,Muži,100
-2025,44,Z cudziny,Ženy,102
-2025,45,Invalidný do 70 %,Muži,1661
-2025,45,Invalidný do 70 %,Ženy,1769
-2025,45,Invalidný nad 70 %,Muži,1136
-2025,45,Invalidný nad 70 %,Ženy,1030
-2025,45,Vdovský/vdovecký,Muži,123
-2025,45,Vdovský/vdovecký,Ženy,379
-2025,45,Sirotský,Ženy,1
-2025,45,Výsluhový,Muži,1
-2025,45,Z cudziny,Muži,117
-2025,45,Z cudziny,Ženy,67
-2025,46,Invalidný do 70 %,Muži,1909
-2025,46,Invalidný do 70 %,Ženy,2042
-2025,46,Invalidný nad 70 %,Muži,1216
-2025,46,Invalidný nad 70 %,Ženy,1208
-2025,46,Vdovský/vdovecký,Muži,108
-2025,46,Vdovský/vdovecký,Ženy,407
-2025,46,Sirotský,Muži,1
-2025,46,Sirotský,Ženy,2
-2025,46,Výsluhový,Muži,1
-2025,46,Výsluhový,Ženy,1
-2025,46,Z cudziny,Muži,119
-2025,46,Z cudziny,Ženy,104
-2025,47,Invalidný do 70 %,Muži,2002
-2025,47,Invalidný do 70 %,Ženy,2186
-2025,47,Invalidný nad 70 %,Muži,1299
-2025,47,Invalidný nad 70 %,Ženy,1285
-2025,47,Vdovský/vdovecký,Muži,131
-2025,47,Vdovský/vdovecký,Ženy,487
-2025,47,Sirotský,Muži,1
-2025,47,Sirotský,Ženy,1
-2025,47,Výsluhový,Ženy,1
-2025,47,Z cudziny,Muži,127
-2025,47,Z cudziny,Ženy,125
-2025,48,Invalidný do 70 %,Muži,2220
-2025,48,Invalidný do 70 %,Ženy,2364
-2025,48,Invalidný nad 70 %,Muži,1384
-2025,48,Invalidný nad 70 %,Ženy,1247
-2025,48,Vdovský/vdovecký,Muži,156
-2025,48,Vdovský/vdovecký,Ženy,504
-2025,48,Sirotský,Ženy,1
-2025,48,Výsluhový,Ženy,1
-2025,48,Z cudziny,Muži,158
-2025,48,Z cudziny,Ženy,108
-2025,49,Invalidný do 70 %,Muži,2364
-2025,49,Invalidný do 70 %,Ženy,2692
-2025,49,Invalidný nad 70 %,Muži,1476
-2025,49,Invalidný nad 70 %,Ženy,1371
-2025,49,Vdovský/vdovecký,Muži,165
-2025,49,Vdovský/vdovecký,Ženy,577
-2025,49,Sirotský,Muži,1
-2025,49,Výsluhový,Muži,1
-2025,49,Výsluhový,Ženy,1
-2025,49,Z cudziny,Muži,162
-2025,49,Z cudziny,Ženy,143
-2025,50,Invalidný do 70 %,Muži,2529
-2025,50,Invalidný do 70 %,Ženy,2903
-2025,50,Invalidný nad 70 %,Muži,1519
-2025,50,Invalidný nad 70 %,Ženy,1498
-2025,50,Vdovský/vdovecký,Muži,204
-2025,50,Vdovský/vdovecký,Ženy,635
-2025,50,Výsluhový,Muži,2
-2025,50,Výsluhový,Ženy,1
-2025,50,Z cudziny,Muži,162
-2025,50,Z cudziny,Ženy,118
-2025,51,Invalidný do 70 %,Muži,2673
-2025,51,Invalidný do 70 %,Ženy,3211
-2025,51,Invalidný nad 70 %,Muži,1554
-2025,51,Invalidný nad 70 %,Ženy,1554
-2025,51,Vdovský/vdovecký,Muži,202
-2025,51,Vdovský/vdovecký,Ženy,687
-2025,51,Výsluhový,Muži,2
-2025,51,Výsluhový,Ženy,4
-2025,51,Z cudziny,Muži,196
-2025,51,Z cudziny,Ženy,145
-2025,52,Invalidný do 70 %,Muži,2808
-2025,52,Invalidný do 70 %,Ženy,3372
-2025,52,Invalidný nad 70 %,Muži,1607
-2025,52,Invalidný nad 70 %,Ženy,1599
-2025,52,Vdovský/vdovecký,Muži,191
-2025,52,Vdovský/vdovecký,Ženy,987
-2025,52,Výsluhový,Muži,12
-2025,52,Výsluhový,Ženy,4
-2025,52,Z cudziny,Muži,192
-2025,52,Z cudziny,Ženy,138
-2025,53,Invalidný do 70 %,Muži,2789
-2025,53,Invalidný do 70 %,Ženy,3438
-2025,53,Invalidný nad 70 %,Muži,1610
-2025,53,Invalidný nad 70 %,Ženy,1676
-2025,53,Vdovský/vdovecký,Muži,260
-2025,53,Vdovský/vdovecký,Ženy,1222
-2025,53,Výsluhový,Muži,12
-2025,53,Výsluhový,Ženy,7
-2025,53,Z cudziny,Muži,221
-2025,53,Z cudziny,Ženy,161
-2025,54,Invalidný do 70 %,Muži,2910
-2025,54,Invalidný do 70 %,Ženy,3633
-2025,54,Invalidný nad 70 %,Muži,1672
-2025,54,Invalidný nad 70 %,Ženy,1654
-2025,54,Vdovský/vdovecký,Muži,276
-2025,54,Vdovský/vdovecký,Ženy,1254
-2025,54,Výsluhový,Muži,23
-2025,54,Výsluhový,Ženy,9
-2025,54,Z cudziny,Muži,242
-2025,54,Z cudziny,Ženy,170
-2025,55,Starobný,Muži,2
-2025,55,Invalidný do 70 %,Muži,3088
-2025,55,Invalidný do 70 %,Ženy,3684
-2025,55,Invalidný nad 70 %,Muži,1719
-2025,55,Invalidný nad 70 %,Ženy,1573
-2025,55,Vdovský/vdovecký,Muži,297
-2025,55,Vdovský/vdovecký,Ženy,1541
-2025,55,Výsluhový,Muži,17
-2025,55,Výsluhový,Ženy,13
-2025,55,Z cudziny,Muži,240
-2025,55,Z cudziny,Ženy,181
-2025,56,Starobný,Muži,10
-2025,56,Predčasný,Ženy,1
-2025,56,Invalidný do 70 %,Muži,3424
-2025,56,Invalidný do 70 %,Ženy,3997
-2025,56,Invalidný nad 70 %,Muži,1729
-2025,56,Invalidný nad 70 %,Ženy,1830
-2025,56,Vdovský/vdovecký,Muži,354
-2025,56,Vdovský/vdovecký,Ženy,1749
-2025,56,Výsluhový,Muži,29
-2025,56,Výsluhový,Ženy,12
-2025,56,Z cudziny,Muži,235
-2025,56,Z cudziny,Ženy,185
-2025,57,Starobný,Muži,42
-2025,57,Predčasný,Muži,91
-2025,57,Predčasný,Ženy,37
-2025,57,Invalidný do 70 %,Muži,3527
-2025,57,Invalidný do 70 %,Ženy,4041
-2025,57,Invalidný nad 70 %,Muži,1907
-2025,57,Invalidný nad 70 %,Ženy,1771
-2025,57,Vdovský/vdovecký,Muži,420
-2025,57,Vdovský/vdovecký,Ženy,2038
-2025,57,Výsluhový,Muži,19
-2025,57,Výsluhový,Ženy,10
-2025,57,Z cudziny,Muži,274
-2025,57,Z cudziny,Ženy,207
-2025,58,Starobný,Muži,83
-2025,58,Predčasný,Muži,404
-2025,58,Predčasný,Ženy,158
-2025,58,Invalidný do 70 %,Muži,3675
-2025,58,Invalidný do 70 %,Ženy,4447
-2025,58,Invalidný nad 70 %,Muži,2117
-2025,58,Invalidný nad 70 %,Ženy,2028
-2025,58,Vdovský/vdovecký,Muži,459
-2025,58,Vdovský/vdovecký,Ženy,2261
-2025,58,Výsluhový,Muži,29
-2025,58,Výsluhový,Ženy,15
-2025,58,Z cudziny,Muži,275
-2025,58,Z cudziny,Ženy,244
-2025,59,Starobný,Muži,223
-2025,59,Starobný,Ženy,7
-2025,59,Predčasný,Muži,930
-2025,59,Predčasný,Ženy,509
-2025,59,Invalidný do 70 %,Muži,3874
-2025,59,Invalidný do 70 %,Ženy,4938
-2025,59,Invalidný nad 70 %,Muži,2477
-2025,59,Invalidný nad 70 %,Ženy,2294
-2025,59,Vdovský/vdovecký,Muži,552
-2025,59,Vdovský/vdovecký,Ženy,2816
-2025,59,Výsluhový,Muži,124
-2025,59,Výsluhový,Ženy,17
-2025,59,Z cudziny,Muži,319
-2025,59,Z cudziny,Ženy,217
-2025,60,Starobný,Muži,497
-2025,60,Starobný,Ženy,23
-2025,60,Predčasný,Muži,2159
-2025,60,Predčasný,Ženy,1517
-2025,60,Invalidný do 70 %,Muži,4085
-2025,60,Invalidný do 70 %,Ženy,5219
-2025,60,Invalidný nad 70 %,Muži,2663
-2025,60,Invalidný nad 70 %,Ženy,2444
-2025,60,Vdovský/vdovecký,Muži,640
-2025,60,Vdovský/vdovecký,Ženy,3244
-2025,60,Výsluhový,Muži,323
-2025,60,Výsluhový,Ženy,39
-2025,60,Z cudziny,Muži,344
-2025,60,Z cudziny,Ženy,264
-2025,61,Starobný,Muži,677
-2025,61,Starobný,Ženy,31
-2025,61,Predčasný,Muži,4191
-2025,61,Predčasný,Ženy,5200
-2025,61,Invalidný do 70 %,Muži,4303
-2025,61,Invalidný do 70 %,Ženy,4870
-2025,61,Invalidný nad 70 %,Muži,2955
-2025,61,Invalidný nad 70 %,Ženy,2794
-2025,61,Vdovský/vdovecký,Muži,706
-2025,61,Vdovský/vdovecký,Ženy,3797
-2025,61,Výsluhový,Muži,467
-2025,61,Výsluhový,Ženy,65
-2025,61,Z cudziny,Muži,417
-2025,61,Z cudziny,Ženy,426
-2025,62,Starobný,Muži,1013
-2025,62,Starobný,Ženy,12352
-2025,62,Predčasný,Muži,8219
-2025,62,Predčasný,Ženy,4205
-2025,62,Invalidný do 70 %,Muži,3629
-2025,62,Invalidný do 70 %,Ženy,2822
-2025,62,Invalidný nad 70 %,Muži,3008
-2025,62,Invalidný nad 70 %,Ženy,2325
-2025,62,Vdovský/vdovecký,Muži,811
-2025,62,Vdovský/vdovecký,Ženy,4158
-2025,62,Výsluhový,Muži,562
-2025,62,Výsluhový,Ženy,51
-2025,62,Z cudziny,Muži,479
-2025,62,Z cudziny,Ženy,738
-2025,63,Starobný,Muži,15057
-2025,63,Starobný,Ženy,30562
-2025,63,Predčasný,Muži,3155
-2025,63,Predčasný,Ženy,213
-2025,63,Invalidný do 70 %,Muži,1715
-2025,63,Invalidný do 70 %,Ženy,319
-2025,63,Invalidný nad 70 %,Muži,2208
-2025,63,Invalidný nad 70 %,Ženy,945
-2025,63,Vdovský/vdovecký,Muži,936
-2025,63,Vdovský/vdovecký,Ženy,4581
-2025,63,Výsluhový,Muži,632
-2025,63,Výsluhový,Ženy,107
-2025,63,Z cudziny,Muži,560
-2025,63,Z cudziny,Ženy,1220
-2025,64,Starobný,Muži,29316
-2025,64,Starobný,Ženy,34116
-2025,64,Predčasný,Muži,1
-2025,64,Invalidný do 70 %,Muži,89
-2025,64,Invalidný do 70 %,Ženy,79
-2025,64,Invalidný nad 70 %,Muži,771
-2025,64,Invalidný nad 70 %,Ženy,423
-2025,64,Vdovský/vdovecký,Muži,1127
-2025,64,Vdovský/vdovecký,Ženy,5490
-2025,64,Výsluhový,Muži,839
-2025,64,Výsluhový,Ženy,88
-2025,64,Z cudziny,Muži,731
-2025,64,Z cudziny,Ženy,1520
-2025,65,Starobný,Muži,29665
-2025,65,Starobný,Ženy,33939
-2025,65,Invalidný do 70 %,Muži,58
-2025,65,Invalidný do 70 %,Ženy,40
-2025,65,Invalidný nad 70 %,Muži,450
-2025,65,Invalidný nad 70 %,Ženy,358
-2025,65,Vdovský/vdovecký,Muži,1292
-2025,65,Vdovský/vdovecký,Ženy,5880
-2025,65,Výsluhový,Muži,817
-2025,65,Výsluhový,Ženy,127
-2025,65,Z cudziny,Muži,1387
-2025,65,Z cudziny,Ženy,1656
-2025,66,Starobný,Muži,28898
-2025,66,Starobný,Ženy,33259
-2025,66,Invalidný do 70 %,Muži,40
-2025,66,Invalidný do 70 %,Ženy,35
-2025,66,Invalidný nad 70 %,Muži,418
-2025,66,Invalidný nad 70 %,Ženy,397
-2025,66,Vdovský/vdovecký,Muži,1363
-2025,66,Vdovský/vdovecký,Ženy,6336
-2025,66,Výsluhový,Muži,817
-2025,66,Výsluhový,Ženy,105
-2025,66,Z cudziny,Muži,1580
-2025,66,Z cudziny,Ženy,1845
-2025,67,Starobný,Muži,29425
-2025,67,Starobný,Ženy,34819
-2025,67,Invalidný do 70 %,Muži,49
-2025,67,Invalidný do 70 %,Ženy,46
-2025,67,Invalidný nad 70 %,Muži,409
-2025,67,Invalidný nad 70 %,Ženy,453
-2025,67,Vdovský/vdovecký,Muži,1568
-2025,67,Vdovský/vdovecký,Ženy,7266
-2025,67,Výsluhový,Muži,819
-2025,67,Výsluhový,Ženy,147
-2025,67,Z cudziny,Muži,1833
-2025,67,Z cudziny,Ženy,2228
-2025,68,Starobný,Muži,29694
-2025,68,Starobný,Ženy,35503
-2025,68,Invalidný do 70 %,Muži,48
-2025,68,Invalidný do 70 %,Ženy,47
-2025,68,Invalidný nad 70 %,Muži,358
-2025,68,Invalidný nad 70 %,Ženy,503
-2025,68,Vdovský/vdovecký,Muži,1833
-2025,68,Vdovský/vdovecký,Ženy,8210
-2025,68,Výsluhový,Muži,1061
-2025,68,Výsluhový,Ženy,217
-2025,68,Z cudziny,Muži,1927
-2025,68,Z cudziny,Ženy,2274
-2025,69,Starobný,Muži,29235
-2025,69,Starobný,Ženy,36189
-2025,69,Invalidný do 70 %,Muži,44
-2025,69,Invalidný do 70 %,Ženy,59
-2025,69,Invalidný nad 70 %,Muži,319
-2025,69,Invalidný nad 70 %,Ženy,657
-2025,69,Vdovský/vdovecký,Muži,1940
-2025,69,Vdovský/vdovecký,Ženy,9024
-2025,69,Výsluhový,Muži,1130
-2025,69,Výsluhový,Ženy,256
-2025,69,Z cudziny,Muži,1910
-2025,69,Z cudziny,Ženy,2123
-2025,70,Starobný,Muži,28366
-2025,70,Starobný,Ženy,35349
-2025,70,Invalidný do 70 %,Muži,27
-2025,70,Invalidný do 70 %,Ženy,61
-2025,70,Invalidný nad 70 %,Muži,286
-2025,70,Invalidný nad 70 %,Ženy,951
-2025,70,Vdovský/vdovecký,Muži,2171
-2025,70,Vdovský/vdovecký,Ženy,9845
-2025,70,Výsluhový,Muži,1125
-2025,70,Výsluhový,Ženy,313
-2025,70,Z cudziny,Muži,1834
-2025,70,Z cudziny,Ženy,1980
-2025,71,Starobný,Muži,26968
-2025,71,Starobný,Ženy,33946
-2025,71,Invalidný do 70 %,Muži,18
-2025,71,Invalidný do 70 %,Ženy,46
-2025,71,Invalidný nad 70 %,Muži,361
-2025,71,Invalidný nad 70 %,Ženy,1009
-2025,71,Vdovský/vdovecký,Muži,2247
-2025,71,Vdovský/vdovecký,Ženy,10255
-2025,71,Výsluhový,Muži,1204
-2025,71,Výsluhový,Ženy,303
-2025,71,Z cudziny,Muži,1672
-2025,71,Z cudziny,Ženy,1754
-2025,72,Starobný,Muži,25459
-2025,72,Starobný,Ženy,33065
-2025,72,Invalidný do 70 %,Muži,24
-2025,72,Invalidný do 70 %,Ženy,63
-2025,72,Invalidný nad 70 %,Muži,495
-2025,72,Invalidný nad 70 %,Ženy,1034
-2025,72,Vdovský/vdovecký,Muži,2370
-2025,72,Vdovský/vdovecký,Ženy,10852
-2025,72,Výsluhový,Muži,1111
-2025,72,Výsluhový,Ženy,324
-2025,72,Z cudziny,Muži,1583
-2025,72,Z cudziny,Ženy,1598
-2025,73,Starobný,Muži,23996
-2025,73,Starobný,Ženy,32551
-2025,73,Invalidný do 70 %,Muži,24
-2025,73,Invalidný do 70 %,Ženy,46
-2025,73,Invalidný nad 70 %,Muži,707
-2025,73,Invalidný nad 70 %,Ženy,1066
-2025,73,Vdovský/vdovecký,Muži,2402
-2025,73,Vdovský/vdovecký,Ženy,11661
-2025,73,Výsluhový,Muži,1011
-2025,73,Výsluhový,Ženy,319
-2025,73,Z cudziny,Muži,1405
-2025,73,Z cudziny,Ženy,1437
-2025,74,Starobný,Muži,22431
-2025,74,Starobný,Ženy,31567
-2025,74,Invalidný do 70 %,Muži,24
-2025,74,Invalidný do 70 %,Ženy,19
-2025,74,Invalidný nad 70 %,Muži,668
-2025,74,Invalidný nad 70 %,Ženy,974
-2025,74,Vdovský/vdovecký,Muži,2493
-2025,74,Vdovský/vdovecký,Ženy,12181
-2025,74,Výsluhový,Muži,947
-2025,74,Výsluhový,Ženy,348
-2025,74,Z cudziny,Muži,1264
-2025,74,Z cudziny,Ženy,1213
-2025,75,Starobný,Muži,20629
-2025,75,Starobný,Ženy,29593
-2025,75,Invalidný do 70 %,Muži,25
-2025,75,Invalidný do 70 %,Ženy,13
-2025,75,Invalidný nad 70 %,Muži,387
-2025,75,Invalidný nad 70 %,Ženy,862
-2025,75,Vdovský/vdovecký,Muži,2424
-2025,75,Vdovský/vdovecký,Ženy,12482
-2025,75,Výsluhový,Muži,731
-2025,75,Výsluhový,Ženy,348
-2025,75,Z cudziny,Muži,1016
-2025,75,Z cudziny,Ženy,1078
-2025,76,Starobný,Muži,17852
-2025,76,Starobný,Ženy,26145
-2025,76,Invalidný do 70 %,Muži,14
-2025,76,Invalidný do 70 %,Ženy,10
-2025,76,Invalidný nad 70 %,Muži,335
-2025,76,Invalidný nad 70 %,Ženy,1049
-2025,76,Vdovský/vdovecký,Muži,2394
-2025,76,Vdovský/vdovecký,Ženy,11942
-2025,76,Výsluhový,Muži,606
-2025,76,Výsluhový,Ženy,255
-2025,76,Z cudziny,Muži,847
-2025,76,Z cudziny,Ženy,822
-2025,77,Starobný,Muži,16533
-2025,77,Starobný,Ženy,24830
-2025,77,Invalidný do 70 %,Muži,13
-2025,77,Invalidný do 70 %,Ženy,10
-2025,77,Invalidný nad 70 %,Muži,322
-2025,77,Invalidný nad 70 %,Ženy,1248
-2025,77,Vdovský/vdovecký,Muži,2414
-2025,77,Vdovský/vdovecký,Ženy,12247
-2025,77,Výsluhový,Muži,588
-2025,77,Výsluhový,Ženy,230
-2025,77,Z cudziny,Muži,661
-2025,77,Z cudziny,Ženy,757
-2025,78,Starobný,Muži,14652
-2025,78,Starobný,Ženy,24373
-2025,78,Invalidný do 70 %,Muži,15
-2025,78,Invalidný nad 70 %,Muži,283
-2025,78,Invalidný nad 70 %,Ženy,7
-2025,78,Vdovský/vdovecký,Muži,2402
-2025,78,Vdovský/vdovecký,Ženy,12402
-2025,78,Výsluhový,Muži,385
-2025,78,Výsluhový,Ženy,212
-2025,78,Z cudziny,Muži,612
-2025,78,Z cudziny,Ženy,663
-2025,79,Starobný,Muži,11583
-2025,79,Starobný,Ženy,20258
-2025,79,Invalidný do 70 %,Muži,13
-2025,79,Invalidný nad 70 %,Muži,234
-2025,79,Vdovský/vdovecký,Muži,1912
-2025,79,Vdovský/vdovecký,Ženy,10884
-2025,79,Výsluhový,Muži,248
-2025,79,Výsluhový,Ženy,174
-2025,79,Z cudziny,Muži,446
-2025,79,Z cudziny,Ženy,547
-2025,80,Starobný,Muži,10033
-2025,80,Starobný,Ženy,18095
-2025,80,Invalidný nad 70 %,Muži,1
-2025,80,Invalidný nad 70 %,Ženy,1
-2025,80,Vdovský/vdovecký,Muži,1812
-2025,80,Vdovský/vdovecký,Ženy,10511
-2025,80,Výsluhový,Muži,178
-2025,80,Výsluhový,Ženy,139
-2025,80,Z cudziny,Muži,357
-2025,80,Z cudziny,Ženy,431
-2025,81,Starobný,Muži,9496
-2025,81,Starobný,Ženy,18096
-2025,81,Vdovský/vdovecký,Muži,1955
-2025,81,Vdovský/vdovecký,Ženy,11259
-2025,81,Výsluhový,Muži,160
-2025,81,Výsluhový,Ženy,126
-2025,81,Z cudziny,Muži,303
-2025,81,Z cudziny,Ženy,426
-2025,82,Starobný,Muži,8262
-2025,82,Starobný,Ženy,15976
-2025,82,Vdovský/vdovecký,Muži,1822
-2025,82,Vdovský/vdovecký,Ženy,10421
-2025,82,Výsluhový,Muži,119
-2025,82,Výsluhový,Ženy,120
-2025,82,Z cudziny,Muži,239
-2025,82,Z cudziny,Ženy,347
-2025,83,Starobný,Muži,7405
-2025,83,Starobný,Ženy,15251
-2025,83,Vdovský/vdovecký,Muži,1820
-2025,83,Vdovský/vdovecký,Ženy,10507
-2025,83,Výsluhový,Muži,75
-2025,83,Výsluhový,Ženy,106
-2025,83,Z cudziny,Muži,203
-2025,83,Z cudziny,Ženy,295
-2025,84,Starobný,Muži,6524
-2025,84,Starobný,Ženy,13928
-2025,84,Invalidný nad 70 %,Muži,2
-2025,84,Vdovský/vdovecký,Muži,1701
-2025,84,Vdovský/vdovecký,Ženy,10078
-2025,84,Výsluhový,Muži,56
-2025,84,Výsluhový,Ženy,110
-2025,84,Z cudziny,Muži,157
-2025,84,Z cudziny,Ženy,239
-2025,85,Starobný,Muži,5641
-2025,85,Starobný,Ženy,12613
-2025,85,Vdovský/vdovecký,Muži,1707
-2025,85,Vdovský/vdovecký,Ženy,9626
-2025,85,Výsluhový,Muži,46
-2025,85,Výsluhový,Ženy,108
-2025,85,Z cudziny,Muži,95
-2025,85,Z cudziny,Ženy,199
-2025,86,Starobný,Muži,4549
-2025,86,Starobný,Ženy,10781
-2025,86,Invalidný nad 70 %,Ženy,1
-2025,86,Vdovský/vdovecký,Muži,1466
-2025,86,Vdovský/vdovecký,Ženy,8489
-2025,86,Výsluhový,Muži,23
-2025,86,Výsluhový,Ženy,107
-2025,86,Z cudziny,Muži,83
-2025,86,Z cudziny,Ženy,149
-2025,87,Starobný,Muži,3686
-2025,87,Starobný,Ženy,9277
-2025,87,Vdovský/vdovecký,Muži,1291
-2025,87,Vdovský/vdovecký,Ženy,7589
-2025,87,Výsluhový,Muži,33
-2025,87,Výsluhový,Ženy,94
-2025,87,Z cudziny,Muži,73
-2025,87,Z cudziny,Ženy,90
-2025,88,Starobný,Muži,2980
-2025,88,Starobný,Ženy,7796
-2025,88,Invalidný nad 70 %,Muži,1
-2025,88,Vdovský/vdovecký,Muži,1130
-2025,88,Vdovský/vdovecký,Ženy,6491
-2025,88,Výsluhový,Muži,29
-2025,88,Výsluhový,Ženy,103
-2025,88,Z cudziny,Muži,53
-2025,88,Z cudziny,Ženy,67
-2025,89,Starobný,Muži,2372
-2025,89,Starobný,Ženy,6592
-2025,89,Vdovský/vdovecký,Muži,1018
-2025,89,Vdovský/vdovecký,Ženy,5567
-2025,89,Výsluhový,Muži,27
-2025,89,Výsluhový,Ženy,91
-2025,89,Z cudziny,Muži,23
-2025,89,Z cudziny,Ženy,45
-2025,90,Starobný,Muži,1950
-2025,90,Starobný,Ženy,5534
-2025,90,Vdovský/vdovecký,Muži,866
-2025,90,Vdovský/vdovecký,Ženy,4840
-2025,90,Výsluhový,Muži,15
-2025,90,Výsluhový,Ženy,78
-2025,90,Z cudziny,Muži,25
-2025,90,Z cudziny,Ženy,27
-2025,91,Starobný,Muži,1568
-2025,91,Starobný,Ženy,4413
-2025,91,Vdovský/vdovecký,Muži,783
-2025,91,Vdovský/vdovecký,Ženy,3877
-2025,91,Výsluhový,Muži,15
-2025,91,Výsluhový,Ženy,73
-2025,91,Z cudziny,Muži,7
-2025,91,Z cudziny,Ženy,15
-2025,92,Starobný,Muži,1276
-2025,92,Starobný,Ženy,3630
-2025,92,Vdovský/vdovecký,Muži,638
-2025,92,Vdovský/vdovecký,Ženy,3238
-2025,92,Výsluhový,Muži,24
-2025,92,Výsluhový,Ženy,58
-2025,92,Z cudziny,Muži,6
-2025,92,Z cudziny,Ženy,10
-2025,93,Starobný,Muži,945
-2025,93,Starobný,Ženy,3038
-2025,93,Invalidný do 70 %,Ženy,1
-2025,93,Vdovský/vdovecký,Muži,529
-2025,93,Vdovský/vdovecký,Ženy,2694
-2025,93,Výsluhový,Muži,12
-2025,93,Výsluhový,Ženy,59
-2025,93,Z cudziny,Muži,6
-2025,93,Z cudziny,Ženy,7
-2025,94,Starobný,Muži,655
-2025,94,Starobný,Ženy,2147
-2025,94,Vdovský/vdovecký,Muži,370
-2025,94,Vdovský/vdovecký,Ženy,1929
-2025,94,Výsluhový,Muži,5
-2025,94,Výsluhový,Ženy,48
-2025,94,Z cudziny,Muži,3
-2025,94,Z cudziny,Ženy,6
-2025,95,Starobný,Muži,437
-2025,95,Starobný,Ženy,1496
-2025,95,Vdovský/vdovecký,Muži,281
-2025,95,Vdovský/vdovecký,Ženy,1353
-2025,95,Výsluhový,Muži,11
-2025,95,Výsluhový,Ženy,25
-2025,95,Z cudziny,Muži,1
-2025,95,Z cudziny,Ženy,2
-2025,96,Starobný,Muži,305
-2025,96,Starobný,Ženy,1073
-2025,96,Vdovský/vdovecký,Muži,191
-2025,96,Vdovský/vdovecký,Ženy,998
-2025,96,Výsluhový,Muži,7
-2025,96,Výsluhový,Ženy,15
-2025,96,Z cudziny,Muži,1
-2025,96,Z cudziny,Ženy,3
-2025,97,Starobný,Muži,150
-2025,97,Starobný,Ženy,688
-2025,97,Vdovský/vdovecký,Muži,94
-2025,97,Vdovský/vdovecký,Ženy,629
-2025,97,Výsluhový,Muži,4
-2025,97,Výsluhový,Ženy,11
-2025,97,Z cudziny,Muži,1
-2025,97,Z cudziny,Ženy,1
-2025,98,Starobný,Muži,118
-2025,98,Starobný,Ženy,421
-2025,98,Vdovský/vdovecký,Muži,82
-2025,98,Vdovský/vdovecký,Ženy,386
-2025,98,Výsluhový,Muži,3
-2025,98,Výsluhový,Ženy,14
-2025,98,Z cudziny,Muži,1
-2025,98,Z cudziny,Ženy,1
-2025,99,Starobný,Muži,57
-2025,99,Starobný,Ženy,257
-2025,99,Vdovský/vdovecký,Muži,39
-2025,99,Vdovský/vdovecký,Ženy,242
-2025,99,Výsluhový,Ženy,2
-2025,100,Starobný,Muži,30
-2025,100,Starobný,Ženy,174
-2025,100,Vdovský/vdovecký,Muži,28
-2025,100,Vdovský/vdovecký,Ženy,159
-2025,100,Výsluhový,Ženy,2
-2025,101,Starobný,Muži,30
-2025,101,Starobný,Ženy,93
-2025,101,Vdovský/vdovecký,Muži,20
-2025,101,Vdovský/vdovecký,Ženy,95
-2025,101,Výsluhový,Muži,1
-2025,102,Starobný,Muži,9
-2025,102,Starobný,Ženy,49
-2025,102,Vdovský/vdovecký,Muži,6
-2025,102,Vdovský/vdovecký,Ženy,46
-2025,102,Výsluhový,Ženy,1
-2025,103,Starobný,Muži,6
-2025,103,Starobný,Ženy,31
-2025,103,Vdovský/vdovecký,Muži,5
-2025,103,Vdovský/vdovecký,Ženy,27
-2025,103,Výsluhový,Muži,1
-2025,103,Z cudziny,Ženy,1
-2025,104,Starobný,Ženy,17
-2025,104,Vdovský/vdovecký,Ženy,18
-2025,105,Starobný,Muži,2
-2025,105,Starobný,Ženy,5
-2025,105,Vdovský/vdovecký,Muži,1
-2025,105,Vdovský/vdovecký,Ženy,5
-2025,106,Starobný,Ženy,1
-2025,106,Vdovský/vdovecký,Ženy,1
-2025,107,Starobný,Ženy,1
-2025,107,Vdovský/vdovecký,Ženy,1
-2025,110,Starobný,Ženy,1
-2026,0,Vdovský/vdovecký,Muži,1
-2026,0,Sirotský,Muži,3
-2026,0,Sirotský,Ženy,3
-2026,1,Sirotský,Muži,27
-2026,1,Sirotský,Ženy,22
-2026,1,Z cudziny,Muži,1
-2026,2,Sirotský,Muži,33
-2026,2,Sirotský,Ženy,43
-2026,2,Z cudziny,Muži,1
-2026,3,Sirotský,Muži,64
-2026,3,Sirotský,Ženy,60
-2026,3,Z cudziny,Muži,3
-2026,4,Sirotský,Muži,98
-2026,4,Sirotský,Ženy,99
-2026,4,Z cudziny,Muži,5
-2026,4,Z cudziny,Ženy,4
-2026,5,Sirotský,Muži,139
-2026,5,Sirotský,Ženy,144
-2026,5,Z cudziny,Muži,8
-2026,5,Z cudziny,Ženy,10
-2026,6,Sirotský,Muži,166
-2026,6,Sirotský,Ženy,130
-2026,6,Z cudziny,Muži,8
-2026,6,Z cudziny,Ženy,8
-2026,7,Sirotský,Muži,231
-2026,7,Sirotský,Ženy,216
-2026,7,Z cudziny,Muži,14
-2026,7,Z cudziny,Ženy,11
-2026,8,Sirotský,Muži,295
-2026,8,Sirotský,Ženy,237
-2026,8,Z cudziny,Muži,14
-2026,8,Z cudziny,Ženy,11
-2026,9,Sirotský,Muži,344
-2026,9,Sirotský,Ženy,316
-2026,9,Z cudziny,Muži,10
-2026,9,Z cudziny,Ženy,9
-2026,10,Sirotský,Muži,368
-2026,10,Sirotský,Ženy,350
-2026,10,Z cudziny,Muži,15
-2026,10,Z cudziny,Ženy,17
-2026,11,Sirotský,Muži,454
-2026,11,Sirotský,Ženy,438
-2026,11,Z cudziny,Muži,23
-2026,11,Z cudziny,Ženy,15
-2026,12,Sirotský,Muži,498
-2026,12,Sirotský,Ženy,528
-2026,12,Z cudziny,Muži,20
-2026,12,Z cudziny,Ženy,26
-2026,13,Sirotský,Muži,569
-2026,13,Sirotský,Ženy,532
-2026,13,Výsluhový,Ženy,1
-2026,13,Z cudziny,Muži,18
-2026,13,Z cudziny,Ženy,15
-2026,14,Sirotský,Muži,716
-2026,14,Sirotský,Ženy,662
-2026,14,Výsluhový,Ženy,1
-2026,14,Z cudziny,Muži,21
-2026,14,Z cudziny,Ženy,26
-2026,15,Sirotský,Muži,803
-2026,15,Sirotský,Ženy,809
-2026,15,Z cudziny,Muži,21
-2026,15,Z cudziny,Ženy,31
-2026,16,Sirotský,Muži,896
-2026,16,Sirotský,Ženy,904
-2026,16,Z cudziny,Muži,35
-2026,16,Z cudziny,Ženy,41
-2026,17,Sirotský,Muži,915
-2026,17,Sirotský,Ženy,896
-2026,17,Výsluhový,Ženy,1
-2026,17,Z cudziny,Muži,30
-2026,17,Z cudziny,Ženy,28
-2026,18,Invalidný do 70 %,Muži,43
-2026,18,Invalidný do 70 %,Ženy,33
-2026,18,Invalidný nad 70 %,Muži,90
-2026,18,Invalidný nad 70 %,Ženy,59
-2026,18,Sirotský,Muži,949
-2026,18,Sirotský,Ženy,874
-2026,18,Výsluhový,Muži,1
-2026,18,Výsluhový,Ženy,1
-2026,18,Z cudziny,Muži,33
-2026,18,Z cudziny,Ženy,22
-2026,19,Invalidný do 70 %,Muži,184
-2026,19,Invalidný do 70 %,Ženy,126
-2026,19,Invalidný nad 70 %,Muži,353
-2026,19,Invalidný nad 70 %,Ženy,171
-2026,19,Vdovský/vdovecký,Ženy,2
-2026,19,Sirotský,Muži,852
-2026,19,Sirotský,Ženy,900
-2026,19,Výsluhový,Muži,1
-2026,19,Výsluhový,Ženy,2
-2026,19,Z cudziny,Muži,27
-2026,19,Z cudziny,Ženy,32
-2026,20,Invalidný do 70 %,Muži,248
-2026,20,Invalidný do 70 %,Ženy,187
-2026,20,Invalidný nad 70 %,Muži,348
-2026,20,Invalidný nad 70 %,Ženy,246
-2026,20,Sirotský,Muži,602
-2026,20,Sirotský,Ženy,727
-2026,20,Z cudziny,Muži,18
-2026,20,Z cudziny,Ženy,27
-2026,21,Invalidný do 70 %,Muži,304
-2026,21,Invalidný do 70 %,Ženy,233
-2026,21,Invalidný nad 70 %,Muži,437
-2026,21,Invalidný nad 70 %,Ženy,250
-2026,21,Sirotský,Muži,471
-2026,21,Sirotský,Ženy,664
-2026,21,Z cudziny,Muži,10
-2026,21,Z cudziny,Ženy,22
-2026,22,Invalidný do 70 %,Muži,339
-2026,22,Invalidný do 70 %,Ženy,266
-2026,22,Invalidný nad 70 %,Muži,436
-2026,22,Invalidný nad 70 %,Ženy,246
-2026,22,Sirotský,Muži,408
-2026,22,Sirotský,Ženy,633
-2026,22,Výsluhový,Muži,1
-2026,22,Z cudziny,Muži,13
-2026,22,Z cudziny,Ženy,22
-2026,23,Invalidný do 70 %,Muži,344
-2026,23,Invalidný do 70 %,Ženy,296
-2026,23,Invalidný nad 70 %,Muži,383
-2026,23,Invalidný nad 70 %,Ženy,272
-2026,23,Vdovský/vdovecký,Ženy,3
-2026,23,Sirotský,Muži,404
-2026,23,Sirotský,Ženy,562
-2026,23,Z cudziny,Muži,14
-2026,23,Z cudziny,Ženy,25
-2026,24,Invalidný do 70 %,Muži,381
-2026,24,Invalidný do 70 %,Ženy,349
-2026,24,Invalidný nad 70 %,Muži,411
-2026,24,Invalidný nad 70 %,Ženy,264
-2026,24,Vdovský/vdovecký,Muži,2
-2026,24,Sirotský,Muži,325
-2026,24,Sirotský,Ženy,548
-2026,24,Výsluhový,Muži,1
-2026,24,Z cudziny,Muži,16
-2026,24,Z cudziny,Ženy,19
-2026,25,Invalidný do 70 %,Muži,398
-2026,25,Invalidný do 70 %,Ženy,315
-2026,25,Invalidný nad 70 %,Muži,487
-2026,25,Invalidný nad 70 %,Ženy,312
-2026,25,Vdovský/vdovecký,Muži,1
-2026,25,Sirotský,Muži,254
-2026,25,Sirotský,Ženy,322
-2026,25,Výsluhový,Muži,1
-2026,25,Výsluhový,Ženy,3
-2026,25,Z cudziny,Muži,12
-2026,25,Z cudziny,Ženy,10
-2026,26,Invalidný do 70 %,Muži,428
-2026,26,Invalidný do 70 %,Ženy,372
-2026,26,Invalidný nad 70 %,Muži,473
-2026,26,Invalidný nad 70 %,Ženy,287
-2026,26,Vdovský/vdovecký,Muži,2
-2026,26,Vdovský/vdovecký,Ženy,3
-2026,26,Z cudziny,Muži,1
-2026,26,Z cudziny,Ženy,2
-2026,27,Invalidný do 70 %,Muži,458
-2026,27,Invalidný do 70 %,Ženy,420
-2026,27,Invalidný nad 70 %,Muži,477
-2026,27,Invalidný nad 70 %,Ženy,378
-2026,27,Vdovský/vdovecký,Muži,3
-2026,27,Vdovský/vdovecký,Ženy,5
-2026,27,Z cudziny,Muži,3
-2026,27,Z cudziny,Ženy,2
-2026,28,Invalidný do 70 %,Muži,508
-2026,28,Invalidný do 70 %,Ženy,437
-2026,28,Invalidný nad 70 %,Muži,476
-2026,28,Invalidný nad 70 %,Ženy,339
-2026,28,Vdovský/vdovecký,Ženy,13
-2026,28,Z cudziny,Muži,4
-2026,28,Z cudziny,Ženy,2
-2026,29,Invalidný do 70 %,Muži,557
-2026,29,Invalidný do 70 %,Ženy,441
-2026,29,Invalidný nad 70 %,Muži,505
-2026,29,Invalidný nad 70 %,Ženy,374
-2026,29,Vdovský/vdovecký,Muži,6
-2026,29,Vdovský/vdovecký,Ženy,12
-2026,29,Z cudziny,Muži,5
-2026,29,Z cudziny,Ženy,1
-2026,30,Invalidný do 70 %,Muži,624
-2026,30,Invalidný do 70 %,Ženy,469
-2026,30,Invalidný nad 70 %,Muži,522
-2026,30,Invalidný nad 70 %,Ženy,378
-2026,30,Vdovský/vdovecký,Muži,6
-2026,30,Vdovský/vdovecký,Ženy,25
-2026,30,Výsluhový,Muži,1
-2026,30,Z cudziny,Muži,7
-2026,30,Z cudziny,Ženy,5
-2026,31,Invalidný do 70 %,Muži,603
-2026,31,Invalidný do 70 %,Ženy,516
-2026,31,Invalidný nad 70 %,Muži,539
-2026,31,Invalidný nad 70 %,Ženy,369
-2026,31,Vdovský/vdovecký,Muži,3
-2026,31,Vdovský/vdovecký,Ženy,17
-2026,31,Z cudziny,Muži,11
-2026,31,Z cudziny,Ženy,9
-2026,32,Invalidný do 70 %,Muži,681
-2026,32,Invalidný do 70 %,Ženy,587
-2026,32,Invalidný nad 70 %,Muži,639
-2026,32,Invalidný nad 70 %,Ženy,482
-2026,32,Vdovský/vdovecký,Muži,9
-2026,32,Vdovský/vdovecký,Ženy,35
-2026,32,Z cudziny,Muži,9
-2026,32,Z cudziny,Ženy,8
-2026,33,Invalidný do 70 %,Muži,810
-2026,33,Invalidný do 70 %,Ženy,634
-2026,33,Invalidný nad 70 %,Muži,641
-2026,33,Invalidný nad 70 %,Ženy,487
-2026,33,Vdovský/vdovecký,Muži,5
-2026,33,Vdovský/vdovecký,Ženy,45
-2026,33,Z cudziny,Muži,16
-2026,33,Z cudziny,Ženy,10
-2026,34,Invalidný do 70 %,Muži,858
-2026,34,Invalidný do 70 %,Ženy,695
-2026,34,Invalidný nad 70 %,Muži,719
-2026,34,Invalidný nad 70 %,Ženy,512
-2026,34,Vdovský/vdovecký,Muži,13
-2026,34,Vdovský/vdovecký,Ženy,57
-2026,34,Z cudziny,Muži,12
-2026,34,Z cudziny,Ženy,23
-2026,35,Invalidný do 70 %,Muži,955
-2026,35,Invalidný do 70 %,Ženy,757
-2026,35,Invalidný nad 70 %,Muži,728
-2026,35,Invalidný nad 70 %,Ženy,579
-2026,35,Vdovský/vdovecký,Muži,12
-2026,35,Vdovský/vdovecký,Ženy,75
-2026,35,Z cudziny,Muži,25
-2026,35,Z cudziny,Ženy,21
-2026,36,Invalidný do 70 %,Muži,870
-2026,36,Invalidný do 70 %,Ženy,767
-2026,36,Invalidný nad 70 %,Muži,736
-2026,36,Invalidný nad 70 %,Ženy,561
-2026,36,Vdovský/vdovecký,Muži,20
-2026,36,Vdovský/vdovecký,Ženy,77
-2026,36,Z cudziny,Muži,25
-2026,36,Z cudziny,Ženy,21
-2026,37,Invalidný do 70 %,Muži,905
-2026,37,Invalidný do 70 %,Ženy,853
-2026,37,Invalidný nad 70 %,Muži,750
-2026,37,Invalidný nad 70 %,Ženy,578
-2026,37,Vdovský/vdovecký,Muži,23
-2026,37,Vdovský/vdovecký,Ženy,113
-2026,37,Z cudziny,Muži,29
-2026,37,Z cudziny,Ženy,26
-2026,38,Invalidný do 70 %,Muži,900
-2026,38,Invalidný do 70 %,Ženy,878
-2026,38,Invalidný nad 70 %,Muži,763
-2026,38,Invalidný nad 70 %,Ženy,634
-2026,38,Vdovský/vdovecký,Muži,31
-2026,38,Vdovský/vdovecký,Ženy,105
-2026,38,Z cudziny,Muži,39
-2026,38,Z cudziny,Ženy,35
-2026,39,Invalidný do 70 %,Muži,1058
-2026,39,Invalidný do 70 %,Ženy,980
-2026,39,Invalidný nad 70 %,Muži,855
-2026,39,Invalidný nad 70 %,Ženy,695
-2026,39,Vdovský/vdovecký,Muži,42
-2026,39,Vdovský/vdovecký,Ženy,133
-2026,39,Výsluhový,Ženy,1
-2026,39,Z cudziny,Muži,45
-2026,39,Z cudziny,Ženy,35
-2026,40,Invalidný do 70 %,Muži,1116
-2026,40,Invalidný do 70 %,Ženy,1043
-2026,40,Invalidný nad 70 %,Muži,929
-2026,40,Invalidný nad 70 %,Ženy,768
-2026,40,Vdovský/vdovecký,Muži,47
-2026,40,Vdovský/vdovecký,Ženy,192
-2026,40,Z cudziny,Muži,76
-2026,40,Z cudziny,Ženy,59
-2026,41,Invalidný do 70 %,Muži,1126
-2026,41,Invalidný do 70 %,Ženy,1147
-2026,41,Invalidný nad 70 %,Muži,947
-2026,41,Invalidný nad 70 %,Ženy,857
-2026,41,Vdovský/vdovecký,Muži,44
-2026,41,Vdovský/vdovecký,Ženy,192
-2026,41,Z cudziny,Muži,82
-2026,41,Z cudziny,Ženy,87
-2026,42,Invalidný do 70 %,Muži,1229
-2026,42,Invalidný do 70 %,Ženy,1245
-2026,42,Invalidný nad 70 %,Muži,1022
-2026,42,Invalidný nad 70 %,Ženy,869
-2026,42,Vdovský/vdovecký,Muži,56
-2026,42,Vdovský/vdovecký,Ženy,226
-2026,42,Výsluhový,Muži,1
-2026,42,Z cudziny,Muži,95
-2026,42,Z cudziny,Ženy,87
-2026,43,Invalidný do 70 %,Muži,1422
-2026,43,Invalidný do 70 %,Ženy,1410
-2026,43,Invalidný nad 70 %,Muži,1029
-2026,43,Invalidný nad 70 %,Ženy,929
-2026,43,Vdovský/vdovecký,Muži,84
-2026,43,Vdovský/vdovecký,Ženy,258
-2026,43,Výsluhový,Muži,1
-2026,43,Z cudziny,Muži,94
-2026,43,Z cudziny,Ženy,90
-2026,44,Invalidný do 70 %,Muži,1566
-2026,44,Invalidný do 70 %,Ženy,1562
-2026,44,Invalidný nad 70 %,Muži,1000
-2026,44,Invalidný nad 70 %,Ženy,957
-2026,44,Vdovský/vdovecký,Muži,91
-2026,44,Vdovský/vdovecký,Ženy,277
-2026,44,Výsluhový,Muži,1
-2026,44,Výsluhový,Ženy,1
-2026,44,Z cudziny,Muži,108
-2026,44,Z cudziny,Ženy,111
-2026,45,Invalidný do 70 %,Muži,1626
-2026,45,Invalidný do 70 %,Ženy,1599
-2026,45,Invalidný nad 70 %,Muži,1117
-2026,45,Invalidný nad 70 %,Ženy,976
-2026,45,Vdovský/vdovecký,Muži,93
-2026,45,Vdovský/vdovecký,Ženy,323
-2026,45,Z cudziny,Muži,118
-2026,45,Z cudziny,Ženy,93
-2026,46,Invalidný do 70 %,Muži,1815
-2026,46,Invalidný do 70 %,Ženy,1964
-2026,46,Invalidný nad 70 %,Muži,1175
-2026,46,Invalidný nad 70 %,Ženy,1148
-2026,46,Vdovský/vdovecký,Muži,132
-2026,46,Vdovský/vdovecký,Ženy,395
-2026,46,Výsluhový,Muži,1
-2026,46,Výsluhový,Ženy,1
-2026,46,Z cudziny,Muži,117
-2026,46,Z cudziny,Ženy,107
-2026,47,Invalidný do 70 %,Muži,2025
-2026,47,Invalidný do 70 %,Ženy,2203
-2026,47,Invalidný nad 70 %,Muži,1312
-2026,47,Invalidný nad 70 %,Ženy,1269
-2026,47,Vdovský/vdovecký,Muži,113
-2026,47,Vdovský/vdovecký,Ženy,436
-2026,47,Výsluhový,Muži,1
-2026,47,Z cudziny,Muži,146
-2026,47,Z cudziny,Ženy,107
-2026,48,Invalidný do 70 %,Muži,2166
-2026,48,Invalidný do 70 %,Ženy,2326
-2026,48,Invalidný nad 70 %,Muži,1324
-2026,48,Invalidný nad 70 %,Ženy,1235
-2026,48,Vdovský/vdovecký,Muži,145
-2026,48,Vdovský/vdovecký,Ženy,501
-2026,48,Výsluhový,Muži,2
-2026,48,Výsluhový,Ženy,2
-2026,48,Z cudziny,Muži,129
-2026,48,Z cudziny,Ženy,110
-2026,49,Invalidný do 70 %,Muži,2288
-2026,49,Invalidný do 70 %,Ženy,2649
-2026,49,Invalidný nad 70 %,Muži,1414
-2026,49,Invalidný nad 70 %,Ženy,1375
-2026,49,Vdovský/vdovecký,Muži,154
-2026,49,Vdovský/vdovecký,Ženy,509
-2026,49,Výsluhový,Muži,1
-2026,49,Výsluhový,Ženy,1
-2026,49,Z cudziny,Muži,166
-2026,49,Z cudziny,Ženy,133
-2026,50,Invalidný do 70 %,Muži,2540
-2026,50,Invalidný do 70 %,Ženy,2863
-2026,50,Invalidný nad 70 %,Muži,1506
-2026,50,Invalidný nad 70 %,Ženy,1400
-2026,50,Vdovský/vdovecký,Muži,167
-2026,50,Vdovský/vdovecký,Ženy,605
-2026,50,Výsluhový,Muži,2
-2026,50,Z cudziny,Muži,166
-2026,50,Z cudziny,Ženy,135
-2026,51,Invalidný do 70 %,Muži,2678
-2026,51,Invalidný do 70 %,Ženy,3157
-2026,51,Invalidný nad 70 %,Muži,1528
-2026,51,Invalidný nad 70 %,Ženy,1516
-2026,51,Vdovský/vdovecký,Muži,219
-2026,51,Vdovský/vdovecký,Ženy,656
-2026,51,Výsluhový,Muži,2
-2026,51,Výsluhový,Ženy,2
-2026,51,Z cudziny,Muži,173
-2026,51,Z cudziny,Ženy,139
-2026,52,Invalidný do 70 %,Muži,2809
-2026,52,Invalidný do 70 %,Ženy,3449
-2026,52,Invalidný nad 70 %,Muži,1566
-2026,52,Invalidný nad 70 %,Ženy,1616
-2026,52,Vdovský/vdovecký,Muži,203
-2026,52,Vdovský/vdovecký,Ženy,929
-2026,52,Výsluhový,Muži,7
-2026,52,Výsluhový,Ženy,4
-2026,52,Z cudziny,Muži,198
-2026,52,Z cudziny,Ženy,148
-2026,53,Invalidný do 70 %,Muži,2860
-2026,53,Invalidný do 70 %,Ženy,3466
-2026,53,Invalidný nad 70 %,Muži,1623
-2026,53,Invalidný nad 70 %,Ženy,1632
-2026,53,Vdovský/vdovecký,Muži,222
-2026,53,Vdovský/vdovecký,Ženy,1155
-2026,53,Výsluhový,Muži,11
-2026,53,Výsluhový,Ženy,7
-2026,53,Z cudziny,Muži,234
-2026,53,Z cudziny,Ženy,172
-2026,54,Invalidný do 70 %,Muži,2925
-2026,54,Invalidný do 70 %,Ženy,3610
-2026,54,Invalidný nad 70 %,Muži,1642
-2026,54,Invalidný nad 70 %,Ženy,1648
-2026,54,Vdovský/vdovecký,Muži,286
-2026,54,Vdovský/vdovecký,Ženy,1268
-2026,54,Výsluhový,Muži,20
-2026,54,Výsluhový,Ženy,4
-2026,54,Z cudziny,Muži,238
-2026,54,Z cudziny,Ženy,163
-2026,55,Starobný,Muži,1
-2026,55,Invalidný do 70 %,Muži,3097
-2026,55,Invalidný do 70 %,Ženy,3791
-2026,55,Invalidný nad 70 %,Muži,1690
-2026,55,Invalidný nad 70 %,Ženy,1651
-2026,55,Vdovský/vdovecký,Muži,285
-2026,55,Vdovský/vdovecký,Ženy,1437
-2026,55,Výsluhový,Muži,24
-2026,55,Výsluhový,Ženy,12
-2026,55,Z cudziny,Muži,261
-2026,55,Z cudziny,Ženy,190
-2026,56,Starobný,Muži,6
-2026,56,Predčasný,Muži,2
-2026,56,Invalidný do 70 %,Muži,3312
-2026,56,Invalidný do 70 %,Ženy,3911
-2026,56,Invalidný nad 70 %,Muži,1688
-2026,56,Invalidný nad 70 %,Ženy,1666
-2026,56,Vdovský/vdovecký,Muži,324
-2026,56,Vdovský/vdovecký,Ženy,1614
-2026,56,Výsluhový,Muži,23
-2026,56,Výsluhový,Ženy,13
-2026,56,Z cudziny,Muži,231
-2026,56,Z cudziny,Ženy,185
-2026,57,Starobný,Muži,36
-2026,57,Predčasný,Muži,30
-2026,57,Predčasný,Ženy,12
-2026,57,Invalidný do 70 %,Muži,3597
-2026,57,Invalidný do 70 %,Ženy,4075
-2026,57,Invalidný nad 70 %,Muži,1819
-2026,57,Invalidný nad 70 %,Ženy,1786
-2026,57,Vdovský/vdovecký,Muži,415
-2026,57,Vdovský/vdovecký,Ženy,2092
-2026,57,Výsluhový,Muži,23
-2026,57,Výsluhový,Ženy,9
-2026,57,Z cudziny,Muži,280
-2026,57,Z cudziny,Ženy,218
-2026,58,Starobný,Muži,77
-2026,58,Predčasný,Muži,229
-2026,58,Predčasný,Ženy,84
-2026,58,Invalidný do 70 %,Muži,3679
-2026,58,Invalidný do 70 %,Ženy,4389
-2026,58,Invalidný nad 70 %,Muži,2020
-2026,58,Invalidný nad 70 %,Ženy,1925
-2026,58,Vdovský/vdovecký,Muži,446
-2026,58,Vdovský/vdovecký,Ženy,2217
-2026,58,Výsluhový,Muži,21
-2026,58,Výsluhový,Ženy,16
-2026,58,Z cudziny,Muži,268
-2026,58,Z cudziny,Ženy,233
-2026,59,Starobný,Muži,126
-2026,59,Starobný,Ženy,2
-2026,59,Predčasný,Muži,642
-2026,59,Predčasný,Ženy,315
-2026,59,Invalidný do 70 %,Muži,3746
-2026,59,Invalidný do 70 %,Ženy,4755
-2026,59,Invalidný nad 70 %,Muži,2260
-2026,59,Invalidný nad 70 %,Ženy,2136
-2026,59,Vdovský/vdovecký,Muži,530
-2026,59,Vdovský/vdovecký,Ženy,2550
-2026,59,Výsluhový,Muži,54
-2026,59,Výsluhový,Ženy,14
-2026,59,Z cudziny,Muži,327
-2026,59,Z cudziny,Ženy,236
-2026,60,Starobný,Muži,395
-2026,60,Starobný,Ženy,18
-2026,60,Predčasný,Muži,1468
-2026,60,Predčasný,Ženy,1078
-2026,60,Invalidný do 70 %,Muži,4105
-2026,60,Invalidný do 70 %,Ženy,5143
-2026,60,Invalidný nad 70 %,Muži,2480
-2026,60,Invalidný nad 70 %,Ženy,2343
-2026,60,Vdovský/vdovecký,Muži,600
-2026,60,Vdovský/vdovecký,Ženy,3168
-2026,60,Výsluhový,Muži,253
-2026,60,Výsluhový,Ženy,32
-2026,60,Z cudziny,Muži,369
-2026,60,Z cudziny,Ženy,256
-2026,61,Starobný,Muži,600
-2026,61,Starobný,Ženy,25
-2026,61,Predčasný,Muži,3222
-2026,61,Predčasný,Ženy,3735
-2026,61,Invalidný do 70 %,Muži,4254
-2026,61,Invalidný do 70 %,Ženy,5001
-2026,61,Invalidný nad 70 %,Muži,2759
-2026,61,Invalidný nad 70 %,Ženy,2668
-2026,61,Vdovský/vdovecký,Muži,711
-2026,61,Vdovský/vdovecký,Ženy,3604
-2026,61,Výsluhový,Muži,399
-2026,61,Výsluhový,Ženy,45
-2026,61,Z cudziny,Muži,372
-2026,61,Z cudziny,Ženy,389
-2026,62,Starobný,Muži,891
-2026,62,Starobný,Ženy,10694
-2026,62,Predčasný,Muži,6783
-2026,62,Predčasný,Ženy,3754
-2026,62,Invalidný do 70 %,Muži,3897
-2026,62,Invalidný do 70 %,Ženy,3369
-2026,62,Invalidný nad 70 %,Muži,2937
-2026,62,Invalidný nad 70 %,Ženy,2355
-2026,62,Vdovský/vdovecký,Muži,774
-2026,62,Vdovský/vdovecký,Ženy,4153
-2026,62,Výsluhový,Muži,489
-2026,62,Výsluhový,Ženy,63
-2026,62,Z cudziny,Muži,463
-2026,62,Z cudziny,Ženy,682
-2026,63,Starobný,Muži,12357
-2026,63,Starobný,Ženy,29412
-2026,63,Predčasný,Muži,4848
-2026,63,Predčasný,Ženy,420
-2026,63,Invalidný do 70 %,Muži,2047
-2026,63,Invalidný do 70 %,Ženy,457
-2026,63,Invalidný nad 70 %,Muži,2251
-2026,63,Invalidný nad 70 %,Ženy,1205
-2026,63,Vdovský/vdovecký,Muži,921
-2026,63,Vdovský/vdovecký,Ženy,4426
-2026,63,Výsluhový,Muži,660
-2026,63,Výsluhový,Ženy,100
-2026,63,Z cudziny,Muži,573
-2026,63,Z cudziny,Ženy,1248
-2026,64,Starobný,Muži,28254
-2026,64,Starobný,Ženy,33121
-2026,64,Invalidný do 70 %,Muži,100
-2026,64,Invalidný do 70 %,Ženy,78
-2026,64,Invalidný nad 70 %,Muži,986
-2026,64,Invalidný nad 70 %,Ženy,530
-2026,64,Vdovský/vdovecký,Muži,1048
-2026,64,Vdovský/vdovecký,Ženy,5130
-2026,64,Výsluhový,Muži,779
-2026,64,Výsluhový,Ženy,97
-2026,64,Z cudziny,Muži,780
-2026,64,Z cudziny,Ženy,1540
-2026,65,Starobný,Muži,29352
-2026,65,Starobný,Ženy,34215
-2026,65,Invalidný do 70 %,Muži,64
-2026,65,Invalidný do 70 %,Ženy,42
-2026,65,Invalidný nad 70 %,Muži,500
-2026,65,Invalidný nad 70 %,Ženy,337
-2026,65,Vdovský/vdovecký,Muži,1240
-2026,65,Vdovský/vdovecký,Ženy,5928
-2026,65,Výsluhový,Muži,830
-2026,65,Výsluhový,Ženy,106
-2026,65,Z cudziny,Muži,1397
-2026,65,Z cudziny,Ženy,1774
-2026,66,Starobný,Muži,28773
-2026,66,Starobný,Ženy,33268
-2026,66,Invalidný do 70 %,Muži,39
-2026,66,Invalidný do 70 %,Ženy,31
-2026,66,Invalidný nad 70 %,Muži,370
-2026,66,Invalidný nad 70 %,Ženy,349
-2026,66,Vdovský/vdovecký,Muži,1389
-2026,66,Vdovský/vdovecký,Ženy,6205
-2026,66,Výsluhový,Muži,808
-2026,66,Výsluhový,Ženy,114
-2026,66,Z cudziny,Muži,1711
-2026,66,Z cudziny,Ženy,1786
-2026,67,Starobný,Muži,28269
-2026,67,Starobný,Ženy,33229
-2026,67,Invalidný do 70 %,Muži,38
-2026,67,Invalidný do 70 %,Ženy,44
-2026,67,Invalidný nad 70 %,Muži,366
-2026,67,Invalidný nad 70 %,Ženy,383
-2026,67,Vdovský/vdovecký,Muži,1424
-2026,67,Vdovský/vdovecký,Ženy,6888
-2026,67,Výsluhový,Muži,808
-2026,67,Výsluhový,Ženy,120
-2026,67,Z cudziny,Muži,1834
-2026,67,Z cudziny,Ženy,2090
-2026,68,Starobný,Muži,29196
-2026,68,Starobný,Ženy,35245
-2026,68,Invalidný do 70 %,Muži,49
-2026,68,Invalidný do 70 %,Ženy,44
-2026,68,Invalidný nad 70 %,Muži,339
-2026,68,Invalidný nad 70 %,Ženy,429
-2026,68,Vdovský/vdovecký,Muži,1704
-2026,68,Vdovský/vdovecký,Ženy,7896
-2026,68,Výsluhový,Muži,895
-2026,68,Výsluhový,Ženy,174
-2026,68,Z cudziny,Muži,1919
-2026,68,Z cudziny,Ženy,2362
-2026,69,Starobný,Muži,28803
-2026,69,Starobný,Ženy,35573
-2026,69,Invalidný do 70 %,Muži,39
-2026,69,Invalidný do 70 %,Ženy,52
-2026,69,Invalidný nad 70 %,Muži,307
-2026,69,Invalidný nad 70 %,Ženy,582
-2026,69,Vdovský/vdovecký,Muži,1958
-2026,69,Vdovský/vdovecký,Ženy,8777
-2026,69,Výsluhový,Muži,1111
-2026,69,Výsluhový,Ženy,245
-2026,69,Z cudziny,Muži,1937
-2026,69,Z cudziny,Ženy,2214
-2026,70,Starobný,Muži,28106
-2026,70,Starobný,Ženy,35288
-2026,70,Invalidný do 70 %,Muži,35
-2026,70,Invalidný do 70 %,Ženy,55
-2026,70,Invalidný nad 70 %,Muži,268
-2026,70,Invalidný nad 70 %,Ženy,769
-2026,70,Vdovský/vdovecký,Muži,2017
-2026,70,Vdovský/vdovecký,Ženy,9624
-2026,70,Výsluhový,Muži,1104
-2026,70,Výsluhový,Ženy,281
-2026,70,Z cudziny,Muži,1863
-2026,70,Z cudziny,Ženy,2096
-2026,71,Starobný,Muži,27106
-2026,71,Starobný,Ženy,34559
-2026,71,Invalidný do 70 %,Muži,21
-2026,71,Invalidný do 70 %,Ženy,52
-2026,71,Invalidný nad 70 %,Muži,325
-2026,71,Invalidný nad 70 %,Ženy,966
-2026,71,Vdovský/vdovecký,Muži,2289
-2026,71,Vdovský/vdovecký,Ženy,10221
-2026,71,Výsluhový,Muži,1144
-2026,71,Výsluhový,Ženy,312
-2026,71,Z cudziny,Muži,1728
-2026,71,Z cudziny,Ženy,1838
-2026,72,Starobný,Muži,25281
-2026,72,Starobný,Ženy,32845
-2026,72,Invalidný do 70 %,Muži,20
-2026,72,Invalidný do 70 %,Ženy,51
-2026,72,Invalidný nad 70 %,Muži,350
-2026,72,Invalidný nad 70 %,Ženy,961
-2026,72,Vdovský/vdovecký,Muži,2280
-2026,72,Vdovský/vdovecký,Ženy,10479
-2026,72,Výsluhový,Muži,1168
-2026,72,Výsluhový,Ženy,311
-2026,72,Z cudziny,Muži,1588
-2026,72,Z cudziny,Ženy,1691
-2026,73,Starobný,Muži,23994
-2026,73,Starobný,Ženy,32179
-2026,73,Invalidný do 70 %,Muži,19
-2026,73,Invalidný do 70 %,Ženy,58
-2026,73,Invalidný nad 70 %,Muži,562
-2026,73,Invalidný nad 70 %,Ženy,981
-2026,73,Vdovský/vdovecký,Muži,2375
-2026,73,Vdovský/vdovecký,Ženy,11386
-2026,73,Výsluhový,Muži,998
-2026,73,Výsluhový,Ženy,297
-2026,73,Z cudziny,Muži,1472
-2026,73,Z cudziny,Ženy,1568
-2026,74,Starobný,Muži,22248
-2026,74,Starobný,Ženy,31610
-2026,74,Invalidný do 70 %,Muži,18
-2026,74,Invalidný do 70 %,Ženy,32
-2026,74,Invalidný nad 70 %,Muži,651
-2026,74,Invalidný nad 70 %,Ženy,971
-2026,74,Vdovský/vdovecký,Muži,2404
-2026,74,Vdovský/vdovecký,Ženy,12009
-2026,74,Výsluhový,Muži,972
-2026,74,Výsluhový,Ženy,332
-2026,74,Z cudziny,Muži,1333
-2026,74,Z cudziny,Ženy,1282
-2026,75,Starobný,Muži,20682
-2026,75,Starobný,Ženy,29919
-2026,75,Invalidný do 70 %,Muži,20
-2026,75,Invalidný do 70 %,Ženy,15
-2026,75,Invalidný nad 70 %,Muži,491
-2026,75,Invalidný nad 70 %,Ženy,869
-2026,75,Vdovský/vdovecký,Muži,2452
-2026,75,Vdovský/vdovecký,Ženy,12256
-2026,75,Výsluhový,Muži,802
-2026,75,Výsluhový,Ženy,364
-2026,75,Z cudziny,Muži,1062
-2026,75,Z cudziny,Ženy,1163
-2026,76,Starobný,Muži,18568
-2026,76,Starobný,Ženy,27437
-2026,76,Invalidný do 70 %,Muži,18
-2026,76,Invalidný do 70 %,Ženy,14
-2026,76,Invalidný nad 70 %,Muži,332
-2026,76,Invalidný nad 70 %,Ženy,917
-2026,76,Vdovský/vdovecký,Muži,2422
-2026,76,Vdovský/vdovecký,Ženy,12305
-2026,76,Výsluhový,Muži,644
-2026,76,Výsluhový,Ženy,299
-2026,76,Z cudziny,Muži,888
-2026,76,Z cudziny,Ženy,922
-2026,77,Starobný,Muži,16219
-2026,77,Starobný,Ženy,24370
-2026,77,Invalidný do 70 %,Muži,16
-2026,77,Invalidný do 70 %,Ženy,9
-2026,77,Invalidný nad 70 %,Muži,266
-2026,77,Invalidný nad 70 %,Ženy,1145
-2026,77,Vdovský/vdovecký,Muži,2300
-2026,77,Vdovský/vdovecký,Ženy,11862
-2026,77,Výsluhový,Muži,561
-2026,77,Výsluhový,Ženy,220
-2026,77,Z cudziny,Muži,742
-2026,77,Z cudziny,Ženy,751
-2026,78,Starobný,Muži,14931
-2026,78,Starobný,Ženy,24227
-2026,78,Invalidný do 70 %,Muži,8
-2026,78,Invalidný do 70 %,Ženy,5
-2026,78,Invalidný nad 70 %,Muži,266
-2026,78,Invalidný nad 70 %,Ženy,583
-2026,78,Vdovský/vdovecký,Muži,2392
-2026,78,Vdovský/vdovecký,Ženy,12370
-2026,78,Výsluhový,Muži,502
-2026,78,Výsluhový,Ženy,234
-2026,78,Z cudziny,Muži,585
-2026,78,Z cudziny,Ženy,664
-2026,79,Starobný,Muži,12503
-2026,79,Starobný,Ženy,21763
-2026,79,Invalidný do 70 %,Muži,15
-2026,79,Invalidný nad 70 %,Muži,243
-2026,79,Invalidný nad 70 %,Ženy,4
-2026,79,Vdovský/vdovecký,Muži,2161
-2026,79,Vdovský/vdovecký,Ženy,11572
-2026,79,Výsluhový,Muži,282
-2026,79,Výsluhový,Ženy,175
-2026,79,Z cudziny,Muži,509
-2026,79,Z cudziny,Ženy,629
-2026,80,Starobný,Muži,9948
-2026,80,Starobný,Ženy,18039
-2026,80,Invalidný do 70 %,Muži,5
-2026,80,Invalidný nad 70 %,Muži,104
-2026,80,Invalidný nad 70 %,Ženy,1
-2026,80,Vdovský/vdovecký,Muži,1730
-2026,80,Vdovský/vdovecký,Ženy,10318
-2026,80,Výsluhový,Muži,201
-2026,80,Výsluhový,Ženy,158
-2026,80,Z cudziny,Muži,359
-2026,80,Z cudziny,Ženy,464
-2026,81,Starobný,Muži,8987
-2026,81,Starobný,Ženy,17132
-2026,81,Vdovský/vdovecký,Muži,1807
-2026,81,Vdovský/vdovecký,Ženy,10436
-2026,81,Výsluhový,Muži,159
-2026,81,Výsluhový,Ženy,130
-2026,81,Z cudziny,Muži,314
-2026,81,Z cudziny,Ženy,424
-2026,82,Starobný,Muži,8465
-2026,82,Starobný,Ženy,16661
-2026,82,Vdovský/vdovecký,Muži,1851
-2026,82,Vdovský/vdovecký,Ženy,10853
-2026,82,Výsluhový,Muži,135
-2026,82,Výsluhový,Ženy,101
-2026,82,Z cudziny,Muži,259
-2026,82,Z cudziny,Ženy,377
-2026,83,Starobný,Muži,7138
-2026,83,Starobný,Ženy,14509
-2026,83,Vdovský/vdovecký,Muži,1704
-2026,83,Vdovský/vdovecký,Ženy,9808
-2026,83,Výsluhový,Muži,94
-2026,83,Výsluhový,Ženy,104
-2026,83,Z cudziny,Muži,200
-2026,83,Z cudziny,Ženy,322
-2026,84,Starobný,Muži,6368
-2026,84,Starobný,Ženy,13909
-2026,84,Invalidný nad 70 %,Muži,1
-2026,84,Vdovský/vdovecký,Muži,1671
-2026,84,Vdovský/vdovecký,Ženy,9948
-2026,84,Výsluhový,Muži,57
-2026,84,Výsluhový,Ženy,118
-2026,84,Z cudziny,Muži,172
-2026,84,Z cudziny,Ženy,251
-2026,85,Starobný,Muži,5388
-2026,85,Starobný,Ženy,12107
-2026,85,Invalidný nad 70 %,Muži,1
-2026,85,Vdovský/vdovecký,Muži,1565
-2026,85,Vdovský/vdovecký,Ženy,9097
-2026,85,Výsluhový,Muži,41
-2026,85,Výsluhový,Ženy,94
-2026,85,Z cudziny,Muži,107
-2026,85,Z cudziny,Ženy,214
-2026,86,Starobný,Muži,4697
-2026,86,Starobný,Ženy,10745
-2026,86,Vdovský/vdovecký,Muži,1530
-2026,86,Vdovský/vdovecký,Ženy,8457
-2026,86,Výsluhový,Muži,38
-2026,86,Výsluhový,Ženy,95
-2026,86,Z cudziny,Muži,82
-2026,86,Z cudziny,Ženy,170
-2026,87,Starobný,Muži,3540
-2026,87,Starobný,Ženy,8999
-2026,87,Invalidný nad 70 %,Ženy,1
-2026,87,Vdovský/vdovecký,Muži,1214
-2026,87,Vdovský/vdovecký,Ženy,7215
-2026,87,Výsluhový,Muži,26
-2026,87,Výsluhový,Ženy,97
-2026,87,Z cudziny,Muži,70
-2026,87,Z cudziny,Ženy,114
-2026,88,Starobný,Muži,2900
-2026,88,Starobný,Ženy,7580
-2026,88,Invalidný nad 70 %,Muži,1
-2026,88,Vdovský/vdovecký,Muži,1132
-2026,88,Vdovský/vdovecký,Ženy,6300
-2026,88,Výsluhový,Muži,23
-2026,88,Výsluhový,Ženy,92
-2026,88,Z cudziny,Muži,64
-2026,88,Z cudziny,Ženy,67
-2026,89,Starobný,Muži,2212
-2026,89,Starobný,Ženy,6318
-2026,89,Vdovský/vdovecký,Muži,924
-2026,89,Vdovský/vdovecký,Ženy,5337
-2026,89,Výsluhový,Muži,20
-2026,89,Výsluhový,Ženy,89
-2026,89,Z cudziny,Muži,27
-2026,89,Z cudziny,Ženy,46
-2026,90,Starobný,Muži,1780
-2026,90,Starobný,Ženy,5209
-2026,90,Vdovský/vdovecký,Muži,844
-2026,90,Vdovský/vdovecký,Ženy,4500
-2026,90,Výsluhový,Muži,21
-2026,90,Výsluhový,Ženy,65
-2026,90,Z cudziny,Muži,19
-2026,90,Z cudziny,Ženy,29
-2026,91,Starobný,Muži,1467
-2026,91,Starobný,Ženy,4168
-2026,91,Vdovský/vdovecký,Muži,671
-2026,91,Vdovský/vdovecký,Ženy,3663
-2026,91,Výsluhový,Muži,12
-2026,91,Výsluhový,Ženy,70
-2026,91,Z cudziny,Muži,9
-2026,91,Z cudziny,Ženy,17
-2026,92,Starobný,Muži,1152
-2026,92,Starobný,Ženy,3319
-2026,92,Vdovský/vdovecký,Muži,599
-2026,92,Vdovský/vdovecký,Ženy,2954
-2026,92,Výsluhový,Muži,19
-2026,92,Výsluhový,Ženy,48
-2026,92,Z cudziny,Muži,10
-2026,92,Z cudziny,Ženy,15
-2026,93,Starobný,Muži,825
-2026,93,Starobný,Ženy,2729
-2026,93,Invalidný do 70 %,Ženy,1
-2026,93,Vdovský/vdovecký,Muži,461
-2026,93,Vdovský/vdovecký,Ženy,2426
-2026,93,Výsluhový,Muži,12
-2026,93,Výsluhový,Ženy,51
-2026,93,Z cudziny,Muži,7
-2026,93,Z cudziny,Ženy,6
-2026,94,Starobný,Muži,629
-2026,94,Starobný,Ženy,2032
-2026,94,Vdovský/vdovecký,Muži,346
-2026,94,Vdovský/vdovecký,Ženy,1808
-2026,94,Výsluhový,Muži,9
-2026,94,Výsluhový,Ženy,38
-2026,94,Z cudziny,Ženy,2
-2026,95,Starobný,Muži,368
-2026,95,Starobný,Ženy,1435
-2026,95,Vdovský/vdovecký,Muži,233
-2026,95,Vdovský/vdovecký,Ženy,1303
-2026,95,Výsluhový,Muži,3
-2026,95,Výsluhový,Ženy,33
-2026,95,Z cudziny,Muži,2
-2026,95,Z cudziny,Ženy,5
-2026,96,Starobný,Muži,265
-2026,96,Starobný,Ženy,1009
-2026,96,Vdovský/vdovecký,Muži,169
-2026,96,Vdovský/vdovecký,Ženy,932
-2026,96,Výsluhový,Muži,8
-2026,96,Výsluhový,Ženy,14
-2026,96,Z cudziny,Muži,2
-2026,96,Z cudziny,Ženy,2
-2026,97,Starobný,Muži,177
-2026,97,Starobný,Ženy,599
-2026,97,Vdovský/vdovecký,Muži,114
-2026,97,Vdovský/vdovecký,Ženy,561
-2026,97,Výsluhový,Muži,3
-2026,97,Výsluhový,Ženy,8
-2026,97,Z cudziny,Ženy,1
-2026,98,Starobný,Muži,78
-2026,98,Starobný,Ženy,361
-2026,98,Vdovský/vdovecký,Muži,52
-2026,98,Vdovský/vdovecký,Ženy,329
-2026,98,Výsluhový,Muži,1
-2026,98,Výsluhový,Ženy,6
-2026,98,Z cudziny,Ženy,1
-2026,99,Starobný,Muži,56
-2026,99,Starobný,Ženy,237
-2026,99,Vdovský/vdovecký,Muži,40
-2026,99,Vdovský/vdovecký,Ženy,222
-2026,99,Výsluhový,Ženy,8
-2026,100,Starobný,Muži,24
-2026,100,Starobný,Ženy,165
-2026,100,Vdovský/vdovecký,Muži,18
-2026,100,Vdovský/vdovecký,Ženy,148
-2026,100,Výsluhový,Ženy,1
-2026,101,Starobný,Muži,19
-2026,101,Starobný,Ženy,82
-2026,101,Vdovský/vdovecký,Muži,12
-2026,101,Vdovský/vdovecký,Ženy,83
-2026,101,Výsluhový,Ženy,1
-2026,102,Starobný,Muži,7
-2026,102,Starobný,Ženy,42
-2026,102,Vdovský/vdovecký,Muži,4
-2026,102,Vdovský/vdovecký,Ženy,33
-2026,102,Výsluhový,Muži,1
-2026,103,Starobný,Muži,6
-2026,103,Starobný,Ženy,24
-2026,103,Vdovský/vdovecký,Muži,5
-2026,103,Vdovský/vdovecký,Ženy,26
-2026,103,Výsluhový,Muži,1
-2026,104,Starobný,Ženy,16
-2026,104,Vdovský/vdovecký,Ženy,13
-2026,105,Starobný,Muži,1
-2026,105,Starobný,Ženy,5
-2026,105,Vdovský/vdovecký,Muži,1
-2026,105,Vdovský/vdovecký,Ženy,5
-2026,106,Starobný,Muži,1
-2026,106,Starobný,Ženy,1
-2026,106,Vdovský/vdovecký,Muži,1
-2026,106,Vdovský/vdovecký,Ženy,1
-2026,107,Starobný,Ženy,2
-2026,107,Vdovský/vdovecký,Ženy,1
+rok,vek,druh,pohlavie,pocet,odchody
+2024,0,Sirotský,Muži,8,0
+2024,0,Sirotský,Ženy,4,0
+2024,0,Z cudziny,Muži,1,0
+2024,1,Sirotský,Muži,22,0
+2024,1,Sirotský,Ženy,22,0
+2024,2,Sirotský,Muži,45,0
+2024,2,Sirotský,Ženy,45,1
+2024,2,Z cudziny,Muži,1,0
+2024,2,Z cudziny,Ženy,1,0
+2024,3,Sirotský,Muži,61,1
+2024,3,Sirotský,Ženy,76,0
+2024,3,Z cudziny,Muži,1,0
+2024,3,Z cudziny,Ženy,2,0
+2024,4,Sirotský,Muži,93,1
+2024,4,Sirotský,Ženy,90,0
+2024,4,Z cudziny,Muži,2,0
+2024,4,Z cudziny,Ženy,6,0
+2024,5,Sirotský,Muži,127,0
+2024,5,Sirotský,Ženy,109,1
+2024,5,Z cudziny,Muži,5,0
+2024,5,Z cudziny,Ženy,3,0
+2024,6,Sirotský,Muži,185,3
+2024,6,Sirotský,Ženy,166,2
+2024,6,Z cudziny,Muži,3,0
+2024,6,Z cudziny,Ženy,9,0
+2024,7,Sirotský,Muži,250,0
+2024,7,Sirotský,Ženy,199,1
+2024,7,Z cudziny,Muži,4,0
+2024,7,Z cudziny,Ženy,4,0
+2024,8,Sirotský,Muži,250,2
+2024,8,Sirotský,Ženy,241,0
+2024,8,Z cudziny,Ženy,6,0
+2024,9,Sirotský,Muži,319,3
+2024,9,Sirotský,Ženy,296,2
+2024,9,Z cudziny,Muži,9,0
+2024,9,Z cudziny,Ženy,7,0
+2024,10,Sirotský,Muži,367,1
+2024,10,Sirotský,Ženy,364,2
+2024,10,Z cudziny,Muži,13,0
+2024,10,Z cudziny,Ženy,8,0
+2024,11,Sirotský,Muži,419,6
+2024,11,Sirotský,Ženy,438,2
+2024,11,Z cudziny,Muži,10,0
+2024,11,Z cudziny,Ženy,7,0
+2024,12,Sirotský,Muži,524,2
+2024,12,Sirotský,Ženy,456,4
+2024,12,Výsluhový,Ženy,1,0
+2024,12,Z cudziny,Muži,14,0
+2024,12,Z cudziny,Ženy,7,0
+2024,13,Sirotský,Muži,609,1
+2024,13,Sirotský,Ženy,615,1
+2024,13,Výsluhový,Ženy,1,0
+2024,13,Z cudziny,Muži,7,0
+2024,13,Z cudziny,Ženy,12,0
+2024,14,Sirotský,Muži,681,3
+2024,14,Sirotský,Ženy,691,2
+2024,14,Z cudziny,Muži,16,0
+2024,14,Z cudziny,Ženy,21,0
+2024,15,Sirotský,Muži,810,6
+2024,15,Sirotský,Ženy,772,8
+2024,15,Výsluhový,Ženy,1,0
+2024,15,Z cudziny,Muži,17,0
+2024,15,Z cudziny,Ženy,15,1
+2024,16,Sirotský,Muži,820,78
+2024,16,Sirotský,Ženy,764,87
+2024,16,Z cudziny,Muži,19,1
+2024,16,Z cudziny,Ženy,17,1
+2024,17,Sirotský,Muži,842,75
+2024,17,Sirotský,Ženy,792,61
+2024,17,Výsluhový,Ženy,1,0
+2024,17,Z cudziny,Muži,16,1
+2024,17,Z cudziny,Ženy,13,0
+2024,18,Invalidný do 70 %,Muži,34,1
+2024,18,Invalidný do 70 %,Ženy,29,0
+2024,18,Invalidný nad 70 %,Muži,105,1
+2024,18,Invalidný nad 70 %,Ženy,64,0
+2024,18,Sirotský,Muži,843,139
+2024,18,Sirotský,Ženy,861,118
+2024,18,Výsluhový,Ženy,1,0
+2024,18,Z cudziny,Muži,14,1
+2024,18,Z cudziny,Ženy,16,3
+2024,19,Invalidný do 70 %,Muži,189,3
+2024,19,Invalidný do 70 %,Ženy,120,0
+2024,19,Invalidný nad 70 %,Muži,295,2
+2024,19,Invalidný nad 70 %,Ženy,202,8
+2024,19,Sirotský,Muži,632,269
+2024,19,Sirotský,Ženy,675,229
+2024,19,Výsluhový,Muži,1,0
+2024,19,Z cudziny,Muži,15,4
+2024,19,Z cudziny,Ženy,14,8
+2024,20,Invalidný do 70 %,Muži,232,1
+2024,20,Invalidný do 70 %,Ženy,166,3
+2024,20,Invalidný nad 70 %,Muži,420,8
+2024,20,Invalidný nad 70 %,Ženy,226,4
+2024,20,Sirotský,Muži,383,204
+2024,20,Sirotský,Ženy,507,171
+2024,20,Z cudziny,Muži,9,7
+2024,20,Z cudziny,Ženy,14,6
+2024,21,Invalidný do 70 %,Muži,238,2
+2024,21,Invalidný do 70 %,Ženy,216,3
+2024,21,Invalidný nad 70 %,Muži,374,3
+2024,21,Invalidný nad 70 %,Ženy,248,4
+2024,21,Vdovský/vdovecký,Ženy,1,0
+2024,21,Sirotský,Muži,387,122
+2024,21,Sirotský,Ženy,570,148
+2024,21,Výsluhový,Muži,1,0
+2024,21,Z cudziny,Muži,12,4
+2024,21,Z cudziny,Ženy,19,7
+2024,22,Invalidný do 70 %,Muži,343,4
+2024,22,Invalidný do 70 %,Ženy,275,3
+2024,22,Invalidný nad 70 %,Muži,377,7
+2024,22,Invalidný nad 70 %,Ženy,236,3
+2024,22,Sirotský,Muži,303,104
+2024,22,Sirotský,Ženy,443,159
+2024,22,Z cudziny,Muži,7,4
+2024,22,Z cudziny,Ženy,7,6
+2024,23,Invalidný do 70 %,Muži,321,6
+2024,23,Invalidný do 70 %,Ženy,284,2
+2024,23,Invalidný nad 70 %,Muži,399,8
+2024,23,Invalidný nad 70 %,Ženy,281,2
+2024,23,Sirotský,Muži,290,144
+2024,23,Sirotský,Ženy,484,190
+2024,23,Výsluhový,Muži,1,0
+2024,23,Výsluhový,Ženy,1,0
+2024,23,Z cudziny,Muži,13,7
+2024,23,Z cudziny,Ženy,20,7
+2024,24,Invalidný do 70 %,Muži,395,4
+2024,24,Invalidný do 70 %,Ženy,307,4
+2024,24,Invalidný nad 70 %,Muži,472,3
+2024,24,Invalidný nad 70 %,Ženy,276,4
+2024,24,Sirotský,Muži,246,148
+2024,24,Sirotský,Ženy,368,271
+2024,24,Výsluhový,Muži,1,0
+2024,24,Výsluhový,Ženy,2,2
+2024,24,Z cudziny,Muži,7,4
+2024,24,Z cudziny,Ženy,8,9
+2024,25,Invalidný do 70 %,Muži,379,4
+2024,25,Invalidný do 70 %,Ženy,360,1
+2024,25,Invalidný nad 70 %,Muži,432,10
+2024,25,Invalidný nad 70 %,Ženy,314,5
+2024,25,Vdovský/vdovecký,Ženy,4,0
+2024,25,Sirotský,Muži,151,214
+2024,25,Sirotský,Ženy,165,299
+2024,25,Výsluhový,Muži,1,0
+2024,25,Výsluhový,Ženy,0,2
+2024,25,Z cudziny,Muži,0,7
+2024,25,Z cudziny,Ženy,5,12
+2024,26,Invalidný do 70 %,Muži,436,2
+2024,26,Invalidný do 70 %,Ženy,380,5
+2024,26,Invalidný nad 70 %,Muži,427,2
+2024,26,Invalidný nad 70 %,Ženy,340,3
+2024,26,Vdovský/vdovecký,Muži,1,0
+2024,26,Vdovský/vdovecký,Ženy,4,0
+2024,26,Sirotský,Muži,0,1
+2024,26,Sirotský,Ženy,0,1
+2024,26,Z cudziny,Muži,2,0
+2024,26,Z cudziny,Ženy,1,0
+2024,27,Invalidný do 70 %,Muži,507,5
+2024,27,Invalidný do 70 %,Ženy,399,5
+2024,27,Invalidný nad 70 %,Muži,505,3
+2024,27,Invalidný nad 70 %,Ženy,314,4
+2024,27,Vdovský/vdovecký,Muži,1,0
+2024,27,Vdovský/vdovecký,Ženy,12,0
+2024,27,Sirotský,Ženy,0,6
+2024,27,Z cudziny,Muži,4,0
+2024,27,Z cudziny,Ženy,1,1
+2024,28,Invalidný do 70 %,Muži,546,8
+2024,28,Invalidný do 70 %,Ženy,401,3
+2024,28,Invalidný nad 70 %,Muži,463,12
+2024,28,Invalidný nad 70 %,Ženy,369,4
+2024,28,Vdovský/vdovecký,Muži,2,0
+2024,28,Vdovský/vdovecký,Ženy,14,2
+2024,28,Sirotský,Ženy,0,5
+2024,28,Z cudziny,Muži,1,0
+2024,28,Z cudziny,Ženy,1,0
+2024,29,Invalidný do 70 %,Muži,543,3
+2024,29,Invalidný do 70 %,Ženy,433,4
+2024,29,Invalidný nad 70 %,Muži,507,4
+2024,29,Invalidný nad 70 %,Ženy,350,5
+2024,29,Vdovský/vdovecký,Muži,1,0
+2024,29,Vdovský/vdovecký,Ženy,16,2
+2024,29,Sirotský,Ženy,0,14
+2024,29,Z cudziny,Muži,6,0
+2024,29,Z cudziny,Ženy,3,0
+2024,30,Invalidný do 70 %,Muži,588,11
+2024,30,Invalidný do 70 %,Ženy,484,6
+2024,30,Invalidný nad 70 %,Muži,559,11
+2024,30,Invalidný nad 70 %,Ženy,388,3
+2024,30,Vdovský/vdovecký,Muži,2,0
+2024,30,Vdovský/vdovecký,Ženy,16,1
+2024,30,Sirotský,Muži,0,1
+2024,30,Sirotský,Ženy,1,5
+2024,30,Z cudziny,Muži,9,0
+2024,30,Z cudziny,Ženy,6,1
+2024,31,Invalidný do 70 %,Muži,677,13
+2024,31,Invalidný do 70 %,Ženy,528,11
+2024,31,Invalidný nad 70 %,Muži,605,9
+2024,31,Invalidný nad 70 %,Ženy,482,6
+2024,31,Vdovský/vdovecký,Muži,3,0
+2024,31,Vdovský/vdovecký,Ženy,28,1
+2024,31,Sirotský,Muži,0,2
+2024,31,Sirotský,Ženy,1,9
+2024,31,Z cudziny,Muži,6,0
+2024,31,Z cudziny,Ženy,2,0
+2024,32,Invalidný do 70 %,Muži,762,9
+2024,32,Invalidný do 70 %,Ženy,620,10
+2024,32,Invalidný nad 70 %,Muži,634,12
+2024,32,Invalidný nad 70 %,Ženy,461,6
+2024,32,Vdovský/vdovecký,Muži,6,2
+2024,32,Vdovský/vdovecký,Ženy,38,2
+2024,32,Sirotský,Muži,1,2
+2024,32,Sirotský,Ženy,0,21
+2024,32,Z cudziny,Muži,11,0
+2024,32,Z cudziny,Ženy,10,1
+2024,33,Invalidný do 70 %,Muži,813,11
+2024,33,Invalidný do 70 %,Ženy,663,5
+2024,33,Invalidný nad 70 %,Muži,711,17
+2024,33,Invalidný nad 70 %,Ženy,506,11
+2024,33,Vdovský/vdovecký,Muži,5,0
+2024,33,Vdovský/vdovecký,Ženy,43,2
+2024,33,Sirotský,Muži,0,2
+2024,33,Sirotský,Ženy,1,28
+2024,33,Z cudziny,Muži,14,0
+2024,33,Z cudziny,Ženy,12,0
+2024,34,Invalidný do 70 %,Muži,854,7
+2024,34,Invalidný do 70 %,Ženy,675,5
+2024,34,Invalidný nad 70 %,Muži,668,13
+2024,34,Invalidný nad 70 %,Ženy,522,6
+2024,34,Vdovský/vdovecký,Muži,14,0
+2024,34,Vdovský/vdovecký,Ženy,64,3
+2024,34,Sirotský,Muži,0,5
+2024,34,Sirotský,Ženy,0,36
+2024,34,Z cudziny,Muži,12,0
+2024,34,Z cudziny,Ženy,14,3
+2024,35,Invalidný do 70 %,Muži,799,12
+2024,35,Invalidný do 70 %,Ženy,741,6
+2024,35,Invalidný nad 70 %,Muži,725,16
+2024,35,Invalidný nad 70 %,Ženy,559,11
+2024,35,Vdovský/vdovecký,Muži,13,2
+2024,35,Vdovský/vdovecký,Ženy,67,0
+2024,35,Sirotský,Muži,0,11
+2024,35,Sirotský,Ženy,0,43
+2024,35,Z cudziny,Muži,25,1
+2024,35,Z cudziny,Ženy,12,2
+2024,36,Invalidný do 70 %,Muži,809,9
+2024,36,Invalidný do 70 %,Ženy,774,13
+2024,36,Invalidný nad 70 %,Muži,738,12
+2024,36,Invalidný nad 70 %,Ženy,564,13
+2024,36,Vdovský/vdovecký,Muži,18,3
+2024,36,Vdovský/vdovecký,Ženy,91,4
+2024,36,Sirotský,Muži,0,7
+2024,36,Sirotský,Ženy,1,45
+2024,36,Z cudziny,Muži,22,1
+2024,36,Z cudziny,Ženy,19,5
+2024,37,Invalidný do 70 %,Muži,912,12
+2024,37,Invalidný do 70 %,Ženy,791,20
+2024,37,Invalidný nad 70 %,Muži,761,14
+2024,37,Invalidný nad 70 %,Ženy,627,15
+2024,37,Vdovský/vdovecký,Muži,20,2
+2024,37,Vdovský/vdovecký,Ženy,97,2
+2024,37,Sirotský,Muži,0,11
+2024,37,Sirotský,Ženy,1,60
+2024,37,Výsluhový,Ženy,1,0
+2024,37,Z cudziny,Muži,34,0
+2024,37,Z cudziny,Ženy,27,6
+2024,38,Invalidný do 70 %,Muži,952,22
+2024,38,Invalidný do 70 %,Ženy,928,11
+2024,38,Invalidný nad 70 %,Muži,829,22
+2024,38,Invalidný nad 70 %,Ženy,656,12
+2024,38,Vdovský/vdovecký,Muži,28,2
+2024,38,Vdovský/vdovecký,Ženy,138,4
+2024,38,Sirotský,Muži,0,11
+2024,38,Sirotský,Ženy,3,60
+2024,38,Výsluhový,Ženy,1,0
+2024,38,Z cudziny,Muži,47,2
+2024,38,Z cudziny,Ženy,28,2
+2024,39,Invalidný do 70 %,Muži,1023,22
+2024,39,Invalidný do 70 %,Ženy,951,13
+2024,39,Invalidný nad 70 %,Muži,933,11
+2024,39,Invalidný nad 70 %,Ženy,740,22
+2024,39,Vdovský/vdovecký,Muži,34,2
+2024,39,Vdovský/vdovecký,Ženy,155,2
+2024,39,Sirotský,Muži,0,9
+2024,39,Sirotský,Ženy,2,62
+2024,39,Výsluhový,Muži,1,0
+2024,39,Z cudziny,Muži,67,0
+2024,39,Z cudziny,Ženy,62,5
+2024,40,Invalidný do 70 %,Muži,1117,14
+2024,40,Invalidný do 70 %,Ženy,1080,14
+2024,40,Invalidný nad 70 %,Muži,953,21
+2024,40,Invalidný nad 70 %,Ženy,806,13
+2024,40,Vdovský/vdovecký,Muži,41,3
+2024,40,Vdovský/vdovecký,Ženy,168,7
+2024,40,Sirotský,Muži,0,12
+2024,40,Sirotský,Ženy,3,80
+2024,40,Z cudziny,Muži,63,1
+2024,40,Z cudziny,Ženy,70,10
+2024,41,Invalidný do 70 %,Muži,1148,7
+2024,41,Invalidný do 70 %,Ženy,1215,9
+2024,41,Invalidný nad 70 %,Muži,974,19
+2024,41,Invalidný nad 70 %,Ženy,809,16
+2024,41,Vdovský/vdovecký,Muži,42,4
+2024,41,Vdovský/vdovecký,Ženy,213,12
+2024,41,Sirotský,Muži,0,14
+2024,41,Sirotský,Ženy,4,81
+2024,41,Výsluhový,Muži,1,0
+2024,41,Z cudziny,Muži,65,2
+2024,41,Z cudziny,Ženy,62,4
+2024,42,Invalidný do 70 %,Muži,1360,24
+2024,42,Invalidný do 70 %,Ženy,1296,18
+2024,42,Invalidný nad 70 %,Muži,958,23
+2024,42,Invalidný nad 70 %,Ženy,900,25
+2024,42,Vdovský/vdovecký,Muži,72,0
+2024,42,Vdovský/vdovecký,Ženy,243,6
+2024,42,Sirotský,Muži,0,22
+2024,42,Sirotský,Ženy,3,64
+2024,42,Výsluhový,Muži,2,0
+2024,42,Výsluhový,Ženy,0,1
+2024,42,Z cudziny,Muži,78,3
+2024,42,Z cudziny,Ženy,87,6
+2024,43,Invalidný do 70 %,Muži,1426,15
+2024,43,Invalidný do 70 %,Ženy,1392,17
+2024,43,Invalidný nad 70 %,Muži,1046,18
+2024,43,Invalidný nad 70 %,Ženy,891,22
+2024,43,Vdovský/vdovecký,Muži,78,4
+2024,43,Vdovský/vdovecký,Ženy,239,14
+2024,43,Sirotský,Muži,1,15
+2024,43,Sirotský,Ženy,3,91
+2024,43,Z cudziny,Muži,83,1
+2024,43,Z cudziny,Ženy,82,6
+2024,44,Invalidný do 70 %,Muži,1519,27
+2024,44,Invalidný do 70 %,Ženy,1590,19
+2024,44,Invalidný nad 70 %,Muži,1060,26
+2024,44,Invalidný nad 70 %,Ženy,965,23
+2024,44,Vdovský/vdovecký,Muži,98,3
+2024,44,Vdovský/vdovecký,Ženy,326,24
+2024,44,Sirotský,Muži,0,30
+2024,44,Sirotský,Ženy,3,98
+2024,44,Výsluhový,Muži,2,0
+2024,44,Výsluhový,Ženy,0,1
+2024,44,Z cudziny,Muži,94,1
+2024,44,Z cudziny,Ženy,50,5
+2024,45,Invalidný do 70 %,Muži,1787,22
+2024,45,Invalidný do 70 %,Ženy,1865,21
+2024,45,Invalidný nad 70 %,Muži,1136,34
+2024,45,Invalidný nad 70 %,Ženy,1135,22
+2024,45,Vdovský/vdovecký,Muži,97,3
+2024,45,Vdovský/vdovecký,Ženy,352,31
+2024,45,Sirotský,Muži,0,21
+2024,45,Sirotský,Ženy,6,78
+2024,45,Výsluhový,Ženy,1,0
+2024,45,Z cudziny,Muži,96,4
+2024,45,Z cudziny,Ženy,90,8
+2024,46,Invalidný do 70 %,Muži,1857,26
+2024,46,Invalidný do 70 %,Ženy,2031,18
+2024,46,Invalidný nad 70 %,Muži,1201,34
+2024,46,Invalidný nad 70 %,Ženy,1171,29
+2024,46,Vdovský/vdovecký,Muži,105,9
+2024,46,Vdovský/vdovecký,Ženy,421,36
+2024,46,Sirotský,Muži,1,20
+2024,46,Sirotský,Ženy,5,83
+2024,46,Výsluhový,Ženy,1,1
+2024,46,Z cudziny,Muži,107,2
+2024,46,Z cudziny,Ženy,99,8
+2024,47,Invalidný do 70 %,Muži,2066,33
+2024,47,Invalidný do 70 %,Ženy,2171,18
+2024,47,Invalidný nad 70 %,Muži,1303,38
+2024,47,Invalidný nad 70 %,Ženy,1169,26
+2024,47,Vdovský/vdovecký,Muži,144,8
+2024,47,Vdovský/vdovecký,Ženy,459,54
+2024,47,Sirotský,Muži,2,26
+2024,47,Sirotský,Ženy,6,87
+2024,47,Výsluhový,Ženy,1,0
+2024,47,Z cudziny,Muži,132,4
+2024,47,Z cudziny,Ženy,85,6
+2024,48,Invalidný do 70 %,Muži,2174,30
+2024,48,Invalidný do 70 %,Ženy,2504,24
+2024,48,Invalidný nad 70 %,Muži,1378,40
+2024,48,Invalidný nad 70 %,Ženy,1264,22
+2024,48,Vdovský/vdovecký,Muži,144,12
+2024,48,Vdovský/vdovecký,Ženy,494,46
+2024,48,Sirotský,Muži,2,27
+2024,48,Sirotský,Ženy,4,84
+2024,48,Výsluhový,Muži,1,0
+2024,48,Výsluhový,Ženy,1,0
+2024,48,Z cudziny,Muži,144,3
+2024,48,Z cudziny,Ženy,123,15
+2024,49,Invalidný do 70 %,Muži,2320,37
+2024,49,Invalidný do 70 %,Ženy,2671,23
+2024,49,Invalidný nad 70 %,Muži,1413,42
+2024,49,Invalidný nad 70 %,Ženy,1387,30
+2024,49,Vdovský/vdovecký,Muži,175,18
+2024,49,Vdovský/vdovecký,Ženy,527,58
+2024,49,Sirotský,Muži,1,20
+2024,49,Sirotský,Ženy,2,67
+2024,49,Výsluhový,Muži,2,0
+2024,49,Výsluhový,Ženy,1,0
+2024,49,Z cudziny,Muži,139,5
+2024,49,Z cudziny,Ženy,87,7
+2024,50,Invalidný do 70 %,Muži,2460,46
+2024,50,Invalidný do 70 %,Ženy,2957,34
+2024,50,Invalidný nad 70 %,Muži,1426,62
+2024,50,Invalidný nad 70 %,Ženy,1452,35
+2024,50,Vdovský/vdovecký,Muži,166,21
+2024,50,Vdovský/vdovecký,Ženy,605,75
+2024,50,Sirotský,Muži,0,22
+2024,50,Sirotský,Ženy,4,51
+2024,50,Výsluhový,Muži,1,2
+2024,50,Výsluhový,Ženy,2,0
+2024,50,Z cudziny,Muži,160,11
+2024,50,Z cudziny,Ženy,116,7
+2024,51,Invalidný do 70 %,Muži,2596,40
+2024,51,Invalidný do 70 %,Ženy,3118,29
+2024,51,Invalidný nad 70 %,Muži,1496,55
+2024,51,Invalidný nad 70 %,Ženy,1479,44
+2024,51,Vdovský/vdovecký,Muži,154,14
+2024,51,Vdovský/vdovecký,Ženy,678,45
+2024,51,Sirotský,Muži,0,13
+2024,51,Sirotský,Ženy,5,46
+2024,51,Výsluhový,Muži,11,0
+2024,51,Výsluhový,Ženy,2,0
+2024,51,Z cudziny,Muži,166,10
+2024,51,Z cudziny,Ženy,103,4
+2024,52,Invalidný do 70 %,Muži,2597,30
+2024,52,Invalidný do 70 %,Ženy,3195,29
+2024,52,Invalidný nad 70 %,Muži,1489,61
+2024,52,Invalidný nad 70 %,Ženy,1546,34
+2024,52,Vdovský/vdovecký,Muži,215,8
+2024,52,Vdovský/vdovecký,Ženy,1012,31
+2024,52,Sirotský,Muži,0,15
+2024,52,Sirotský,Ženy,7,28
+2024,52,Výsluhový,Muži,11,0
+2024,52,Výsluhový,Ženy,6,1
+2024,52,Z cudziny,Muži,193,4
+2024,52,Z cudziny,Ženy,127,1
+2024,53,Invalidný do 70 %,Muži,2704,42
+2024,53,Invalidný do 70 %,Ženy,3365,32
+2024,53,Invalidný nad 70 %,Muži,1538,61
+2024,53,Invalidný nad 70 %,Ženy,1554,41
+2024,53,Vdovský/vdovecký,Muži,233,16
+2024,53,Vdovský/vdovecký,Ženy,1125,33
+2024,53,Sirotský,Muži,1,7
+2024,53,Sirotský,Ženy,6,47
+2024,53,Výsluhový,Muži,20,0
+2024,53,Výsluhový,Ženy,7,0
+2024,53,Z cudziny,Muži,210,6
+2024,53,Z cudziny,Ženy,151,10
+2024,54,Invalidný do 70 %,Muži,2860,38
+2024,54,Invalidný do 70 %,Ženy,3408,37
+2024,54,Invalidný nad 70 %,Muži,1566,66
+2024,54,Invalidný nad 70 %,Ženy,1468,48
+2024,54,Vdovský/vdovecký,Muži,273,8
+2024,54,Vdovský/vdovecký,Ženy,1391,28
+2024,54,Sirotský,Muži,1,10
+2024,54,Sirotský,Ženy,0,23
+2024,54,Výsluhový,Muži,14,0
+2024,54,Výsluhový,Ženy,11,0
+2024,54,Z cudziny,Muži,203,2
+2024,54,Z cudziny,Ženy,140,1
+2024,55,Starobný,Muži,5,0
+2024,55,Predčasný,Muži,0,1
+2024,55,Predčasný,Ženy,1,0
+2024,55,Invalidný do 70 %,Muži,3118,44
+2024,55,Invalidný do 70 %,Ženy,3712,37
+2024,55,Invalidný nad 70 %,Muži,1562,85
+2024,55,Invalidný nad 70 %,Ženy,1685,36
+2024,55,Vdovský/vdovecký,Muži,310,14
+2024,55,Vdovský/vdovecký,Ženy,1586,32
+2024,55,Sirotský,Muži,2,6
+2024,55,Sirotský,Ženy,0,22
+2024,55,Výsluhový,Muži,21,0
+2024,55,Výsluhový,Ženy,10,0
+2024,55,Z cudziny,Muži,197,4
+2024,55,Z cudziny,Ženy,151,5
+2024,56,Starobný,Muži,21,0
+2024,56,Predčasný,Muži,92,0
+2024,56,Predčasný,Ženy,37,0
+2024,56,Invalidný do 70 %,Muži,3239,52
+2024,56,Invalidný do 70 %,Ženy,3801,31
+2024,56,Invalidný nad 70 %,Muži,1730,72
+2024,56,Invalidný nad 70 %,Ženy,1634,69
+2024,56,Vdovský/vdovecký,Muži,355,17
+2024,56,Vdovský/vdovecký,Ženy,1731,42
+2024,56,Sirotský,Muži,0,13
+2024,56,Sirotský,Ženy,2,10
+2024,56,Výsluhový,Muži,19,1
+2024,56,Výsluhový,Ženy,9,0
+2024,56,Z cudziny,Muži,235,9
+2024,56,Z cudziny,Ženy,171,4
+2024,57,Starobný,Muži,68,0
+2024,57,Predčasný,Muži,391,2
+2024,57,Predčasný,Ženy,153,1
+2024,57,Invalidný do 70 %,Muži,3424,58
+2024,57,Invalidný do 70 %,Ženy,4150,31
+2024,57,Invalidný nad 70 %,Muži,1918,104
+2024,57,Invalidný nad 70 %,Ženy,1905,63
+2024,57,Vdovský/vdovecký,Muži,380,8
+2024,57,Vdovský/vdovecký,Ženy,2030,22
+2024,57,Sirotský,Muži,1,4
+2024,57,Sirotský,Ženy,0,7
+2024,57,Výsluhový,Muži,24,0
+2024,57,Výsluhový,Ženy,14,0
+2024,57,Z cudziny,Muži,232,13
+2024,57,Z cudziny,Ženy,191,6
+2024,58,Starobný,Muži,102,0
+2024,58,Starobný,Ženy,1,0
+2024,58,Predčasný,Muži,858,10
+2024,58,Predčasný,Ženy,452,2
+2024,58,Invalidný do 70 %,Muži,3630,67
+2024,58,Invalidný do 70 %,Ženy,4671,32
+2024,58,Invalidný nad 70 %,Muži,2249,130
+2024,58,Invalidný nad 70 %,Ženy,2104,78
+2024,58,Vdovský/vdovecký,Muži,484,18
+2024,58,Vdovský/vdovecký,Ženy,2575,35
+2024,58,Sirotský,Muži,0,5
+2024,58,Sirotský,Ženy,2,11
+2024,58,Výsluhový,Muži,29,1
+2024,58,Výsluhový,Ženy,10,0
+2024,58,Z cudziny,Muži,278,8
+2024,58,Z cudziny,Ženy,173,7
+2024,59,Starobný,Muži,363,6
+2024,59,Starobný,Ženy,11,0
+2024,59,Predčasný,Muži,1956,18
+2024,59,Predčasný,Ženy,1229,4
+2024,59,Invalidný do 70 %,Muži,3852,58
+2024,59,Invalidný do 70 %,Ženy,4989,31
+2024,59,Invalidný nad 70 %,Muži,2400,142
+2024,59,Invalidný nad 70 %,Ženy,2303,69
+2024,59,Vdovský/vdovecký,Muži,559,21
+2024,59,Vdovský/vdovecký,Ženy,2954,34
+2024,59,Sirotský,Muži,1,3
+2024,59,Sirotský,Ženy,0,6
+2024,59,Výsluhový,Muži,198,2
+2024,59,Výsluhový,Ženy,28,0
+2024,59,Z cudziny,Muži,302,8
+2024,59,Z cudziny,Ženy,224,3
+2024,60,Starobný,Muži,658,5
+2024,60,Starobný,Ženy,29,0
+2024,60,Predčasný,Muži,3606,25
+2024,60,Predčasný,Ženy,3050,11
+2024,60,Invalidný do 70 %,Muži,4093,69
+2024,60,Invalidný do 70 %,Ženy,5006,35
+2024,60,Invalidný nad 70 %,Muži,2708,141
+2024,60,Invalidný nad 70 %,Ženy,2600,93
+2024,60,Vdovský/vdovecký,Muži,626,25
+2024,60,Vdovský/vdovecký,Ženy,3493,42
+2024,60,Sirotský,Muži,1,4
+2024,60,Sirotský,Ženy,2,2
+2024,60,Výsluhový,Muži,444,4
+2024,60,Výsluhový,Ženy,62,0
+2024,60,Z cudziny,Muži,361,13
+2024,60,Z cudziny,Ženy,288,5
+2024,61,Starobný,Muži,747,11
+2024,61,Starobný,Ženy,44,2
+2024,61,Predčasný,Muži,5815,54
+2024,61,Predčasný,Ženy,7292,33
+2024,61,Invalidný do 70 %,Muži,3908,70
+2024,61,Invalidný do 70 %,Ženy,4434,41
+2024,61,Invalidný nad 70 %,Muži,2820,147
+2024,61,Invalidný nad 70 %,Ženy,2636,84
+2024,61,Vdovský/vdovecký,Muži,719,18
+2024,61,Vdovský/vdovecký,Ženy,3830,43
+2024,61,Sirotský,Muži,0,1
+2024,61,Sirotský,Ženy,3,1
+2024,61,Výsluhový,Muži,538,8
+2024,61,Výsluhový,Ženy,47,0
+2024,61,Z cudziny,Muži,381,11
+2024,61,Z cudziny,Ženy,472,8
+2024,62,Starobný,Muži,1216,16
+2024,62,Starobný,Ženy,16758,107
+2024,62,Predčasný,Muži,9084,124
+2024,62,Predčasný,Ženy,3240,19
+2024,62,Invalidný do 70 %,Muži,3017,66
+2024,62,Invalidný do 70 %,Ženy,2031,34
+2024,62,Invalidný nad 70 %,Muži,2788,169
+2024,62,Invalidný nad 70 %,Ženy,1775,71
+2024,62,Vdovský/vdovecký,Muži,796,24
+2024,62,Vdovský/vdovecký,Ženy,4163,62
+2024,62,Sirotský,Ženy,1,0
+2024,62,Výsluhový,Muži,582,4
+2024,62,Výsluhový,Ženy,74,1
+2024,62,Z cudziny,Muži,413,14
+2024,62,Z cudziny,Ženy,659,10
+2024,63,Starobný,Muži,19914,326
+2024,63,Starobný,Ženy,32757,218
+2024,63,Predčasný,Muži,1663,18
+2024,63,Predčasný,Ženy,136,2
+2024,63,Invalidný do 70 %,Muži,1285,50
+2024,63,Invalidný do 70 %,Ženy,236,5
+2024,63,Invalidný nad 70 %,Muži,1741,111
+2024,63,Invalidný nad 70 %,Ženy,623,26
+2024,63,Vdovský/vdovecký,Muži,993,25
+2024,63,Vdovský/vdovecký,Ženy,5099,72
+2024,63,Výsluhový,Muži,718,8
+2024,63,Výsluhový,Ženy,86,2
+2024,63,Z cudziny,Muži,475,13
+2024,63,Z cudziny,Ženy,1169,12
+2024,64,Starobný,Muži,29190,564
+2024,64,Starobný,Ženy,33751,272
+2024,64,Invalidný do 70 %,Muži,87,6
+2024,64,Invalidný do 70 %,Ženy,64,2
+2024,64,Invalidný nad 70 %,Muži,535,32
+2024,64,Invalidný nad 70 %,Ženy,411,26
+2024,64,Vdovský/vdovecký,Muži,1176,28
+2024,64,Vdovský/vdovecký,Ženy,5467,59
+2024,64,Výsluhový,Muži,796,11
+2024,64,Výsluhový,Ženy,126,1
+2024,64,Z cudziny,Muži,687,18
+2024,64,Z cudziny,Ženy,1361,18
+2024,65,Starobný,Muži,28716,615
+2024,65,Starobný,Ženy,33090,290
+2024,65,Invalidný do 70 %,Muži,54,4
+2024,65,Invalidný do 70 %,Ženy,40,0
+2024,65,Invalidný nad 70 %,Muži,467,53
+2024,65,Invalidný nad 70 %,Ženy,433,30
+2024,65,Vdovský/vdovecký,Muži,1246,34
+2024,65,Vdovský/vdovecký,Ženy,5942,71
+2024,65,Sirotský,Muži,0,1
+2024,65,Výsluhový,Muži,810,8
+2024,65,Výsluhový,Ženy,102,0
+2024,65,Z cudziny,Muži,1120,33
+2024,65,Z cudziny,Ženy,1620,18
+2024,66,Starobný,Muži,29271,716
+2024,66,Starobný,Ženy,34735,339
+2024,66,Invalidný do 70 %,Muži,61,5
+2024,66,Invalidný do 70 %,Ženy,55,3
+2024,66,Invalidný nad 70 %,Muži,428,19
+2024,66,Invalidný nad 70 %,Ženy,476,19
+2024,66,Vdovský/vdovecký,Muži,1418,53
+2024,66,Vdovský/vdovecký,Ženy,6793,95
+2024,66,Výsluhový,Muži,810,11
+2024,66,Výsluhový,Ženy,146,1
+2024,66,Z cudziny,Muži,1549,40
+2024,66,Z cudziny,Ženy,2035,21
+2024,67,Starobný,Muži,29591,730
+2024,67,Starobný,Ženy,35415,388
+2024,67,Invalidný do 70 %,Muži,51,1
+2024,67,Invalidný do 70 %,Ženy,52,2
+2024,67,Invalidný nad 70 %,Muži,377,41
+2024,67,Invalidný nad 70 %,Ženy,528,24
+2024,67,Vdovský/vdovecký,Muži,1680,56
+2024,67,Vdovský/vdovecký,Ženy,7666,114
+2024,67,Výsluhový,Muži,1050,24
+2024,67,Výsluhový,Ženy,215,1
+2024,67,Z cudziny,Muži,1765,48
+2024,67,Z cudziny,Ženy,2157,28
+2024,68,Starobný,Muži,29250,680
+2024,68,Starobný,Ženy,36122,428
+2024,68,Invalidný do 70 %,Muži,49,5
+2024,68,Invalidný do 70 %,Ženy,60,3
+2024,68,Invalidný nad 70 %,Muži,326,31
+2024,68,Invalidný nad 70 %,Ženy,674,31
+2024,68,Vdovský/vdovecký,Muži,1794,75
+2024,68,Vdovský/vdovecký,Ženy,8454,148
+2024,68,Výsluhový,Muži,1130,20
+2024,68,Výsluhový,Ženy,258,1
+2024,68,Z cudziny,Muži,1802,53
+2024,68,Z cudziny,Ženy,2043,31
+2024,69,Starobný,Muži,28350,812
+2024,69,Starobný,Ženy,35340,466
+2024,69,Invalidný do 70 %,Muži,29,4
+2024,69,Invalidný do 70 %,Ženy,60,2
+2024,69,Invalidný nad 70 %,Muži,296,32
+2024,69,Invalidný nad 70 %,Ženy,962,25
+2024,69,Vdovský/vdovecký,Muži,1995,71
+2024,69,Vdovský/vdovecký,Ženy,9271,155
+2024,69,Výsluhový,Muži,1127,22
+2024,69,Výsluhový,Ženy,309,1
+2024,69,Z cudziny,Muži,1782,52
+2024,69,Z cudziny,Ženy,1889,26
+2024,70,Starobný,Muži,26932,802
+2024,70,Starobný,Ženy,33905,503
+2024,70,Invalidný do 70 %,Muži,18,4
+2024,70,Invalidný do 70 %,Ženy,48,2
+2024,70,Invalidný nad 70 %,Muži,370,34
+2024,70,Invalidný nad 70 %,Ženy,1025,41
+2024,70,Vdovský/vdovecký,Muži,2049,76
+2024,70,Vdovský/vdovecký,Ženy,9711,198
+2024,70,Výsluhový,Muži,1196,21
+2024,70,Výsluhový,Ženy,300,8
+2024,70,Z cudziny,Muži,1639,65
+2024,70,Z cudziny,Ženy,1688,30
+2024,71,Starobný,Muži,25492,869
+2024,71,Starobný,Ženy,33031,508
+2024,71,Invalidný do 70 %,Muži,23,5
+2024,71,Invalidný do 70 %,Ženy,62,1
+2024,71,Invalidný nad 70 %,Muži,501,43
+2024,71,Invalidný nad 70 %,Ženy,1033,37
+2024,71,Vdovský/vdovecký,Muži,2179,106
+2024,71,Vdovský/vdovecký,Ženy,10249,195
+2024,71,Výsluhový,Muži,1115,24
+2024,71,Výsluhový,Ženy,324,5
+2024,71,Z cudziny,Muži,1568,56
+2024,71,Z cudziny,Ženy,1544,20
+2024,72,Starobný,Muži,23986,813
+2024,72,Starobný,Ženy,32531,524
+2024,72,Invalidný do 70 %,Muži,22,0
+2024,72,Invalidný do 70 %,Ženy,48,0
+2024,72,Invalidný nad 70 %,Muži,728,58
+2024,72,Invalidný nad 70 %,Ženy,1084,29
+2024,72,Vdovský/vdovecký,Muži,2208,85
+2024,72,Vdovský/vdovecký,Ženy,11008,225
+2024,72,Výsluhový,Muži,1011,24
+2024,72,Výsluhový,Ženy,317,3
+2024,72,Z cudziny,Muži,1393,50
+2024,72,Z cudziny,Ženy,1377,17
+2024,73,Starobný,Muži,22434,855
+2024,73,Starobný,Ženy,31567,598
+2024,73,Invalidný do 70 %,Muži,26,2
+2024,73,Invalidný do 70 %,Ženy,19,0
+2024,73,Invalidný nad 70 %,Muži,680,38
+2024,73,Invalidný nad 70 %,Ženy,988,38
+2024,73,Vdovský/vdovecký,Muži,2303,108
+2024,73,Vdovský/vdovecký,Ženy,11583,263
+2024,73,Výsluhový,Muži,947,22
+2024,73,Výsluhový,Ženy,346,1
+2024,73,Z cudziny,Muži,1252,45
+2024,73,Z cudziny,Ženy,1163,25
+2024,74,Starobný,Muži,20655,814
+2024,74,Starobný,Ženy,29577,619
+2024,74,Invalidný do 70 %,Muži,24,1
+2024,74,Invalidný do 70 %,Ženy,13,1
+2024,74,Invalidný nad 70 %,Muži,393,27
+2024,74,Invalidný nad 70 %,Ženy,864,47
+2024,74,Vdovský/vdovecký,Muži,2192,129
+2024,74,Vdovský/vdovecký,Ženy,11838,301
+2024,74,Výsluhový,Muži,727,14
+2024,74,Výsluhový,Ženy,348,3
+2024,74,Z cudziny,Muži,1005,47
+2024,74,Z cudziny,Ženy,1038,27
+2024,75,Starobný,Muži,17892,850
+2024,75,Starobný,Ženy,26149,599
+2024,75,Invalidný do 70 %,Muži,16,1
+2024,75,Invalidný do 70 %,Ženy,10,1
+2024,75,Invalidný nad 70 %,Muži,339,32
+2024,75,Invalidný nad 70 %,Ženy,1054,57
+2024,75,Vdovský/vdovecký,Muži,2222,132
+2024,75,Vdovský/vdovecký,Ženy,11355,312
+2024,75,Výsluhový,Muži,615,18
+2024,75,Výsluhový,Ženy,252,9
+2024,75,Z cudziny,Muži,850,37
+2024,75,Z cudziny,Ženy,775,21
+2024,76,Starobný,Muži,16543,791
+2024,76,Starobný,Ženy,24810,656
+2024,76,Invalidný do 70 %,Muži,14,0
+2024,76,Invalidný do 70 %,Ženy,10,0
+2024,76,Invalidný nad 70 %,Muži,331,47
+2024,76,Invalidný nad 70 %,Ženy,1278,22
+2024,76,Vdovský/vdovecký,Muži,2211,135
+2024,76,Vdovský/vdovecký,Ženy,11665,361
+2024,76,Výsluhový,Muži,586,34
+2024,76,Výsluhový,Ženy,231,5
+2024,76,Z cudziny,Muži,666,38
+2024,76,Z cudziny,Ženy,728,25
+2024,77,Starobný,Muži,14716,761
+2024,77,Starobný,Ženy,24376,732
+2024,77,Invalidný do 70 %,Muži,14,2
+2024,77,Invalidný nad 70 %,Muži,286,27
+2024,77,Invalidný nad 70 %,Ženy,7,0
+2024,77,Vdovský/vdovecký,Muži,2196,133
+2024,77,Vdovský/vdovecký,Ženy,11845,404
+2024,77,Výsluhový,Muži,385,14
+2024,77,Výsluhový,Ženy,210,6
+2024,77,Z cudziny,Muži,588,32
+2024,77,Z cudziny,Ženy,642,18
+2024,78,Starobný,Muži,11630,671
+2024,78,Starobný,Ženy,20322,689
+2024,78,Invalidný do 70 %,Muži,14,2
+2024,78,Invalidný nad 70 %,Muži,256,11
+2024,78,Vdovský/vdovecký,Muži,1769,135
+2024,78,Vdovský/vdovecký,Ženy,10469,387
+2024,78,Výsluhový,Muži,254,12
+2024,78,Výsluhový,Ženy,172,2
+2024,78,Z cudziny,Muži,449,28
+2024,78,Z cudziny,Ženy,527,17
+2024,79,Starobný,Muži,10093,720
+2024,79,Starobný,Ženy,18028,749
+2024,79,Invalidný nad 70 %,Muži,1,0
+2024,79,Invalidný nad 70 %,Ženy,1,0
+2024,79,Vdovský/vdovecký,Muži,1646,112
+2024,79,Vdovský/vdovecký,Ženy,10064,447
+2024,79,Výsluhový,Muži,174,6
+2024,79,Výsluhový,Ženy,143,3
+2024,79,Z cudziny,Muži,347,18
+2024,79,Z cudziny,Ženy,422,21
+2024,80,Starobný,Muži,9517,681
+2024,80,Starobný,Ženy,18135,840
+2024,80,Vdovský/vdovecký,Muži,1805,153
+2024,80,Vdovský/vdovecký,Ženy,10866,533
+2024,80,Výsluhový,Muži,160,6
+2024,80,Výsluhový,Ženy,126,6
+2024,80,Z cudziny,Muži,309,19
+2024,80,Z cudziny,Ženy,415,21
+2024,81,Starobný,Muži,8292,661
+2024,81,Starobný,Ženy,15980,793
+2024,81,Vdovský/vdovecký,Muži,1670,169
+2024,81,Vdovský/vdovecký,Ženy,10093,547
+2024,81,Výsluhový,Muži,125,8
+2024,81,Výsluhový,Ženy,116,3
+2024,81,Z cudziny,Muži,230,21
+2024,81,Z cudziny,Ženy,334,15
+2024,82,Starobný,Muži,7430,658
+2024,82,Starobný,Ženy,15199,871
+2024,82,Vdovský/vdovecký,Muži,1659,180
+2024,82,Vdovský/vdovecký,Ženy,10125,606
+2024,82,Výsluhový,Muži,72,3
+2024,82,Výsluhový,Ženy,105,10
+2024,82,Z cudziny,Muži,209,17
+2024,82,Z cudziny,Ženy,290,14
+2024,83,Starobný,Muži,6580,613
+2024,83,Starobný,Ženy,14003,960
+2024,83,Invalidný nad 70 %,Muži,2,0
+2024,83,Vdovský/vdovecký,Muži,1578,166
+2024,83,Vdovský/vdovecký,Ženy,9847,727
+2024,83,Výsluhový,Muži,57,6
+2024,83,Výsluhový,Ženy,115,8
+2024,83,Z cudziny,Muži,160,9
+2024,83,Z cudziny,Ženy,236,17
+2024,84,Starobný,Muži,5739,580
+2024,84,Starobný,Ženy,12600,974
+2024,84,Vdovský/vdovecký,Muži,1564,188
+2024,84,Vdovský/vdovecký,Ženy,9394,748
+2024,84,Výsluhový,Muži,49,4
+2024,84,Výsluhový,Ženy,104,7
+2024,84,Z cudziny,Muži,97,10
+2024,84,Z cudziny,Ženy,197,14
+2024,85,Starobný,Muži,4579,577
+2024,85,Starobný,Ženy,10852,933
+2024,85,Invalidný nad 70 %,Muži,0,1
+2024,85,Invalidný nad 70 %,Ženy,1,0
+2024,85,Vdovský/vdovecký,Muži,1360,185
+2024,85,Vdovský/vdovecký,Ženy,8340,738
+2024,85,Výsluhový,Muži,23,1
+2024,85,Výsluhový,Ženy,103,4
+2024,85,Z cudziny,Muži,86,11
+2024,85,Z cudziny,Ženy,144,12
+2024,86,Starobný,Muži,3724,502
+2024,86,Starobný,Ženy,9393,922
+2024,86,Vdovský/vdovecký,Muži,1197,177
+2024,86,Vdovský/vdovecký,Ženy,7548,755
+2024,86,Výsluhový,Muži,32,3
+2024,86,Výsluhový,Ženy,98,8
+2024,86,Z cudziny,Muži,66,6
+2024,86,Z cudziny,Ženy,87,4
+2024,87,Starobný,Muži,3014,468
+2024,87,Starobný,Ženy,7811,910
+2024,87,Invalidný nad 70 %,Muži,1,0
+2024,87,Vdovský/vdovecký,Muži,1053,164
+2024,87,Vdovský/vdovecký,Ženy,6367,756
+2024,87,Výsluhový,Muži,27,2
+2024,87,Výsluhový,Ženy,107,12
+2024,87,Z cudziny,Muži,55,11
+2024,87,Z cudziny,Ženy,58,5
+2024,88,Starobný,Muži,2431,414
+2024,88,Starobný,Ženy,6681,963
+2024,88,Vdovský/vdovecký,Muži,960,193
+2024,88,Vdovský/vdovecký,Ženy,5570,811
+2024,88,Výsluhový,Muži,29,6
+2024,88,Výsluhový,Ženy,91,22
+2024,88,Z cudziny,Muži,21,10
+2024,88,Z cudziny,Ženy,50,5
+2024,89,Starobný,Muži,1978,346
+2024,89,Starobný,Ženy,5601,840
+2024,89,Vdovský/vdovecký,Muži,796,151
+2024,89,Vdovský/vdovecký,Ženy,4806,730
+2024,89,Výsluhový,Muži,14,4
+2024,89,Výsluhový,Ženy,76,10
+2024,89,Z cudziny,Muži,27,2
+2024,89,Z cudziny,Ženy,27,3
+2024,90,Starobný,Muži,1634,328
+2024,90,Starobný,Ženy,4502,809
+2024,90,Vdovský/vdovecký,Muži,744,157
+2024,90,Vdovský/vdovecký,Ženy,3934,710
+2024,90,Výsluhový,Muži,18,4
+2024,90,Výsluhový,Ženy,73,9
+2024,90,Z cudziny,Muži,10,2
+2024,90,Z cudziny,Ženy,15,3
+2024,91,Starobný,Muži,1285,290
+2024,91,Starobný,Ženy,3670,718
+2024,91,Vdovský/vdovecký,Muži,616,133
+2024,91,Vdovský/vdovecký,Ženy,3229,627
+2024,91,Výsluhový,Muži,22,3
+2024,91,Výsluhový,Ženy,59,12
+2024,91,Z cudziny,Muži,3,1
+2024,91,Z cudziny,Ženy,10,3
+2024,92,Starobný,Muži,991,250
+2024,92,Starobný,Ženy,3135,632
+2024,92,Invalidný do 70 %,Ženy,1,0
+2024,92,Vdovský/vdovecký,Muži,521,127
+2024,92,Vdovský/vdovecký,Ženy,2769,576
+2024,92,Výsluhový,Muži,14,3
+2024,92,Výsluhový,Ženy,59,7
+2024,92,Z cudziny,Muži,7,2
+2024,92,Z cudziny,Ženy,4,0
+2024,93,Starobný,Muži,685,166
+2024,93,Starobný,Ženy,2240,486
+2024,93,Vdovský/vdovecký,Muži,360,106
+2024,93,Vdovský/vdovecký,Ženy,1999,437
+2024,93,Výsluhový,Muži,3,3
+2024,93,Výsluhový,Ženy,51,7
+2024,93,Z cudziny,Muži,3,1
+2024,93,Z cudziny,Ženy,9,2
+2024,94,Starobný,Muži,460,134
+2024,94,Starobný,Ženy,1577,414
+2024,94,Vdovský/vdovecký,Muži,270,92
+2024,94,Vdovský/vdovecký,Ženy,1426,374
+2024,94,Výsluhový,Muži,9,4
+2024,94,Výsluhový,Ženy,28,11
+2024,94,Z cudziny,Muži,1,1
+2024,94,Z cudziny,Ženy,2,0
+2024,95,Starobný,Muži,315,82
+2024,95,Starobný,Ženy,1123,292
+2024,95,Vdovský/vdovecký,Muži,198,52
+2024,95,Vdovský/vdovecký,Ženy,1047,263
+2024,95,Výsluhový,Muži,11,2
+2024,95,Výsluhový,Ženy,14,9
+2024,95,Z cudziny,Muži,1,0
+2024,95,Z cudziny,Ženy,2,2
+2024,96,Starobný,Muži,188,65
+2024,96,Starobný,Ženy,745,226
+2024,96,Vdovský/vdovecký,Muži,114,46
+2024,96,Vdovský/vdovecký,Ženy,674,209
+2024,96,Výsluhový,Muži,4,1
+2024,96,Výsluhový,Ženy,14,4
+2024,96,Z cudziny,Ženy,2,1
+2024,97,Starobný,Muži,119,45
+2024,97,Starobný,Ženy,461,168
+2024,97,Vdovský/vdovecký,Muži,82,36
+2024,97,Vdovský/vdovecký,Ženy,417,163
+2024,97,Výsluhový,Muži,2,2
+2024,97,Výsluhový,Ženy,15,1
+2024,97,Z cudziny,Muži,0,1
+2024,97,Z cudziny,Ženy,1,0
+2024,98,Starobný,Muži,65,25
+2024,98,Starobný,Ženy,295,100
+2024,98,Vdovský/vdovecký,Muži,44,18
+2024,98,Vdovský/vdovecký,Ženy,279,91
+2024,98,Výsluhový,Muži,2,0
+2024,98,Výsluhový,Ženy,2,3
+2024,98,Z cudziny,Muži,1,1
+2024,99,Starobný,Muži,34,23
+2024,99,Starobný,Ženy,183,87
+2024,99,Vdovský/vdovecký,Muži,27,16
+2024,99,Vdovský/vdovecký,Ženy,170,86
+2024,99,Výsluhový,Ženy,1,0
+2024,100,Starobný,Muži,34,12
+2024,100,Starobný,Ženy,107,52
+2024,100,Vdovský/vdovecký,Muži,24,8
+2024,100,Vdovský/vdovecký,Ženy,106,53
+2024,100,Výsluhový,Muži,1,0
+2024,100,Výsluhový,Ženy,1,0
+2024,101,Starobný,Muži,15,5
+2024,101,Starobný,Ženy,53,29
+2024,101,Vdovský/vdovecký,Muži,11,5
+2024,101,Vdovský/vdovecký,Ženy,51,28
+2024,101,Výsluhový,Ženy,1,1
+2024,102,Starobný,Muži,7,3
+2024,102,Starobný,Ženy,33,18
+2024,102,Vdovský/vdovecký,Muži,7,2
+2024,102,Vdovský/vdovecký,Ženy,28,17
+2024,102,Výsluhový,Muži,1,0
+2024,102,Z cudziny,Ženy,1,0
+2024,103,Starobný,Muži,1,4
+2024,103,Starobný,Ženy,22,6
+2024,103,Vdovský/vdovecký,Muži,0,2
+2024,103,Vdovský/vdovecký,Ženy,22,6
+2024,104,Starobný,Muži,2,0
+2024,104,Starobný,Ženy,7,2
+2024,104,Vdovský/vdovecký,Muži,1,0
+2024,104,Vdovský/vdovecký,Ženy,8,2
+2024,105,Starobný,Muži,0,1
+2024,105,Starobný,Ženy,1,1
+2024,105,Vdovský/vdovecký,Muži,0,1
+2024,105,Vdovský/vdovecký,Ženy,2,1
+2024,106,Starobný,Ženy,1,0
+2024,106,Vdovský/vdovecký,Ženy,1,0
+2024,109,Starobný,Ženy,1,0
+2025,0,Sirotský,Muži,5,0
+2025,0,Sirotský,Ženy,3,0
+2025,1,Sirotský,Muži,19,1
+2025,1,Sirotský,Ženy,21,0
+2025,1,Z cudziny,Muži,1,0
+2025,2,Sirotský,Muži,40,0
+2025,2,Sirotský,Ženy,38,0
+2025,2,Z cudziny,Muži,1,0
+2025,3,Sirotský,Muži,75,0
+2025,3,Sirotský,Ženy,63,0
+2025,3,Z cudziny,Muži,4,0
+2025,3,Z cudziny,Ženy,2,0
+2025,4,Sirotský,Muži,94,0
+2025,4,Sirotský,Ženy,111,0
+2025,4,Z cudziny,Muži,4,0
+2025,4,Z cudziny,Ženy,5,0
+2025,5,Sirotský,Muži,127,1
+2025,5,Sirotský,Ženy,122,1
+2025,5,Z cudziny,Muži,7,0
+2025,5,Z cudziny,Ženy,12,0
+2025,6,Sirotský,Muži,175,0
+2025,6,Sirotský,Ženy,151,1
+2025,6,Z cudziny,Muži,8,0
+2025,6,Z cudziny,Ženy,4,0
+2025,7,Sirotský,Muži,239,1
+2025,7,Sirotský,Ženy,206,1
+2025,7,Z cudziny,Muži,11,0
+2025,7,Z cudziny,Ženy,12,0
+2025,8,Sirotský,Muži,304,3
+2025,8,Sirotský,Ženy,249,0
+2025,8,Z cudziny,Muži,13,0
+2025,8,Z cudziny,Ženy,9,0
+2025,9,Sirotský,Muži,301,2
+2025,9,Sirotský,Ženy,304,2
+2025,9,Z cudziny,Muži,3,0
+2025,9,Z cudziny,Ženy,11,0
+2025,10,Sirotský,Muži,395,3
+2025,10,Sirotský,Ženy,362,2
+2025,10,Z cudziny,Muži,21,0
+2025,10,Z cudziny,Ženy,13,0
+2025,11,Sirotský,Muži,439,3
+2025,11,Sirotský,Ženy,430,4
+2025,11,Z cudziny,Muži,18,0
+2025,11,Z cudziny,Ženy,18,1
+2025,12,Sirotský,Muži,502,2
+2025,12,Sirotský,Ženy,531,3
+2025,12,Z cudziny,Muži,15,0
+2025,12,Z cudziny,Ženy,19,0
+2025,13,Sirotský,Muži,605,6
+2025,13,Sirotský,Ženy,530,0
+2025,13,Výsluhový,Ženy,1,0
+2025,13,Z cudziny,Muži,25,0
+2025,13,Z cudziny,Ženy,16,0
+2025,14,Sirotský,Muži,694,3
+2025,14,Sirotský,Ženy,683,6
+2025,14,Výsluhový,Ženy,1,0
+2025,14,Z cudziny,Muži,10,0
+2025,14,Z cudziny,Ženy,22,0
+2025,15,Sirotský,Muži,774,7
+2025,15,Sirotský,Ženy,803,8
+2025,15,Z cudziny,Muži,26,0
+2025,15,Z cudziny,Ženy,35,0
+2025,16,Sirotský,Muži,857,116
+2025,16,Sirotský,Ženy,811,90
+2025,16,Výsluhový,Ženy,1,0
+2025,16,Z cudziny,Muži,25,4
+2025,16,Z cudziny,Ženy,22,1
+2025,17,Sirotský,Muži,869,106
+2025,17,Sirotský,Ženy,827,79
+2025,17,Z cudziny,Muži,31,2
+2025,17,Z cudziny,Ženy,25,1
+2025,18,Invalidný do 70 %,Muži,42,1
+2025,18,Invalidný do 70 %,Ženy,26,0
+2025,18,Invalidný nad 70 %,Muži,93,2
+2025,18,Invalidný nad 70 %,Ženy,57,1
+2025,18,Sirotský,Muži,847,199
+2025,18,Sirotský,Ženy,820,167
+2025,18,Výsluhový,Ženy,1,0
+2025,18,Z cudziny,Muži,22,4
+2025,18,Z cudziny,Ženy,19,3
+2025,19,Invalidný do 70 %,Muži,157,1
+2025,19,Invalidný do 70 %,Ženy,126,0
+2025,19,Invalidný nad 70 %,Muži,339,5
+2025,19,Invalidný nad 70 %,Ženy,176,2
+2025,19,Vdovský/vdovecký,Ženy,1,0
+2025,19,Sirotský,Muži,655,389
+2025,19,Sirotský,Ženy,731,298
+2025,19,Výsluhový,Muži,0,1
+2025,19,Výsluhový,Ženy,2,0
+2025,19,Z cudziny,Muži,17,10
+2025,19,Z cudziny,Ženy,24,4
+2025,20,Invalidný do 70 %,Muži,273,0
+2025,20,Invalidný do 70 %,Ženy,197,1
+2025,20,Invalidný nad 70 %,Muži,341,5
+2025,20,Invalidný nad 70 %,Ženy,236,3
+2025,20,Sirotský,Muži,426,227
+2025,20,Sirotský,Ženy,545,189
+2025,20,Z cudziny,Muži,14,10
+2025,20,Z cudziny,Ženy,23,6
+2025,21,Invalidný do 70 %,Muži,292,1
+2025,21,Invalidný do 70 %,Ženy,212,1
+2025,21,Invalidný nad 70 %,Muži,461,5
+2025,21,Invalidný nad 70 %,Ženy,249,5
+2025,21,Sirotský,Muži,360,134
+2025,21,Sirotský,Ženy,509,160
+2025,21,Z cudziny,Muži,3,8
+2025,21,Z cudziny,Ženy,14,5
+2025,22,Invalidný do 70 %,Muži,279,1
+2025,22,Invalidný do 70 %,Ženy,266,2
+2025,22,Invalidný nad 70 %,Muži,387,6
+2025,22,Invalidný nad 70 %,Ženy,254,4
+2025,22,Vdovský/vdovecký,Ženy,1,0
+2025,22,Sirotský,Muži,347,134
+2025,22,Sirotský,Ženy,540,163
+2025,22,Výsluhový,Muži,1,0
+2025,22,Z cudziny,Muži,9,4
+2025,22,Z cudziny,Ženy,20,7
+2025,23,Invalidný do 70 %,Muži,370,7
+2025,23,Invalidný do 70 %,Ženy,299,6
+2025,23,Invalidný nad 70 %,Muži,395,7
+2025,23,Invalidný nad 70 %,Ženy,254,3
+2025,23,Vdovský/vdovecký,Ženy,2,0
+2025,23,Sirotský,Muži,299,118
+2025,23,Sirotský,Ženy,442,192
+2025,23,Z cudziny,Muži,9,5
+2025,23,Z cudziny,Ženy,16,7
+2025,24,Invalidný do 70 %,Muži,350,8
+2025,24,Invalidný do 70 %,Ženy,315,2
+2025,24,Invalidný nad 70 %,Muži,423,4
+2025,24,Invalidný nad 70 %,Ženy,289,1
+2025,24,Vdovský/vdovecký,Muži,1,0
+2025,24,Sirotský,Muži,246,171
+2025,24,Sirotský,Ženy,398,273
+2025,24,Výsluhový,Muži,1,0
+2025,24,Výsluhový,Ženy,1,1
+2025,24,Z cudziny,Muži,12,6
+2025,24,Z cudziny,Ženy,14,11
+2025,25,Invalidný do 70 %,Muži,426,8
+2025,25,Invalidný do 70 %,Ženy,329,4
+2025,25,Invalidný nad 70 %,Muži,495,8
+2025,25,Invalidný nad 70 %,Ženy,296,2
+2025,25,Vdovský/vdovecký,Muži,2,0
+2025,25,Sirotský,Muži,136,231
+2025,25,Sirotský,Ženy,185,290
+2025,25,Výsluhový,Muži,1,1
+2025,25,Výsluhový,Ženy,1,3
+2025,25,Z cudziny,Muži,8,4
+2025,25,Z cudziny,Ženy,6,7
+2025,26,Invalidný do 70 %,Muži,407,2
+2025,26,Invalidný do 70 %,Ženy,384,7
+2025,26,Invalidný nad 70 %,Muži,457,7
+2025,26,Invalidný nad 70 %,Ženy,329,8
+2025,26,Vdovský/vdovecký,Muži,1,0
+2025,26,Vdovský/vdovecký,Ženy,5,0
+2025,26,Sirotský,Muži,1,0
+2025,26,Z cudziny,Ženy,2,0
+2025,27,Invalidný do 70 %,Muži,469,3
+2025,27,Invalidný do 70 %,Ženy,397,7
+2025,27,Invalidný nad 70 %,Muži,449,8
+2025,27,Invalidný nad 70 %,Ženy,362,2
+2025,27,Vdovský/vdovecký,Muži,2,0
+2025,27,Vdovský/vdovecký,Ženy,4,1
+2025,27,Z cudziny,Muži,2,1
+2025,27,Z cudziny,Ženy,1,0
+2025,28,Invalidný do 70 %,Muži,529,8
+2025,28,Invalidný do 70 %,Ženy,430,7
+2025,28,Invalidný nad 70 %,Muži,520,4
+2025,28,Invalidný nad 70 %,Ženy,329,7
+2025,28,Vdovský/vdovecký,Muži,2,0
+2025,28,Vdovský/vdovecký,Ženy,13,1
+2025,28,Z cudziny,Muži,6,0
+2025,28,Z cudziny,Ženy,1,0
+2025,29,Invalidný do 70 %,Muži,577,9
+2025,29,Invalidný do 70 %,Ženy,432,5
+2025,29,Invalidný nad 70 %,Muži,477,7
+2025,29,Invalidný nad 70 %,Ženy,387,6
+2025,29,Vdovský/vdovecký,Muži,4,0
+2025,29,Vdovský/vdovecký,Ženy,19,1
+2025,29,Z cudziny,Muži,3,0
+2025,29,Z cudziny,Ženy,2,0
+2025,30,Invalidný do 70 %,Muži,570,7
+2025,30,Invalidný do 70 %,Ženy,471,10
+2025,30,Invalidný nad 70 %,Muži,526,8
+2025,30,Invalidný nad 70 %,Ženy,358,4
+2025,30,Vdovský/vdovecký,Muži,3,0
+2025,30,Vdovský/vdovecký,Ženy,18,1
+2025,30,Výsluhový,Muži,1,0
+2025,30,Z cudziny,Muži,8,0
+2025,30,Z cudziny,Ženy,5,0
+2025,31,Invalidný do 70 %,Muži,640,10
+2025,31,Invalidný do 70 %,Ženy,512,9
+2025,31,Invalidný nad 70 %,Muži,571,2
+2025,31,Invalidný nad 70 %,Ženy,406,11
+2025,31,Vdovský/vdovecký,Muži,4,0
+2025,31,Vdovský/vdovecký,Ženy,22,3
+2025,31,Z cudziny,Muži,11,1
+2025,31,Z cudziny,Ženy,10,0
+2025,32,Invalidný do 70 %,Muži,707,15
+2025,32,Invalidný do 70 %,Ženy,562,8
+2025,32,Invalidný nad 70 %,Muži,634,6
+2025,32,Invalidný nad 70 %,Ženy,497,4
+2025,32,Vdovský/vdovecký,Muži,5,1
+2025,32,Vdovský/vdovecký,Ženy,35,0
+2025,32,Z cudziny,Muži,8,0
+2025,32,Z cudziny,Ženy,4,0
+2025,33,Invalidný do 70 %,Muži,805,13
+2025,33,Invalidný do 70 %,Ženy,654,11
+2025,33,Invalidný nad 70 %,Muži,653,15
+2025,33,Invalidný nad 70 %,Ženy,494,7
+2025,33,Vdovský/vdovecký,Muži,10,0
+2025,33,Vdovský/vdovecký,Ženy,48,0
+2025,33,Z cudziny,Muži,16,0
+2025,33,Z cudziny,Ženy,14,0
+2025,34,Invalidný do 70 %,Muži,867,13
+2025,34,Invalidný do 70 %,Ženy,705,9
+2025,34,Invalidný nad 70 %,Muži,743,10
+2025,34,Invalidný nad 70 %,Ženy,521,8
+2025,34,Vdovský/vdovecký,Muži,8,0
+2025,34,Vdovský/vdovecký,Ženy,52,4
+2025,34,Z cudziny,Muži,17,1
+2025,34,Z cudziny,Ženy,18,2
+2025,35,Invalidný do 70 %,Muži,887,10
+2025,35,Invalidný do 70 %,Ženy,710,16
+2025,35,Invalidný nad 70 %,Muži,680,9
+2025,35,Invalidný nad 70 %,Ženy,546,12
+2025,35,Vdovský/vdovecký,Muži,16,3
+2025,35,Vdovský/vdovecký,Ženy,72,3
+2025,35,Z cudziny,Muži,14,1
+2025,35,Z cudziny,Ženy,20,0
+2025,36,Invalidný do 70 %,Muži,838,13
+2025,36,Invalidný do 70 %,Ženy,786,13
+2025,36,Invalidný nad 70 %,Muži,751,8
+2025,36,Invalidný nad 70 %,Ženy,578,10
+2025,36,Vdovský/vdovecký,Muži,19,1
+2025,36,Vdovský/vdovecký,Ženy,85,1
+2025,36,Sirotský,Ženy,0,1
+2025,36,Z cudziny,Muži,27,0
+2025,36,Z cudziny,Ženy,17,0
+2025,37,Invalidný do 70 %,Muži,856,14
+2025,37,Invalidný do 70 %,Ženy,830,12
+2025,37,Invalidný nad 70 %,Muži,758,12
+2025,37,Invalidný nad 70 %,Ženy,585,13
+2025,37,Vdovský/vdovecký,Muži,25,1
+2025,37,Vdovský/vdovecký,Ženy,107,1
+2025,37,Z cudziny,Muži,32,0
+2025,37,Z cudziny,Ženy,24,0
+2025,38,Invalidný do 70 %,Muži,961,18
+2025,38,Invalidný do 70 %,Ženy,859,6
+2025,38,Invalidný nad 70 %,Muži,785,14
+2025,38,Invalidný nad 70 %,Ženy,673,10
+2025,38,Vdovský/vdovecký,Muži,30,1
+2025,38,Vdovský/vdovecký,Ženy,112,4
+2025,38,Výsluhový,Ženy,1,0
+2025,38,Z cudziny,Muži,46,1
+2025,38,Z cudziny,Ženy,30,1
+2025,39,Invalidný do 70 %,Muži,991,10
+2025,39,Invalidný do 70 %,Ženy,980,13
+2025,39,Invalidný nad 70 %,Muži,860,15
+2025,39,Invalidný nad 70 %,Ženy,680,13
+2025,39,Vdovský/vdovecký,Muži,37,0
+2025,39,Vdovský/vdovecký,Ženy,158,7
+2025,39,Sirotský,Ženy,0,1
+2025,39,Z cudziny,Muži,53,2
+2025,39,Z cudziny,Ženy,39,1
+2025,40,Invalidný do 70 %,Muži,1080,16
+2025,40,Invalidný do 70 %,Ženy,1037,20
+2025,40,Invalidný nad 70 %,Muži,958,16
+2025,40,Invalidný nad 70 %,Ženy,780,18
+2025,40,Vdovský/vdovecký,Muži,43,2
+2025,40,Vdovský/vdovecký,Ženy,169,10
+2025,40,Z cudziny,Muži,77,2
+2025,40,Z cudziny,Ženy,71,0
+2025,41,Invalidný do 70 %,Muži,1188,12
+2025,41,Invalidný do 70 %,Ženy,1156,19
+2025,41,Invalidný nad 70 %,Muži,971,24
+2025,41,Invalidný nad 70 %,Ženy,863,26
+2025,41,Vdovský/vdovecký,Muži,43,7
+2025,41,Vdovský/vdovecký,Ženy,182,17
+2025,41,Sirotský,Ženy,0,1
+2025,41,Z cudziny,Muži,82,0
+2025,41,Z cudziny,Ženy,85,1
+2025,42,Invalidný do 70 %,Muži,1224,25
+2025,42,Invalidný do 70 %,Ženy,1279,28
+2025,42,Invalidný nad 70 %,Muži,989,24
+2025,42,Invalidný nad 70 %,Ženy,850,24
+2025,42,Vdovský/vdovecký,Muži,60,2
+2025,42,Vdovský/vdovecký,Ženy,221,16
+2025,42,Výsluhový,Muži,1,0
+2025,42,Z cudziny,Muži,79,3
+2025,42,Z cudziny,Ženy,77,1
+2025,43,Invalidný do 70 %,Muži,1455,24
+2025,43,Invalidný do 70 %,Ženy,1399,18
+2025,43,Invalidný nad 70 %,Muži,985,23
+2025,43,Invalidný nad 70 %,Ženy,930,19
+2025,43,Vdovský/vdovecký,Muži,87,1
+2025,43,Vdovský/vdovecký,Ženy,260,19
+2025,43,Sirotský,Ženy,0,1
+2025,43,Výsluhový,Muži,2,0
+2025,43,Z cudziny,Muži,98,2
+2025,43,Z cudziny,Ženy,105,2
+2025,44,Invalidný do 70 %,Muži,1510,25
+2025,44,Invalidný do 70 %,Ženy,1480,19
+2025,44,Invalidný nad 70 %,Muži,1072,20
+2025,44,Invalidný nad 70 %,Ženy,955,13
+2025,44,Vdovský/vdovecký,Muži,86,2
+2025,44,Vdovský/vdovecký,Ženy,256,15
+2025,44,Z cudziny,Muži,99,1
+2025,44,Z cudziny,Ženy,101,1
+2025,45,Invalidný do 70 %,Muži,1631,30
+2025,45,Invalidný do 70 %,Ženy,1741,28
+2025,45,Invalidný nad 70 %,Muži,1106,30
+2025,45,Invalidný nad 70 %,Ženy,1006,24
+2025,45,Vdovský/vdovecký,Muži,111,12
+2025,45,Vdovský/vdovecký,Ženy,357,22
+2025,45,Sirotský,Ženy,0,1
+2025,45,Výsluhový,Muži,1,0
+2025,45,Z cudziny,Muži,116,1
+2025,45,Z cudziny,Ženy,65,2
+2025,46,Invalidný do 70 %,Muži,1883,26
+2025,46,Invalidný do 70 %,Ženy,2018,24
+2025,46,Invalidný nad 70 %,Muži,1198,18
+2025,46,Invalidný nad 70 %,Ženy,1181,27
+2025,46,Vdovský/vdovecký,Muži,96,12
+2025,46,Vdovský/vdovecký,Ženy,372,35
+2025,46,Sirotský,Muži,0,1
+2025,46,Sirotský,Ženy,0,2
+2025,46,Výsluhový,Muži,1,0
+2025,46,Výsluhový,Ženy,1,0
+2025,46,Z cudziny,Muži,114,5
+2025,46,Z cudziny,Ženy,101,3
+2025,47,Invalidný do 70 %,Muži,1977,25
+2025,47,Invalidný do 70 %,Ženy,2170,16
+2025,47,Invalidný nad 70 %,Muži,1260,39
+2025,47,Invalidný nad 70 %,Ženy,1258,27
+2025,47,Vdovský/vdovecký,Muži,118,13
+2025,47,Vdovský/vdovecký,Ženy,448,39
+2025,47,Sirotský,Muži,0,1
+2025,47,Sirotský,Ženy,0,1
+2025,47,Výsluhový,Ženy,1,0
+2025,47,Z cudziny,Muži,125,2
+2025,47,Z cudziny,Ženy,122,3
+2025,48,Invalidný do 70 %,Muži,2187,33
+2025,48,Invalidný do 70 %,Ženy,2335,29
+2025,48,Invalidný nad 70 %,Muži,1357,27
+2025,48,Invalidný nad 70 %,Ženy,1221,26
+2025,48,Vdovský/vdovecký,Muži,144,12
+2025,48,Vdovský/vdovecký,Ženy,464,40
+2025,48,Sirotský,Ženy,0,1
+2025,48,Výsluhový,Ženy,1,0
+2025,48,Z cudziny,Muži,150,8
+2025,48,Z cudziny,Ženy,103,5
+2025,49,Invalidný do 70 %,Muži,2322,42
+2025,49,Invalidný do 70 %,Ženy,2667,25
+2025,49,Invalidný nad 70 %,Muži,1428,48
+2025,49,Invalidný nad 70 %,Ženy,1331,40
+2025,49,Vdovský/vdovecký,Muži,154,11
+2025,49,Vdovský/vdovecký,Ženy,527,50
+2025,49,Sirotský,Muži,0,1
+2025,49,Výsluhový,Muži,1,0
+2025,49,Výsluhový,Ženy,1,0
+2025,49,Z cudziny,Muži,158,4
+2025,49,Z cudziny,Ženy,138,5
+2025,50,Invalidný do 70 %,Muži,2485,44
+2025,50,Invalidný do 70 %,Ženy,2871,32
+2025,50,Invalidný nad 70 %,Muži,1476,43
+2025,50,Invalidný nad 70 %,Ženy,1449,49
+2025,50,Vdovský/vdovecký,Muži,188,16
+2025,50,Vdovský/vdovecký,Ženy,565,70
+2025,50,Výsluhový,Muži,2,0
+2025,50,Výsluhový,Ženy,1,0
+2025,50,Z cudziny,Muži,157,5
+2025,50,Z cudziny,Ženy,109,9
+2025,51,Invalidný do 70 %,Muži,2631,42
+2025,51,Invalidný do 70 %,Ženy,3168,43
+2025,51,Invalidný nad 70 %,Muži,1500,54
+2025,51,Invalidný nad 70 %,Ženy,1508,46
+2025,51,Vdovský/vdovecký,Muži,176,26
+2025,51,Vdovský/vdovecký,Ženy,631,56
+2025,51,Výsluhový,Muži,2,0
+2025,51,Výsluhový,Ženy,4,0
+2025,51,Z cudziny,Muži,191,5
+2025,51,Z cudziny,Ženy,140,5
+2025,52,Invalidný do 70 %,Muži,2765,43
+2025,52,Invalidný do 70 %,Ženy,3339,33
+2025,52,Invalidný nad 70 %,Muži,1549,58
+2025,52,Invalidný nad 70 %,Ženy,1563,36
+2025,52,Vdovský/vdovecký,Muži,181,10
+2025,52,Vdovský/vdovecký,Ženy,956,31
+2025,52,Výsluhový,Muži,12,0
+2025,52,Výsluhový,Ženy,4,0
+2025,52,Z cudziny,Muži,188,4
+2025,52,Z cudziny,Ženy,136,2
+2025,53,Invalidný do 70 %,Muži,2750,39
+2025,53,Invalidný do 70 %,Ženy,3411,27
+2025,53,Invalidný nad 70 %,Muži,1544,66
+2025,53,Invalidný nad 70 %,Ženy,1626,50
+2025,53,Vdovský/vdovecký,Muži,252,8
+2025,53,Vdovský/vdovecký,Ženy,1184,38
+2025,53,Výsluhový,Muži,12,0
+2025,53,Výsluhový,Ženy,7,0
+2025,53,Z cudziny,Muži,217,4
+2025,53,Z cudziny,Ženy,159,2
+2025,54,Invalidný do 70 %,Muži,2872,38
+2025,54,Invalidný do 70 %,Ženy,3579,54
+2025,54,Invalidný nad 70 %,Muži,1597,75
+2025,54,Invalidný nad 70 %,Ženy,1615,39
+2025,54,Vdovský/vdovecký,Muži,258,18
+2025,54,Vdovský/vdovecký,Ženy,1223,31
+2025,54,Výsluhový,Muži,23,0
+2025,54,Výsluhový,Ženy,9,0
+2025,54,Z cudziny,Muži,236,6
+2025,54,Z cudziny,Ženy,168,2
+2025,55,Starobný,Muži,2,0
+2025,55,Invalidný do 70 %,Muži,3052,36
+2025,55,Invalidný do 70 %,Ženy,3643,41
+2025,55,Invalidný nad 70 %,Muži,1657,62
+2025,55,Invalidný nad 70 %,Ženy,1530,43
+2025,55,Vdovský/vdovecký,Muži,283,14
+2025,55,Vdovský/vdovecký,Ženy,1513,28
+2025,55,Výsluhový,Muži,17,0
+2025,55,Výsluhový,Ženy,12,1
+2025,55,Z cudziny,Muži,233,7
+2025,55,Z cudziny,Ženy,177,4
+2025,56,Starobný,Muži,10,0
+2025,56,Predčasný,Ženy,1,0
+2025,56,Invalidný do 70 %,Muži,3374,50
+2025,56,Invalidný do 70 %,Ženy,3963,34
+2025,56,Invalidný nad 70 %,Muži,1637,92
+2025,56,Invalidný nad 70 %,Ženy,1769,61
+2025,56,Vdovský/vdovecký,Muži,342,12
+2025,56,Vdovský/vdovecký,Ženy,1714,35
+2025,56,Výsluhový,Muži,27,2
+2025,56,Výsluhový,Ženy,11,1
+2025,56,Z cudziny,Muži,232,3
+2025,56,Z cudziny,Ženy,183,2
+2025,57,Starobný,Muži,42,0
+2025,57,Predčasný,Muži,87,4
+2025,57,Predčasný,Ženy,37,0
+2025,57,Invalidný do 70 %,Muži,3469,58
+2025,57,Invalidný do 70 %,Ženy,4014,27
+2025,57,Invalidný nad 70 %,Muži,1814,93
+2025,57,Invalidný nad 70 %,Ženy,1710,61
+2025,57,Vdovský/vdovecký,Muži,406,14
+2025,57,Vdovský/vdovecký,Ženy,2014,24
+2025,57,Výsluhový,Muži,17,2
+2025,57,Výsluhový,Ženy,10,0
+2025,57,Z cudziny,Muži,268,6
+2025,57,Z cudziny,Ženy,201,6
+2025,58,Starobný,Muži,83,0
+2025,58,Predčasný,Muži,398,6
+2025,58,Predčasný,Ženy,158,0
+2025,58,Invalidný do 70 %,Muži,3621,54
+2025,58,Invalidný do 70 %,Ženy,4406,41
+2025,58,Invalidný nad 70 %,Muži,2019,98
+2025,58,Invalidný nad 70 %,Ženy,1975,53
+2025,58,Vdovský/vdovecký,Muži,450,9
+2025,58,Vdovský/vdovecký,Ženy,2237,24
+2025,58,Výsluhový,Muži,28,1
+2025,58,Výsluhový,Ženy,15,0
+2025,58,Z cudziny,Muži,272,3
+2025,58,Z cudziny,Ženy,241,3
+2025,59,Starobný,Muži,220,3
+2025,59,Starobný,Ženy,7,0
+2025,59,Predčasný,Muži,912,18
+2025,59,Predčasný,Ženy,509,0
+2025,59,Invalidný do 70 %,Muži,3812,62
+2025,59,Invalidný do 70 %,Ženy,4892,46
+2025,59,Invalidný nad 70 %,Muži,2360,117
+2025,59,Invalidný nad 70 %,Ženy,2221,73
+2025,59,Vdovský/vdovecký,Muži,543,9
+2025,59,Vdovský/vdovecký,Ženy,2785,31
+2025,59,Výsluhový,Muži,122,2
+2025,59,Výsluhový,Ženy,17,0
+2025,59,Z cudziny,Muži,308,11
+2025,59,Z cudziny,Ženy,213,4
+2025,60,Starobný,Muži,491,6
+2025,60,Starobný,Ženy,23,0
+2025,60,Predčasný,Muži,2127,32
+2025,60,Predčasný,Ženy,1507,10
+2025,60,Invalidný do 70 %,Muži,4008,77
+2025,60,Invalidný do 70 %,Ženy,5172,47
+2025,60,Invalidný nad 70 %,Muži,2510,153
+2025,60,Invalidný nad 70 %,Ženy,2357,87
+2025,60,Vdovský/vdovecký,Muži,623,17
+2025,60,Vdovský/vdovecký,Ženy,3207,37
+2025,60,Výsluhový,Muži,321,2
+2025,60,Výsluhový,Ženy,39,0
+2025,60,Z cudziny,Muži,333,11
+2025,60,Z cudziny,Ženy,260,4
+2025,61,Starobný,Muži,669,8
+2025,61,Starobný,Ženy,30,1
+2025,61,Predčasný,Muži,4126,65
+2025,61,Predčasný,Ženy,5156,44
+2025,61,Invalidný do 70 %,Muži,4236,67
+2025,61,Invalidný do 70 %,Ženy,4832,38
+2025,61,Invalidný nad 70 %,Muži,2791,164
+2025,61,Invalidný nad 70 %,Ženy,2697,97
+2025,61,Vdovský/vdovecký,Muži,687,19
+2025,61,Vdovský/vdovecký,Ženy,3743,54
+2025,61,Výsluhový,Muži,462,5
+2025,61,Výsluhový,Ženy,64,1
+2025,61,Z cudziny,Muži,401,16
+2025,61,Z cudziny,Ženy,422,4
+2025,62,Starobný,Muži,988,25
+2025,62,Starobný,Ženy,12276,76
+2025,62,Predčasný,Muži,8091,128
+2025,62,Predčasný,Ženy,4183,22
+2025,62,Invalidný do 70 %,Muži,3569,60
+2025,62,Invalidný do 70 %,Ženy,2802,20
+2025,62,Invalidný nad 70 %,Muži,2853,155
+2025,62,Invalidný nad 70 %,Ženy,2249,76
+2025,62,Vdovský/vdovecký,Muži,789,22
+2025,62,Vdovský/vdovecký,Ženy,4112,46
+2025,62,Výsluhový,Muži,553,9
+2025,62,Výsluhový,Ženy,51,0
+2025,62,Z cudziny,Muži,469,10
+2025,62,Z cudziny,Ženy,732,6
+2025,63,Starobný,Muži,14819,238
+2025,63,Starobný,Ženy,30332,230
+2025,63,Predčasný,Muži,3114,41
+2025,63,Predčasný,Ženy,212,1
+2025,63,Invalidný do 70 %,Muži,1684,31
+2025,63,Invalidný do 70 %,Ženy,312,7
+2025,63,Invalidný nad 70 %,Muži,2072,136
+2025,63,Invalidný nad 70 %,Ženy,903,42
+2025,63,Vdovský/vdovecký,Muži,907,29
+2025,63,Vdovský/vdovecký,Ženy,4535,46
+2025,63,Výsluhový,Muži,627,5
+2025,63,Výsluhový,Ženy,106,1
+2025,63,Z cudziny,Muži,540,20
+2025,63,Z cudziny,Ženy,1208,12
+2025,64,Starobný,Muži,28766,550
+2025,64,Starobný,Ženy,33827,289
+2025,64,Predčasný,Muži,1,0
+2025,64,Invalidný do 70 %,Muži,84,5
+2025,64,Invalidný do 70 %,Ženy,78,1
+2025,64,Invalidný nad 70 %,Muži,728,43
+2025,64,Invalidný nad 70 %,Ženy,408,15
+2025,64,Vdovský/vdovecký,Muži,1099,28
+2025,64,Vdovský/vdovecký,Ženy,5412,78
+2025,64,Výsluhový,Muži,833,6
+2025,64,Výsluhový,Ženy,87,1
+2025,64,Z cudziny,Muži,704,27
+2025,64,Z cudziny,Ženy,1508,12
+2025,65,Starobný,Muži,29077,588
+2025,65,Starobný,Ženy,33666,273
+2025,65,Invalidný do 70 %,Muži,55,3
+2025,65,Invalidný do 70 %,Ženy,40,0
+2025,65,Invalidný nad 70 %,Muži,416,34
+2025,65,Invalidný nad 70 %,Ženy,341,17
+2025,65,Vdovský/vdovecký,Muži,1257,35
+2025,65,Vdovský/vdovecký,Ženy,5820,60
+2025,65,Výsluhový,Muži,808,9
+2025,65,Výsluhový,Ženy,127,0
+2025,65,Z cudziny,Muži,1365,22
+2025,65,Z cudziny,Ženy,1628,28
+2025,66,Starobný,Muži,28347,551
+2025,66,Starobný,Ženy,32944,315
+2025,66,Invalidný do 70 %,Muži,36,4
+2025,66,Invalidný do 70 %,Ženy,33,2
+2025,66,Invalidný nad 70 %,Muži,388,30
+2025,66,Invalidný nad 70 %,Ženy,381,16
+2025,66,Vdovský/vdovecký,Muži,1324,39
+2025,66,Vdovský/vdovecký,Ženy,6252,84
+2025,66,Výsluhový,Muži,810,7
+2025,66,Výsluhový,Ženy,105,0
+2025,66,Z cudziny,Muži,1558,22
+2025,66,Z cudziny,Ženy,1828,17
+2025,67,Starobný,Muži,28742,683
+2025,67,Starobný,Ženy,34456,363
+2025,67,Invalidný do 70 %,Muži,49,0
+2025,67,Invalidný do 70 %,Ženy,46,0
+2025,67,Invalidný nad 70 %,Muži,371,38
+2025,67,Invalidný nad 70 %,Ženy,426,27
+2025,67,Vdovský/vdovecký,Muži,1516,52
+2025,67,Vdovský/vdovecký,Ženy,7151,115
+2025,67,Výsluhový,Muži,805,14
+2025,67,Výsluhový,Ženy,145,2
+2025,67,Z cudziny,Muži,1795,38
+2025,67,Z cudziny,Ženy,2202,26
+2025,68,Starobný,Muži,28924,770
+2025,68,Starobný,Ženy,35108,395
+2025,68,Invalidný do 70 %,Muži,45,3
+2025,68,Invalidný do 70 %,Ženy,47,0
+2025,68,Invalidný nad 70 %,Muži,341,17
+2025,68,Invalidný nad 70 %,Ženy,484,19
+2025,68,Vdovský/vdovecký,Muži,1771,62
+2025,68,Vdovský/vdovecký,Ženy,8072,138
+2025,68,Výsluhový,Muži,1041,20
+2025,68,Výsluhový,Ženy,213,4
+2025,68,Z cudziny,Muži,1882,45
+2025,68,Z cudziny,Ženy,2245,29
+2025,69,Starobný,Muži,28510,725
+2025,69,Starobný,Ženy,35740,449
+2025,69,Invalidný do 70 %,Muži,42,2
+2025,69,Invalidný do 70 %,Ženy,58,1
+2025,69,Invalidný nad 70 %,Muži,290,29
+2025,69,Invalidný nad 70 %,Ženy,629,28
+2025,69,Vdovský/vdovecký,Muži,1877,63
+2025,69,Vdovský/vdovecký,Ženy,8870,154
+2025,69,Výsluhový,Muži,1106,24
+2025,69,Výsluhový,Ženy,253,3
+2025,69,Z cudziny,Muži,1859,51
+2025,69,Z cudziny,Ženy,2099,24
+2025,70,Starobný,Muži,27571,795
+2025,70,Starobný,Ženy,34895,454
+2025,70,Invalidný do 70 %,Muži,25,2
+2025,70,Invalidný do 70 %,Ženy,58,3
+2025,70,Invalidný nad 70 %,Muži,256,30
+2025,70,Invalidný nad 70 %,Ženy,915,36
+2025,70,Vdovský/vdovecký,Muži,2090,81
+2025,70,Vdovský/vdovecký,Ženy,9690,155
+2025,70,Výsluhový,Muži,1103,22
+2025,70,Výsluhový,Ženy,309,4
+2025,70,Z cudziny,Muži,1788,46
+2025,70,Z cudziny,Ženy,1955,25
+2025,71,Starobný,Muži,26157,811
+2025,71,Starobný,Ženy,33437,509
+2025,71,Invalidný do 70 %,Muži,18,0
+2025,71,Invalidný do 70 %,Ženy,45,1
+2025,71,Invalidný nad 70 %,Muži,322,39
+2025,71,Invalidný nad 70 %,Ženy,980,29
+2025,71,Vdovský/vdovecký,Muži,2141,106
+2025,71,Vdovský/vdovecký,Ženy,10076,179
+2025,71,Výsluhový,Muži,1173,31
+2025,71,Výsluhový,Ženy,298,5
+2025,71,Z cudziny,Muži,1624,48
+2025,71,Z cudziny,Ženy,1734,20
+2025,72,Starobný,Muži,24670,789
+2025,72,Starobný,Ženy,32544,521
+2025,72,Invalidný do 70 %,Muži,20,4
+2025,72,Invalidný do 70 %,Ženy,62,1
+2025,72,Invalidný nad 70 %,Muži,456,39
+2025,72,Invalidný nad 70 %,Ženy,991,43
+2025,72,Vdovský/vdovecký,Muži,2262,108
+2025,72,Vdovský/vdovecký,Ženy,10633,219
+2025,72,Výsluhový,Muži,1085,26
+2025,72,Výsluhový,Ženy,321,3
+2025,72,Z cudziny,Muži,1536,47
+2025,72,Z cudziny,Ženy,1582,16
+2025,73,Starobný,Muži,23172,824
+2025,73,Starobný,Ženy,31984,567
+2025,73,Invalidný do 70 %,Muži,20,4
+2025,73,Invalidný do 70 %,Ženy,44,2
+2025,73,Invalidný nad 70 %,Muži,665,42
+2025,73,Invalidný nad 70 %,Ženy,1022,44
+2025,73,Vdovský/vdovecký,Muži,2289,113
+2025,73,Vdovský/vdovecký,Ženy,11411,250
+2025,73,Výsluhový,Muži,987,24
+2025,73,Výsluhový,Ženy,316,3
+2025,73,Z cudziny,Muži,1363,42
+2025,73,Z cudziny,Ženy,1418,19
+2025,74,Starobný,Muži,21590,841
+2025,74,Starobný,Ženy,30982,585
+2025,74,Invalidný do 70 %,Muži,21,3
+2025,74,Invalidný do 70 %,Ženy,19,0
+2025,74,Invalidný nad 70 %,Muži,629,39
+2025,74,Invalidný nad 70 %,Ženy,937,37
+2025,74,Vdovský/vdovecký,Muži,2382,111
+2025,74,Vdovský/vdovecký,Ženy,11902,279
+2025,74,Výsluhový,Muži,922,25
+2025,74,Výsluhový,Ženy,343,5
+2025,74,Z cudziny,Muži,1214,50
+2025,74,Z cudziny,Ženy,1182,31
+2025,75,Starobný,Muži,19773,856
+2025,75,Starobný,Ženy,28934,659
+2025,75,Invalidný do 70 %,Muži,21,4
+2025,75,Invalidný do 70 %,Ženy,13,0
+2025,75,Invalidný nad 70 %,Muži,356,31
+2025,75,Invalidný nad 70 %,Ženy,812,50
+2025,75,Vdovský/vdovecký,Muži,2283,141
+2025,75,Vdovský/vdovecký,Ženy,12126,356
+2025,75,Výsluhový,Muži,702,29
+2025,75,Výsluhový,Ženy,340,8
+2025,75,Z cudziny,Muži,965,51
+2025,75,Z cudziny,Ženy,1055,23
+2025,76,Starobný,Muži,17047,805
+2025,76,Starobný,Ženy,25513,632
+2025,76,Invalidný do 70 %,Muži,12,2
+2025,76,Invalidný do 70 %,Ženy,10,0
+2025,76,Invalidný nad 70 %,Muži,305,30
+2025,76,Invalidný nad 70 %,Ženy,1002,47
+2025,76,Vdovský/vdovecký,Muži,2263,131
+2025,76,Vdovský/vdovecký,Ženy,11610,332
+2025,76,Výsluhový,Muži,589,17
+2025,76,Výsluhový,Ženy,242,13
+2025,76,Z cudziny,Muži,808,39
+2025,76,Z cudziny,Ženy,794,28
+2025,77,Starobný,Muži,15745,788
+2025,77,Starobný,Ženy,24136,694
+2025,77,Invalidný do 70 %,Muži,13,0
+2025,77,Invalidný do 70 %,Ženy,10,0
+2025,77,Invalidný nad 70 %,Muži,288,34
+2025,77,Invalidný nad 70 %,Ženy,1221,27
+2025,77,Vdovský/vdovecký,Muži,2267,147
+2025,77,Vdovský/vdovecký,Ženy,11881,366
+2025,77,Výsluhový,Muži,569,19
+2025,77,Výsluhový,Ženy,227,3
+2025,77,Z cudziny,Muži,639,22
+2025,77,Z cudziny,Ženy,739,18
+2025,78,Starobný,Muži,13922,730
+2025,78,Starobný,Ženy,23616,757
+2025,78,Invalidný do 70 %,Muži,12,3
+2025,78,Invalidný nad 70 %,Muži,242,41
+2025,78,Invalidný nad 70 %,Ženy,7,0
+2025,78,Vdovský/vdovecký,Muži,2251,151
+2025,78,Vdovský/vdovecký,Ženy,11958,444
+2025,78,Výsluhový,Muži,364,21
+2025,78,Výsluhový,Ženy,207,5
+2025,78,Z cudziny,Muži,564,48
+2025,78,Z cudziny,Ženy,635,28
+2025,79,Starobný,Muži,10910,673
+2025,79,Starobný,Ženy,19585,673
+2025,79,Invalidný do 70 %,Muži,13,0
+2025,79,Invalidný nad 70 %,Muži,222,12
+2025,79,Vdovský/vdovecký,Muži,1778,134
+2025,79,Vdovský/vdovecký,Ženy,10499,385
+2025,79,Výsluhový,Muži,237,11
+2025,79,Výsluhový,Ženy,167,7
+2025,79,Z cudziny,Muži,425,21
+2025,79,Z cudziny,Ženy,529,18
+2025,80,Starobný,Muži,9398,635
+2025,80,Starobný,Ženy,17283,812
+2025,80,Invalidný nad 70 %,Muži,1,0
+2025,80,Invalidný nad 70 %,Ženy,1,0
+2025,80,Vdovský/vdovecký,Muži,1673,139
+2025,80,Vdovský/vdovecký,Ženy,10013,498
+2025,80,Výsluhový,Muži,170,8
+2025,80,Výsluhový,Ženy,135,4
+2025,80,Z cudziny,Muži,327,30
+2025,80,Z cudziny,Ženy,416,15
+2025,81,Starobný,Muži,8791,705
+2025,81,Starobný,Ženy,17238,858
+2025,81,Vdovský/vdovecký,Muži,1779,176
+2025,81,Vdovský/vdovecký,Ženy,10681,578
+2025,81,Výsluhový,Muži,148,12
+2025,81,Výsluhový,Ženy,124,2
+2025,81,Z cudziny,Muži,280,23
+2025,81,Z cudziny,Ženy,413,13
+2025,82,Starobný,Muži,7637,625
+2025,82,Starobný,Ženy,15113,863
+2025,82,Vdovský/vdovecký,Muži,1650,172
+2025,82,Vdovský/vdovecký,Ženy,9832,589
+2025,82,Výsluhový,Muži,114,5
+2025,82,Výsluhový,Ženy,110,10
+2025,82,Z cudziny,Muži,218,21
+2025,82,Z cudziny,Ženy,327,20
+2025,83,Starobný,Muži,6769,636
+2025,83,Starobný,Ženy,14284,967
+2025,83,Vdovský/vdovecký,Muži,1639,181
+2025,83,Vdovský/vdovecký,Ženy,9811,696
+2025,83,Výsluhový,Muži,71,4
+2025,83,Výsluhový,Ženy,98,8
+2025,83,Z cudziny,Muži,190,13
+2025,83,Z cudziny,Ženy,281,14
+2025,84,Starobný,Muži,5902,622
+2025,84,Starobný,Ženy,12988,940
+2025,84,Invalidný nad 70 %,Muži,2,0
+2025,84,Vdovský/vdovecký,Muži,1525,176
+2025,84,Vdovský/vdovecký,Ženy,9362,716
+2025,84,Výsluhový,Muži,53,3
+2025,84,Výsluhový,Ženy,106,4
+2025,84,Z cudziny,Muži,142,15
+2025,84,Z cudziny,Ženy,225,14
+2025,85,Starobný,Muži,5114,527
+2025,85,Starobný,Ženy,11605,1008
+2025,85,Vdovský/vdovecký,Muži,1531,176
+2025,85,Vdovský/vdovecký,Ženy,8840,786
+2025,85,Výsluhový,Muži,44,2
+2025,85,Výsluhový,Ženy,100,8
+2025,85,Z cudziny,Muži,89,6
+2025,85,Z cudziny,Ženy,193,6
+2025,86,Starobný,Muži,4058,491
+2025,86,Starobný,Ženy,9824,957
+2025,86,Invalidný nad 70 %,Ženy,1,0
+2025,86,Vdovský/vdovecký,Muži,1297,169
+2025,86,Vdovský/vdovecký,Ženy,7704,785
+2025,86,Výsluhový,Muži,22,1
+2025,86,Výsluhový,Ženy,97,10
+2025,86,Z cudziny,Muži,76,7
+2025,86,Z cudziny,Ženy,135,14
+2025,87,Starobný,Muži,3236,450
+2025,87,Starobný,Ženy,8402,875
+2025,87,Vdovský/vdovecký,Muži,1123,168
+2025,87,Vdovský/vdovecký,Ženy,6838,751
+2025,87,Výsluhový,Muži,29,4
+2025,87,Výsluhový,Ženy,86,8
+2025,87,Z cudziny,Muži,64,9
+2025,87,Z cudziny,Ženy,87,3
+2025,88,Starobný,Muži,2564,416
+2025,88,Starobný,Ženy,6904,892
+2025,88,Invalidný nad 70 %,Muži,1,0
+2025,88,Vdovský/vdovecký,Muži,972,158
+2025,88,Vdovský/vdovecký,Ženy,5728,763
+2025,88,Výsluhový,Muži,23,6
+2025,88,Výsluhový,Ženy,95,8
+2025,88,Z cudziny,Muži,48,5
+2025,88,Z cudziny,Ženy,54,13
+2025,89,Starobný,Muži,2018,354
+2025,89,Starobný,Ženy,5767,825
+2025,89,Vdovský/vdovecký,Muži,864,154
+2025,89,Vdovský/vdovecký,Ženy,4875,692
+2025,89,Výsluhový,Muži,22,5
+2025,89,Výsluhový,Ženy,80,11
+2025,89,Z cudziny,Muži,17,6
+2025,89,Z cudziny,Ženy,42,3
+2025,90,Starobný,Muži,1632,318
+2025,90,Starobný,Ženy,4763,771
+2025,90,Vdovský/vdovecký,Muži,726,140
+2025,90,Vdovský/vdovecký,Ženy,4153,687
+2025,90,Výsluhový,Muži,12,3
+2025,90,Výsluhový,Ženy,66,12
+2025,90,Z cudziny,Muži,20,5
+2025,90,Z cudziny,Ženy,24,3
+2025,91,Starobný,Muži,1295,273
+2025,91,Starobný,Ženy,3728,685
+2025,91,Vdovský/vdovecký,Muži,639,144
+2025,91,Vdovský/vdovecký,Ženy,3279,598
+2025,91,Výsluhový,Muži,14,1
+2025,91,Výsluhový,Ženy,60,13
+2025,91,Z cudziny,Muži,7,0
+2025,91,Z cudziny,Ženy,15,0
+2025,92,Starobný,Muži,1010,266
+2025,92,Starobný,Ženy,3004,626
+2025,92,Vdovský/vdovecký,Muži,496,142
+2025,92,Vdovský/vdovecký,Ženy,2673,565
+2025,92,Výsluhový,Muži,21,3
+2025,92,Výsluhový,Ženy,45,13
+2025,92,Z cudziny,Muži,5,1
+2025,92,Z cudziny,Ženy,10,0
+2025,93,Starobný,Muži,751,194
+2025,93,Starobný,Ženy,2481,557
+2025,93,Invalidný do 70 %,Ženy,1,0
+2025,93,Vdovský/vdovecký,Muži,420,109
+2025,93,Vdovský/vdovecký,Ženy,2199,495
+2025,93,Výsluhový,Muži,12,0
+2025,93,Výsluhový,Ženy,46,13
+2025,93,Z cudziny,Muži,6,0
+2025,93,Z cudziny,Ženy,4,3
+2025,94,Starobný,Muži,506,149
+2025,94,Starobný,Ženy,1746,401
+2025,94,Vdovský/vdovecký,Muži,280,90
+2025,94,Vdovský/vdovecký,Ženy,1557,372
+2025,94,Výsluhový,Muži,2,3
+2025,94,Výsluhový,Ženy,40,8
+2025,94,Z cudziny,Muži,2,1
+2025,94,Z cudziny,Ženy,6,0
+2025,95,Starobný,Muži,323,114
+2025,95,Starobný,Ženy,1173,323
+2025,95,Vdovský/vdovecký,Muži,198,83
+2025,95,Vdovský/vdovecký,Ženy,1061,292
+2025,95,Výsluhový,Muži,7,4
+2025,95,Výsluhový,Ženy,21,4
+2025,95,Z cudziny,Muži,1,0
+2025,95,Z cudziny,Ženy,2,0
+2025,96,Starobný,Muži,214,91
+2025,96,Starobný,Ženy,813,260
+2025,96,Vdovský/vdovecký,Muži,139,52
+2025,96,Vdovský/vdovecký,Ženy,768,230
+2025,96,Výsluhový,Muži,6,1
+2025,96,Výsluhový,Ženy,12,3
+2025,96,Z cudziny,Muži,1,0
+2025,96,Z cudziny,Ženy,2,1
+2025,97,Starobný,Muži,122,28
+2025,97,Starobný,Ženy,514,174
+2025,97,Vdovský/vdovecký,Muži,74,20
+2025,97,Vdovský/vdovecký,Ženy,471,158
+2025,97,Výsluhový,Muži,2,2
+2025,97,Výsluhový,Ženy,6,5
+2025,97,Z cudziny,Muži,0,1
+2025,97,Z cudziny,Ženy,0,1
+2025,98,Starobný,Muži,79,39
+2025,98,Starobný,Ženy,297,124
+2025,98,Vdovský/vdovecký,Muži,56,26
+2025,98,Vdovský/vdovecký,Ženy,266,120
+2025,98,Výsluhový,Muži,0,3
+2025,98,Výsluhový,Ženy,12,2
+2025,98,Z cudziny,Muži,0,1
+2025,98,Z cudziny,Ženy,1,0
+2025,99,Starobný,Muži,37,20
+2025,99,Starobný,Ženy,195,62
+2025,99,Vdovský/vdovecký,Muži,23,16
+2025,99,Vdovský/vdovecký,Ženy,182,60
+2025,99,Výsluhový,Ženy,2,0
+2025,100,Starobný,Muži,16,14
+2025,100,Starobný,Ženy,128,46
+2025,100,Vdovský/vdovecký,Muži,14,14
+2025,100,Vdovský/vdovecký,Ženy,116,43
+2025,100,Výsluhový,Ženy,1,1
+2025,101,Starobný,Muži,21,9
+2025,101,Starobný,Ženy,64,29
+2025,101,Vdovský/vdovecký,Muži,12,8
+2025,101,Vdovský/vdovecký,Ženy,63,32
+2025,101,Výsluhový,Muži,1,0
+2025,102,Starobný,Muži,4,5
+2025,102,Starobný,Ženy,34,15
+2025,102,Vdovský/vdovecký,Muži,2,4
+2025,102,Vdovský/vdovecký,Ženy,32,14
+2025,102,Výsluhový,Ženy,0,1
+2025,103,Starobný,Muži,4,2
+2025,103,Starobný,Ženy,19,12
+2025,103,Vdovský/vdovecký,Muži,4,1
+2025,103,Vdovský/vdovecký,Ženy,16,11
+2025,103,Výsluhový,Muži,1,0
+2025,103,Z cudziny,Ženy,0,1
+2025,104,Starobný,Ženy,13,4
+2025,104,Vdovský/vdovecký,Ženy,13,5
+2025,105,Starobný,Muži,2,0
+2025,105,Starobný,Ženy,3,2
+2025,105,Vdovský/vdovecký,Muži,1,0
+2025,105,Vdovský/vdovecký,Ženy,3,2
+2025,106,Starobný,Ženy,1,0
+2025,106,Vdovský/vdovecký,Ženy,0,1
+2025,107,Starobný,Ženy,1,0
+2025,107,Vdovský/vdovecký,Ženy,1,0
+2025,110,Starobný,Ženy,0,1
+2026,0,Vdovský/vdovecký,Muži,1,0
+2026,0,Sirotský,Muži,2,0
+2026,0,Sirotský,Ženy,1,0
+2026,1,Sirotský,Muži,21,0
+2026,1,Sirotský,Ženy,18,0
+2026,1,Z cudziny,Muži,1,0
+2026,2,Sirotský,Muži,35,0
+2026,2,Sirotský,Ženy,45,0
+2026,2,Z cudziny,Muži,1,0
+2026,3,Sirotský,Muži,60,0
+2026,3,Sirotský,Ženy,60,0
+2026,3,Z cudziny,Muži,2,0
+2026,3,Z cudziny,Ženy,1,0
+2026,4,Sirotský,Muži,95,1
+2026,4,Sirotský,Ženy,97,0
+2026,4,Z cudziny,Muži,6,0
+2026,4,Z cudziny,Ženy,4,0
+2026,5,Sirotský,Muži,126,0
+2026,5,Sirotský,Ženy,134,0
+2026,5,Z cudziny,Muži,8,0
+2026,5,Z cudziny,Ženy,8,0
+2026,6,Sirotský,Muži,166,3
+2026,6,Sirotský,Ženy,147,0
+2026,6,Z cudziny,Muži,6,0
+2026,6,Z cudziny,Ženy,12,0
+2026,7,Sirotský,Muži,203,3
+2026,7,Sirotský,Ženy,199,0
+2026,7,Z cudziny,Muži,14,0
+2026,7,Z cudziny,Ženy,8,0
+2026,8,Sirotský,Muži,291,2
+2026,8,Sirotský,Ženy,236,1
+2026,8,Z cudziny,Muži,17,0
+2026,8,Z cudziny,Ženy,11,0
+2026,9,Sirotský,Muži,356,0
+2026,9,Sirotský,Ženy,308,4
+2026,9,Z cudziny,Muži,13,0
+2026,9,Z cudziny,Ženy,11,0
+2026,10,Sirotský,Muži,367,2
+2026,10,Sirotský,Ženy,361,2
+2026,10,Výsluhový,Ženy,1,0
+2026,10,Z cudziny,Muži,8,0
+2026,10,Z cudziny,Ženy,17,0
+2026,11,Sirotský,Muži,459,1
+2026,11,Sirotský,Ženy,428,1
+2026,11,Z cudziny,Muži,26,0
+2026,11,Z cudziny,Ženy,14,0
+2026,12,Sirotský,Muži,520,3
+2026,12,Sirotský,Ženy,492,0
+2026,12,Z cudziny,Muži,23,0
+2026,12,Z cudziny,Ženy,25,0
+2026,13,Sirotský,Muži,550,4
+2026,13,Sirotský,Ženy,576,4
+2026,13,Výsluhový,Ženy,1,0
+2026,13,Z cudziny,Muži,14,0
+2026,13,Z cudziny,Ženy,20,0
+2026,14,Sirotský,Muži,697,2
+2026,14,Sirotský,Ženy,643,3
+2026,14,Výsluhový,Ženy,1,0
+2026,14,Z cudziny,Muži,32,0
+2026,14,Z cudziny,Ženy,28,0
+2026,15,Sirotský,Muži,801,11
+2026,15,Sirotský,Ženy,739,9
+2026,15,Výsluhový,Ženy,1,0
+2026,15,Z cudziny,Muži,17,1
+2026,15,Z cudziny,Ženy,33,0
+2026,16,Sirotský,Muži,816,41
+2026,16,Sirotský,Ženy,877,43
+2026,16,Z cudziny,Muži,33,3
+2026,16,Z cudziny,Ženy,40,3
+2026,17,Sirotský,Muži,852,129
+2026,17,Sirotský,Ženy,845,94
+2026,17,Výsluhový,Ženy,1,0
+2026,17,Z cudziny,Muži,24,8
+2026,17,Z cudziny,Ženy,26,4
+2026,18,Invalidný do 70 %,Muži,53,0
+2026,18,Invalidný do 70 %,Ženy,37,0
+2026,18,Invalidný nad 70 %,Muži,96,0
+2026,18,Invalidný nad 70 %,Ženy,62,0
+2026,18,Sirotský,Muži,768,286
+2026,18,Sirotský,Ženy,721,258
+2026,18,Z cudziny,Muži,26,8
+2026,18,Z cudziny,Ženy,20,6
+2026,19,Invalidný do 70 %,Muži,168,1
+2026,19,Invalidný do 70 %,Ženy,124,1
+2026,19,Invalidný nad 70 %,Muži,338,9
+2026,19,Invalidný nad 70 %,Ženy,166,1
+2026,19,Vdovský/vdovecký,Ženy,1,0
+2026,19,Sirotský,Muži,265,652
+2026,19,Sirotský,Ženy,283,683
+2026,19,Výsluhový,Muži,1,1
+2026,19,Výsluhový,Ženy,1,1
+2026,19,Z cudziny,Muži,10,19
+2026,19,Z cudziny,Ženy,9,26
+2026,20,Invalidný do 70 %,Muži,252,2
+2026,20,Invalidný do 70 %,Ženy,174,0
+2026,20,Invalidný nad 70 %,Muži,367,4
+2026,20,Invalidný nad 70 %,Ženy,241,2
+2026,20,Vdovský/vdovecký,Ženy,1,0
+2026,20,Sirotský,Muži,255,313
+2026,20,Sirotský,Ženy,361,317
+2026,20,Výsluhový,Ženy,1,0
+2026,20,Z cudziny,Muži,11,9
+2026,20,Z cudziny,Ženy,6,15
+2026,21,Invalidný do 70 %,Muži,326,3
+2026,21,Invalidný do 70 %,Ženy,261,3
+2026,21,Invalidný nad 70 %,Muži,405,2
+2026,21,Invalidný nad 70 %,Ženy,254,3
+2026,21,Sirotský,Muži,295,185
+2026,21,Sirotský,Ženy,480,216
+2026,21,Z cudziny,Muži,6,3
+2026,21,Z cudziny,Ženy,23,6
+2026,22,Invalidný do 70 %,Muži,344,3
+2026,22,Invalidný do 70 %,Ženy,263,5
+2026,22,Invalidný nad 70 %,Muži,450,4
+2026,22,Invalidný nad 70 %,Ženy,249,2
+2026,22,Sirotský,Muži,194,241
+2026,22,Sirotský,Ženy,281,358
+2026,22,Výsluhový,Muži,0,1
+2026,22,Z cudziny,Muži,4,9
+2026,22,Z cudziny,Ženy,7,13
+2026,23,Invalidný do 70 %,Muži,324,7
+2026,23,Invalidný do 70 %,Ženy,282,3
+2026,23,Invalidný nad 70 %,Muži,397,3
+2026,23,Invalidný nad 70 %,Ženy,266,2
+2026,23,Vdovský/vdovecký,Ženy,1,0
+2026,23,Sirotský,Muži,217,186
+2026,23,Sirotský,Ženy,336,282
+2026,23,Z cudziny,Muži,7,6
+2026,23,Z cudziny,Ženy,13,12
+2026,24,Invalidný do 70 %,Muži,396,4
+2026,24,Invalidný do 70 %,Ženy,340,4
+2026,24,Invalidný nad 70 %,Muži,410,4
+2026,24,Invalidný nad 70 %,Ženy,258,3
+2026,24,Vdovský/vdovecký,Ženy,2,0
+2026,24,Sirotský,Muži,135,218
+2026,24,Sirotský,Ženy,202,371
+2026,24,Výsluhový,Muži,0,1
+2026,24,Z cudziny,Muži,6,11
+2026,24,Z cudziny,Ženy,6,14
+2026,25,Invalidný do 70 %,Muži,381,4
+2026,25,Invalidný do 70 %,Ženy,321,6
+2026,25,Invalidný nad 70 %,Muži,453,3
+2026,25,Invalidný nad 70 %,Ženy,305,2
+2026,25,Vdovský/vdovecký,Muži,2,0
+2026,25,Sirotský,Muži,69,210
+2026,25,Sirotský,Ženy,96,266
+2026,25,Výsluhový,Muži,0,1
+2026,25,Výsluhový,Ženy,1,2
+2026,25,Z cudziny,Muži,5,9
+2026,25,Z cudziny,Ženy,5,8
+2026,26,Invalidný do 70 %,Muži,452,3
+2026,26,Invalidný do 70 %,Ženy,370,4
+2026,26,Invalidný nad 70 %,Muži,488,5
+2026,26,Invalidný nad 70 %,Ženy,301,0
+2026,26,Vdovský/vdovecký,Muži,2,0
+2026,26,Vdovský/vdovecký,Ženy,3,0
+2026,26,Z cudziny,Muži,1,0
+2026,26,Z cudziny,Ženy,2,0
+2026,27,Invalidný do 70 %,Muži,447,5
+2026,27,Invalidný do 70 %,Ženy,423,5
+2026,27,Invalidný nad 70 %,Muži,465,6
+2026,27,Invalidný nad 70 %,Ženy,354,6
+2026,27,Vdovský/vdovecký,Muži,4,0
+2026,27,Vdovský/vdovecký,Ženy,4,0
+2026,27,Z cudziny,Muži,3,0
+2026,27,Z cudziny,Ženy,2,0
+2026,28,Invalidný do 70 %,Muži,480,8
+2026,28,Invalidný do 70 %,Ženy,430,5
+2026,28,Invalidný nad 70 %,Muži,468,8
+2026,28,Invalidný nad 70 %,Ženy,357,5
+2026,28,Vdovský/vdovecký,Muži,1,0
+2026,28,Vdovský/vdovecký,Ženy,12,2
+2026,28,Z cudziny,Muži,2,0
+2026,28,Z cudziny,Ženy,1,0
+2026,29,Invalidný do 70 %,Muži,565,6
+2026,29,Invalidný do 70 %,Ženy,466,7
+2026,29,Invalidný nad 70 %,Muži,511,1
+2026,29,Invalidný nad 70 %,Ženy,353,2
+2026,29,Vdovský/vdovecký,Muži,5,1
+2026,29,Vdovský/vdovecký,Ženy,9,2
+2026,29,Z cudziny,Muži,7,0
+2026,29,Z cudziny,Ženy,2,0
+2026,30,Invalidný do 70 %,Muži,602,9
+2026,30,Invalidný do 70 %,Ženy,476,5
+2026,30,Invalidný nad 70 %,Muži,514,6
+2026,30,Invalidný nad 70 %,Ženy,390,1
+2026,30,Vdovský/vdovecký,Muži,6,1
+2026,30,Vdovský/vdovecký,Ženy,20,4
+2026,30,Výsluhový,Muži,0,1
+2026,30,Z cudziny,Muži,4,0
+2026,30,Z cudziny,Ženy,3,0
+2026,31,Invalidný do 70 %,Muži,593,8
+2026,31,Invalidný do 70 %,Ženy,492,12
+2026,31,Invalidný nad 70 %,Muži,544,7
+2026,31,Invalidný nad 70 %,Ženy,359,6
+2026,31,Vdovský/vdovecký,Muži,2,0
+2026,31,Vdovský/vdovecký,Ženy,17,0
+2026,31,Z cudziny,Muži,11,0
+2026,31,Z cudziny,Ženy,9,0
+2026,32,Invalidný do 70 %,Muži,664,14
+2026,32,Invalidný do 70 %,Ženy,569,6
+2026,32,Invalidný nad 70 %,Muži,607,9
+2026,32,Invalidný nad 70 %,Ženy,446,6
+2026,32,Vdovský/vdovecký,Muži,5,0
+2026,32,Vdovský/vdovecký,Ženy,31,0
+2026,32,Z cudziny,Muži,12,0
+2026,32,Z cudziny,Ženy,11,0
+2026,33,Invalidný do 70 %,Muži,786,7
+2026,33,Invalidný do 70 %,Ženy,616,4
+2026,33,Invalidný nad 70 %,Muži,632,11
+2026,33,Invalidný nad 70 %,Ženy,467,7
+2026,33,Vdovský/vdovecký,Muži,10,0
+2026,33,Vdovský/vdovecký,Ženy,40,2
+2026,33,Z cudziny,Muži,13,1
+2026,33,Z cudziny,Ženy,9,0
+2026,34,Invalidný do 70 %,Muži,858,10
+2026,34,Invalidný do 70 %,Ženy,708,2
+2026,34,Invalidný nad 70 %,Muži,689,11
+2026,34,Invalidný nad 70 %,Ženy,522,7
+2026,34,Vdovský/vdovecký,Muži,12,0
+2026,34,Vdovský/vdovecký,Ženy,61,0
+2026,34,Z cudziny,Muži,12,0
+2026,34,Z cudziny,Ženy,21,1
+2026,35,Invalidný do 70 %,Muži,940,17
+2026,35,Invalidný do 70 %,Ženy,772,10
+2026,35,Invalidný nad 70 %,Muži,742,7
+2026,35,Invalidný nad 70 %,Ženy,564,10
+2026,35,Vdovský/vdovecký,Muži,9,0
+2026,35,Vdovský/vdovecký,Ženy,66,3
+2026,35,Z cudziny,Muži,28,0
+2026,35,Z cudziny,Ženy,20,0
+2026,36,Invalidný do 70 %,Muži,880,20
+2026,36,Invalidný do 70 %,Ženy,736,14
+2026,36,Invalidný nad 70 %,Muži,682,10
+2026,36,Invalidný nad 70 %,Ženy,547,6
+2026,36,Vdovský/vdovecký,Muži,22,4
+2026,36,Vdovský/vdovecký,Ženy,74,3
+2026,36,Z cudziny,Muži,25,1
+2026,36,Z cudziny,Ženy,21,0
+2026,37,Invalidný do 70 %,Muži,886,11
+2026,37,Invalidný do 70 %,Ženy,868,12
+2026,37,Invalidný nad 70 %,Muži,780,10
+2026,37,Invalidný nad 70 %,Ženy,570,7
+2026,37,Vdovský/vdovecký,Muži,18,2
+2026,37,Vdovský/vdovecký,Ženy,113,4
+2026,37,Z cudziny,Muži,28,2
+2026,37,Z cudziny,Ženy,28,0
+2026,38,Invalidný do 70 %,Muži,909,12
+2026,38,Invalidný do 70 %,Ženy,879,13
+2026,38,Invalidný nad 70 %,Muži,754,11
+2026,38,Invalidný nad 70 %,Ženy,638,8
+2026,38,Vdovský/vdovecký,Muži,29,2
+2026,38,Vdovský/vdovecký,Ženy,105,9
+2026,38,Z cudziny,Muži,31,1
+2026,38,Z cudziny,Ženy,35,2
+2026,39,Invalidný do 70 %,Muži,1034,16
+2026,39,Invalidný do 70 %,Ženy,921,12
+2026,39,Invalidný nad 70 %,Muži,831,14
+2026,39,Invalidný nad 70 %,Ženy,683,14
+2026,39,Vdovský/vdovecký,Muži,38,4
+2026,39,Vdovský/vdovecký,Ženy,120,7
+2026,39,Výsluhový,Ženy,1,0
+2026,39,Z cudziny,Muži,49,0
+2026,39,Z cudziny,Ženy,26,4
+2026,40,Invalidný do 70 %,Muži,1109,14
+2026,40,Invalidný do 70 %,Ženy,1020,17
+2026,40,Invalidný nad 70 %,Muži,882,15
+2026,40,Invalidný nad 70 %,Ženy,718,16
+2026,40,Vdovský/vdovecký,Muži,50,0
+2026,40,Vdovský/vdovecký,Ženy,172,10
+2026,40,Z cudziny,Muži,60,1
+2026,40,Z cudziny,Ženy,52,2
+2026,41,Invalidný do 70 %,Muži,1095,15
+2026,41,Invalidný do 70 %,Ženy,1150,13
+2026,41,Invalidný nad 70 %,Muži,952,15
+2026,41,Invalidný nad 70 %,Ženy,817,20
+2026,41,Vdovský/vdovecký,Muži,45,2
+2026,41,Vdovský/vdovecký,Ženy,177,9
+2026,41,Z cudziny,Muži,83,1
+2026,41,Z cudziny,Ženy,81,4
+2026,42,Invalidný do 70 %,Muži,1243,17
+2026,42,Invalidný do 70 %,Ženy,1217,22
+2026,42,Invalidný nad 70 %,Muži,994,21
+2026,42,Invalidný nad 70 %,Ženy,907,15
+2026,42,Vdovský/vdovecký,Muži,48,2
+2026,42,Vdovský/vdovecký,Ženy,222,16
+2026,42,Z cudziny,Muži,103,2
+2026,42,Z cudziny,Ženy,98,1
+2026,43,Invalidný do 70 %,Muži,1376,24
+2026,43,Invalidný do 70 %,Ženy,1420,18
+2026,43,Invalidný nad 70 %,Muži,999,23
+2026,43,Invalidný nad 70 %,Ženy,900,16
+2026,43,Vdovský/vdovecký,Muži,75,2
+2026,43,Vdovský/vdovecký,Ženy,226,10
+2026,43,Výsluhový,Muži,1,0
+2026,43,Z cudziny,Muži,87,1
+2026,43,Z cudziny,Ženy,84,1
+2026,44,Invalidný do 70 %,Muži,1519,27
+2026,44,Invalidný do 70 %,Ženy,1506,19
+2026,44,Invalidný nad 70 %,Muži,1026,21
+2026,44,Invalidný nad 70 %,Ženy,931,12
+2026,44,Vdovský/vdovecký,Muži,83,8
+2026,44,Vdovský/vdovecký,Ženy,273,23
+2026,44,Výsluhový,Muži,2,0
+2026,44,Výsluhový,Ženy,1,0
+2026,44,Z cudziny,Muži,111,1
+2026,44,Z cudziny,Ženy,108,5
+2026,45,Invalidný do 70 %,Muži,1655,25
+2026,45,Invalidný do 70 %,Ženy,1607,19
+2026,45,Invalidný nad 70 %,Muži,1081,22
+2026,45,Invalidný nad 70 %,Ženy,975,22
+2026,45,Vdovský/vdovecký,Muži,93,6
+2026,45,Vdovský/vdovecký,Ženy,286,19
+2026,45,Z cudziny,Muži,117,3
+2026,45,Z cudziny,Ženy,104,4
+2026,46,Invalidný do 70 %,Muži,1722,26
+2026,46,Invalidný do 70 %,Ženy,1935,22
+2026,46,Invalidný nad 70 %,Muži,1127,23
+2026,46,Invalidný nad 70 %,Ženy,1085,29
+2026,46,Vdovský/vdovecký,Muži,124,9
+2026,46,Vdovský/vdovecký,Ženy,368,40
+2026,46,Výsluhový,Muži,1,0
+2026,46,Z cudziny,Muži,119,2
+2026,46,Z cudziny,Ženy,91,4
+2026,47,Invalidný do 70 %,Muži,2020,25
+2026,47,Invalidný do 70 %,Ženy,2166,32
+2026,47,Invalidný nad 70 %,Muži,1260,23
+2026,47,Invalidný nad 70 %,Ženy,1217,19
+2026,47,Vdovský/vdovecký,Muži,117,6
+2026,47,Vdovský/vdovecký,Ženy,380,55
+2026,47,Výsluhový,Muži,0,1
+2026,47,Výsluhový,Ženy,1,0
+2026,47,Z cudziny,Muži,126,4
+2026,47,Z cudziny,Ženy,110,7
+2026,48,Invalidný do 70 %,Muži,2117,23
+2026,48,Invalidný do 70 %,Ženy,2314,25
+2026,48,Invalidný nad 70 %,Muži,1302,26
+2026,48,Invalidný nad 70 %,Ženy,1270,30
+2026,48,Vdovský/vdovecký,Muži,119,11
+2026,48,Vdovský/vdovecký,Ženy,432,67
+2026,48,Výsluhový,Muži,2,0
+2026,48,Výsluhový,Ženy,1,0
+2026,48,Z cudziny,Muži,133,1
+2026,48,Z cudziny,Ženy,120,5
+2026,49,Invalidný do 70 %,Muži,2268,30
+2026,49,Invalidný do 70 %,Ženy,2588,27
+2026,49,Invalidný nad 70 %,Muži,1388,36
+2026,49,Invalidný nad 70 %,Ženy,1306,32
+2026,49,Vdovský/vdovecký,Muži,143,19
+2026,49,Vdovský/vdovecký,Ženy,458,62
+2026,49,Výsluhový,Muži,1,0
+2026,49,Výsluhový,Ženy,1,0
+2026,49,Z cudziny,Muži,172,1
+2026,49,Z cudziny,Ženy,116,6
+2026,50,Invalidný do 70 %,Muži,2479,36
+2026,50,Invalidný do 70 %,Ženy,2811,40
+2026,50,Invalidný nad 70 %,Muži,1479,45
+2026,50,Invalidný nad 70 %,Ženy,1367,28
+2026,50,Vdovský/vdovecký,Muži,152,22
+2026,50,Vdovský/vdovecký,Ženy,512,82
+2026,50,Výsluhový,Muži,1,0
+2026,50,Výsluhový,Ženy,1,0
+2026,50,Z cudziny,Muži,162,2
+2026,50,Z cudziny,Ženy,137,8
+2026,51,Invalidný do 70 %,Muži,2682,33
+2026,51,Invalidný do 70 %,Ženy,3100,46
+2026,51,Invalidný nad 70 %,Muži,1483,47
+2026,51,Invalidný nad 70 %,Ženy,1515,37
+2026,51,Vdovský/vdovecký,Muži,180,26
+2026,51,Vdovský/vdovecký,Ženy,571,70
+2026,51,Výsluhový,Muži,3,0
+2026,51,Výsluhový,Ženy,1,0
+2026,51,Z cudziny,Muži,168,7
+2026,51,Z cudziny,Ženy,116,7
+2026,52,Invalidný do 70 %,Muži,2767,24
+2026,52,Invalidný do 70 %,Ženy,3384,51
+2026,52,Invalidný nad 70 %,Muži,1560,35
+2026,52,Invalidný nad 70 %,Ženy,1581,40
+2026,52,Vdovský/vdovecký,Muži,213,14
+2026,52,Vdovský/vdovecký,Ženy,899,27
+2026,52,Výsluhový,Muži,4,0
+2026,52,Výsluhový,Ženy,4,1
+2026,52,Z cudziny,Muži,200,2
+2026,52,Z cudziny,Ženy,151,8
+2026,53,Invalidný do 70 %,Muži,2952,37
+2026,53,Invalidný do 70 %,Ženy,3539,36
+2026,53,Invalidný nad 70 %,Muži,1602,55
+2026,53,Invalidný nad 70 %,Ženy,1610,35
+2026,53,Vdovský/vdovecký,Muži,215,8
+2026,53,Vdovský/vdovecký,Ženy,1097,36
+2026,53,Výsluhový,Muži,11,0
+2026,53,Výsluhový,Ženy,4,0
+2026,53,Z cudziny,Muži,235,2
+2026,53,Z cudziny,Ženy,164,2
+2026,54,Invalidný do 70 %,Muži,2876,49
+2026,54,Invalidný do 70 %,Ženy,3502,42
+2026,54,Invalidný nad 70 %,Muži,1601,46
+2026,54,Invalidný nad 70 %,Ženy,1651,41
+2026,54,Vdovský/vdovecký,Muži,266,11
+2026,54,Vdovský/vdovecký,Ženy,1281,45
+2026,54,Výsluhový,Muži,18,0
+2026,54,Výsluhový,Ženy,7,0
+2026,54,Z cudziny,Muži,239,9
+2026,54,Z cudziny,Ženy,180,5
+2026,55,Starobný,Muži,1,0
+2026,55,Invalidný do 70 %,Muži,3056,39
+2026,55,Invalidný do 70 %,Ženy,3787,54
+2026,55,Invalidný nad 70 %,Muži,1662,55
+2026,55,Invalidný nad 70 %,Ženy,1656,50
+2026,55,Vdovský/vdovecký,Muži,255,24
+2026,55,Vdovský/vdovecký,Ženy,1344,42
+2026,55,Výsluhový,Muži,22,0
+2026,55,Výsluhový,Ženy,8,0
+2026,55,Z cudziny,Muži,255,5
+2026,55,Z cudziny,Ženy,184,6
+2026,56,Starobný,Muži,2,0
+2026,56,Invalidný do 70 %,Muži,3295,48
+2026,56,Invalidný do 70 %,Ženy,3844,36
+2026,56,Invalidný nad 70 %,Muži,1663,57
+2026,56,Invalidný nad 70 %,Ženy,1622,44
+2026,56,Vdovský/vdovecký,Muži,312,16
+2026,56,Vdovský/vdovecký,Ženy,1551,27
+2026,56,Výsluhový,Muži,27,0
+2026,56,Výsluhový,Ženy,12,0
+2026,56,Z cudziny,Muži,251,2
+2026,56,Z cudziny,Ženy,202,1
+2026,57,Starobný,Muži,37,0
+2026,57,Predčasný,Muži,9,0
+2026,57,Predčasný,Ženy,1,0
+2026,57,Invalidný do 70 %,Muži,3552,61
+2026,57,Invalidný do 70 %,Ženy,4152,52
+2026,57,Invalidný nad 70 %,Muži,1794,68
+2026,57,Invalidný nad 70 %,Ženy,1780,55
+2026,57,Vdovský/vdovecký,Muži,396,9
+2026,57,Vdovský/vdovecký,Ženy,2053,18
+2026,57,Výsluhový,Muži,21,2
+2026,57,Výsluhový,Ženy,11,1
+2026,57,Z cudziny,Muži,259,14
+2026,57,Z cudziny,Ženy,213,5
+2026,58,Starobný,Muži,69,0
+2026,58,Predčasný,Muži,152,2
+2026,58,Predčasný,Ženy,61,0
+2026,58,Invalidný do 70 %,Muži,3652,49
+2026,58,Invalidný do 70 %,Ženy,4324,38
+2026,58,Invalidný nad 70 %,Muži,1886,82
+2026,58,Invalidný nad 70 %,Ženy,1859,50
+2026,58,Vdovský/vdovecký,Muži,449,15
+2026,58,Vdovský/vdovecký,Ženy,2220,20
+2026,58,Výsluhový,Muži,20,1
+2026,58,Výsluhový,Ženy,12,0
+2026,58,Z cudziny,Muži,272,6
+2026,58,Z cudziny,Ženy,229,2
+2026,59,Starobný,Muži,111,1
+2026,59,Predčasný,Muži,512,3
+2026,59,Predčasný,Ženy,221,1
+2026,59,Invalidný do 70 %,Muži,3841,54
+2026,59,Invalidný do 70 %,Ženy,4662,46
+2026,59,Invalidný nad 70 %,Muži,2112,91
+2026,59,Invalidný nad 70 %,Ženy,2096,66
+2026,59,Vdovský/vdovecký,Muži,485,13
+2026,59,Vdovský/vdovecký,Ženy,2475,15
+2026,59,Výsluhový,Muži,40,0
+2026,59,Výsluhový,Ženy,17,0
+2026,59,Z cudziny,Muži,313,7
+2026,59,Z cudziny,Ženy,239,3
+2026,60,Starobný,Muži,302,1
+2026,60,Starobný,Ženy,18,0
+2026,60,Predčasný,Muži,1210,14
+2026,60,Predčasný,Ženy,842,6
+2026,60,Invalidný do 70 %,Muži,4026,63
+2026,60,Invalidný do 70 %,Ženy,5060,41
+2026,60,Invalidný nad 70 %,Muži,2481,108
+2026,60,Invalidný nad 70 %,Ženy,2259,71
+2026,60,Vdovský/vdovecký,Muži,617,17
+2026,60,Vdovský/vdovecký,Ženy,3024,34
+2026,60,Výsluhový,Muži,180,1
+2026,60,Výsluhový,Ženy,31,0
+2026,60,Z cudziny,Muži,347,10
+2026,60,Z cudziny,Ženy,252,3
+2026,61,Starobný,Muži,563,1
+2026,61,Starobný,Ženy,20,0
+2026,61,Predčasný,Muži,2778,42
+2026,61,Predčasný,Ženy,3246,13
+2026,61,Invalidný do 70 %,Muži,4192,57
+2026,61,Invalidný do 70 %,Ženy,5013,38
+2026,61,Invalidný nad 70 %,Muži,2568,121
+2026,61,Invalidný nad 70 %,Ženy,2519,67
+2026,61,Vdovský/vdovecký,Muži,673,19
+2026,61,Vdovský/vdovecký,Ženy,3500,35
+2026,61,Výsluhový,Muži,374,1
+2026,61,Výsluhový,Ženy,36,0
+2026,61,Z cudziny,Muži,367,9
+2026,61,Z cudziny,Ženy,337,5
+2026,62,Starobný,Muži,849,8
+2026,62,Starobný,Ženy,9096,49
+2026,62,Predčasný,Muži,6279,86
+2026,62,Predčasný,Ženy,4176,28
+2026,62,Invalidný do 70 %,Muži,3985,56
+2026,62,Invalidný do 70 %,Ženy,3499,21
+2026,62,Invalidný nad 70 %,Muži,2801,140
+2026,62,Invalidný nad 70 %,Ženy,2309,90
+2026,62,Vdovský/vdovecký,Muži,736,19
+2026,62,Vdovský/vdovecký,Ženy,4059,45
+2026,62,Výsluhový,Muži,488,2
+2026,62,Výsluhový,Ženy,68,0
+2026,62,Z cudziny,Muži,452,13
+2026,62,Z cudziny,Ženy,670,10
+2026,63,Starobný,Muži,9911,154
+2026,63,Starobný,Ženy,29586,151
+2026,63,Predčasný,Muži,4548,51
+2026,63,Predčasný,Ženy,380,1
+2026,63,Invalidný do 70 %,Muži,2582,33
+2026,63,Invalidný do 70 %,Ženy,503,7
+2026,63,Invalidný nad 70 %,Muži,2437,105
+2026,63,Invalidný nad 70 %,Ženy,1301,39
+2026,63,Vdovský/vdovecký,Muži,924,10
+2026,63,Vdovský/vdovecký,Ženy,4436,48
+2026,63,Výsluhový,Muži,607,4
+2026,63,Výsluhový,Ženy,79,0
+2026,63,Z cudziny,Muži,543,13
+2026,63,Z cudziny,Ženy,1267,8
+2026,64,Starobný,Muži,27669,403
+2026,64,Starobný,Ženy,32657,195
+2026,64,Invalidný do 70 %,Muži,107,5
+2026,64,Invalidný do 70 %,Ženy,76,2
+2026,64,Invalidný nad 70 %,Muži,1038,54
+2026,64,Invalidný nad 70 %,Ženy,583,20
+2026,64,Vdovský/vdovecký,Muži,1009,24
+2026,64,Vdovský/vdovecký,Ženy,5047,46
+2026,64,Výsluhový,Muži,750,6
+2026,64,Výsluhový,Ženy,110,0
+2026,64,Z cudziny,Muži,802,19
+2026,64,Z cudziny,Ženy,1567,14
+2026,65,Starobný,Muži,28807,421
+2026,65,Starobný,Ženy,33792,246
+2026,65,Invalidný do 70 %,Muži,53,4
+2026,65,Invalidný do 70 %,Ženy,46,2
+2026,65,Invalidný nad 70 %,Muži,501,37
+2026,65,Invalidný nad 70 %,Ženy,329,10
+2026,65,Vdovský/vdovecký,Muži,1197,28
+2026,65,Vdovský/vdovecký,Ženy,5768,49
+2026,65,Výsluhový,Muži,842,9
+2026,65,Výsluhový,Ženy,103,1
+2026,65,Z cudziny,Muži,1405,16
+2026,65,Z cudziny,Ženy,1775,17
+2026,66,Starobný,Muži,28635,478
+2026,66,Starobný,Ženy,33360,251
+2026,66,Invalidný do 70 %,Muži,42,1
+2026,66,Invalidný do 70 %,Ženy,29,0
+2026,66,Invalidný nad 70 %,Muži,343,21
+2026,66,Invalidný nad 70 %,Ženy,320,8
+2026,66,Vdovský/vdovecký,Muži,1359,30
+2026,66,Vdovský/vdovecký,Ženy,6127,71
+2026,66,Výsluhový,Muži,809,4
+2026,66,Výsluhový,Ženy,121,0
+2026,66,Z cudziny,Muži,1745,42
+2026,66,Z cudziny,Ženy,1846,14
+2026,67,Starobný,Muži,27874,529
+2026,67,Starobný,Ženy,33005,256
+2026,67,Invalidný do 70 %,Muži,25,1
+2026,67,Invalidný do 70 %,Ženy,36,3
+2026,67,Invalidný nad 70 %,Muži,342,26
+2026,67,Invalidný nad 70 %,Ženy,360,18
+2026,67,Vdovský/vdovecký,Muži,1416,40
+2026,67,Vdovský/vdovecký,Ženy,6767,69
+2026,67,Výsluhový,Muži,814,7
+2026,67,Výsluhový,Ženy,105,3
+2026,67,Z cudziny,Muži,1861,32
+2026,67,Z cudziny,Ženy,2037,18
+2026,68,Starobný,Muži,28428,611
+2026,68,Starobný,Ženy,34299,320
+2026,68,Invalidný do 70 %,Muži,51,4
+2026,68,Invalidný do 70 %,Ženy,43,4
+2026,68,Invalidný nad 70 %,Muži,334,18
+2026,68,Invalidný nad 70 %,Ženy,407,22
+2026,68,Vdovský/vdovecký,Muži,1621,44
+2026,68,Vdovský/vdovecký,Ženy,7561,87
+2026,68,Výsluhový,Muži,832,15
+2026,68,Výsluhový,Ženy,152,2
+2026,68,Z cudziny,Muži,1914,38
+2026,68,Z cudziny,Ženy,2291,22
+2026,69,Starobný,Muži,28127,593
+2026,69,Starobný,Ženy,35208,339
+2026,69,Invalidný do 70 %,Muži,38,2
+2026,69,Invalidný do 70 %,Ženy,43,0
+2026,69,Invalidný nad 70 %,Muži,291,17
+2026,69,Invalidný nad 70 %,Ženy,507,24
+2026,69,Vdovský/vdovecký,Muži,1879,56
+2026,69,Vdovský/vdovecký,Ženy,8664,111
+2026,69,Výsluhový,Muži,1041,18
+2026,69,Výsluhový,Ženy,242,0
+2026,69,Z cudziny,Muži,1885,40
+2026,69,Z cudziny,Ženy,2275,29
+2026,70,Starobný,Muži,27843,640
+2026,70,Starobný,Ženy,35029,389
+2026,70,Invalidný do 70 %,Muži,33,4
+2026,70,Invalidný do 70 %,Ženy,58,1
+2026,70,Invalidný nad 70 %,Muži,262,18
+2026,70,Invalidný nad 70 %,Ženy,654,29
+2026,70,Vdovský/vdovecký,Muži,1967,65
+2026,70,Vdovský/vdovecký,Ženy,9270,139
+2026,70,Výsluhový,Muži,1101,17
+2026,70,Výsluhový,Ženy,260,5
+2026,70,Z cudziny,Muži,1896,47
+2026,70,Z cudziny,Ženy,2134,24
+2026,71,Starobný,Muži,26560,661
+2026,71,Starobný,Ženy,34196,389
+2026,71,Invalidný do 70 %,Muži,18,1
+2026,71,Invalidný do 70 %,Ženy,52,2
+2026,71,Invalidný nad 70 %,Muži,268,28
+2026,71,Invalidný nad 70 %,Ženy,899,35
+2026,71,Vdovský/vdovecký,Muži,2173,77
+2026,71,Vdovský/vdovecký,Ženy,10047,162
+2026,71,Výsluhový,Muži,1103,17
+2026,71,Výsluhový,Ženy,303,6
+2026,71,Z cudziny,Muži,1698,51
+2026,71,Z cudziny,Ženy,1867,26
+2026,72,Starobný,Muži,25274,654
+2026,72,Starobný,Ženy,33060,396
+2026,72,Invalidný do 70 %,Muži,19,4
+2026,72,Invalidný do 70 %,Ženy,47,0
+2026,72,Invalidný nad 70 %,Muži,303,20
+2026,72,Invalidný nad 70 %,Ženy,961,24
+2026,72,Vdovský/vdovecký,Muži,2236,79
+2026,72,Vdovský/vdovecký,Ženy,10501,170
+2026,72,Výsluhový,Muži,1173,29
+2026,72,Výsluhový,Ženy,308,4
+2026,72,Z cudziny,Muži,1602,46
+2026,72,Z cudziny,Ženy,1715,33
+2026,73,Starobný,Muži,23665,709
+2026,73,Starobný,Ženy,32015,430
+2026,73,Invalidný do 70 %,Muži,16,0
+2026,73,Invalidný do 70 %,Ženy,58,3
+2026,73,Invalidný nad 70 %,Muži,478,37
+2026,73,Invalidný nad 70 %,Ženy,928,44
+2026,73,Vdovský/vdovecký,Muži,2351,111
+2026,73,Vdovský/vdovecký,Ženy,11154,179
+2026,73,Výsluhový,Muži,986,30
+2026,73,Výsluhový,Ženy,310,2
+2026,73,Z cudziny,Muži,1451,43
+2026,73,Z cudziny,Ženy,1579,22
+2026,74,Starobný,Muži,21924,729
+2026,74,Starobný,Ženy,31174,538
+2026,74,Invalidný do 70 %,Muži,21,1
+2026,74,Invalidný do 70 %,Ženy,37,1
+2026,74,Invalidný nad 70 %,Muži,610,49
+2026,74,Invalidný nad 70 %,Ženy,939,24
+2026,74,Vdovský/vdovecký,Muži,2313,119
+2026,74,Vdovský/vdovecký,Ženy,11773,246
+2026,74,Výsluhový,Muži,973,26
+2026,74,Výsluhový,Ženy,321,2
+2026,74,Z cudziny,Muži,1285,57
+2026,74,Z cudziny,Ženy,1349,25
+2026,75,Starobný,Muži,20559,718
+2026,75,Starobný,Ženy,30176,539
+2026,75,Invalidný do 70 %,Muži,17,0
+2026,75,Invalidný do 70 %,Ženy,17,0
+2026,75,Invalidný nad 70 %,Muži,520,29
+2026,75,Invalidný nad 70 %,Ženy,884,36
+2026,75,Vdovský/vdovecký,Muži,2396,119
+2026,75,Vdovský/vdovecký,Ženy,12149,263
+2026,75,Výsluhový,Muži,854,37
+2026,75,Výsluhový,Ženy,343,1
+2026,75,Z cudziny,Muži,1124,37
+2026,75,Z cudziny,Ženy,1160,20
+2026,76,Starobný,Muži,18508,689
+2026,76,Starobný,Ženy,27705,559
+2026,76,Invalidný do 70 %,Muži,21,2
+2026,76,Invalidný do 70 %,Ženy,14,0
+2026,76,Invalidný nad 70 %,Muži,308,24
+2026,76,Invalidný nad 70 %,Ženy,814,43
+2026,76,Vdovský/vdovecký,Muži,2356,120
+2026,76,Vdovský/vdovecký,Ženy,12344,299
+2026,76,Výsluhový,Muži,622,16
+2026,76,Výsluhový,Ženy,334,5
+2026,76,Z cudziny,Muži,913,43
+2026,76,Z cudziny,Ženy,998,27
+2026,77,Starobný,Muži,15936,681
+2026,77,Starobný,Ženy,24147,571
+2026,77,Invalidný do 70 %,Muži,11,2
+2026,77,Invalidný do 70 %,Ženy,9,0
+2026,77,Invalidný nad 70 %,Muži,278,27
+2026,77,Invalidný nad 70 %,Ženy,1028,50
+2026,77,Vdovský/vdovecký,Muži,2269,126
+2026,77,Vdovský/vdovecký,Ženy,11614,302
+2026,77,Výsluhový,Muži,550,29
+2026,77,Výsluhový,Ženy,211,4
+2026,77,Z cudziny,Muži,732,31
+2026,77,Z cudziny,Ženy,746,20
+2026,78,Starobný,Muži,14675,633
+2026,78,Starobný,Ženy,23537,671
+2026,78,Invalidný do 70 %,Muži,8,0
+2026,78,Invalidný do 70 %,Ženy,7,0
+2026,78,Invalidný nad 70 %,Muži,243,20
+2026,78,Invalidný nad 70 %,Ženy,881,11
+2026,78,Vdovský/vdovecký,Muži,2287,124
+2026,78,Vdovský/vdovecký,Ženy,12020,375
+2026,78,Výsluhový,Muži,519,18
+2026,78,Výsluhový,Ženy,229,4
+2026,78,Z cudziny,Muži,585,26
+2026,78,Z cudziny,Ženy,698,15
+2026,79,Starobný,Muži,12625,584
+2026,79,Starobný,Ženy,22139,671
+2026,79,Invalidný do 70 %,Muži,14,2
+2026,79,Invalidný nad 70 %,Muži,216,25
+2026,79,Invalidný nad 70 %,Ženy,6,0
+2026,79,Vdovský/vdovecký,Muži,2163,123
+2026,79,Vdovský/vdovecký,Ženy,11696,387
+2026,79,Výsluhový,Muži,310,9
+2026,79,Výsluhový,Ženy,184,11
+2026,79,Z cudziny,Muži,516,21
+2026,79,Z cudziny,Ženy,595,21
+2026,80,Starobný,Muži,9820,554
+2026,80,Starobný,Ženy,18055,574
+2026,80,Invalidný do 70 %,Muži,8,0
+2026,80,Invalidný nad 70 %,Muži,152,4
+2026,80,Vdovský/vdovecký,Muži,1760,106
+2026,80,Vdovský/vdovecký,Ženy,10206,351
+2026,80,Výsluhový,Muži,208,10
+2026,80,Výsluhový,Ženy,161,5
+2026,80,Z cudziny,Muži,365,25
+2026,80,Z cudziny,Ženy,508,19
+2026,81,Starobný,Muži,8559,561
+2026,81,Starobný,Ženy,16527,691
+2026,81,Invalidný nad 70 %,Ženy,1,0
+2026,81,Vdovský/vdovecký,Muži,1628,143
+2026,81,Vdovský/vdovecký,Ženy,9943,480
+2026,81,Výsluhový,Muži,153,8
+2026,81,Výsluhový,Ženy,120,7
+2026,81,Z cudziny,Muži,306,14
+2026,81,Z cudziny,Ženy,387,19
+2026,82,Starobný,Muži,8102,580
+2026,82,Starobný,Ženy,16374,769
+2026,82,Vdovský/vdovecký,Muži,1776,161
+2026,82,Vdovský/vdovecký,Ženy,10574,525
+2026,82,Výsluhový,Muži,134,9
+2026,82,Výsluhový,Ženy,108,5
+2026,82,Z cudziny,Muži,250,19
+2026,82,Z cudziny,Ženy,382,17
+2026,83,Starobný,Muži,6931,546
+2026,83,Starobný,Ženy,13966,775
+2026,83,Vdovský/vdovecký,Muži,1611,148
+2026,83,Vdovský/vdovecký,Ženy,9427,529
+2026,83,Výsluhový,Muži,92,6
+2026,83,Výsluhový,Ženy,99,5
+2026,83,Z cudziny,Muži,194,13
+2026,83,Z cudziny,Ženy,318,23
+2026,84,Starobný,Muži,5970,489
+2026,84,Starobný,Ženy,13304,823
+2026,84,Vdovský/vdovecký,Muži,1533,168
+2026,84,Vdovský/vdovecký,Ženy,9482,585
+2026,84,Výsluhový,Muži,67,5
+2026,84,Výsluhový,Ženy,103,5
+2026,84,Z cudziny,Muži,175,9
+2026,84,Z cudziny,Ženy,233,20
+2026,85,Starobný,Muži,5148,478
+2026,85,Starobný,Ženy,11630,786
+2026,85,Invalidný nad 70 %,Muži,2,0
+2026,85,Vdovský/vdovecký,Muži,1466,158
+2026,85,Vdovský/vdovecký,Ženy,8655,628
+2026,85,Výsluhový,Muži,42,5
+2026,85,Výsluhový,Ženy,95,5
+2026,85,Z cudziny,Muži,119,12
+2026,85,Z cudziny,Ženy,215,10
+2026,86,Starobný,Muži,4550,465
+2026,86,Starobný,Ženy,10554,771
+2026,86,Vdovský/vdovecký,Muži,1443,176
+2026,86,Vdovský/vdovecký,Ženy,8256,638
+2026,86,Výsluhový,Muži,41,1
+2026,86,Výsluhový,Ženy,94,6
+2026,86,Z cudziny,Muži,91,0
+2026,86,Z cudziny,Ženy,178,9
+2026,87,Starobný,Muži,3297,398
+2026,87,Starobný,Ženy,8619,751
+2026,87,Invalidný nad 70 %,Ženy,1,0
+2026,87,Vdovský/vdovecký,Muži,1120,149
+2026,87,Vdovský/vdovecký,Ženy,6865,624
+2026,87,Výsluhový,Muži,18,5
+2026,87,Výsluhový,Ženy,92,6
+2026,87,Z cudziny,Muži,69,4
+2026,87,Z cudziny,Ženy,124,6
+2026,88,Starobný,Muži,2685,368
+2026,88,Starobný,Ženy,7140,786
+2026,88,Vdovský/vdovecký,Muži,1013,150
+2026,88,Vdovský/vdovecký,Ženy,5909,672
+2026,88,Výsluhový,Muži,22,3
+2026,88,Výsluhový,Ženy,80,9
+2026,88,Z cudziny,Muži,48,9
+2026,88,Z cudziny,Ženy,68,5
+2026,89,Starobný,Muži,2022,307
+2026,89,Starobný,Ženy,5890,703
+2026,89,Invalidný nad 70 %,Muži,1,0
+2026,89,Vdovský/vdovecký,Muži,870,120
+2026,89,Vdovský/vdovecký,Ženy,4940,600
+2026,89,Výsluhový,Muži,21,2
+2026,89,Výsluhový,Ženy,84,8
+2026,89,Z cudziny,Muži,40,3
+2026,89,Z cudziny,Ženy,44,6
+2026,90,Starobný,Muži,1633,278
+2026,90,Starobný,Ženy,4771,667
+2026,90,Vdovský/vdovecký,Muži,751,146
+2026,90,Vdovský/vdovecký,Ženy,4100,588
+2026,90,Výsluhový,Muži,17,4
+2026,90,Výsluhový,Ženy,59,14
+2026,90,Z cudziny,Muži,12,5
+2026,90,Z cudziny,Ženy,34,3
+2026,91,Starobný,Muži,1272,244
+2026,91,Starobný,Ženy,3848,572
+2026,91,Vdovský/vdovecký,Muži,588,115
+2026,91,Vdovský/vdovecký,Ženy,3378,510
+2026,91,Výsluhový,Muži,9,2
+2026,91,Výsluhový,Ženy,57,12
+2026,91,Z cudziny,Muži,13,0
+2026,91,Z cudziny,Ženy,21,1
+2026,92,Starobný,Muži,993,189
+2026,92,Starobný,Ženy,2981,524
+2026,92,Vdovský/vdovecký,Muži,533,98
+2026,92,Vdovský/vdovecký,Ženy,2649,469
+2026,92,Výsluhový,Muži,14,5
+2026,92,Výsluhový,Ženy,46,5
+2026,92,Z cudziny,Muži,5,4
+2026,92,Z cudziny,Ženy,11,3
+2026,93,Starobný,Muži,758,164
+2026,93,Starobný,Ženy,2377,478
+2026,93,Invalidný do 70 %,Ženy,1,0
+2026,93,Vdovský/vdovecký,Muži,411,86
+2026,93,Vdovský/vdovecký,Ženy,2121,432
+2026,93,Výsluhový,Muži,15,2
+2026,93,Výsluhový,Ženy,40,9
+2026,93,Z cudziny,Muži,4,1
+2026,93,Z cudziny,Ženy,6,1
+2026,94,Starobný,Muži,524,136
+2026,94,Starobný,Ženy,1816,382
+2026,94,Vdovský/vdovecký,Muži,303,72
+2026,94,Vdovský/vdovecký,Ženy,1612,346
+2026,94,Výsluhový,Muži,8,1
+2026,94,Výsluhový,Ženy,37,7
+2026,94,Z cudziny,Muži,3,0
+2026,94,Z cudziny,Ženy,2,0
+2026,95,Starobný,Muži,325,90
+2026,95,Starobný,Ženy,1248,306
+2026,95,Vdovský/vdovecký,Muži,203,55
+2026,95,Vdovský/vdovecký,Ženy,1121,275
+2026,95,Výsluhový,Muži,1,1
+2026,95,Výsluhový,Ženy,28,5
+2026,95,Z cudziny,Muži,1,1
+2026,95,Z cudziny,Ženy,2,3
+2026,96,Starobný,Muži,231,62
+2026,96,Starobný,Ženy,811,234
+2026,96,Vdovský/vdovecký,Muži,149,40
+2026,96,Vdovský/vdovecký,Ženy,751,217
+2026,96,Výsluhový,Muži,5,3
+2026,96,Výsluhový,Ženy,13,4
+2026,96,Z cudziny,Muži,1,0
+2026,96,Z cudziny,Ženy,3,0
+2026,97,Starobný,Muži,148,46
+2026,97,Starobný,Ženy,531,146
+2026,97,Vdovský/vdovecký,Muži,96,31
+2026,97,Vdovský/vdovecký,Ženy,505,137
+2026,97,Výsluhový,Muži,3,1
+2026,97,Výsluhový,Ženy,9,0
+2026,97,Z cudziny,Muži,1,0
+2026,97,Z cudziny,Ženy,1,0
+2026,98,Starobný,Muži,63,22
+2026,98,Starobný,Ženy,321,97
+2026,98,Vdovský/vdovecký,Muži,39,14
+2026,98,Vdovský/vdovecký,Ženy,293,87
+2026,98,Výsluhový,Muži,1,0
+2026,98,Výsluhový,Ženy,5,3
+2026,99,Starobný,Muži,52,11
+2026,99,Starobný,Ženy,197,59
+2026,99,Vdovský/vdovecký,Muži,39,9
+2026,99,Vdovský/vdovecký,Ženy,177,56
+2026,99,Výsluhový,Ženy,6,2
+2026,99,Z cudziny,Ženy,1,0
+2026,100,Starobný,Muži,22,8
+2026,100,Starobný,Ženy,126,47
+2026,100,Vdovský/vdovecký,Muži,15,5
+2026,100,Vdovský/vdovecký,Ženy,116,46
+2026,100,Výsluhový,Ženy,1,0
+2026,101,Starobný,Muži,8,8
+2026,101,Starobný,Ženy,75,23
+2026,101,Vdovský/vdovecký,Muži,6,5
+2026,101,Vdovský/vdovecký,Ženy,68,27
+2026,101,Výsluhový,Ženy,1,0
+2026,102,Starobný,Muži,10,1
+2026,102,Starobný,Ženy,39,9
+2026,102,Vdovský/vdovecký,Muži,6,0
+2026,102,Vdovský/vdovecký,Ženy,31,10
+2026,102,Výsluhový,Muži,1,0
+2026,103,Starobný,Muži,3,1
+2026,103,Starobný,Ženy,18,8
+2026,103,Vdovský/vdovecký,Muži,1,1
+2026,103,Vdovský/vdovecký,Ženy,19,7
+2026,104,Starobný,Muži,2,0
+2026,104,Starobný,Ženy,13,4
+2026,104,Vdovský/vdovecký,Muži,2,1
+2026,104,Vdovský/vdovecký,Ženy,10,4
+2026,104,Výsluhový,Muži,0,1
+2026,105,Starobný,Muži,1,0
+2026,105,Starobný,Ženy,5,4
+2026,105,Vdovský/vdovecký,Muži,1,0
+2026,105,Vdovský/vdovecký,Ženy,5,4
+2026,106,Starobný,Muži,0,1
+2026,106,Starobný,Ženy,1,0
+2026,106,Vdovský/vdovecký,Muži,0,1
+2026,106,Vdovský/vdovecký,Ženy,1,0
+2026,107,Starobný,Ženy,1,1
+2026,107,Vdovský/vdovecký,Ženy,0,1

@@ -439,19 +439,6 @@ def main() -> None:
     # porovnať v jednom grafe na jednej osi (obe v EUR/mesiac)
     stav = {(m, d): v for m, d, v in priemery}
     novo_pr = {(m, d): v for m, d, v in priemery_novo}
-    # Vdovský a vdovecký spolu, ako ich vykazuje report RRZ (hárok New_VD) — graf
-    # počtu priznaní na tej istej stránke je z reportu a filter musí sedieť na oba.
-    # Vyplácaný priemer vážený počtom vyplatených, novopriznaný počtom novopriznaných.
-    vahy_stav = {(m, d): n for m, d, n in pocty}
-    vahy_novo = {(m, d): n for m, d, n in novo}
-    for priem, vahy in ((stav, vahy_stav), (novo_pr, vahy_novo)):
-        for m in sorted({m for m, d in priem if d == "Vdovský"}):
-            k1, k2 = (m, "Vdovský"), (m, "Vdovecký")
-            if k2 in priem and vahy.get(k1) and vahy.get(k2):
-                w1, w2 = vahy[k1], vahy[k2]
-                priem[(m, "Vdovský a vdovecký")] = r2((priem[k1] * w1 + priem[k2] * w2) / (w1 + w2))
-        for k in [k for k in priem if k[1] in ("Vdovský", "Vdovecký")]:
-            del priem[k]
     porovnanie = []
     for (m, d) in sorted(set(stav) & set(novo_pr), key=lambda k: (k[0], k[1])):
         porovnanie.append([m, d, "Vyplácané", stav[(m, d)]])

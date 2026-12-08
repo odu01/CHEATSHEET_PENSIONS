@@ -304,6 +304,27 @@ Eurostatu; sieťová politika prostredia tieto hostiteľa zatiaľ blokuje.
 
 ---
 
+## Dávka 12 (dodané 2026-12, export Staty pre web)
+
+Export `03_Export_Web.do` (hárky `Web_*`, výťah `data/zdroj/RRZ_web_agregaty.xlsx`)
+nahradil všetky syntetické rozdelenia a odhady:
+
+| Graf | Predtým | Teraz |
+|---|---|---|
+| Medián v každom decile, kumulatívna distribúcia, hora — ostatné druhy a sólo | syntetické | reálne (`Web_percentily`, `Web_pasma50`) |
+| Tie isté grafy — celkový príjem, SD všetci a reálny | z mediánov decilov (schody, chvost od nuly) | z percentilov a počtov v pásmach |
+| Boxplot podľa veku — všetko okrem celkového príjmu | syntetické | reálne |
+| Rozpätie mužov a žien | odhad z priemeru, mediánu a SD; sólo chýbalo | reálne, aj sólo |
+| Boxploty POMB pred a po solidarizácii | odčítané z obrázkov | reálne (`Web_POMB_percentily`), aj invalidné |
+| Pyramída a skladba podľa veku | všetci, čo dávku v roku poberali (aj zomrelí) | stav k poslednému mesiacu (`Web_vek_stav_odchody`) |
+| ODP novopriznaných | posledný mesiac roka | celý rok (`Web_ODP_novopriznani_rok`) |
+| Novopriznaný verzus vyplácaný | priemery SP za všetkých poberateľov | reálne vymedzenie (`Web_novopriznani_mesacne`) |
+| Rozklad nákladov 2021 → 2024 | syntetické | vypustené (mikrodáta od 2024) |
+
+Stav 2026 je v exporte september, v reporte jún.
+
+---
+
 ## Čo treba dodať
 
 **Z mikrodát (Stata):** tri hárky `Web_percentily`, `Web_pasma50` a

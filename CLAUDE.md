@@ -28,7 +28,7 @@ npm run data:rrz      # manažérsky prehľad RRZ      -> data/rrz_*.csv, par_*.
 npm run data:rrz:detail -- <report.xlsx>   # vývoj podľa druhu -> data/zdroj/RRZ_detail_druhy.xlsx
 npm run vstup         # čo je v data/vstup/ a či to sedí na kontrakt
 npm run vstup:gen     # pregeneruje syntetické vstupné dáta z modelu
-python3 tools/odcitaj_boxploty_pomb.py <report.xlsx>   # boxploty POMB z obrázkov -> data/vstup/pomb_boxplot.csv
+python3 tools/extract_rrz_web.py <export.xlsx>   # export Staty (hárky Web_*) -> data/zdroj/RRZ_web_agregaty.xlsx
 ```
 
 `npm run validate` a `npm run shots --check` musia prejsť. CI ich beží tiež a
@@ -119,6 +119,10 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
   len z vekov, rokov či skupín s ≥ 10 osobami). Zvyšné
   hárky — aj boxploty zo Staty, ktoré sú v reporte len ako obrázky — sa zámerne
   nezverejňujú.
+- Export Staty pre web (`03_Export_Web.do`, zadanie `docs/STATA_EXPORT_PRE_WEB.md`) je
+  v `data/zdroj/RRZ_web_agregaty.xlsx`: percentily, pásma po 50 €, POMB, vek k stavu a
+  odchody, ODP novopriznaných a novopriznaní v reálnom vymedzení. Stav 2026 je v ňom
+  **september**, v reporte jún — grafy z exportu to majú v poznámke a vo vintage.
 - Report z 11/2026 má hárky premenované na `cheatsheet-statistiky` a
   `cheatsheet-parametre` — hlavný výťah sa z neho preto zatiaľ neobnovoval.
   Popis „september 2026“ pri júnových číslach je **zámer autorky reportu**, nie

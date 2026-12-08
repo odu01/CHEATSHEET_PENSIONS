@@ -1,5 +1,8 @@
 # Zadanie pre AI: export dát pre web z do-filu manažérskeho reportu RRZ
 
+> **Stav (12/2026):** export dodaný (`03_Export_Web.do`, stav 2026 = september) a
+> zapojený — výťah `data/zdroj/RRZ_web_agregaty.xlsx`, `tools/extract_rrz_web.py`.
+
 > **Ako použiť.** Celý tento súbor vlož do AI spolu so svojím do-filom, ktorý
 > vyrába manažérsky report (Excel). Zadanie pre AI je v časti *Úloha* a všetko
 > pod ňou je špecifikácia. Ak do-file nemáš po ruke, AI napíše samostatný blok

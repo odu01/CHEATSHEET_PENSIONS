@@ -351,8 +351,8 @@ polročná zmena vedľa celoročnej vyzerá menšia, lebo menšia je. Dlhý popi
 by ako veľký priesvitný nápis prekryl stĺpce, preto ho `"frameMark": false` vypne;
 snímku potom hlási posuvník a tabuľka pod grafom má stĺpec s porovnaním.
 
-Roky, ktoré zdroj nepočíta, môžu prísť zo syntetického vstupu: `"append":
-["rozklad_naklady_sd_odhad"]` pridá riadky ďalšieho datasetu s **rovnakými
+Roky, ktoré zdroj nepočíta, môžu prísť z iného datasetu: `"append":
+["iny_dataset"]` pridá riadky ďalšieho datasetu s **rovnakými
 stĺpcami** k hlavnému ešte pred transformáciami (validácia rozdiel v stĺpcoch
 odmietne). Každý dataset si nesie vlastný zdroj; syntetický pridá pod kartu
 odznak a pri snímke, ktorá je celá z neho (alebo bez posuvníka, keď filter nechá
@@ -390,10 +390,9 @@ s názvami z `labels`. Os je pri posuvníku pevná pre všetky snímky.
 Kde vziať percentily bez mikrodát: medián k-teho decilu je (10k − 5). percentil
 celého rozdelenia, takže z tabuľky mediánov decilov sú 5., 25., 75. a 95. percentil
 presné; z histogramu sa dajú dopočítať lineárnou interpoláciou v pásme
-(`percentil_z_histogramu` v `tools/import_rrz.py`). Keď je k dispozícii len priemer,
-medián a smerodajná odchýlka, `tools/rozdelenie.py` nájde posunuté lognormálne
-rozdelenie s presne týmito momentmi a z neho percentily (pri reálnom SD chyba do
-18 €; pri rozdelení s dvoma vrcholmi viac — poznámka to musí povedať).
+lineárnou interpoláciou. Dnes web berie percentily priamo z exportu Staty
+(`Web_percentily`, `Web_POMB_percentily` v `data/zdroj/RRZ_web_agregaty.xlsx`), takže
+nič nedopočítava.
 
 Pri bublinách `"radiusNote": false` vypne automatickú vetu „Veľkosť bubliny: …“ —
 keď veľkosť vysvetľuje už poznámka „Ako čítať“.
@@ -632,20 +631,18 @@ uložený v `data/vstup/` — teda presne v tom súbore, ktorý sa neskôr prep�
 reálnymi hodnotami.
 
 ```json
-"rozdelenie_pasma_odhad": {
-  "file": "data/vstup/rozdelenie_pasma_odhad.csv",
-  "label": "Rozdelenie po pásmach — syntetické druhy",
-  "unit": "%",
-  "source": "Syntetické dáta (tools/gen_vstup.py) — zo syntetických mediánov decilov rovnakou konštrukciou ako reálne rozdelenie",
-  "vintage": "december 2024, december 2025, jún 2026 (modelované)",
+"pilier2": {
+  "file": "data/vstup/pilier2.csv",
+  "label": "II. pilier — aktíva a sporitelia",
+  "unit": "rôzna",
+  "source": "Syntetické dáta (tools/gen_vstup.py) — kotvené na zverejnené koncoročné stavy",
+  "vintage": "modelované",
   "illustrative": true,
-  "badge": "Syntetické dáta: okrem celkového príjmu a SD (všetci, reálny)",
-  "badgeNote": "Rozdelenie ostatných druhov a sólo SD je dopočítané zo syntetických mediánov decilov.",
+  "badge": "Syntetické dáta",
   "columns": {
-    "rok":        { "type": "year",   "label": "Rok" },
-    "dochodok":   { "type": "string", "label": "Miera alebo druh dôchodku" },
-    "od_eur":     { "type": "number", "label": "Pásmo od (€)", "measure": false },
-    "podiel_pct": { "type": "number", "label": "Podiel poberateľov v pásme (%)", "measure": true, "decimals": 2 }
+    "mesiac":           { "type": "month",  "label": "Mesiac" },
+    "aktiva_mil_eur":   { "type": "number", "label": "Aktíva (mil. €)", "measure": true },
+    "pocet_sporitelov": { "type": "int",    "label": "Sporitelia", "measure": true }
   }
 }
 ```

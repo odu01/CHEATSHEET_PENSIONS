@@ -1,7 +1,7 @@
 # Prehľad dôchodkového systému — odovzdanie projektu
 
 Vitaj. Tento repozitár je **dátové rozhranie k slovenskému dôchodkovému (PAYGO)
-systému**: 21 stránok, 65 grafov a tabuliek, 66 datasetov. Je to statický web bez
+systému**: 21 stránok, 65 grafov a tabuliek, 59 datasetov. Je to statický web bez
 build stepu — koreň repozitára je priamo to, čo sa nasadí na GitHub Pages.
 
 Tento dokument je úvod pre človeka aj pre Clauda. Operatívne pravidlá projektu
@@ -53,14 +53,10 @@ Hotové: celá dátová vrstva, 2D aj 3D grafy, prúdový diagram prechodov medz
 stavmi, animácia časom, mobilná navigácia, tmavý režim, validácie a CI.
 
 Otvorené / na pokračovanie:
-- **Päť stránok beží na syntetických dátach** (rozdelenie dôchodkov, podľa veku a
-  pohlavia, podľa kategórie, doba poberania, II. pilier); na stránke Výdavky sú
-  syntetické porovnania rozkladu nákladov pred rokom 2025. Evidencia zadaných
-  ukazovateľov a čo k nim treba: `docs/POZADOVANE_UKAZOVATELE.md`.
-- Pracujúci dôchodcovia (decily, vek, typ práce, matice) a boxploty z percentilov
-  sú zapracované (sekcia Rozdelenie). Boxplot podľa veku je reálny len pre celkový
-  dôchodkový príjem; ostatné miery a druhy sú syntetické (`data/vstup/boxplot_vek_odhad.csv`),
-  kým zo Staty nepríde tabuľka percentilov. Podľa roku priznania zatiaľ nie je nič.
+- **Syntetické sú už len dva datasety:** aktíva a sporitelia II. piliera a prežitie
+  generácií (Demografia) — nie sú z dôchodkových mikrodát. Všetko ostatné je reálne:
+  report RRZ a export Staty (`data/zdroj/RRZ_web_agregaty.xlsx`). Evidencia zadaných
+  ukazovateľov: `docs/POZADOVANE_UKAZOVATELE.md`.
 
 ## Dokumentácia
 

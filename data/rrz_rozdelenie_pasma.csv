@@ -1,361 +1,1108 @@
-rok,dochodok,od_eur,podiel_pct
-2024,Celkový dôchodkový príjem,0,0.671
-2024,Celkový dôchodkový príjem,50,0.671
-2024,Celkový dôchodkový príjem,100,0.671
-2024,Celkový dôchodkový príjem,150,0.671
-2024,Celkový dôchodkový príjem,200,0.671
-2024,Celkový dôchodkový príjem,250,0.671
-2024,Celkový dôchodkový príjem,300,0.671
-2024,Celkový dôchodkový príjem,350,2.114
-2024,Celkový dôchodkový príjem,400,3.646
-2024,Celkový dôchodkový príjem,450,7.528
-2024,Celkový dôchodkový príjem,500,8.395
-2024,Celkový dôchodkový príjem,550,9.552
-2024,Celkový dôchodkový príjem,600,10.396
-2024,Celkový dôchodkový príjem,650,9.997
-2024,Celkový dôchodkový príjem,700,9.002
-2024,Celkový dôchodkový príjem,750,6.532
-2024,Celkový dôchodkový príjem,800,5.866
-2024,Celkový dôchodkový príjem,850,4.541
-2024,Celkový dôchodkový príjem,900,3.791
-2024,Celkový dôchodkový príjem,950,2.498
-2024,Celkový dôchodkový príjem,1000,2.178
-2024,Celkový dôchodkový príjem,1050,1.737
-2024,Celkový dôchodkový príjem,1100,1.737
-2024,Celkový dôchodkový príjem,1150,1.306
-2024,Celkový dôchodkový príjem,1200,0.785
-2024,Celkový dôchodkový príjem,1250,0.625
-2024,Celkový dôchodkový príjem,1300,0.502
-2024,Celkový dôchodkový príjem,1350,0.406
-2024,Celkový dôchodkový príjem,1400,0.331
-2024,Celkový dôchodkový príjem,1450,0.272
-2024,Celkový dôchodkový príjem,1500,0.225
-2024,Celkový dôchodkový príjem,1550,0.187
-2024,Celkový dôchodkový príjem,1600,0.156
-2024,Celkový dôchodkový príjem,1650,0.131
-2024,Celkový dôchodkový príjem,1700,0.111
-2024,Celkový dôchodkový príjem,1750,0.094
-2024,Celkový dôchodkový príjem,1800,0.081
-2024,Celkový dôchodkový príjem,1850,0.069
-2024,Celkový dôchodkový príjem,1900,0.059
-2024,Celkový dôchodkový príjem,1950,0.051
-2024,Starobný — všetci poberatelia,0,0.954
-2024,Starobný — všetci poberatelia,50,0.954
-2024,Starobný — všetci poberatelia,100,0.954
-2024,Starobný — všetci poberatelia,150,0.954
-2024,Starobný — všetci poberatelia,200,0.954
-2024,Starobný — všetci poberatelia,250,2.524
-2024,Starobný — všetci poberatelia,300,3.025
-2024,Starobný — všetci poberatelia,350,3.025
-2024,Starobný — všetci poberatelia,400,6.16
-2024,Starobný — všetci poberatelia,450,10.274
-2024,Starobný — všetci poberatelia,500,10.626
-2024,Starobný — všetci poberatelia,550,10.303
-2024,Starobný — všetci poberatelia,600,8.821
-2024,Starobný — všetci poberatelia,650,7.353
-2024,Starobný — všetci poberatelia,700,6.143
-2024,Starobný — všetci poberatelia,750,4.848
-2024,Starobný — všetci poberatelia,800,4.234
-2024,Starobný — všetci poberatelia,850,3.52
-2024,Starobný — všetci poberatelia,900,1.975
-2024,Starobný — všetci poberatelia,950,1.975
-2024,Starobný — všetci poberatelia,1000,1.975
-2024,Starobný — všetci poberatelia,1050,1.975
-2024,Starobný — všetci poberatelia,1100,1.712
-2024,Starobný — všetci poberatelia,1150,0.808
-2024,Starobný — všetci poberatelia,1200,0.646
-2024,Starobný — všetci poberatelia,1250,0.521
-2024,Starobný — všetci poberatelia,1300,0.424
-2024,Starobný — všetci poberatelia,1350,0.347
-2024,Starobný — všetci poberatelia,1400,0.287
-2024,Starobný — všetci poberatelia,1450,0.238
-2024,Starobný — všetci poberatelia,1500,0.199
-2024,Starobný — všetci poberatelia,1550,0.168
-2024,Starobný — všetci poberatelia,1600,0.142
-2024,Starobný — všetci poberatelia,1650,0.12
-2024,Starobný — všetci poberatelia,1700,0.103
-2024,Starobný — všetci poberatelia,1750,0.088
-2024,Starobný — všetci poberatelia,1800,0.076
-2024,Starobný — všetci poberatelia,1850,0.066
-2024,Starobný — všetci poberatelia,1900,0.057
-2024,Starobný — všetci poberatelia,1950,0.05
-2024,Starobný — reálny,0,0.647
-2024,Starobný — reálny,50,0.647
-2024,Starobný — reálny,100,0.647
-2024,Starobný — reálny,150,0.647
-2024,Starobný — reálny,200,0.647
-2024,Starobný — reálny,250,0.647
-2024,Starobný — reálny,300,0.647
-2024,Starobný — reálny,350,2.429
-2024,Starobný — reálny,400,7.128
-2024,Starobný — reálny,450,10.977
-2024,Starobný — reálny,500,10.775
-2024,Starobný — reálny,550,11.066
-2024,Starobný — reálny,600,9.544
-2024,Starobný — reálny,650,7.874
-2024,Starobný — reálny,700,6.285
-2024,Starobný — reálny,750,5.598
-2024,Starobný — reálny,800,4.244
-2024,Starobný — reálny,850,4.244
-2024,Starobný — reálny,900,2.14
-2024,Starobný — reálny,950,1.976
-2024,Starobný — reálny,1000,1.976
-2024,Starobný — reálny,1050,1.976
-2024,Starobný — reálny,1100,1.976
-2024,Starobný — reálny,1150,1.017
-2024,Starobný — reálny,1200,0.705
-2024,Starobný — reálny,1250,0.567
-2024,Starobný — reálny,1300,0.46
-2024,Starobný — reálny,1350,0.375
-2024,Starobný — reálny,1400,0.309
-2024,Starobný — reálny,1450,0.256
-2024,Starobný — reálny,1500,0.213
-2024,Starobný — reálny,1550,0.179
-2024,Starobný — reálny,1600,0.151
-2024,Starobný — reálny,1650,0.128
-2024,Starobný — reálny,1700,0.109
-2024,Starobný — reálny,1750,0.093
-2024,Starobný — reálny,1800,0.08
-2024,Starobný — reálny,1850,0.069
-2024,Starobný — reálny,1900,0.06
-2024,Starobný — reálny,1950,0.052
-2025,Celkový dôchodkový príjem,0,0.66
-2025,Celkový dôchodkový príjem,50,0.66
-2025,Celkový dôchodkový príjem,100,0.66
-2025,Celkový dôchodkový príjem,150,0.66
-2025,Celkový dôchodkový príjem,200,0.66
-2025,Celkový dôchodkový príjem,250,0.66
-2025,Celkový dôchodkový príjem,300,0.66
-2025,Celkový dôchodkový príjem,350,1.702
-2025,Celkový dôchodkový príjem,400,3.106
-2025,Celkový dôchodkový príjem,450,7.267
-2025,Celkový dôchodkový príjem,500,7.555
-2025,Celkový dôchodkový príjem,550,7.321
-2025,Celkový dôchodkový príjem,600,10.083
-2025,Celkový dôchodkový príjem,650,10.002
-2025,Celkový dôchodkový príjem,700,8.416
-2025,Celkový dôchodkový príjem,750,8.299
-2025,Celkový dôchodkový príjem,800,7.011
-2025,Celkový dôchodkový príjem,850,4.16
-2025,Celkový dôchodkový príjem,900,4.525
-2025,Celkový dôchodkový príjem,950,2.838
-2025,Celkový dôchodkový príjem,1000,2.395
-2025,Celkový dôchodkový príjem,1050,1.899
-2025,Celkový dôchodkový príjem,1100,1.695
-2025,Celkový dôchodkový príjem,1150,1.695
-2025,Celkový dôchodkový príjem,1200,1.086
-2025,Celkový dôchodkový príjem,1250,0.73
-2025,Celkový dôchodkový príjem,1300,0.586
-2025,Celkový dôchodkový príjem,1350,0.474
-2025,Celkový dôchodkový príjem,1400,0.386
-2025,Celkový dôchodkový príjem,1450,0.317
-2025,Celkový dôchodkový príjem,1500,0.262
-2025,Celkový dôchodkový príjem,1550,0.218
-2025,Celkový dôchodkový príjem,1600,0.182
-2025,Celkový dôchodkový príjem,1650,0.153
-2025,Celkový dôchodkový príjem,1700,0.13
-2025,Celkový dôchodkový príjem,1750,0.11
-2025,Celkový dôchodkový príjem,1800,0.094
-2025,Celkový dôchodkový príjem,1850,0.08
-2025,Celkový dôchodkový príjem,1900,0.069
-2025,Celkový dôchodkový príjem,1950,0.06
-2025,Starobný — všetci poberatelia,0,0.937
-2025,Starobný — všetci poberatelia,50,0.937
-2025,Starobný — všetci poberatelia,100,0.937
-2025,Starobný — všetci poberatelia,150,0.937
-2025,Starobný — všetci poberatelia,200,0.937
-2025,Starobný — všetci poberatelia,250,2.265
-2025,Starobný — všetci poberatelia,300,2.943
-2025,Starobný — všetci poberatelia,350,2.943
-2025,Starobný — všetci poberatelia,400,4.629
-2025,Starobný — všetci poberatelia,450,9.489
-2025,Starobný — všetci poberatelia,500,10.193
-2025,Starobný — všetci poberatelia,550,10.131
-2025,Starobný — všetci poberatelia,600,9.17
-2025,Starobný — všetci poberatelia,650,7.53
-2025,Starobný — všetci poberatelia,700,6.13
-2025,Starobný — všetci poberatelia,750,5.597
-2025,Starobný — všetci poberatelia,800,4.088
-2025,Starobný — všetci poberatelia,850,4.088
-2025,Starobný — všetci poberatelia,900,2.506
-2025,Starobný — všetci poberatelia,950,1.908
-2025,Starobný — všetci poberatelia,1000,1.908
-2025,Starobný — všetci poberatelia,1050,1.908
-2025,Starobný — všetci poberatelia,1100,1.908
-2025,Starobný — všetci poberatelia,1150,1.407
-2025,Starobný — všetci poberatelia,1200,0.745
-2025,Starobný — všetci poberatelia,1250,0.601
-2025,Starobný — všetci poberatelia,1300,0.489
-2025,Starobný — všetci poberatelia,1350,0.401
-2025,Starobný — všetci poberatelia,1400,0.331
-2025,Starobný — všetci poberatelia,1450,0.275
-2025,Starobný — všetci poberatelia,1500,0.23
-2025,Starobný — všetci poberatelia,1550,0.194
-2025,Starobný — všetci poberatelia,1600,0.164
-2025,Starobný — všetci poberatelia,1650,0.139
-2025,Starobný — všetci poberatelia,1700,0.119
-2025,Starobný — všetci poberatelia,1750,0.102
-2025,Starobný — všetci poberatelia,1800,0.088
-2025,Starobný — všetci poberatelia,1850,0.076
-2025,Starobný — všetci poberatelia,1900,0.066
-2025,Starobný — všetci poberatelia,1950,0.058
-2025,Starobný — reálny,0,0.636
-2025,Starobný — reálny,50,0.636
-2025,Starobný — reálny,100,0.636
-2025,Starobný — reálny,150,0.636
-2025,Starobný — reálny,200,0.636
-2025,Starobný — reálny,250,0.636
-2025,Starobný — reálny,300,0.636
-2025,Starobný — reálny,350,1.446
-2025,Starobný — reálny,400,6.684
-2025,Starobný — reálny,450,9.34
-2025,Starobný — reálny,500,10.523
-2025,Starobný — reálny,550,10.861
-2025,Starobný — reálny,600,9.603
-2025,Starobný — reálny,650,7.937
-2025,Starobný — reálny,700,6.804
-2025,Starobný — reálny,750,5.91
-2025,Starobný — reálny,800,4.535
-2025,Starobný — reálny,850,4.092
-2025,Starobný — reálny,900,3.413
-2025,Starobný — reálny,950,1.915
-2025,Starobný — reálny,1000,1.915
-2025,Starobný — reálny,1050,1.915
-2025,Starobný — reálny,1100,1.915
-2025,Starobný — reálny,1150,1.826
-2025,Starobný — reálny,1200,0.818
-2025,Starobný — reálny,1250,0.658
-2025,Starobný — reálny,1300,0.533
-2025,Starobný — reálny,1350,0.435
-2025,Starobný — reálny,1400,0.358
-2025,Starobný — reálny,1450,0.297
-2025,Starobný — reálny,1500,0.247
-2025,Starobný — reálny,1550,0.207
-2025,Starobný — reálny,1600,0.175
-2025,Starobný — reálny,1650,0.148
-2025,Starobný — reálny,1700,0.126
-2025,Starobný — reálny,1750,0.108
-2025,Starobný — reálny,1800,0.093
-2025,Starobný — reálny,1850,0.08
-2025,Starobný — reálny,1900,0.069
-2025,Starobný — reálny,1950,0.06
-2026,Celkový dôchodkový príjem,0,0.639
-2026,Celkový dôchodkový príjem,50,0.639
-2026,Celkový dôchodkový príjem,100,0.639
-2026,Celkový dôchodkový príjem,150,0.639
-2026,Celkový dôchodkový príjem,200,0.639
-2026,Celkový dôchodkový príjem,250,0.639
-2026,Celkový dôchodkový príjem,300,0.639
-2026,Celkový dôchodkový príjem,350,1.031
-2026,Celkový dôchodkový príjem,400,2.945
-2026,Celkový dôchodkový príjem,450,6.431
-2026,Celkový dôchodkový príjem,500,4.574
-2026,Celkový dôchodkový príjem,550,8.392
-2026,Celkový dôchodkový príjem,600,9.302
-2026,Celkový dôchodkový príjem,650,9.7
-2026,Celkový dôchodkový príjem,700,9.279
-2026,Celkový dôchodkový príjem,750,8.182
-2026,Celkový dôchodkový príjem,800,5.756
-2026,Celkový dôchodkový príjem,850,6.352
-2026,Celkový dôchodkový príjem,900,3.988
-2026,Celkový dôchodkový príjem,950,4.371
-2026,Celkový dôchodkový príjem,1000,2.392
-2026,Celkový dôchodkový príjem,1050,2.283
-2026,Celkový dôchodkový príjem,1100,1.787
-2026,Celkový dôchodkový príjem,1150,1.629
-2026,Celkový dôchodkový príjem,1200,1.629
-2026,Celkový dôchodkový príjem,1250,1.102
-2026,Celkový dôchodkový príjem,1300,0.718
-2026,Celkový dôchodkový príjem,1350,0.581
-2026,Celkový dôchodkový príjem,1400,0.474
-2026,Celkový dôchodkový príjem,1450,0.389
-2026,Celkový dôchodkový príjem,1500,0.321
-2026,Celkový dôchodkový príjem,1550,0.267
-2026,Celkový dôchodkový príjem,1600,0.224
-2026,Celkový dôchodkový príjem,1650,0.188
-2026,Celkový dôchodkový príjem,1700,0.159
-2026,Celkový dôchodkový príjem,1750,0.135
-2026,Celkový dôchodkový príjem,1800,0.115
-2026,Celkový dôchodkový príjem,1850,0.099
-2026,Celkový dôchodkový príjem,1900,0.085
-2026,Celkový dôchodkový príjem,1950,0.073
-2026,Starobný — všetci poberatelia,0,0.904
-2026,Starobný — všetci poberatelia,50,0.904
-2026,Starobný — všetci poberatelia,100,0.904
-2026,Starobný — všetci poberatelia,150,0.904
-2026,Starobný — všetci poberatelia,200,0.904
-2026,Starobný — všetci poberatelia,250,1.805
-2026,Starobný — všetci poberatelia,300,2.838
-2026,Starobný — všetci poberatelia,350,2.838
-2026,Starobný — všetci poberatelia,400,2.838
-2026,Starobný — všetci poberatelia,450,8.471
-2026,Starobný — všetci poberatelia,500,9.418
-2026,Starobný — všetci poberatelia,550,9.85
-2026,Starobný — všetci poberatelia,600,9.236
-2026,Starobný — všetci poberatelia,650,7.843
-2026,Starobný — všetci poberatelia,700,6.799
-2026,Starobný — všetci poberatelia,750,5.631
-2026,Starobný — všetci poberatelia,800,4.801
-2026,Starobný — všetci poberatelia,850,3.909
-2026,Starobný — všetci poberatelia,900,3.909
-2026,Starobný — všetci poberatelia,950,1.988
-2026,Starobný — všetci poberatelia,1000,1.83
-2026,Starobný — všetci poberatelia,1050,1.83
-2026,Starobný — všetci poberatelia,1100,1.83
-2026,Starobný — všetci poberatelia,1150,1.83
-2026,Starobný — všetci poberatelia,1200,1.378
-2026,Starobný — všetci poberatelia,1250,0.725
-2026,Starobný — všetci poberatelia,1300,0.59
-2026,Starobný — všetci poberatelia,1350,0.484
-2026,Starobný — všetci poberatelia,1400,0.399
-2026,Starobný — všetci poberatelia,1450,0.332
-2026,Starobný — všetci poberatelia,1500,0.277
-2026,Starobný — všetci poberatelia,1550,0.233
-2026,Starobný — všetci poberatelia,1600,0.197
-2026,Starobný — všetci poberatelia,1650,0.168
-2026,Starobný — všetci poberatelia,1700,0.143
-2026,Starobný — všetci poberatelia,1750,0.123
-2026,Starobný — všetci poberatelia,1800,0.106
-2026,Starobný — všetci poberatelia,1850,0.092
-2026,Starobný — všetci poberatelia,1900,0.08
-2026,Starobný — všetci poberatelia,1950,0.069
-2026,Starobný — reálny,0,0.614
-2026,Starobný — reálny,50,0.614
-2026,Starobný — reálny,100,0.614
-2026,Starobný — reálny,150,0.614
-2026,Starobný — reálny,200,0.614
-2026,Starobný — reálny,250,0.614
-2026,Starobný — reálny,300,0.614
-2026,Starobný — reálny,350,0.614
-2026,Starobný — reálny,400,5.511
-2026,Starobný — reálny,450,7.399
-2026,Starobný — reálny,500,10.134
-2026,Starobný — reálny,550,10.103
-2026,Starobný — reálny,600,9.951
-2026,Starobný — reálny,650,8.471
-2026,Starobný — reálny,700,7.194
-2026,Starobný — reálny,750,5.934
-2026,Starobný — reálny,800,5.569
-2026,Starobný — reálny,850,3.897
-2026,Starobný — reálny,900,3.897
-2026,Starobný — reálny,950,2.908
-2026,Starobný — reálny,1000,1.837
-2026,Starobný — reálny,1050,1.837
-2026,Starobný — reálny,1100,1.837
-2026,Starobný — reálny,1150,1.837
-2026,Starobný — reálny,1200,1.803
-2026,Starobný — reálny,1250,0.798
-2026,Starobný — reálny,1300,0.647
-2026,Starobný — reálny,1350,0.528
-2026,Starobný — reálny,1400,0.434
-2026,Starobný — reálny,1450,0.36
-2026,Starobný — reálny,1500,0.3
-2026,Starobný — reálny,1550,0.251
-2026,Starobný — reálny,1600,0.212
-2026,Starobný — reálny,1650,0.179
-2026,Starobný — reálny,1700,0.153
-2026,Starobný — reálny,1750,0.131
-2026,Starobný — reálny,1800,0.112
-2026,Starobný — reálny,1850,0.097
-2026,Starobný — reálny,1900,0.084
-2026,Starobný — reálny,1950,0.073
+rok,stav,dochodok,od_eur,pocet,podiel_pct
+2024,202412,Celkový dôchodkový príjem,0,579,0.052
+2024,202412,Celkový dôchodkový príjem,50,1124,0.101
+2024,202412,Celkový dôchodkový príjem,100,1764,0.158
+2024,202412,Celkový dôchodkový príjem,150,4161,0.374
+2024,202412,Celkový dôchodkový príjem,200,7424,0.667
+2024,202412,Celkový dôchodkový príjem,250,10925,0.981
+2024,202412,Celkový dôchodkový príjem,300,17040,1.53
+2024,202412,Celkový dôchodkový príjem,350,34384,3.087
+2024,202412,Celkový dôchodkový príjem,400,58745,5.275
+2024,202412,Celkový dôchodkový príjem,450,79315,7.122
+2024,202412,Celkový dôchodkový príjem,500,83371,7.486
+2024,202412,Celkový dôchodkový príjem,550,105172,9.443
+2024,202412,Celkový dôchodkový príjem,600,118032,10.598
+2024,202412,Celkový dôchodkový príjem,650,110331,9.907
+2024,202412,Celkový dôchodkový príjem,700,96665,8.68
+2024,202412,Celkový dôchodkový príjem,750,80862,7.261
+2024,202412,Celkový dôchodkový príjem,800,63126,5.668
+2024,202412,Celkový dôchodkový príjem,850,49973,4.487
+2024,202412,Celkový dôchodkový príjem,900,38905,3.493
+2024,202412,Celkový dôchodkový príjem,950,30775,2.763
+2024,202412,Celkový dôchodkový príjem,1000,24154,2.169
+2024,202412,Celkový dôchodkový príjem,1050,19493,1.75
+2024,202412,Celkový dôchodkový príjem,1100,15655,1.406
+2024,202412,Celkový dôchodkový príjem,1150,12564,1.128
+2024,202412,Celkový dôchodkový príjem,1200,10139,0.91
+2024,202412,Celkový dôchodkový príjem,1250,8029,0.721
+2024,202412,Celkový dôchodkový príjem,1300,6369,0.572
+2024,202412,Celkový dôchodkový príjem,1350,5168,0.464
+2024,202412,Celkový dôchodkový príjem,1400,4124,0.37
+2024,202412,Celkový dôchodkový príjem,1450,3257,0.292
+2024,202412,Celkový dôchodkový príjem,1500,2806,0.252
+2024,202412,Celkový dôchodkový príjem,1550,2211,0.199
+2024,202412,Celkový dôchodkový príjem,1600,1749,0.157
+2024,202412,Celkový dôchodkový príjem,1650,1416,0.127
+2024,202412,Celkový dôchodkový príjem,1700,1094,0.098
+2024,202412,Celkový dôchodkový príjem,1750,792,0.071
+2024,202412,Celkový dôchodkový príjem,1800,565,0.051
+2024,202412,Celkový dôchodkový príjem,1850,420,0.038
+2024,202412,Celkový dôchodkový príjem,1900,300,0.027
+2024,202412,Celkový dôchodkový príjem,1950,192,0.017
+2024,202412,Celkový dôchodkový príjem,2000,544,0.049
+2024,202412,Starobný — všetci poberatelia,0,1066,0.096
+2024,202412,Starobný — všetci poberatelia,50,3479,0.312
+2024,202412,Starobný — všetci poberatelia,100,9644,0.866
+2024,202412,Starobný — všetci poberatelia,150,16542,1.485
+2024,202412,Starobný — všetci poberatelia,200,20889,1.876
+2024,202412,Starobný — všetci poberatelia,250,16755,1.504
+2024,202412,Starobný — všetci poberatelia,300,19764,1.775
+2024,202412,Starobný — všetci poberatelia,350,40826,3.666
+2024,202412,Starobný — všetci poberatelia,400,82373,7.396
+2024,202412,Starobný — všetci poberatelia,450,122834,11.029
+2024,202412,Starobný — všetci poberatelia,500,113650,10.205
+2024,202412,Starobný — všetci poberatelia,550,119709,10.749
+2024,202412,Starobný — všetci poberatelia,600,98946,8.884
+2024,202412,Starobný — všetci poberatelia,650,80842,7.259
+2024,202412,Starobný — všetci poberatelia,700,68588,6.158
+2024,202412,Starobný — všetci poberatelia,750,57081,5.125
+2024,202412,Starobný — všetci poberatelia,800,46897,4.211
+2024,202412,Starobný — všetci poberatelia,850,38009,3.413
+2024,202412,Starobný — všetci poberatelia,900,30243,2.716
+2024,202412,Starobný — všetci poberatelia,950,24336,2.185
+2024,202412,Starobný — všetci poberatelia,1000,19360,1.738
+2024,202412,Starobný — všetci poberatelia,1050,16026,1.439
+2024,202412,Starobný — všetci poberatelia,1100,13151,1.181
+2024,202412,Starobný — všetci poberatelia,1150,10660,0.957
+2024,202412,Starobný — všetci poberatelia,1200,8635,0.775
+2024,202412,Starobný — všetci poberatelia,1250,6916,0.621
+2024,202412,Starobný — všetci poberatelia,1300,5494,0.493
+2024,202412,Starobný — všetci poberatelia,1350,4425,0.397
+2024,202412,Starobný — všetci poberatelia,1400,3536,0.317
+2024,202412,Starobný — všetci poberatelia,1450,2774,0.249
+2024,202412,Starobný — všetci poberatelia,1500,2425,0.218
+2024,202412,Starobný — všetci poberatelia,1550,1910,0.171
+2024,202412,Starobný — všetci poberatelia,1600,1535,0.138
+2024,202412,Starobný — všetci poberatelia,1650,1247,0.112
+2024,202412,Starobný — všetci poberatelia,1700,942,0.085
+2024,202412,Starobný — všetci poberatelia,1750,672,0.06
+2024,202412,Starobný — všetci poberatelia,1800,472,0.042
+2024,202412,Starobný — všetci poberatelia,1850,327,0.029
+2024,202412,Starobný — všetci poberatelia,1900,231,0.021
+2024,202412,Starobný — všetci poberatelia,1950,140,0.013
+2024,202412,Starobný — všetci poberatelia,2000,363,0.033
+2024,202412,Starobný — reálny,0,140,0.014
+2024,202412,Starobný — reálny,50,306,0.03
+2024,202412,Starobný — reálny,100,427,0.042
+2024,202412,Starobný — reálny,150,1908,0.189
+2024,202412,Starobný — reálny,200,4498,0.446
+2024,202412,Starobný — reálny,250,7835,0.776
+2024,202412,Starobný — reálny,300,13704,1.358
+2024,202412,Starobný — reálny,350,34377,3.406
+2024,202412,Starobný — reálny,400,74763,7.407
+2024,202412,Starobný — reálny,450,115485,11.441
+2024,202412,Starobný — reálny,500,107668,10.667
+2024,202412,Starobný — reálny,550,114814,11.375
+2024,202412,Starobný — reálny,600,95512,9.462
+2024,202412,Starobný — reálny,650,78282,7.755
+2024,202412,Starobný — reálny,700,66735,6.611
+2024,202412,Starobný — reálny,750,55840,5.532
+2024,202412,Starobný — reálny,800,46021,4.559
+2024,202412,Starobný — reálny,850,37393,3.705
+2024,202412,Starobný — reálny,900,29765,2.949
+2024,202412,Starobný — reálny,950,23992,2.377
+2024,202412,Starobný — reálny,1000,19107,1.893
+2024,202412,Starobný — reálny,1050,15813,1.567
+2024,202412,Starobný — reálny,1100,12990,1.287
+2024,202412,Starobný — reálny,1150,10515,1.042
+2024,202412,Starobný — reálny,1200,8543,0.846
+2024,202412,Starobný — reálny,1250,6826,0.676
+2024,202412,Starobný — reálny,1300,5429,0.538
+2024,202412,Starobný — reálny,1350,4364,0.432
+2024,202412,Starobný — reálny,1400,3489,0.346
+2024,202412,Starobný — reálny,1450,2730,0.27
+2024,202412,Starobný — reálny,1500,2386,0.236
+2024,202412,Starobný — reálny,1550,1882,0.186
+2024,202412,Starobný — reálny,1600,1510,0.15
+2024,202412,Starobný — reálny,1650,1231,0.122
+2024,202412,Starobný — reálny,1700,935,0.093
+2024,202412,Starobný — reálny,1750,666,0.066
+2024,202412,Starobný — reálny,1800,465,0.046
+2024,202412,Starobný — reálny,1850,321,0.032
+2024,202412,Starobný — reálny,1900,230,0.023
+2024,202412,Starobný — reálny,1950,138,0.014
+2024,202412,Starobný — reálny,2000,355,0.035
+2024,202412,Starobný — sólo,0,139,0.018
+2024,202412,Starobný — sólo,50,303,0.04
+2024,202412,Starobný — sólo,100,419,0.055
+2024,202412,Starobný — sólo,150,1848,0.243
+2024,202412,Starobný — sólo,200,4249,0.558
+2024,202412,Starobný — sólo,250,7145,0.938
+2024,202412,Starobný — sólo,300,11952,1.569
+2024,202412,Starobný — sólo,350,27304,3.584
+2024,202412,Starobný — sólo,400,49109,6.446
+2024,202412,Starobný — sólo,450,66991,8.793
+2024,202412,Starobný — sólo,500,67605,8.873
+2024,202412,Starobný — sólo,550,77699,10.198
+2024,202412,Starobný — sólo,600,72049,9.457
+2024,202412,Starobný — sólo,650,62131,8.155
+2024,202412,Starobný — sólo,700,54715,7.181
+2024,202412,Starobný — sólo,750,47192,6.194
+2024,202412,Starobný — sólo,800,39571,5.194
+2024,202412,Starobný — sólo,850,32757,4.299
+2024,202412,Starobný — sólo,900,26338,3.457
+2024,202412,Starobný — sólo,950,21399,2.809
+2024,202412,Starobný — sólo,1000,17152,2.251
+2024,202412,Starobný — sólo,1050,14284,1.875
+2024,202412,Starobný — sólo,1100,11786,1.547
+2024,202412,Starobný — sólo,1150,9558,1.255
+2024,202412,Starobný — sólo,1200,7799,1.024
+2024,202412,Starobný — sólo,1250,6281,0.824
+2024,202412,Starobný — sólo,1300,4948,0.649
+2024,202412,Starobný — sólo,1350,4004,0.526
+2024,202412,Starobný — sólo,1400,3240,0.425
+2024,202412,Starobný — sólo,1450,2524,0.331
+2024,202412,Starobný — sólo,1500,2225,0.292
+2024,202412,Starobný — sólo,1550,1763,0.231
+2024,202412,Starobný — sólo,1600,1406,0.185
+2024,202412,Starobný — sólo,1650,1138,0.149
+2024,202412,Starobný — sólo,1700,876,0.115
+2024,202412,Starobný — sólo,1750,629,0.083
+2024,202412,Starobný — sólo,1800,432,0.057
+2024,202412,Starobný — sólo,1850,300,0.039
+2024,202412,Starobný — sólo,1900,206,0.027
+2024,202412,Starobný — sólo,1950,124,0.016
+2024,202412,Starobný — sólo,2000,303,0.04
+2024,202412,Predčasný,0,0,0.0
+2024,202412,Predčasný,50,1,0.003
+2024,202412,Predčasný,100,2,0.005
+2024,202412,Predčasný,150,0,0.0
+2024,202412,Predčasný,200,10,0.026
+2024,202412,Predčasný,250,11,0.028
+2024,202412,Predčasný,300,34,0.088
+2024,202412,Predčasný,350,57,0.148
+2024,202412,Predčasný,400,823,2.131
+2024,202412,Predčasný,450,3235,8.376
+2024,202412,Predčasný,500,3926,10.165
+2024,202412,Predčasný,550,4197,10.867
+2024,202412,Predčasný,600,4049,10.484
+2024,202412,Predčasný,650,3783,9.795
+2024,202412,Predčasný,700,3383,8.759
+2024,202412,Predčasný,750,2986,7.732
+2024,202412,Predčasný,800,2544,6.587
+2024,202412,Predčasný,850,1988,5.147
+2024,202412,Predčasný,900,1622,4.2
+2024,202412,Predčasný,950,1342,3.475
+2024,202412,Predčasný,1000,1094,2.833
+2024,202412,Predčasný,1050,900,2.33
+2024,202412,Predčasný,1100,689,1.784
+2024,202412,Predčasný,1150,549,1.422
+2024,202412,Predčasný,1200,390,1.01
+2024,202412,Predčasný,1250,276,0.715
+2024,202412,Predčasný,1300,202,0.523
+2024,202412,Predčasný,1350,144,0.373
+2024,202412,Predčasný,1400,126,0.326
+2024,202412,Predčasný,1450,91,0.236
+2024,202412,Predčasný,1500,62,0.161
+2024,202412,Predčasný,1550,47,0.122
+2024,202412,Predčasný,1600,20,0.052
+2024,202412,Predčasný,1650,17,0.044
+2024,202412,Predčasný,1700,11,0.028
+2024,202412,Predčasný,1750,5,0.013
+2024,202412,Predčasný,1800,4,0.01
+2024,202412,Predčasný,1850,0,0.0
+2024,202412,Predčasný,1900,1,0.003
+2024,202412,Predčasný,1950,0,0.0
+2024,202412,Predčasný,2000,0,0.0
+2024,202412,Invalidný do 70 %,0,172,0.121
+2024,202412,Invalidný do 70 %,50,611,0.429
+2024,202412,Invalidný do 70 %,100,3820,2.685
+2024,202412,Invalidný do 70 %,150,16732,11.76
+2024,202412,Invalidný do 70 %,200,31404,22.072
+2024,202412,Invalidný do 70 %,250,29220,20.537
+2024,202412,Invalidný do 70 %,300,20309,14.274
+2024,202412,Invalidný do 70 %,350,14264,10.025
+2024,202412,Invalidný do 70 %,400,9024,6.342
+2024,202412,Invalidný do 70 %,450,5587,3.927
+2024,202412,Invalidný do 70 %,500,3529,2.48
+2024,202412,Invalidný do 70 %,550,2362,1.66
+2024,202412,Invalidný do 70 %,600,1590,1.118
+2024,202412,Invalidný do 70 %,650,1097,0.771
+2024,202412,Invalidný do 70 %,700,737,0.518
+2024,202412,Invalidný do 70 %,750,534,0.375
+2024,202412,Invalidný do 70 %,800,358,0.252
+2024,202412,Invalidný do 70 %,850,233,0.164
+2024,202412,Invalidný do 70 %,900,194,0.136
+2024,202412,Invalidný do 70 %,950,148,0.104
+2024,202412,Invalidný do 70 %,1000,108,0.076
+2024,202412,Invalidný do 70 %,1050,74,0.052
+2024,202412,Invalidný do 70 %,1100,51,0.036
+2024,202412,Invalidný do 70 %,1150,39,0.027
+2024,202412,Invalidný do 70 %,1200,27,0.019
+2024,202412,Invalidný do 70 %,1250,16,0.011
+2024,202412,Invalidný do 70 %,1300,19,0.013
+2024,202412,Invalidný do 70 %,1350,4,0.003
+2024,202412,Invalidný do 70 %,1400,6,0.004
+2024,202412,Invalidný do 70 %,1450,3,0.002
+2024,202412,Invalidný do 70 %,1500,3,0.002
+2024,202412,Invalidný do 70 %,1550,1,0.001
+2024,202412,Invalidný do 70 %,1600,1,0.001
+2024,202412,Invalidný do 70 %,1650,1,0.001
+2024,202412,Invalidný do 70 %,1700,1,0.001
+2024,202412,Invalidný do 70 %,1750,0,0.0
+2024,202412,Invalidný do 70 %,1800,0,0.0
+2024,202412,Invalidný do 70 %,1850,0,0.0
+2024,202412,Invalidný do 70 %,1900,0,0.0
+2024,202412,Invalidný do 70 %,1950,0,0.0
+2024,202412,Invalidný do 70 %,2000,1,0.001
+2024,202412,Invalidný nad 70 %,0,26,0.024
+2024,202412,Invalidný nad 70 %,50,71,0.066
+2024,202412,Invalidný nad 70 %,100,103,0.096
+2024,202412,Invalidný nad 70 %,150,150,0.14
+2024,202412,Invalidný nad 70 %,200,449,0.419
+2024,202412,Invalidný nad 70 %,250,1641,1.53
+2024,202412,Invalidný nad 70 %,300,3517,3.279
+2024,202412,Invalidný nad 70 %,350,7866,7.334
+2024,202412,Invalidný nad 70 %,400,16743,15.611
+2024,202412,Invalidný nad 70 %,450,23216,21.647
+2024,202412,Invalidný nad 70 %,500,14494,13.514
+2024,202412,Invalidný nad 70 %,550,11674,10.885
+2024,202412,Invalidný nad 70 %,600,7099,6.619
+2024,202412,Invalidný nad 70 %,650,4816,4.49
+2024,202412,Invalidný nad 70 %,700,3188,2.972
+2024,202412,Invalidný nad 70 %,750,2357,2.198
+2024,202412,Invalidný nad 70 %,800,1927,1.797
+2024,202412,Invalidný nad 70 %,850,1516,1.414
+2024,202412,Invalidný nad 70 %,900,1211,1.129
+2024,202412,Invalidný nad 70 %,950,956,0.891
+2024,202412,Invalidný nad 70 %,1000,749,0.698
+2024,202412,Invalidný nad 70 %,1050,614,0.572
+2024,202412,Invalidný nad 70 %,1100,476,0.444
+2024,202412,Invalidný nad 70 %,1150,383,0.357
+2024,202412,Invalidný nad 70 %,1200,339,0.316
+2024,202412,Invalidný nad 70 %,1250,257,0.24
+2024,202412,Invalidný nad 70 %,1300,245,0.228
+2024,202412,Invalidný nad 70 %,1350,203,0.189
+2024,202412,Invalidný nad 70 %,1400,151,0.141
+2024,202412,Invalidný nad 70 %,1450,123,0.115
+2024,202412,Invalidný nad 70 %,1500,96,0.09
+2024,202412,Invalidný nad 70 %,1550,98,0.091
+2024,202412,Invalidný nad 70 %,1600,83,0.077
+2024,202412,Invalidný nad 70 %,1650,86,0.08
+2024,202412,Invalidný nad 70 %,1700,65,0.061
+2024,202412,Invalidný nad 70 %,1750,56,0.052
+2024,202412,Invalidný nad 70 %,1800,48,0.045
+2024,202412,Invalidný nad 70 %,1850,40,0.037
+2024,202412,Invalidný nad 70 %,1900,26,0.024
+2024,202412,Invalidný nad 70 %,1950,16,0.015
+2024,202412,Invalidný nad 70 %,2000,76,0.071
+2024,202412,Vdovský/vdovecký,0,58,0.079
+2024,202412,Vdovský/vdovecký,50,189,0.259
+2024,202412,Vdovský/vdovecký,100,480,0.657
+2024,202412,Vdovský/vdovecký,150,1611,2.206
+2024,202412,Vdovský/vdovecký,200,3252,4.454
+2024,202412,Vdovský/vdovecký,250,5610,7.683
+2024,202412,Vdovský/vdovecký,300,11952,16.368
+2024,202412,Vdovský/vdovecký,350,13393,18.341
+2024,202412,Vdovský/vdovecký,400,9300,12.736
+2024,202412,Vdovský/vdovecký,450,8297,11.362
+2024,202412,Vdovský/vdovecký,500,5720,7.833
+2024,202412,Vdovský/vdovecký,550,4227,5.789
+2024,202412,Vdovský/vdovecký,600,2877,3.94
+2024,202412,Vdovský/vdovecký,650,1920,2.629
+2024,202412,Vdovský/vdovecký,700,1351,1.85
+2024,202412,Vdovský/vdovecký,750,896,1.227
+2024,202412,Vdovský/vdovecký,800,614,0.841
+2024,202412,Vdovský/vdovecký,850,411,0.563
+2024,202412,Vdovský/vdovecký,900,253,0.346
+2024,202412,Vdovský/vdovecký,950,201,0.275
+2024,202412,Vdovský/vdovecký,1000,115,0.157
+2024,202412,Vdovský/vdovecký,1050,77,0.105
+2024,202412,Vdovský/vdovecký,1100,50,0.068
+2024,202412,Vdovský/vdovecký,1150,43,0.059
+2024,202412,Vdovský/vdovecký,1200,30,0.041
+2024,202412,Vdovský/vdovecký,1250,20,0.027
+2024,202412,Vdovský/vdovecký,1300,15,0.021
+2024,202412,Vdovský/vdovecký,1350,12,0.016
+2024,202412,Vdovský/vdovecký,1400,8,0.011
+2024,202412,Vdovský/vdovecký,1450,9,0.012
+2024,202412,Vdovský/vdovecký,1500,3,0.004
+2024,202412,Vdovský/vdovecký,1550,2,0.003
+2024,202412,Vdovský/vdovecký,1600,7,0.01
+2024,202412,Vdovský/vdovecký,1650,5,0.007
+2024,202412,Vdovský/vdovecký,1700,1,0.001
+2024,202412,Vdovský/vdovecký,1750,2,0.003
+2024,202412,Vdovský/vdovecký,1800,2,0.003
+2024,202412,Vdovský/vdovecký,1850,1,0.001
+2024,202412,Vdovský/vdovecký,1900,2,0.003
+2024,202412,Vdovský/vdovecký,1950,0,0.0
+2024,202412,Vdovský/vdovecký,2000,5,0.007
+2024,202412,Sirotský,0,239,1.226
+2024,202412,Sirotský,50,1590,8.156
+2024,202412,Sirotský,100,4287,21.989
+2024,202412,Sirotský,150,4970,25.492
+2024,202412,Sirotský,200,3392,17.398
+2024,202412,Sirotský,250,1968,10.094
+2024,202412,Sirotský,300,1128,5.786
+2024,202412,Sirotský,350,709,3.637
+2024,202412,Sirotský,400,442,2.267
+2024,202412,Sirotský,450,287,1.472
+2024,202412,Sirotský,500,199,1.021
+2024,202412,Sirotský,550,112,0.574
+2024,202412,Sirotský,600,86,0.441
+2024,202412,Sirotský,650,41,0.21
+2024,202412,Sirotský,700,22,0.113
+2024,202412,Sirotský,750,17,0.087
+2024,202412,Sirotský,800,4,0.021
+2024,202412,Sirotský,850,2,0.01
+2024,202412,Sirotský,900,0,0.0
+2024,202412,Sirotský,950,1,0.005
+2024,202412,Sirotský,1000,0,0.0
+2024,202412,Sirotský,1050,0,0.0
+2024,202412,Sirotský,1100,0,0.0
+2024,202412,Sirotský,1150,0,0.0
+2024,202412,Sirotský,1200,0,0.0
+2024,202412,Sirotský,1250,0,0.0
+2024,202412,Sirotský,1300,0,0.0
+2024,202412,Sirotský,1350,0,0.0
+2024,202412,Sirotský,1400,0,0.0
+2024,202412,Sirotský,1450,0,0.0
+2024,202412,Sirotský,1500,0,0.0
+2024,202412,Sirotský,1550,0,0.0
+2024,202412,Sirotský,1600,0,0.0
+2024,202412,Sirotský,1650,0,0.0
+2024,202412,Sirotský,1700,0,0.0
+2024,202412,Sirotský,1750,0,0.0
+2024,202412,Sirotský,1800,0,0.0
+2024,202412,Sirotský,1850,0,0.0
+2024,202412,Sirotský,1900,0,0.0
+2024,202412,Sirotský,1950,0,0.0
+2024,202412,Sirotský,2000,0,0.0
+2025,202512,Celkový dôchodkový príjem,0,561,0.05
+2025,202512,Celkový dôchodkový príjem,50,1061,0.094
+2025,202512,Celkový dôchodkový príjem,100,1722,0.153
+2025,202512,Celkový dôchodkový príjem,150,4077,0.363
+2025,202512,Celkový dôchodkový príjem,200,7215,0.642
+2025,202512,Celkový dôchodkový príjem,250,10618,0.945
+2025,202512,Celkový dôchodkový príjem,300,16025,1.425
+2025,202512,Celkový dôchodkový príjem,350,30116,2.679
+2025,202512,Celkový dôchodkový príjem,400,51722,4.601
+2025,202512,Celkový dôchodkový príjem,450,72661,6.464
+2025,202512,Celkový dôchodkový príjem,500,80382,7.15
+2025,202512,Celkový dôchodkový príjem,550,96599,8.593
+2025,202512,Celkový dôchodkový príjem,600,112014,9.964
+2025,202512,Celkový dôchodkový príjem,650,110663,9.844
+2025,202512,Celkový dôchodkový príjem,700,98082,8.725
+2025,202512,Celkový dôchodkový príjem,750,86198,7.668
+2025,202512,Celkový dôchodkový príjem,800,68998,6.138
+2025,202512,Celkový dôchodkový príjem,850,55101,4.901
+2025,202512,Celkový dôchodkový príjem,900,43978,3.912
+2025,202512,Celkový dôchodkový príjem,950,34559,3.074
+2025,202512,Celkový dôchodkový príjem,1000,27523,2.448
+2025,202512,Celkový dôchodkový príjem,1050,22459,1.998
+2025,202512,Celkový dôchodkový príjem,1100,18119,1.612
+2025,202512,Celkový dôchodkový príjem,1150,14356,1.277
+2025,202512,Celkový dôchodkový príjem,1200,11836,1.053
+2025,202512,Celkový dôchodkový príjem,1250,9728,0.865
+2025,202512,Celkový dôchodkový príjem,1300,7477,0.665
+2025,202512,Celkový dôchodkový príjem,1350,6107,0.543
+2025,202512,Celkový dôchodkový príjem,1400,4901,0.436
+2025,202512,Celkový dôchodkový príjem,1450,3946,0.351
+2025,202512,Celkový dôchodkový príjem,1500,3260,0.29
+2025,202512,Celkový dôchodkový príjem,1550,2771,0.246
+2025,202512,Celkový dôchodkový príjem,1600,2162,0.192
+2025,202512,Celkový dôchodkový príjem,1650,1751,0.156
+2025,202512,Celkový dôchodkový príjem,1700,1398,0.124
+2025,202512,Celkový dôchodkový príjem,1750,1115,0.099
+2025,202512,Celkový dôchodkový príjem,1800,807,0.072
+2025,202512,Celkový dôchodkový príjem,1850,557,0.05
+2025,202512,Celkový dôchodkový príjem,1900,438,0.039
+2025,202512,Celkový dôchodkový príjem,1950,323,0.029
+2025,202512,Celkový dôchodkový príjem,2000,784,0.07
+2025,202512,Starobný — všetci poberatelia,0,1025,0.091
+2025,202512,Starobný — všetci poberatelia,50,3266,0.291
+2025,202512,Starobný — všetci poberatelia,100,9043,0.804
+2025,202512,Starobný — všetci poberatelia,150,15610,1.389
+2025,202512,Starobný — všetci poberatelia,200,21239,1.889
+2025,202512,Starobný — všetci poberatelia,250,17276,1.537
+2025,202512,Starobný — všetci poberatelia,300,19014,1.691
+2025,202512,Starobný — všetci poberatelia,350,35199,3.131
+2025,202512,Starobný — všetci poberatelia,400,70292,6.253
+2025,202512,Starobný — všetci poberatelia,450,111884,9.953
+2025,202512,Starobný — všetci poberatelia,500,112275,9.987
+2025,202512,Starobný — všetci poberatelia,550,117129,10.419
+2025,202512,Starobný — všetci poberatelia,600,102969,9.16
+2025,202512,Starobný — všetci poberatelia,650,84089,7.48
+2025,202512,Starobný — všetci poberatelia,700,71767,6.384
+2025,202512,Starobný — všetci poberatelia,750,60670,5.397
+2025,202512,Starobný — všetci poberatelia,800,50867,4.525
+2025,202512,Starobný — všetci poberatelia,850,41777,3.716
+2025,202512,Starobný — všetci poberatelia,900,33850,3.011
+2025,202512,Starobný — všetci poberatelia,950,27221,2.421
+2025,202512,Starobný — všetci poberatelia,1000,21882,1.947
+2025,202512,Starobný — všetci poberatelia,1050,18220,1.621
+2025,202512,Starobný — všetci poberatelia,1100,14956,1.33
+2025,202512,Starobný — všetci poberatelia,1150,12107,1.077
+2025,202512,Starobný — všetci poberatelia,1200,10037,0.893
+2025,202512,Starobný — všetci poberatelia,1250,8291,0.738
+2025,202512,Starobný — všetci poberatelia,1300,6394,0.569
+2025,202512,Starobný — všetci poberatelia,1350,5264,0.468
+2025,202512,Starobný — všetci poberatelia,1400,4202,0.374
+2025,202512,Starobný — všetci poberatelia,1450,3354,0.298
+2025,202512,Starobný — všetci poberatelia,1500,2769,0.246
+2025,202512,Starobný — všetci poberatelia,1550,2370,0.211
+2025,202512,Starobný — všetci poberatelia,1600,1890,0.168
+2025,202512,Starobný — všetci poberatelia,1650,1527,0.136
+2025,202512,Starobný — všetci poberatelia,1700,1218,0.108
+2025,202512,Starobný — všetci poberatelia,1750,959,0.085
+2025,202512,Starobný — všetci poberatelia,1800,691,0.061
+2025,202512,Starobný — všetci poberatelia,1850,456,0.041
+2025,202512,Starobný — všetci poberatelia,1900,341,0.03
+2025,202512,Starobný — všetci poberatelia,1950,256,0.023
+2025,202512,Starobný — všetci poberatelia,2000,524,0.047
+2025,202512,Starobný — reálny,0,116,0.011
+2025,202512,Starobný — reálny,50,275,0.027
+2025,202512,Starobný — reálny,100,423,0.042
+2025,202512,Starobný — reálny,150,1943,0.191
+2025,202512,Starobný — reálny,200,4391,0.432
+2025,202512,Starobný — reálny,250,7549,0.743
+2025,202512,Starobný — reálny,300,12571,1.238
+2025,202512,Starobný — reálny,350,28764,2.832
+2025,202512,Starobný — reálny,400,62546,6.159
+2025,202512,Starobný — reálny,450,104038,10.245
+2025,202512,Starobný — reálny,500,105809,10.419
+2025,202512,Starobný — reálny,550,111692,10.999
+2025,202512,Starobný — reálny,600,98899,9.739
+2025,202512,Starobný — reálny,650,81042,7.98
+2025,202512,Starobný — reálny,700,69567,6.85
+2025,202512,Starobný — reálny,750,59133,5.823
+2025,202512,Starobný — reálny,800,49728,4.897
+2025,202512,Starobný — reálny,850,40968,4.034
+2025,202512,Starobný — reálny,900,33290,3.278
+2025,202512,Starobný — reálny,950,26768,2.636
+2025,202512,Starobný — reálny,1000,21551,2.122
+2025,202512,Starobný — reálny,1050,17947,1.767
+2025,202512,Starobný — reálny,1100,14746,1.452
+2025,202512,Starobný — reálny,1150,11933,1.175
+2025,202512,Starobný — reálny,1200,9913,0.976
+2025,202512,Starobný — reálny,1250,8187,0.806
+2025,202512,Starobný — reálny,1300,6299,0.62
+2025,202512,Starobný — reálny,1350,5192,0.511
+2025,202512,Starobný — reálny,1400,4131,0.407
+2025,202512,Starobný — reálny,1450,3307,0.326
+2025,202512,Starobný — reálny,1500,2720,0.268
+2025,202512,Starobný — reálny,1550,2333,0.23
+2025,202512,Starobný — reálny,1600,1860,0.183
+2025,202512,Starobný — reálny,1650,1498,0.148
+2025,202512,Starobný — reálny,1700,1204,0.119
+2025,202512,Starobný — reálny,1750,946,0.093
+2025,202512,Starobný — reálny,1800,686,0.068
+2025,202512,Starobný — reálny,1850,449,0.044
+2025,202512,Starobný — reálny,1900,331,0.033
+2025,202512,Starobný — reálny,1950,250,0.025
+2025,202512,Starobný — reálny,2000,513,0.051
+2025,202512,Starobný — sólo,0,115,0.015
+2025,202512,Starobný — sólo,50,273,0.036
+2025,202512,Starobný — sólo,100,415,0.054
+2025,202512,Starobný — sólo,150,1882,0.245
+2025,202512,Starobný — sólo,200,4141,0.539
+2025,202512,Starobný — sólo,250,6891,0.897
+2025,202512,Starobný — sólo,300,11037,1.436
+2025,202512,Starobný — sólo,350,23262,3.027
+2025,202512,Starobný — sólo,400,42426,5.521
+2025,202512,Starobný — sólo,450,60798,7.912
+2025,202512,Starobný — sólo,500,65979,8.587
+2025,202512,Starobný — sólo,550,73861,9.612
+2025,202512,Starobný — sólo,600,72504,9.436
+2025,202512,Starobný — sólo,650,63354,8.245
+2025,202512,Starobný — sólo,700,56137,7.306
+2025,202512,Starobný — sólo,750,49344,6.422
+2025,202512,Starobný — sólo,800,42320,5.508
+2025,202512,Starobný — sólo,850,35452,4.614
+2025,202512,Starobný — sólo,900,29289,3.812
+2025,202512,Starobný — sólo,950,23738,3.089
+2025,202512,Starobný — sólo,1000,19235,2.503
+2025,202512,Starobný — sólo,1050,16111,2.097
+2025,202512,Starobný — sólo,1100,13318,1.733
+2025,202512,Starobný — sólo,1150,10778,1.403
+2025,202512,Starobný — sólo,1200,9056,1.179
+2025,202512,Starobný — sólo,1250,7471,0.972
+2025,202512,Starobný — sólo,1300,5752,0.749
+2025,202512,Starobný — sólo,1350,4744,0.617
+2025,202512,Starobný — sólo,1400,3777,0.492
+2025,202512,Starobný — sólo,1450,3089,0.402
+2025,202512,Starobný — sólo,1500,2502,0.326
+2025,202512,Starobný — sólo,1550,2181,0.284
+2025,202512,Starobný — sólo,1600,1728,0.225
+2025,202512,Starobný — sólo,1650,1396,0.182
+2025,202512,Starobný — sólo,1700,1109,0.144
+2025,202512,Starobný — sólo,1750,885,0.115
+2025,202512,Starobný — sólo,1800,646,0.084
+2025,202512,Starobný — sólo,1850,417,0.054
+2025,202512,Starobný — sólo,1900,308,0.04
+2025,202512,Starobný — sólo,1950,225,0.029
+2025,202512,Starobný — sólo,2000,453,0.059
+2025,202512,Predčasný,0,1,0.003
+2025,202512,Predčasný,50,2,0.007
+2025,202512,Predčasný,100,2,0.007
+2025,202512,Predčasný,150,2,0.007
+2025,202512,Predčasný,200,14,0.046
+2025,202512,Predčasný,250,21,0.07
+2025,202512,Predčasný,300,37,0.123
+2025,202512,Predčasný,350,64,0.212
+2025,202512,Predčasný,400,402,1.332
+2025,202512,Predčasný,450,2775,9.192
+2025,202512,Predčasný,500,3323,11.007
+2025,202512,Predčasný,550,3391,11.232
+2025,202512,Predčasný,600,3234,10.712
+2025,202512,Predčasný,650,3014,9.983
+2025,202512,Predčasný,700,2654,8.791
+2025,202512,Predčasný,750,2259,7.483
+2025,202512,Predčasný,800,1896,6.28
+2025,202512,Predčasný,850,1482,4.909
+2025,202512,Predčasný,900,1237,4.097
+2025,202512,Predčasný,950,1013,3.355
+2025,202512,Predčasný,1000,838,2.776
+2025,202512,Predčasný,1050,635,2.103
+2025,202512,Predčasný,1100,558,1.848
+2025,202512,Predčasný,1150,351,1.163
+2025,202512,Predčasný,1200,275,0.911
+2025,202512,Predčasný,1250,209,0.692
+2025,202512,Predčasný,1300,132,0.437
+2025,202512,Predčasný,1350,116,0.384
+2025,202512,Predčasný,1400,72,0.238
+2025,202512,Predčasný,1450,57,0.189
+2025,202512,Predčasný,1500,54,0.179
+2025,202512,Predčasný,1550,33,0.109
+2025,202512,Predčasný,1600,17,0.056
+2025,202512,Predčasný,1650,10,0.033
+2025,202512,Predčasný,1700,5,0.017
+2025,202512,Predčasný,1750,4,0.013
+2025,202512,Predčasný,1800,1,0.003
+2025,202512,Predčasný,1850,0,0.0
+2025,202512,Predčasný,1900,0,0.0
+2025,202512,Predčasný,1950,0,0.0
+2025,202512,Predčasný,2000,0,0.0
+2025,202512,Invalidný do 70 %,0,148,0.103
+2025,202512,Invalidný do 70 %,50,612,0.425
+2025,202512,Invalidný do 70 %,100,3329,2.313
+2025,202512,Invalidný do 70 %,150,14563,10.12
+2025,202512,Invalidný do 70 %,200,28901,20.083
+2025,202512,Invalidný do 70 %,250,29534,20.523
+2025,202512,Invalidný do 70 %,300,21455,14.909
+2025,202512,Invalidný do 70 %,350,15518,10.784
+2025,202512,Invalidný do 70 %,400,10344,7.188
+2025,202512,Invalidný do 70 %,450,6295,4.374
+2025,202512,Invalidný do 70 %,500,4054,2.817
+2025,202512,Invalidný do 70 %,550,2753,1.913
+2025,202512,Invalidný do 70 %,600,1872,1.301
+2025,202512,Invalidný do 70 %,650,1290,0.896
+2025,202512,Invalidný do 70 %,700,850,0.591
+2025,202512,Invalidný do 70 %,750,672,0.467
+2025,202512,Invalidný do 70 %,800,468,0.325
+2025,202512,Invalidný do 70 %,850,335,0.233
+2025,202512,Invalidný do 70 %,900,229,0.159
+2025,202512,Invalidný do 70 %,950,201,0.14
+2025,202512,Invalidný do 70 %,1000,116,0.081
+2025,202512,Invalidný do 70 %,1050,104,0.072
+2025,202512,Invalidný do 70 %,1100,68,0.047
+2025,202512,Invalidný do 70 %,1150,53,0.037
+2025,202512,Invalidný do 70 %,1200,43,0.03
+2025,202512,Invalidný do 70 %,1250,21,0.015
+2025,202512,Invalidný do 70 %,1300,25,0.017
+2025,202512,Invalidný do 70 %,1350,18,0.013
+2025,202512,Invalidný do 70 %,1400,10,0.007
+2025,202512,Invalidný do 70 %,1450,7,0.005
+2025,202512,Invalidný do 70 %,1500,4,0.003
+2025,202512,Invalidný do 70 %,1550,5,0.003
+2025,202512,Invalidný do 70 %,1600,1,0.001
+2025,202512,Invalidný do 70 %,1650,2,0.001
+2025,202512,Invalidný do 70 %,1700,4,0.003
+2025,202512,Invalidný do 70 %,1750,0,0.0
+2025,202512,Invalidný do 70 %,1800,0,0.0
+2025,202512,Invalidný do 70 %,1850,0,0.0
+2025,202512,Invalidný do 70 %,1900,0,0.0
+2025,202512,Invalidný do 70 %,1950,0,0.0
+2025,202512,Invalidný do 70 %,2000,1,0.001
+2025,202512,Invalidný nad 70 %,0,27,0.025
+2025,202512,Invalidný nad 70 %,50,72,0.068
+2025,202512,Invalidný nad 70 %,100,98,0.092
+2025,202512,Invalidný nad 70 %,150,168,0.158
+2025,202512,Invalidný nad 70 %,200,396,0.372
+2025,202512,Invalidný nad 70 %,250,1425,1.337
+2025,202512,Invalidný nad 70 %,300,3190,2.993
+2025,202512,Invalidný nad 70 %,350,6133,5.755
+2025,202512,Invalidný nad 70 %,400,15212,14.274
+2025,202512,Invalidný nad 70 %,450,21860,20.512
+2025,202512,Invalidný nad 70 %,500,15617,14.654
+2025,202512,Invalidný nad 70 %,550,12076,11.331
+2025,202512,Invalidný nad 70 %,600,8047,7.551
+2025,202512,Invalidný nad 70 %,650,5175,4.856
+2025,202512,Invalidný nad 70 %,700,3290,3.087
+2025,202512,Invalidný nad 70 %,750,2712,2.545
+2025,202512,Invalidný nad 70 %,800,2068,1.94
+2025,202512,Invalidný nad 70 %,850,1635,1.534
+2025,202512,Invalidný nad 70 %,900,1355,1.271
+2025,202512,Invalidný nad 70 %,950,1082,1.015
+2025,202512,Invalidný nad 70 %,1000,823,0.772
+2025,202512,Invalidný nad 70 %,1050,670,0.629
+2025,202512,Invalidný nad 70 %,1100,573,0.538
+2025,202512,Invalidný nad 70 %,1150,428,0.402
+2025,202512,Invalidný nad 70 %,1200,375,0.352
+2025,202512,Invalidný nad 70 %,1250,312,0.293
+2025,202512,Invalidný nad 70 %,1300,288,0.27
+2025,202512,Invalidný nad 70 %,1350,230,0.216
+2025,202512,Invalidný nad 70 %,1400,186,0.175
+2025,202512,Invalidný nad 70 %,1450,162,0.152
+2025,202512,Invalidný nad 70 %,1500,110,0.103
+2025,202512,Invalidný nad 70 %,1550,113,0.106
+2025,202512,Invalidný nad 70 %,1600,100,0.094
+2025,202512,Invalidný nad 70 %,1650,85,0.08
+2025,202512,Invalidný nad 70 %,1700,98,0.092
+2025,202512,Invalidný nad 70 %,1750,70,0.066
+2025,202512,Invalidný nad 70 %,1800,59,0.055
+2025,202512,Invalidný nad 70 %,1850,47,0.044
+2025,202512,Invalidný nad 70 %,1900,43,0.04
+2025,202512,Invalidný nad 70 %,1950,32,0.03
+2025,202512,Invalidný nad 70 %,2000,129,0.121
+2025,202512,Vdovský/vdovecký,0,51,0.07
+2025,202512,Vdovský/vdovecký,50,189,0.261
+2025,202512,Vdovský/vdovecký,100,445,0.614
+2025,202512,Vdovský/vdovecký,150,1498,2.068
+2025,202512,Vdovský/vdovecký,200,2960,4.086
+2025,202512,Vdovský/vdovecký,250,5159,7.121
+2025,202512,Vdovský/vdovecký,300,10015,13.825
+2025,202512,Vdovský/vdovecký,350,13099,18.082
+2025,202512,Vdovský/vdovecký,400,9151,12.632
+2025,202512,Vdovský/vdovecký,450,8376,11.562
+2025,202512,Vdovský/vdovecký,500,6236,8.608
+2025,202512,Vdovský/vdovecký,550,4618,6.375
+2025,202512,Vdovský/vdovecký,600,3414,4.713
+2025,202512,Vdovský/vdovecký,650,2211,3.052
+2025,202512,Vdovský/vdovecký,700,1600,2.209
+2025,202512,Vdovský/vdovecký,750,1055,1.456
+2025,202512,Vdovský/vdovecký,800,783,1.081
+2025,202512,Vdovský/vdovecký,850,482,0.665
+2025,202512,Vdovský/vdovecký,900,330,0.456
+2025,202512,Vdovský/vdovecký,950,239,0.33
+2025,202512,Vdovský/vdovecký,1000,158,0.218
+2025,202512,Vdovský/vdovecký,1050,98,0.135
+2025,202512,Vdovský/vdovecký,1100,74,0.102
+2025,202512,Vdovský/vdovecký,1150,52,0.072
+2025,202512,Vdovský/vdovecký,1200,38,0.052
+2025,202512,Vdovský/vdovecký,1250,24,0.033
+2025,202512,Vdovský/vdovecký,1300,20,0.028
+2025,202512,Vdovský/vdovecký,1350,18,0.025
+2025,202512,Vdovský/vdovecký,1400,7,0.01
+2025,202512,Vdovský/vdovecký,1450,9,0.012
+2025,202512,Vdovský/vdovecký,1500,7,0.01
+2025,202512,Vdovský/vdovecký,1550,1,0.001
+2025,202512,Vdovský/vdovecký,1600,3,0.004
+2025,202512,Vdovský/vdovecký,1650,5,0.007
+2025,202512,Vdovský/vdovecký,1700,6,0.008
+2025,202512,Vdovský/vdovecký,1750,0,0.0
+2025,202512,Vdovský/vdovecký,1800,3,0.004
+2025,202512,Vdovský/vdovecký,1850,1,0.001
+2025,202512,Vdovský/vdovecký,1900,2,0.003
+2025,202512,Vdovský/vdovecký,1950,1,0.001
+2025,202512,Vdovský/vdovecký,2000,5,0.007
+2025,202512,Sirotský,0,240,1.226
+2025,202512,Sirotský,50,1438,7.348
+2025,202512,Sirotský,100,4012,20.502
+2025,202512,Sirotský,150,4852,24.794
+2025,202512,Sirotský,200,3497,17.87
+2025,202512,Sirotský,250,2053,10.491
+2025,202512,Sirotský,300,1272,6.5
+2025,202512,Sirotský,350,797,4.073
+2025,202512,Sirotský,400,473,2.417
+2025,202512,Sirotský,450,344,1.758
+2025,202512,Sirotský,500,244,1.247
+2025,202512,Sirotský,550,140,0.715
+2025,202512,Sirotský,600,87,0.445
+2025,202512,Sirotský,650,47,0.24
+2025,202512,Sirotský,700,30,0.153
+2025,202512,Sirotský,750,29,0.148
+2025,202512,Sirotský,800,10,0.051
+2025,202512,Sirotský,850,3,0.015
+2025,202512,Sirotský,900,0,0.0
+2025,202512,Sirotský,950,0,0.0
+2025,202512,Sirotský,1000,1,0.005
+2025,202512,Sirotský,1050,0,0.0
+2025,202512,Sirotský,1100,0,0.0
+2025,202512,Sirotský,1150,0,0.0
+2025,202512,Sirotský,1200,0,0.0
+2025,202512,Sirotský,1250,0,0.0
+2025,202512,Sirotský,1300,0,0.0
+2025,202512,Sirotský,1350,0,0.0
+2025,202512,Sirotský,1400,0,0.0
+2025,202512,Sirotský,1450,0,0.0
+2025,202512,Sirotský,1500,0,0.0
+2025,202512,Sirotský,1550,0,0.0
+2025,202512,Sirotský,1600,0,0.0
+2025,202512,Sirotský,1650,0,0.0
+2025,202512,Sirotský,1700,0,0.0
+2025,202512,Sirotský,1750,0,0.0
+2025,202512,Sirotský,1800,0,0.0
+2025,202512,Sirotský,1850,0,0.0
+2025,202512,Sirotský,1900,0,0.0
+2025,202512,Sirotský,1950,0,0.0
+2025,202512,Sirotský,2000,0,0.0
+2026,202609,Celkový dôchodkový príjem,0,540,0.048
+2026,202609,Celkový dôchodkový príjem,50,1003,0.089
+2026,202609,Celkový dôchodkový príjem,100,1597,0.142
+2026,202609,Celkový dôchodkový príjem,150,3631,0.322
+2026,202609,Celkový dôchodkový príjem,200,6733,0.597
+2026,202609,Celkový dôchodkový príjem,250,9643,0.855
+2026,202609,Celkový dôchodkový príjem,300,14455,1.282
+2026,202609,Celkový dôchodkový príjem,350,24650,2.186
+2026,202609,Celkový dôchodkový príjem,400,42569,3.775
+2026,202609,Celkový dôchodkový príjem,450,63612,5.642
+2026,202609,Celkový dôchodkový príjem,500,73808,6.546
+2026,202609,Celkový dôchodkový príjem,550,84682,7.51
+2026,202609,Celkový dôchodkový príjem,600,100935,8.952
+2026,202609,Celkový dôchodkový príjem,650,107128,9.501
+2026,202609,Celkový dôchodkový príjem,700,100736,8.934
+2026,202609,Celkový dôchodkový príjem,750,90002,7.982
+2026,202609,Celkový dôchodkový príjem,800,76879,6.818
+2026,202609,Celkový dôchodkový príjem,850,61796,5.481
+2026,202609,Celkový dôchodkový príjem,900,50516,4.48
+2026,202609,Celkový dôchodkový príjem,950,40290,3.573
+2026,202609,Celkový dôchodkový príjem,1000,32346,2.869
+2026,202609,Celkový dôchodkový príjem,1050,26027,2.308
+2026,202609,Celkový dôchodkový príjem,1100,21469,1.904
+2026,202609,Celkový dôchodkový príjem,1150,17697,1.57
+2026,202609,Celkový dôchodkový príjem,1200,14084,1.249
+2026,202609,Celkový dôchodkový príjem,1250,11625,1.031
+2026,202609,Celkový dôchodkový príjem,1300,9538,0.846
+2026,202609,Celkový dôchodkový príjem,1350,7525,0.667
+2026,202609,Celkový dôchodkový príjem,1400,6159,0.546
+2026,202609,Celkový dôchodkový príjem,1450,5018,0.445
+2026,202609,Celkový dôchodkový príjem,1500,4080,0.362
+2026,202609,Celkový dôchodkový príjem,1550,3402,0.302
+2026,202609,Celkový dôchodkový príjem,1600,2833,0.251
+2026,202609,Celkový dôchodkový príjem,1650,2389,0.212
+2026,202609,Celkový dôchodkový príjem,1700,1812,0.161
+2026,202609,Celkový dôchodkový príjem,1750,1578,0.14
+2026,202609,Celkový dôchodkový príjem,1800,1182,0.105
+2026,202609,Celkový dôchodkový príjem,1850,981,0.087
+2026,202609,Celkový dôchodkový príjem,1900,687,0.061
+2026,202609,Celkový dôchodkový príjem,1950,510,0.045
+2026,202609,Celkový dôchodkový príjem,2000,1393,0.124
+2026,202609,Starobný — všetci poberatelia,0,971,0.086
+2026,202609,Starobný — všetci poberatelia,50,2904,0.258
+2026,202609,Starobný — všetci poberatelia,100,8062,0.715
+2026,202609,Starobný — všetci poberatelia,150,14213,1.261
+2026,202609,Starobný — všetci poberatelia,200,20693,1.835
+2026,202609,Starobný — všetci poberatelia,250,17526,1.554
+2026,202609,Starobný — všetci poberatelia,300,17987,1.595
+2026,202609,Starobný — všetci poberatelia,350,28390,2.518
+2026,202609,Starobný — všetci poberatelia,400,54480,4.832
+2026,202609,Starobný — všetci poberatelia,450,94544,8.385
+2026,202609,Starobný — všetci poberatelia,500,109079,9.674
+2026,202609,Starobný — všetci poberatelia,550,109543,9.715
+2026,202609,Starobný — všetci poberatelia,600,107609,9.544
+2026,202609,Starobný — všetci poberatelia,650,87929,7.798
+2026,202609,Starobný — všetci poberatelia,700,75888,6.73
+2026,202609,Starobný — všetci poberatelia,750,64897,5.756
+2026,202609,Starobný — všetci poberatelia,800,55101,4.887
+2026,202609,Starobný — všetci poberatelia,850,46379,4.113
+2026,202609,Starobný — všetci poberatelia,900,38575,3.421
+2026,202609,Starobný — všetci poberatelia,950,31179,2.765
+2026,202609,Starobný — všetci poberatelia,1000,25467,2.259
+2026,202609,Starobný — všetci poberatelia,1050,20788,1.844
+2026,202609,Starobný — všetci poberatelia,1100,17351,1.539
+2026,202609,Starobný — všetci poberatelia,1150,14619,1.297
+2026,202609,Starobný — všetci poberatelia,1200,11830,1.049
+2026,202609,Starobný — všetci poberatelia,1250,9889,0.877
+2026,202609,Starobný — všetci poberatelia,1300,8081,0.717
+2026,202609,Starobný — všetci poberatelia,1350,6373,0.565
+2026,202609,Starobný — všetci poberatelia,1400,5281,0.468
+2026,202609,Starobný — všetci poberatelia,1450,4288,0.38
+2026,202609,Starobný — všetci poberatelia,1500,3451,0.306
+2026,202609,Starobný — všetci poberatelia,1550,2898,0.257
+2026,202609,Starobný — všetci poberatelia,1600,2408,0.214
+2026,202609,Starobný — všetci poberatelia,1650,2061,0.183
+2026,202609,Starobný — všetci poberatelia,1700,1583,0.14
+2026,202609,Starobný — všetci poberatelia,1750,1380,0.122
+2026,202609,Starobný — všetci poberatelia,1800,1007,0.089
+2026,202609,Starobný — všetci poberatelia,1850,836,0.074
+2026,202609,Starobný — všetci poberatelia,1900,593,0.053
+2026,202609,Starobný — všetci poberatelia,1950,419,0.037
+2026,202609,Starobný — všetci poberatelia,2000,988,0.088
+2026,202609,Starobný — reálny,0,102,0.01
+2026,202609,Starobný — reálny,50,241,0.024
+2026,202609,Starobný — reálny,100,381,0.038
+2026,202609,Starobný — reálny,150,1686,0.166
+2026,202609,Starobný — reálny,200,4031,0.397
+2026,202609,Starobný — reálny,250,6751,0.665
+2026,202609,Starobný — reálny,300,10999,1.083
+2026,202609,Starobný — reálny,350,21958,2.161
+2026,202609,Starobný — reálny,400,47199,4.646
+2026,202609,Starobný — reálny,450,86604,8.524
+2026,202609,Starobný — reálny,500,102098,10.05
+2026,202609,Starobný — reálny,550,103719,10.209
+2026,202609,Starobný — reálny,600,102704,10.109
+2026,202609,Starobný — reálny,650,84501,8.317
+2026,202609,Starobný — reálny,700,73208,7.206
+2026,202609,Starobný — reálny,750,62914,6.193
+2026,202609,Starobný — reálny,800,53717,5.287
+2026,202609,Starobný — reálny,850,45348,4.464
+2026,202609,Starobný — reálny,900,37810,3.722
+2026,202609,Starobný — reálny,950,30625,3.014
+2026,202609,Starobný — reálny,1000,25016,2.462
+2026,202609,Starobný — reálny,1050,20453,2.013
+2026,202609,Starobný — reálny,1100,17081,1.681
+2026,202609,Starobný — reálny,1150,14399,1.417
+2026,202609,Starobný — reálny,1200,11648,1.147
+2026,202609,Starobný — reálny,1250,9762,0.961
+2026,202609,Starobný — reálny,1300,7972,0.785
+2026,202609,Starobný — reálny,1350,6275,0.618
+2026,202609,Starobný — reálny,1400,5207,0.513
+2026,202609,Starobný — reálny,1450,4220,0.415
+2026,202609,Starobný — reálny,1500,3391,0.334
+2026,202609,Starobný — reálny,1550,2843,0.28
+2026,202609,Starobný — reálny,1600,2367,0.233
+2026,202609,Starobný — reálny,1650,2029,0.2
+2026,202609,Starobný — reálny,1700,1552,0.153
+2026,202609,Starobný — reálny,1750,1357,0.134
+2026,202609,Starobný — reálny,1800,992,0.098
+2026,202609,Starobný — reálny,1850,828,0.082
+2026,202609,Starobný — reálny,1900,585,0.058
+2026,202609,Starobný — reálny,1950,410,0.04
+2026,202609,Starobný — reálny,2000,961,0.095
+2026,202609,Starobný — sólo,0,101,0.013
+2026,202609,Starobný — sólo,50,238,0.031
+2026,202609,Starobný — sólo,100,377,0.049
+2026,202609,Starobný — sólo,150,1623,0.211
+2026,202609,Starobný — sólo,200,3815,0.495
+2026,202609,Starobný — sólo,250,6210,0.806
+2026,202609,Starobný — sólo,300,9717,1.262
+2026,202609,Starobný — sólo,350,18315,2.378
+2026,202609,Starobný — sólo,400,34251,4.447
+2026,202609,Starobný — sólo,450,52871,6.865
+2026,202609,Starobný — sólo,500,61058,7.928
+2026,202609,Starobný — sólo,550,67328,8.742
+2026,202609,Starobný — sólo,600,71522,9.286
+2026,202609,Starobný — sólo,650,64269,8.345
+2026,202609,Starobný — sólo,700,57991,7.529
+2026,202609,Starobný — sólo,750,51412,6.675
+2026,202609,Starobný — sólo,800,45088,5.854
+2026,202609,Starobný — sólo,850,38634,5.016
+2026,202609,Starobný — sólo,900,32818,4.261
+2026,202609,Starobný — sólo,950,26906,3.493
+2026,202609,Starobný — sólo,1000,22135,2.874
+2026,202609,Starobný — sólo,1050,18217,2.365
+2026,202609,Starobný — sólo,1100,15307,1.987
+2026,202609,Starobný — sólo,1150,12982,1.686
+2026,202609,Starobný — sólo,1200,10499,1.363
+2026,202609,Starobný — sólo,1250,8884,1.153
+2026,202609,Starobný — sólo,1300,7278,0.945
+2026,202609,Starobný — sólo,1350,5703,0.74
+2026,202609,Starobný — sólo,1400,4757,0.618
+2026,202609,Starobný — sólo,1450,3844,0.499
+2026,202609,Starobný — sólo,1500,3160,0.41
+2026,202609,Starobný — sólo,1550,2626,0.341
+2026,202609,Starobný — sólo,1600,2191,0.284
+2026,202609,Starobný — sólo,1650,1882,0.244
+2026,202609,Starobný — sólo,1700,1452,0.189
+2026,202609,Starobný — sólo,1750,1265,0.164
+2026,202609,Starobný — sólo,1800,915,0.119
+2026,202609,Starobný — sólo,1850,775,0.101
+2026,202609,Starobný — sólo,1900,542,0.07
+2026,202609,Starobný — sólo,1950,379,0.049
+2026,202609,Starobný — sólo,2000,858,0.111
+2026,202609,Predčasný,0,1,0.004
+2026,202609,Predčasný,50,0,0.0
+2026,202609,Predčasný,100,1,0.004
+2026,202609,Predčasný,150,5,0.021
+2026,202609,Predčasný,200,8,0.033
+2026,202609,Predčasný,250,15,0.062
+2026,202609,Predčasný,300,21,0.087
+2026,202609,Predčasný,350,54,0.225
+2026,202609,Predčasný,400,80,0.333
+2026,202609,Predčasný,450,2069,8.609
+2026,202609,Predčasný,500,2751,11.447
+2026,202609,Predčasný,550,2766,11.51
+2026,202609,Predčasný,600,2589,10.773
+2026,202609,Predčasný,650,2350,9.779
+2026,202609,Predčasný,700,2105,8.759
+2026,202609,Predčasný,750,1853,7.711
+2026,202609,Predčasný,800,1495,6.221
+2026,202609,Predčasný,850,1226,5.102
+2026,202609,Predčasný,900,992,4.128
+2026,202609,Predčasný,950,816,3.395
+2026,202609,Predčasný,1000,702,2.921
+2026,202609,Predčasný,1050,559,2.326
+2026,202609,Predčasný,1100,457,1.902
+2026,202609,Predčasný,1150,300,1.248
+2026,202609,Predčasný,1200,227,0.945
+2026,202609,Predčasný,1250,190,0.791
+2026,202609,Predčasný,1300,119,0.495
+2026,202609,Predčasný,1350,82,0.341
+2026,202609,Predčasný,1400,69,0.287
+2026,202609,Predčasný,1450,42,0.175
+2026,202609,Predčasný,1500,29,0.121
+2026,202609,Predčasný,1550,20,0.083
+2026,202609,Predčasný,1600,18,0.075
+2026,202609,Predčasný,1650,13,0.054
+2026,202609,Predčasný,1700,4,0.017
+2026,202609,Predčasný,1750,2,0.008
+2026,202609,Predčasný,1800,2,0.008
+2026,202609,Predčasný,1850,0,0.0
+2026,202609,Predčasný,1900,0,0.0
+2026,202609,Predčasný,1950,0,0.0
+2026,202609,Predčasný,2000,0,0.0
+2026,202609,Invalidný do 70 %,0,146,0.1
+2026,202609,Invalidný do 70 %,50,561,0.385
+2026,202609,Invalidný do 70 %,100,2794,1.919
+2026,202609,Invalidný do 70 %,150,12418,8.529
+2026,202609,Invalidný do 70 %,200,25284,17.367
+2026,202609,Invalidný do 70 %,250,30196,20.74
+2026,202609,Invalidný do 70 %,300,23024,15.814
+2026,202609,Invalidný do 70 %,350,16788,11.531
+2026,202609,Invalidný do 70 %,400,11680,8.023
+2026,202609,Invalidný do 70 %,450,7143,4.906
+2026,202609,Invalidný do 70 %,500,4732,3.25
+2026,202609,Invalidný do 70 %,550,3149,2.163
+2026,202609,Invalidný do 70 %,600,2121,1.457
+2026,202609,Invalidný do 70 %,650,1531,1.052
+2026,202609,Invalidný do 70 %,700,1040,0.714
+2026,202609,Invalidný do 70 %,750,757,0.52
+2026,202609,Invalidný do 70 %,800,602,0.413
+2026,202609,Invalidný do 70 %,850,404,0.277
+2026,202609,Invalidný do 70 %,900,293,0.201
+2026,202609,Invalidný do 70 %,950,246,0.169
+2026,202609,Invalidný do 70 %,1000,176,0.121
+2026,202609,Invalidný do 70 %,1050,124,0.085
+2026,202609,Invalidný do 70 %,1100,99,0.068
+2026,202609,Invalidný do 70 %,1150,74,0.051
+2026,202609,Invalidný do 70 %,1200,62,0.043
+2026,202609,Invalidný do 70 %,1250,43,0.03
+2026,202609,Invalidný do 70 %,1300,21,0.014
+2026,202609,Invalidný do 70 %,1350,28,0.019
+2026,202609,Invalidný do 70 %,1400,20,0.014
+2026,202609,Invalidný do 70 %,1450,12,0.008
+2026,202609,Invalidný do 70 %,1500,5,0.003
+2026,202609,Invalidný do 70 %,1550,4,0.003
+2026,202609,Invalidný do 70 %,1600,6,0.004
+2026,202609,Invalidný do 70 %,1650,1,0.001
+2026,202609,Invalidný do 70 %,1700,0,0.0
+2026,202609,Invalidný do 70 %,1750,4,0.003
+2026,202609,Invalidný do 70 %,1800,1,0.001
+2026,202609,Invalidný do 70 %,1850,0,0.0
+2026,202609,Invalidný do 70 %,1900,0,0.0
+2026,202609,Invalidný do 70 %,1950,0,0.0
+2026,202609,Invalidný do 70 %,2000,1,0.001
+2026,202609,Invalidný nad 70 %,0,27,0.026
+2026,202609,Invalidný nad 70 %,50,68,0.065
+2026,202609,Invalidný nad 70 %,100,98,0.093
+2026,202609,Invalidný nad 70 %,150,154,0.146
+2026,202609,Invalidný nad 70 %,200,357,0.339
+2026,202609,Invalidný nad 70 %,250,1087,1.031
+2026,202609,Invalidný nad 70 %,300,2638,2.503
+2026,202609,Invalidný nad 70 %,350,4569,4.335
+2026,202609,Invalidný nad 70 %,400,12469,11.83
+2026,202609,Invalidný nad 70 %,450,17269,16.384
+2026,202609,Invalidný nad 70 %,500,18451,17.506
+2026,202609,Invalidný nad 70 %,550,12190,11.566
+2026,202609,Invalidný nad 70 %,600,10085,9.568
+2026,202609,Invalidný nad 70 %,650,6663,6.322
+2026,202609,Invalidný nad 70 %,700,3678,3.49
+2026,202609,Invalidný nad 70 %,750,2863,2.716
+2026,202609,Invalidný nad 70 %,800,2269,2.153
+2026,202609,Invalidný nad 70 %,850,1887,1.79
+2026,202609,Invalidný nad 70 %,900,1473,1.398
+2026,202609,Invalidný nad 70 %,950,1240,1.176
+2026,202609,Invalidný nad 70 %,1000,989,0.938
+2026,202609,Invalidný nad 70 %,1050,747,0.709
+2026,202609,Invalidný nad 70 %,1100,614,0.583
+2026,202609,Invalidný nad 70 %,1150,537,0.509
+2026,202609,Invalidný nad 70 %,1200,426,0.404
+2026,202609,Invalidný nad 70 %,1250,378,0.359
+2026,202609,Invalidný nad 70 %,1300,311,0.295
+2026,202609,Invalidný nad 70 %,1350,292,0.277
+2026,202609,Invalidný nad 70 %,1400,242,0.23
+2026,202609,Invalidný nad 70 %,1450,211,0.2
+2026,202609,Invalidný nad 70 %,1500,152,0.144
+2026,202609,Invalidný nad 70 %,1550,121,0.115
+2026,202609,Invalidný nad 70 %,1600,113,0.107
+2026,202609,Invalidný nad 70 %,1650,112,0.106
+2026,202609,Invalidný nad 70 %,1700,90,0.085
+2026,202609,Invalidný nad 70 %,1750,94,0.089
+2026,202609,Invalidný nad 70 %,1800,79,0.075
+2026,202609,Invalidný nad 70 %,1850,61,0.058
+2026,202609,Invalidný nad 70 %,1900,53,0.05
+2026,202609,Invalidný nad 70 %,1950,52,0.049
+2026,202609,Invalidný nad 70 %,2000,190,0.18
+2026,202609,Vdovský/vdovecký,0,53,0.074
+2026,202609,Vdovský/vdovecký,50,179,0.25
+2026,202609,Vdovský/vdovecký,100,388,0.541
+2026,202609,Vdovský/vdovecký,150,1280,1.785
+2026,202609,Vdovský/vdovecký,200,2673,3.728
+2026,202609,Vdovský/vdovecký,250,4396,6.132
+2026,202609,Vdovský/vdovecký,300,7755,10.817
+2026,202609,Vdovský/vdovecký,350,12341,17.213
+2026,202609,Vdovský/vdovecký,400,9223,12.864
+2026,202609,Vdovský/vdovecký,450,8318,11.602
+2026,202609,Vdovský/vdovecký,500,6822,9.515
+2026,202609,Vdovský/vdovecký,550,5176,7.219
+2026,202609,Vdovský/vdovecký,600,3949,5.508
+2026,202609,Vdovský/vdovecký,650,2766,3.858
+2026,202609,Vdovský/vdovecký,700,1905,2.657
+2026,202609,Vdovský/vdovecký,750,1352,1.886
+2026,202609,Vdovský/vdovecký,800,962,1.342
+2026,202609,Vdovský/vdovecký,850,667,0.93
+2026,202609,Vdovský/vdovecký,900,451,0.629
+2026,202609,Vdovský/vdovecký,950,293,0.409
+2026,202609,Vdovský/vdovecký,1000,228,0.318
+2026,202609,Vdovský/vdovecký,1050,141,0.197
+2026,202609,Vdovský/vdovecký,1100,103,0.144
+2026,202609,Vdovský/vdovecký,1150,75,0.105
+2026,202609,Vdovský/vdovecký,1200,53,0.074
+2026,202609,Vdovský/vdovecký,1250,35,0.049
+2026,202609,Vdovský/vdovecký,1300,25,0.035
+2026,202609,Vdovský/vdovecký,1350,21,0.029
+2026,202609,Vdovský/vdovecký,1400,15,0.021
+2026,202609,Vdovský/vdovecký,1450,8,0.011
+2026,202609,Vdovský/vdovecký,1500,9,0.013
+2026,202609,Vdovský/vdovecký,1550,6,0.008
+2026,202609,Vdovský/vdovecký,1600,1,0.001
+2026,202609,Vdovský/vdovecký,1650,2,0.003
+2026,202609,Vdovský/vdovecký,1700,5,0.007
+2026,202609,Vdovský/vdovecký,1750,5,0.007
+2026,202609,Vdovský/vdovecký,1800,1,0.001
+2026,202609,Vdovský/vdovecký,1850,2,0.003
+2026,202609,Vdovský/vdovecký,1900,2,0.003
+2026,202609,Vdovský/vdovecký,1950,0,0.0
+2026,202609,Vdovský/vdovecký,2000,9,0.013
+2026,202609,Sirotský,0,216,1.277
+2026,202609,Sirotský,50,1194,7.057
+2026,202609,Sirotský,100,3164,18.701
+2026,202609,Sirotský,150,4138,24.458
+2026,202609,Sirotský,200,3126,18.476
+2026,202609,Sirotský,250,1826,10.793
+2026,202609,Sirotský,300,1142,6.75
+2026,202609,Sirotský,350,715,4.226
+2026,202609,Sirotský,400,475,2.807
+2026,202609,Sirotský,450,311,1.838
+2026,202609,Sirotský,500,211,1.247
+2026,202609,Sirotský,550,159,0.94
+2026,202609,Sirotský,600,91,0.538
+2026,202609,Sirotský,650,63,0.372
+2026,202609,Sirotský,700,35,0.207
+2026,202609,Sirotský,750,26,0.154
+2026,202609,Sirotský,800,17,0.1
+2026,202609,Sirotský,850,6,0.035
+2026,202609,Sirotský,900,2,0.012
+2026,202609,Sirotský,950,0,0.0
+2026,202609,Sirotský,1000,1,0.006
+2026,202609,Sirotský,1050,0,0.0
+2026,202609,Sirotský,1100,0,0.0
+2026,202609,Sirotský,1150,1,0.006
+2026,202609,Sirotský,1200,0,0.0
+2026,202609,Sirotský,1250,0,0.0
+2026,202609,Sirotský,1300,0,0.0
+2026,202609,Sirotský,1350,0,0.0
+2026,202609,Sirotský,1400,0,0.0
+2026,202609,Sirotský,1450,0,0.0
+2026,202609,Sirotský,1500,0,0.0
+2026,202609,Sirotský,1550,0,0.0
+2026,202609,Sirotský,1600,0,0.0
+2026,202609,Sirotský,1650,0,0.0
+2026,202609,Sirotský,1700,0,0.0
+2026,202609,Sirotský,1750,0,0.0
+2026,202609,Sirotský,1800,0,0.0
+2026,202609,Sirotský,1850,0,0.0
+2026,202609,Sirotský,1900,0,0.0
+2026,202609,Sirotský,1950,0,0.0
+2026,202609,Sirotský,2000,0,0.0
