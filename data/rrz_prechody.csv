@@ -37,41 +37,41 @@ obdobie,vrstva_od,stav_od,vrstva_do,stav_do,pocet,zdroj
 2025,0,Invalidný nad 70 %,1,Úmrtie alebo zánik nároku,3998,dopočítané zo zmeny stavu
 2025,0,Vdovský/vdovecký,1,Úmrtie alebo zánik nároku,20105,dopočítané zo zmeny stavu
 2025,0,Sirotský,1,Úmrtie alebo zánik nároku,3176,dopočítané zo zmeny stavu
-2026 (I. – VI.),0,Bez dôchodku,1,Invalidný do 70 %,6381,report
-2026 (I. – VI.),0,Bez dôchodku,1,Invalidný nad 70 %,2582,report
-2026 (I. – VI.),0,Bez dôchodku,1,Predčasný,2763,report
-2026 (I. – VI.),0,Bez dôchodku,1,Sirotský,1396,report
-2026 (I. – VI.),0,Bez dôchodku,1,Starobný,14861,report
-2026 (I. – VI.),0,Bez dôchodku,1,Vdovský/vdovecký,10471,report
-2026 (I. – VI.),0,Invalidný do 70 %,1,Invalidný nad 70 %,1302,report
-2026 (I. – VI.),0,Invalidný do 70 %,1,Predčasný,473,report
-2026 (I. – VI.),0,Invalidný do 70 %,1,Starobný,3132,report
-2026 (I. – VI.),0,Invalidný nad 70 %,1,Invalidný do 70 %,862,report
-2026 (I. – VI.),0,Invalidný nad 70 %,1,Predčasný,15,report
-2026 (I. – VI.),0,Invalidný nad 70 %,1,Starobný,1677,report
-2026 (I. – VI.),0,Predčasný,1,Starobný,7265,report
-2026 (I. – VI.),0,Starobný,1,Zomretí,25157,dopočítané zo zmeny stavu
-2026 (I. – VI.),0,Predčasný,1,Úmrtie alebo zánik nároku,151,dopočítané zo zmeny stavu
-2026 (I. – VI.),0,Invalidný do 70 %,1,Úmrtie alebo zánik nároku,1317,dopočítané zo zmeny stavu
-2026 (I. – VI.),0,Invalidný nad 70 %,1,Úmrtie alebo zánik nároku,2410,dopočítané zo zmeny stavu
-2026 (I. – VI.),0,Vdovský/vdovecký,1,Úmrtie alebo zánik nároku,11974,dopočítané zo zmeny stavu
-2026 (I. – VI.),0,Sirotský,1,Úmrtie alebo zánik nároku,1586,dopočítané zo zmeny stavu
-Spolu II/2024 – VI/2026,0,Bez dôchodku,1,Invalidný do 70 %,34180,report
-Spolu II/2024 – VI/2026,0,Bez dôchodku,1,Invalidný nad 70 %,14359,report
-Spolu II/2024 – VI/2026,0,Bez dôchodku,1,Predčasný,44969,report
-Spolu II/2024 – VI/2026,0,Bez dôchodku,1,Sirotský,17645,report
-Spolu II/2024 – VI/2026,0,Bez dôchodku,1,Starobný,70336,report
-Spolu II/2024 – VI/2026,0,Bez dôchodku,1,Vdovský/vdovecký,52425,report
-Spolu II/2024 – VI/2026,0,Invalidný do 70 %,1,Invalidný nad 70 %,8719,report
-Spolu II/2024 – VI/2026,0,Invalidný do 70 %,1,Predčasný,8309,report
-Spolu II/2024 – VI/2026,0,Invalidný do 70 %,1,Starobný,15171,report
-Spolu II/2024 – VI/2026,0,Invalidný nad 70 %,1,Invalidný do 70 %,3262,report
-Spolu II/2024 – VI/2026,0,Invalidný nad 70 %,1,Predčasný,656,report
-Spolu II/2024 – VI/2026,0,Invalidný nad 70 %,1,Starobný,9715,report
-Spolu II/2024 – VI/2026,0,Predčasný,1,Starobný,43263,report
-Spolu II/2024 – VI/2026,0,Starobný,1,Zomretí,108488,dopočítané zo zmeny stavu
-Spolu II/2024 – VI/2026,0,Predčasný,1,Úmrtie alebo zánik nároku,884,dopočítané zo zmeny stavu
-Spolu II/2024 – VI/2026,0,Invalidný do 70 %,1,Úmrtie alebo zánik nároku,5248,dopočítané zo zmeny stavu
-Spolu II/2024 – VI/2026,0,Invalidný nad 70 %,1,Úmrtie alebo zánik nároku,10433,dopočítané zo zmeny stavu
-Spolu II/2024 – VI/2026,0,Vdovský/vdovecký,1,Úmrtie alebo zánik nároku,51824,dopočítané zo zmeny stavu
-Spolu II/2024 – VI/2026,0,Sirotský,1,Úmrtie alebo zánik nároku,17152,dopočítané zo zmeny stavu
+2026 (I. – IX.),0,Bez dôchodku,1,Invalidný do 70 %,9594,report
+2026 (I. – IX.),0,Bez dôchodku,1,Invalidný nad 70 %,3991,report
+2026 (I. – IX.),0,Bez dôchodku,1,Predčasný,4357,report
+2026 (I. – IX.),0,Bez dôchodku,1,Sirotský,1914,report
+2026 (I. – IX.),0,Bez dôchodku,1,Starobný,20668,report
+2026 (I. – IX.),0,Bez dôchodku,1,Vdovský/vdovecký,15237,report
+2026 (I. – IX.),0,Invalidný do 70 %,1,Invalidný nad 70 %,1900,report
+2026 (I. – IX.),0,Invalidný do 70 %,1,Predčasný,761,report
+2026 (I. – IX.),0,Invalidný do 70 %,1,Starobný,4471,report
+2026 (I. – IX.),0,Invalidný nad 70 %,1,Invalidný do 70 %,1249,report
+2026 (I. – IX.),0,Invalidný nad 70 %,1,Predčasný,28,report
+2026 (I. – IX.),0,Invalidný nad 70 %,1,Starobný,2356,report
+2026 (I. – IX.),0,Predčasný,1,Starobný,11114,report
+2026 (I. – IX.),0,Starobný,1,Zomretí,35239,dopočítané zo zmeny stavu
+2026 (I. – IX.),0,Predčasný,1,Úmrtie alebo zánik nároku,236,dopočítané zo zmeny stavu
+2026 (I. – IX.),0,Invalidný do 70 %,1,Úmrtie alebo zánik nároku,1900,dopočítané zo zmeny stavu
+2026 (I. – IX.),0,Invalidný nad 70 %,1,Úmrtie alebo zánik nároku,3341,dopočítané zo zmeny stavu
+2026 (I. – IX.),0,Vdovský/vdovecký,1,Úmrtie alebo zánik nároku,17046,dopočítané zo zmeny stavu
+2026 (I. – IX.),0,Sirotský,1,Úmrtie alebo zánik nároku,4579,dopočítané zo zmeny stavu
+Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Invalidný do 70 %,37393,report
+Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Invalidný nad 70 %,15768,report
+Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Predčasný,46563,report
+Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Sirotský,18163,report
+Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Starobný,76143,report
+Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Vdovský/vdovecký,57191,report
+Spolu II/2024 – IX/2026,0,Invalidný do 70 %,1,Invalidný nad 70 %,9317,report
+Spolu II/2024 – IX/2026,0,Invalidný do 70 %,1,Predčasný,8597,report
+Spolu II/2024 – IX/2026,0,Invalidný do 70 %,1,Starobný,16510,report
+Spolu II/2024 – IX/2026,0,Invalidný nad 70 %,1,Invalidný do 70 %,3649,report
+Spolu II/2024 – IX/2026,0,Invalidný nad 70 %,1,Predčasný,669,report
+Spolu II/2024 – IX/2026,0,Invalidný nad 70 %,1,Starobný,10394,report
+Spolu II/2024 – IX/2026,0,Predčasný,1,Starobný,47112,report
+Spolu II/2024 – IX/2026,0,Starobný,1,Zomretí,118570,dopočítané zo zmeny stavu
+Spolu II/2024 – IX/2026,0,Predčasný,1,Úmrtie alebo zánik nároku,969,dopočítané zo zmeny stavu
+Spolu II/2024 – IX/2026,0,Invalidný do 70 %,1,Úmrtie alebo zánik nároku,5831,dopočítané zo zmeny stavu
+Spolu II/2024 – IX/2026,0,Invalidný nad 70 %,1,Úmrtie alebo zánik nároku,11364,dopočítané zo zmeny stavu
+Spolu II/2024 – IX/2026,0,Vdovský/vdovecký,1,Úmrtie alebo zánik nároku,56896,dopočítané zo zmeny stavu
+Spolu II/2024 – IX/2026,0,Sirotský,1,Úmrtie alebo zánik nároku,20145,dopočítané zo zmeny stavu

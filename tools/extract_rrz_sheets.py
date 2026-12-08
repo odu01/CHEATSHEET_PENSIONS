@@ -27,18 +27,30 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "zdroj" / "RRZ_statistiky_parametre.xlsx"
 SHEETS = ("statistiky", "parametre")
+# Report od 11/2026 má hárky s predponou „cheatsheet-“; obsah a rozloženie sú rovnaké.
+PREDPONY = ("", "cheatsheet-")
+
+
+def najdi(wb, name: str) -> str | None:
+    """Názov hárku v zošite — s predponou alebo bez nej.
+
+    Vstup:  wb — zošit; name (str) — „statistiky“ alebo „parametre“
+    Výstup: str — skutočný názov hárku, alebo None
+    Príklad: najdi(wb, "statistiky") → "cheatsheet-statistiky"
+    """
+    return next((p + name for p in PREDPONY if p + name in wb.sheetnames), None)
 
 
 def main(src: Path) -> None:
     wb = openpyxl.load_workbook(src, data_only=True)
-    missing = [s for s in SHEETS if s not in wb.sheetnames]
+    missing = [s for s in SHEETS if najdi(wb, s) is None]
     if missing:
         sys.exit(f"V zošite chýbajú hárky: {', '.join(missing)}")
 
     out = openpyxl.Workbook()
     out.remove(out.active)
     for name in SHEETS:
-        ws, dst = wb[name], out.create_sheet(name)
+        ws, dst = wb[najdi(wb, name)], out.create_sheet(name)
         for row in ws.iter_rows():
             for cell in row:
                 if cell.value is not None:

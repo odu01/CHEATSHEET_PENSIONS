@@ -199,103 +199,103 @@ rok,decil,typ_prace,definicia,pocet
 2025,D8,Zamestnanec + SZČO + dohoda,Úzka definícia,13
 2025,D9,Zamestnanec + SZČO + dohoda,Úzka definícia,13
 2025,D10,Zamestnanec + SZČO + dohoda,Úzka definícia,50
-2026,D1,Nepracuje,Nepracuje,97724
-2026,D2,Nepracuje,Nepracuje,96087
-2026,D3,Nepracuje,Nepracuje,95046
-2026,D4,Nepracuje,Nepracuje,94932
-2026,D5,Nepracuje,Nepracuje,94546
-2026,D6,Nepracuje,Nepracuje,93542
-2026,D7,Nepracuje,Nepracuje,91752
-2026,D8,Nepracuje,Nepracuje,88707
-2026,D9,Nepracuje,Nepracuje,84939
-2026,D10,Nepracuje,Nepracuje,74694
-2026,D1,Len zamestnanec,Úzka definícia,2347
-2026,D2,Len zamestnanec,Úzka definícia,2504
-2026,D3,Len zamestnanec,Úzka definícia,3124
-2026,D4,Len zamestnanec,Úzka definícia,3233
-2026,D5,Len zamestnanec,Úzka definícia,3671
-2026,D6,Len zamestnanec,Úzka definícia,4443
-2026,D7,Len zamestnanec,Úzka definícia,5602
-2026,D8,Len zamestnanec,Úzka definícia,7352
-2026,D9,Len zamestnanec,Úzka definícia,10166
-2026,D10,Len zamestnanec,Úzka definícia,17607
-2026,D1,Len SZČO,Úzka definícia,541
-2026,D2,Len SZČO,Úzka definícia,1007
-2026,D3,Len SZČO,Úzka definícia,1368
-2026,D4,Len SZČO,Úzka definícia,1324
-2026,D5,Len SZČO,Úzka definícia,1330
-2026,D6,Len SZČO,Úzka definícia,1201
-2026,D7,Len SZČO,Úzka definícia,1136
-2026,D8,Len SZČO,Úzka definícia,1211
-2026,D9,Len SZČO,Úzka definícia,1198
-2026,D10,Len SZČO,Úzka definícia,1588
-2026,D1,Len dohoda,Úzka definícia,3840
-2026,D2,Len dohoda,Úzka definícia,4433
-2026,D3,Len dohoda,Úzka definícia,4449
-2026,D4,Len dohoda,Úzka definícia,4247
-2026,D5,Len dohoda,Úzka definícia,4179
-2026,D6,Len dohoda,Úzka definícia,4538
-2026,D7,Len dohoda,Úzka definícia,4791
-2026,D8,Len dohoda,Úzka definícia,5517
-2026,D9,Len dohoda,Úzka definícia,6120
-2026,D10,Len dohoda,Úzka definícia,6805
-2026,D1,Zamestnanec + SZČO,Úzka definícia,10
-2026,D2,Zamestnanec + SZČO,Úzka definícia,14
-2026,D3,Zamestnanec + SZČO,Úzka definícia,34
-2026,D4,Zamestnanec + SZČO,Úzka definícia,47
-2026,D5,Zamestnanec + SZČO,Úzka definícia,51
-2026,D6,Zamestnanec + SZČO,Úzka definícia,52
-2026,D7,Zamestnanec + SZČO,Úzka definícia,69
-2026,D8,Zamestnanec + SZČO,Úzka definícia,82
-2026,D9,Zamestnanec + SZČO,Úzka definícia,119
-2026,D10,Zamestnanec + SZČO,Úzka definícia,337
-2026,D1,Zamestnanec + dohoda,Úzka definícia,104
-2026,D2,Zamestnanec + dohoda,Úzka definícia,133
-2026,D3,Zamestnanec + dohoda,Úzka definícia,148
-2026,D4,Zamestnanec + dohoda,Úzka definícia,160
-2026,D5,Zamestnanec + dohoda,Úzka definícia,193
-2026,D6,Zamestnanec + dohoda,Úzka definícia,257
-2026,D7,Zamestnanec + dohoda,Úzka definícia,358
-2026,D8,Zamestnanec + dohoda,Úzka definícia,516
-2026,D9,Zamestnanec + dohoda,Úzka definícia,725
-2026,D10,Zamestnanec + dohoda,Úzka definícia,1766
-2026,D1,SZČO + dohoda,Úzka definícia,10
-2026,D2,SZČO + dohoda,Úzka definícia,17
-2026,D3,SZČO + dohoda,Úzka definícia,24
-2026,D4,SZČO + dohoda,Úzka definícia,27
-2026,D5,SZČO + dohoda,Úzka definícia,29
-2026,D6,SZČO + dohoda,Úzka definícia,25
-2026,D7,SZČO + dohoda,Úzka definícia,36
-2026,D8,SZČO + dohoda,Úzka definícia,50
-2026,D9,SZČO + dohoda,Úzka definícia,52
-2026,D10,SZČO + dohoda,Úzka definícia,97
-2026,D1,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1082
-2026,D2,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1262
-2026,D3,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1440
-2026,D4,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1430
-2026,D5,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1486
-2026,D6,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1640
-2026,D7,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1781
-2026,D8,Pracovný vzťah s nulovým VZ,Len v širokej definícii,2072
-2026,D9,Pracovný vzťah s nulovým VZ,Len v širokej definícii,2272
-2026,D10,Pracovný vzťah s nulovým VZ,Len v širokej definícii,2601
-2026,D1,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,104
-2026,D2,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,73
-2026,D3,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,62
-2026,D4,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,47
-2026,D5,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,27
-2026,D6,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,24
-2026,D7,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,11
+2026,D1,Nepracuje,Nepracuje,97344
+2026,D2,Nepracuje,Nepracuje,95625
+2026,D3,Nepracuje,Nepracuje,94603
+2026,D4,Nepracuje,Nepracuje,94782
+2026,D5,Nepracuje,Nepracuje,94352
+2026,D6,Nepracuje,Nepracuje,93439
+2026,D7,Nepracuje,Nepracuje,91722
+2026,D8,Nepracuje,Nepracuje,89016
+2026,D9,Nepracuje,Nepracuje,85265
+2026,D10,Nepracuje,Nepracuje,75374
+2026,D1,Len zamestnanec,Úzka definícia,2268
+2026,D2,Len zamestnanec,Úzka definícia,2465
+2026,D3,Len zamestnanec,Úzka definícia,3077
+2026,D4,Len zamestnanec,Úzka definícia,3105
+2026,D5,Len zamestnanec,Úzka definícia,3510
+2026,D6,Len zamestnanec,Úzka definícia,4297
+2026,D7,Len zamestnanec,Úzka definícia,5271
+2026,D8,Len zamestnanec,Úzka definícia,6903
+2026,D9,Len zamestnanec,Úzka definícia,9450
+2026,D10,Len zamestnanec,Úzka definícia,16527
+2026,D1,Len SZČO,Úzka definícia,890
+2026,D2,Len SZČO,Úzka definícia,1326
+2026,D3,Len SZČO,Úzka definícia,1651
+2026,D4,Len SZČO,Úzka definícia,1566
+2026,D5,Len SZČO,Úzka definícia,1517
+2026,D6,Len SZČO,Úzka definícia,1375
+2026,D7,Len SZČO,Úzka definícia,1283
+2026,D8,Len SZČO,Úzka definícia,1398
+2026,D9,Len SZČO,Úzka definícia,1336
+2026,D10,Len SZČO,Úzka definícia,1844
+2026,D1,Len dohoda,Úzka definícia,3912
+2026,D2,Len dohoda,Úzka definícia,4489
+2026,D3,Len dohoda,Úzka definícia,4530
+2026,D4,Len dohoda,Úzka definícia,4288
+2026,D5,Len dohoda,Úzka definícia,4271
+2026,D6,Len dohoda,Úzka definícia,4568
+2026,D7,Len dohoda,Úzka definícia,4813
+2026,D8,Len dohoda,Úzka definícia,5500
+2026,D9,Len dohoda,Úzka definícia,6094
+2026,D10,Len dohoda,Úzka definícia,6752
+2026,D1,Zamestnanec + SZČO,Úzka definícia,12
+2026,D2,Zamestnanec + SZČO,Úzka definícia,19
+2026,D3,Zamestnanec + SZČO,Úzka definícia,38
+2026,D4,Zamestnanec + SZČO,Úzka definícia,53
+2026,D5,Zamestnanec + SZČO,Úzka definícia,63
+2026,D6,Zamestnanec + SZČO,Úzka definícia,65
+2026,D7,Zamestnanec + SZČO,Úzka definícia,79
+2026,D8,Zamestnanec + SZČO,Úzka definícia,93
+2026,D9,Zamestnanec + SZČO,Úzka definícia,162
+2026,D10,Zamestnanec + SZČO,Úzka definícia,417
+2026,D1,Zamestnanec + dohoda,Úzka definícia,90
+2026,D2,Zamestnanec + dohoda,Úzka definícia,120
+2026,D3,Zamestnanec + dohoda,Úzka definícia,134
+2026,D4,Zamestnanec + dohoda,Úzka definícia,168
+2026,D5,Zamestnanec + dohoda,Úzka definícia,180
+2026,D6,Zamestnanec + dohoda,Úzka definícia,225
+2026,D7,Zamestnanec + dohoda,Úzka definícia,323
+2026,D8,Zamestnanec + dohoda,Úzka definícia,456
+2026,D9,Zamestnanec + dohoda,Úzka definícia,589
+2026,D10,Zamestnanec + dohoda,Úzka definícia,1529
+2026,D1,SZČO + dohoda,Úzka definícia,18
+2026,D2,SZČO + dohoda,Úzka definícia,24
+2026,D3,SZČO + dohoda,Úzka definícia,25
+2026,D4,SZČO + dohoda,Úzka definícia,35
+2026,D5,SZČO + dohoda,Úzka definícia,31
+2026,D6,SZČO + dohoda,Úzka definícia,32
+2026,D7,SZČO + dohoda,Úzka definícia,49
+2026,D8,SZČO + dohoda,Úzka definícia,57
+2026,D9,SZČO + dohoda,Úzka definícia,69
+2026,D10,SZČO + dohoda,Úzka definícia,121
+2026,D1,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1181
+2026,D2,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1434
+2026,D3,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1579
+2026,D4,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1578
+2026,D5,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1600
+2026,D6,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1779
+2026,D7,Pracovný vzťah s nulovým VZ,Len v širokej definícii,1946
+2026,D8,Pracovný vzťah s nulovým VZ,Len v širokej definícii,2250
+2026,D9,Pracovný vzťah s nulovým VZ,Len v širokej definícii,2617
+2026,D10,Pracovný vzťah s nulovým VZ,Len v širokej definícii,3035
+2026,D1,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,110
+2026,D2,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,75
+2026,D3,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,58
+2026,D4,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,45
+2026,D5,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,29
+2026,D6,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,25
+2026,D7,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,10
 2026,D8,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,9
-2026,D9,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,9
+2026,D9,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,10
 2026,D10,"Iný vzťah (DPO, opatrovateľ, MD …)",Iný vzťah,4
-2026,D1,Zamestnanec + SZČO + dohoda,Úzka definícia,1
-2026,D2,Zamestnanec + SZČO + dohoda,Úzka definícia,0
-2026,D3,Zamestnanec + SZČO + dohoda,Úzka definícia,2
-2026,D4,Zamestnanec + SZČO + dohoda,Úzka definícia,2
-2026,D5,Zamestnanec + SZČO + dohoda,Úzka definícia,2
-2026,D6,Zamestnanec + SZČO + dohoda,Úzka definícia,6
-2026,D7,Zamestnanec + SZČO + dohoda,Úzka definícia,3
-2026,D8,Zamestnanec + SZČO + dohoda,Úzka definícia,8
-2026,D9,Zamestnanec + SZČO + dohoda,Úzka definícia,15
-2026,D10,Zamestnanec + SZČO + dohoda,Úzka definícia,43
+2026,D1,Zamestnanec + SZČO + dohoda,Úzka definícia,2
+2026,D2,Zamestnanec + SZČO + dohoda,Úzka definícia,1
+2026,D3,Zamestnanec + SZČO + dohoda,Úzka definícia,3
+2026,D4,Zamestnanec + SZČO + dohoda,Úzka definícia,0
+2026,D5,Zamestnanec + SZČO + dohoda,Úzka definícia,3
+2026,D6,Zamestnanec + SZČO + dohoda,Úzka definícia,8
+2026,D7,Zamestnanec + SZČO + dohoda,Úzka definícia,8
+2026,D8,Zamestnanec + SZČO + dohoda,Úzka definícia,7
+2026,D9,Zamestnanec + SZČO + dohoda,Úzka definícia,25
+2026,D10,Zamestnanec + SZČO + dohoda,Úzka definícia,51

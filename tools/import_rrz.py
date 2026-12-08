@@ -33,10 +33,10 @@ extract_rrz_sheets.py z plného reportu). Spusti po každej výmene zdroja:
    roky (63,67). Ročník 1969 a mladší nemá číslo, ale pravidlo („−6 mesiacov" za
    dieťa), takže do číselného radu nepatrí a zostáva v poznámke manifestu.
 
-6. ROK 2026 JE POLROK. Počty a priemery sú stav k júnu 2026, ale náklady a počty
-   novopriznaných sú súčet za január – jún. Nie je to to isté a v grafe sa to
-   nesmie čítať ako celý rok — preto to nesie `note` pri datasete aj podnadpis
-   kariet.
+6. POSLEDNÝ ROK JE NEÚPLNÝ. Počty a priemery sú stav k poslednému mesiacu v dátach
+   (2026: september), náklady a počty novopriznaných súčet od januára po ten mesiac
+   a odchody o mesiac menej. Nie je to to isté a v grafe sa to nesmie čítať ako celý
+   rok — preto to nesie `note` pri datasete aj obdobie v popise snímky.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "zdroj" / "RRZ_statistiky_parametre.xlsx"
-# Vývoj podľa druhu dôchodku (12/2024, 12/2025, 06/2026 a mesačne) a rozklad zmeny
+# Vývoj podľa druhu dôchodku (december každého roka, posledný mesiac a mesačne) a rozklad zmeny
 # nákladov na starobné dôchodky — z iných hárkov reportu, preto vlastný výťah:
 # python3 tools/extract_rrz_detail.py <report.xlsx>
 SRC_DETAIL = ROOT / "data" / "zdroj" / "RRZ_detail_druhy.xlsx"
@@ -914,8 +914,8 @@ def prechody(det) -> None:
     Zo starobného je odchod takmer výlučne úmrtie („Zomretí"; za 2025 sa zhoduje
     s počtom odchodov v reporte na 0,6 %), z ostatných druhov úmrtie alebo zánik nároku.
 
-    Obdobia: 01/2024 → 12/2024 (prílev II. – XII.), 12/2024 → 12/2025, 12/2025 → 06/2026
-    a súčet za celé obdobie 01/2024 → 06/2026 (počet prechodov, jeden človek ich môže mať viac).
+    Obdobia: 01/2024 → 12/2024 (prílev II. – XII.), 12/2024 → 12/2025, 12/2025 → posledný
+    mesiac a súčet za celé obdobie (počet prechodov, jeden človek ich môže mať viac).
 
     Vstup:  det — výťah; New_*, Poc_davok_podla_druhu_doch_mes
     Výstup: žiadny; CSV obdobie × odkiaľ × kam → počet osôb (+ či je to z reportu)
@@ -935,10 +935,19 @@ def prechody(det) -> None:
                 if povod and num(v):
                     key = (mes, povod, ciel)
                     prilev[key] = prilev.get(key, 0) + int(num(v))
-    obdobia = [("2024 (II. – XII.)", "2024-01", "2024-12"), ("2025", "2024-12", "2025-12"),
-               ("2026 (I. – VI.)", "2025-12", "2026-06"),
-               # súčet za celé obdobie — posuvník ho dá na koniec (písmeno sa radí za číslice)
-               ("Spolu II/2024 – VI/2026", "2024-01", "2026-06")]
+    # Obdobia z dát: prvý rok od februára (prílev sa ráta voči predošlému mesiacu),
+    # celé roky december → december, posledný rok po posledný mesiac v dátach a súčet
+    # za celé obdobie — posuvník ho dá na koniec (písmeno sa radí za číslice).
+    rim = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+    prvy, posledny = min(stav), max(stav)
+    r0, rn, mn = int(prvy[:4]), int(posledny[:4]), int(posledny[5:7])
+    obdobia = [(f"{r0} (II. – XII.)", prvy, f"{r0}-12")]
+    for rok in range(r0 + 1, rn + 1):
+        if rok < rn or mn == 12:
+            obdobia.append((str(rok), f"{rok - 1}-12", f"{rok}-12"))
+        else:
+            obdobia.append((f"{rok} (I. – {rim[mn]}.)", f"{rok - 1}-12", posledny))
+    obdobia.append((f"Spolu II/{r0} – {rim[mn]}/{rn}", prvy, posledny))
     out = []
     for nazov, od, do in obdobia:
         if od not in stav or do not in stav:
@@ -1123,8 +1132,9 @@ def primeranost(det, velic: dict, druhy_vyvoj: list) -> None:
             priemer, …) z davky_druh_vyvoj()
     Výstup: žiadny; zapíše dve CSV
     Príklad: 2026, Starobný dôchodok → 721,50 / 1 707 € = 42,27 %
-    Obmedzenie: priemer je stav ku koncu roka (2026 jún), mzda priemer za rok podľa
-    reportu; rast priemerného dôchodku v roku 2026 je jún oproti decembru 2025.
+    Obmedzenie: priemer je stav ku koncu roka (posledný rok k poslednému mesiacu), mzda
+    priemer za rok podľa reportu; rast priemerného dôchodku v poslednom roku je posledný
+    mesiac oproti decembru predošlého roka.
     """
     mzda = {}
     for r_ in list(det["Poc_SD_doch_prijem_nad_1000"].iter_rows(values_only=True))[1:]:
@@ -1217,7 +1227,7 @@ def vek_label_web(v: str) -> str:
     return "Spolu" if v == "spolu" else v.replace("-", " – ")
 
 
-def web_rozdelenie(web, det, druhy_vyvoj: list) -> None:
+def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str) -> None:
     """Rozdelenie výšky dôchodku z exportu → päť CSV pre stránky Rozdelenie a Rozptyl.
 
       rrz_decily_mediany.csv     rok × dôchodok × decil → medián decilu (p05, p15, …, p95)
@@ -1233,15 +1243,17 @@ def web_rozdelenie(web, det, druhy_vyvoj: list) -> None:
             rrz_davky_druh_vyvoj na kontrolu
     Výstup: žiadny; zapíše CSV
     Príklad: 2026, Starobný — reálny, D1 → p05 z exportu
-    Kontrola: pre všetky roky okrem posledného (report a export môžu byť z iného
-    mesiaca) sa počet, priemer a medián musia zhodovať s Popisne_statistiky.
+    Kontrola: počet, priemer a medián sa musia zhodovať s Popisne_statistiky v každom
+    roku, v ktorom sú report a export z toho istého mesiaca (posledný rok len vtedy,
+    keď stav exportu = posledný mesiac reportu, posledny_mesiac „RRRR-MM“).
     """
     P = web_riadky(web, "Web_percentily")
     B = web_riadky(web, "Web_pasma50")
     report = {(x[0], x[1], x[2]): x for x in druhy_vyvoj}
     roky = sorted({p["rok"] for p in P})
+    rovnaky = lambda p: p["rok"] != roky[-1] or str(p["stav"]) == posledny_mesiac.replace("-", "")
     for p in P:
-        if p["rok"] == roky[-1] or p["pohlavie"] != "spolu" or p["vek_skupina"] != "spolu":
+        if not rovnaky(p) or p["pohlavie"] != "spolu" or p["vek_skupina"] != "spolu":
             continue
         k = WEB_KONTROLA.get(p["dochodok"])
         if k:
@@ -1295,7 +1307,7 @@ def web_rozdelenie(web, det, druhy_vyvoj: list) -> None:
                       for (x0, f0), (x1, f1) in zip(body, body[1:]) if x0 <= x_eur <= x1), body[-1][1])
             # Pri celkovom príjme má report vlastný podiel; v rokoch, keď je report z toho
             # istého mesiaca ako export, sa musia zhodovať (lineárna interpolácia v pásme).
-            if kod == "celkovy" and rok != roky[-1] and abs(y - podiel) > 0.5:
+            if kod == "celkovy" and rovnaky({"rok": rok, "stav": stav}) and abs(y - podiel) > 0.5:
                 sys.exit(f"Web_pasma50: {rok} celkový príjem pod {pct} % mzdy {y:.2f} % vs. report {podiel} %.")
             kum.append([rok, stav, doch, f"{pct} % priemernej mzdy", r(x_eur, 2), r(y, 2)])
     write_csv("rrz_rozdelenie_pasma.csv", ["rok", "stav", "dochodok", "od_eur", "pocet", "podiel_pct"], pasma)
@@ -1400,7 +1412,10 @@ def main() -> None:
     davky_mesacne(det["Poc_davok_podla_druhu_doch_mes"])
     rozklad_sd(det["Rozklad_zmeny_SD"])
     pracujuci(det)
-    web_rozdelenie(web, det, druhy_vyvoj)
+    posledny_mesiac = max(r_[0].strftime("%Y-%m") for r_ in
+                          list(det["Poc_davok_podla_druhu_doch_mes"].iter_rows(values_only=True))[1:]
+                          if r_[0] is not None)
+    web_rozdelenie(web, det, druhy_vyvoj, posledny_mesiac)
     davky_druh_pohlavie(det)
     prechody(det)
     novopriznane(det)

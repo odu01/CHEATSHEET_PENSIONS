@@ -74,7 +74,7 @@
       "file": "data/sp_vydavky_mesacne.csv",
       "label": "Výdavky na dôchodky, mesačne",
       "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa — Vybrané výdavky verejnej správy na mesačnej báze (hotovostná metodika)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2009-01 až 2026-04",
       "note": "Hotovostná metodika. Rodičovský dôchodok a 13. dôchodok sú samostatné kategórie, nie sú súčasťou starobného.",
       "columns": {
@@ -93,7 +93,7 @@
       "file": "data/sp_vydavky_rocne.csv",
       "label": "Výdavky na dôchodky, ročne",
       "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa — Štatistické údaje z oblasti dôchodkového poistenia 2021–2024",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2021–2024",
       "note": "Z kumulatívneho stĺpca január–december. Rodičovský dôchodok je vyčlenený zo starobného, aby bola rada porovnateľná s rokmi, kde ešte neexistoval.",
       "columns": {
@@ -112,7 +112,7 @@
       "file": "data/sp_vydavky_zmena.csv",
       "label": "Rozklad zmeny výdavkov 2021 → 2024",
       "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa — Štatistické údaje z oblasti dôchodkového poistenia 2021 a 2024",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2021–2024",
       "columns": {
         "faktor": {
@@ -130,9 +130,9 @@
       "file": "data/rrz_rozklad_naklady_sd.csv",
       "label": "Rozklad medziročnej zmeny nákladov na starobné dôchodky",
       "unit": "mil. EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Rocne_naklady_podla_druhu_doch“ (rozklad zmeny nákladov na starobné dôchodky), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "2024 → 2025 a 2025 → 2026 (január – jún)",
-      "note": "Každý faktor má dva príspevky: (t−1) z udalostí predošlého roka a (t) z udalostí bežného roka. Zmena spolu 2025 (420,89 mil. €) sa rovná rozdielu nákladov na starobné dôchodky v datasete „Náklady na dôchodky podľa druhu“ (8 837,51 − 8 416,61 mil. €). Rok 2026 má v reporte len január – jún, preto rozklad 2026 porovnáva prvý polrok 2026 s prvým polrokom 2025; stĺpec „porovnanie“ to nesie v popise a s ďalšími mesiacmi sa obnoví z reportu. Rozklad počíta report z mesačných údajov od januára 2024 — skoršie porovnanie v ňom nie je.",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "2024 → 2025 a 2025 → 2026 (január – september)",
+      "note": "Každý faktor má dva príspevky: (t−1) z udalostí predošlého roka a (t) z udalostí bežného roka. Zmena spolu 2025 (420,89 mil. €) sa rovná rozdielu nákladov na starobné dôchodky v datasete „Náklady na dôchodky podľa druhu“ (8 837,51 − 8 416,61 mil. €). Rok 2026 má v reporte len január – september, preto rozklad 2026 porovnáva prvý polrok 2026 s prvým polrokom 2025; stĺpec „porovnanie“ to nesie v popise a s ďalšími mesiacmi sa obnoví z reportu. Rozklad počíta report z mesačných údajov od januára 2024 — skoršie porovnanie v ňom nie je.",
       "columns": {
         "rok": {
           "type": "year",
@@ -195,7 +195,7 @@
       "file": "data/sp_vydavky_rok_mesiac.csv",
       "label": "Výdavky na dôchodky, mriežka rok × mesiac",
       "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa — mesačné výdavky, súčet všetkých druhov dôchodku",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2009–2026",
       "note": "Rok 2026 je zatiaľ neúplný (január–apríl); chýbajúce mesiace zostávajú prázdne, nedopočítavajú sa.",
       "columns": {
@@ -214,7 +214,7 @@
       "file": "data/sp_pocty_mesacne.csv",
       "label": "Počet vyplácaných dôchodkov",
       "unit": "dôchodkov",
-      "source": "Sociálna poisťovňa — mesačné údaje o vyplácaných dôchodkoch",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2009-01 až 2026-04",
       "note": "Prepočítané z tisícov na jednotky. Počet DÔCHODKOV, nie dôchodcov.",
       "columns": {
@@ -234,7 +234,7 @@
       "file": "data/sp_dochodky_vs_dochodcovia.csv",
       "label": "Dôchodky vs. dôchodcovia",
       "unit": "počet",
-      "source": "Sociálna poisťovňa — Štatistické údaje z oblasti dôchodkového poistenia 2021–2024",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2021–2024",
       "note": "Rozdiel medzi radami je počet ľudí, ktorí poberajú viac než jeden dôchodok.",
       "columns": {
@@ -254,7 +254,7 @@
       "file": "data/sp_novopriznane_mesacne.csv",
       "label": "Novopriznané dôchodky",
       "unit": "dôchodkov",
-      "source": "Sociálna poisťovňa — mesačné údaje, kategória 01-09P",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2009-01 až 2026-04",
       "note": "01-09P zahŕňa aj čiastkové dôchodky a dôchodky priznané zo silového rezortu.",
       "columns": {
@@ -274,7 +274,7 @@
       "file": "data/sp_priemer_mesacne.csv",
       "label": "Priemerný dôchodok",
       "unit": "EUR",
-      "source": "Sociálna poisťovňa — mesačné údaje",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2012-01 až 2026-04",
       "note": "Aritmetický priemer sólo A kráteného dôchodku. Iná definícia než sólo priemer z ročnej štatistiky — čísla sa nedajú miešať.",
       "columns": {
@@ -293,7 +293,7 @@
       "file": "data/sp_priemer_solo_mesacne.csv",
       "label": "Priemerná výška sólo dôchodkov",
       "unit": "EUR",
-      "source": "Sociálna poisťovňa — Štatistické údaje z oblasti dôchodkového poistenia 2021–2024",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2021–2024",
       "note": "Len samostatne vyplácané (sólo) dôchodky. Vyššie číslo než priemer zo mesačnej rady, ktorý zahŕňa aj krátené dôchodky.",
       "columns": {
@@ -312,7 +312,7 @@
       "file": "data/sp_dochodcovia_mesacne.csv",
       "label": "Počet dôchodcov",
       "unit": "osôb",
-      "source": "Sociálna poisťovňa — Štatistické údaje z oblasti dôchodkového poistenia 2021–2024",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2021–2024",
       "note": "Osoby, nie dôchodky. Vdovský a vdovecký len sólo, teda samostatne vyplácané.",
       "columns": {
@@ -332,7 +332,7 @@
       "file": "data/vekova_struktura_2024.csv",
       "label": "Veková štruktúra 2024",
       "unit": "tis. osôb",
-      "source": "Eurostat / UN WPP — prevzaté z projektu DYNAMIC_PYRAMID_WEB (anchors 2024)",
+      "source": "Eurostat a OSN (World Population Prospects); spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024",
       "note": "5-ročné vekové pásma; hodnoty sú súčty za pásmo.",
       "columns": {
@@ -370,7 +370,7 @@
           "unit": "osôb"
         }
       },
-      "source": "Syntetické dáta (tools/gen_vstup.py) — koncoročné stavy sú zverejnené (ADSS, MPSVR, NBS: 14,1 mld. € a 1 838 665 sporiteľov ku koncu 2023, 1 949 000 sporiteľov ku koncu 2024, 19,1 mld. € ku koncu 2025, 21,57 mld. € v 06/2026), mesiace medzi nimi sú interpolované",
+      "source": "Syntetické dáta — model kalibrovaný na zverejnené údaje: koncoročné stavy sú zverejnené (ADSS, MPSVR, NBS: 14,1 mld. € a 1 838 665 sporiteľov ku koncu 2023, 1 949 000 sporiteľov ku koncu 2024, 19,1 mld. € ku koncu 2025, 21,57 mld. € v 09/2026), mesiace medzi nimi sú interpolované",
       "vintage": "2013-12 až 2026-06 (medziročne kotvené, mesačne modelované)",
       "illustrative": true,
       "badge": "Syntetické dáta",
@@ -392,7 +392,7 @@
       "file": "data/vstup/prezitie_kohort.csv",
       "label": "Prežitie generácií podľa veku",
       "unit": "% generácie",
-      "source": "Syntetické dáta (tools/gen_vstup.py) — Silerov model úmrtnosti kalibrovaný na strednú dĺžku života v SR (1970: 69,7 · 2019: 77,8 · 2021: 74,6 · 2023: 78,2), na kojeneckú úmrtnosť (1960: 31 ‰ · 1990: 14,7 ‰ · 2023: 5 ‰) a na nádej dožitia vo veku 65 v roku 2023 (18,4 roka)",
+      "source": "Syntetické dáta — model kalibrovaný na zverejnené údaje: Silerov model úmrtnosti kalibrovaný na strednú dĺžku života v SR (1970: 69,7 · 2019: 77,8 · 2021: 74,6 · 2023: 78,2), na kojeneckú úmrtnosť (1960: 31 ‰ · 1990: 14,7 ‰ · 2023: 5 ‰) a na nádej dožitia vo veku 65 v roku 2023 (18,4 roka)",
       "vintage": "generácie 1930–2030 (modelované)",
       "illustrative": true,
       "badge": "Syntetické dáta",
@@ -419,7 +419,7 @@
       "file": "data/sp_druhy_mesacne.csv",
       "label": "Druhy dôchodku mesačne: počet, priemer, výdavky",
       "unit": "osôb, EUR, tis. EUR",
-      "source": "Sociálna poisťovňa — mesačná rada výdavkov, počtov a priemerných dôchodkov (hotovostná metodika), spojená do jedného riadku",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2012-01 až 2026-04",
       "note": "Priemer je hotovostný (aritmetický priemer sólo a kráteného dôchodku), lebo pokrýva rovnaký rad ako počty. Sólo priemer je iná definícia a do jedného grafu s ním nepatrí. Počet × priemer nedá presne výdavky — výdavky obsahujú doplatky za spätne priznané dôchodky; import vypisuje odchýlku za každý druh.",
       "columns": {
@@ -455,8 +455,8 @@
       "file": "data/rrz_kpi.csv",
       "label": "Kľúčové čísla dôchodkového systému",
       "unit": "rôzna",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
-      "vintage": "jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "september 2026",
       "note": "Hlavička manažérskeho prehľadu — osem čísel, ktorými report otvára, aj s popisom, ktorý im dal jeho autor. Jednotka je pri každom čísle zvlášť, lebo sa líši.",
       "columns": {
         "ukazovatel": {
@@ -481,10 +481,10 @@
     },
     "rrz_davky_druh": {
       "file": "data/rrz_davky_druh.csv",
-      "label": "Dávky podľa druhu dôchodku (jún 2026)",
+      "label": "Dávky podľa druhu dôchodku (september 2026)",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
-      "vintage": "jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "september 2026",
       "note": "Tri definície toho istého dôchodku: „všetci poberatelia“, „reálne“ (v reporte RRZ „nekrátené bez iného dôchodku“: nekrátené pre súbeh a bez dôchodku z cudziny a výsluhového) a „sólo“ (bez súbehu s akýmkoľvek iným dôchodkom). Líšia sa o desiatky eur, takže sa nesmú miešať do jedného radu. Podiel je dopočítaný v rámci definície.",
       "checks": [
         {
@@ -493,7 +493,7 @@
           "where": {
             "pohlad": "Všetci poberatelia"
           },
-          "equals": 1778143,
+          "equals": 1775704,
           "tolerance": 0.0001,
           "note": "Súčet všetkých dávok musí dať číslo z hlavičky reportu."
         }
@@ -534,9 +534,9 @@
       "file": "data/rrz_davky_druh_vyvoj.csv",
       "label": "Dávky podľa druhu a definície — vývoj",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Popisne_statistiky“ (spracované dáta Sociálnej poisťovne)",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Počet, priemer, medián a smerodajná odchýlka v troch definíciách pre šesť druhov dôchodku. „Reálne“ je v reporte „nekrátené bez INÝCH dôchodkov“. Rok 2026 je stav k júnu.",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Počet, priemer, medián a smerodajná odchýlka v troch definíciách pre šesť druhov dôchodku. „Reálne“ je v reporte „nekrátené bez INÝCH dôchodkov“. Rok 2026 je stav k septembru.",
       "checks": [
         {
           "kind": "sum",
@@ -553,7 +553,7 @@
             }
           },
           "tolerance": 0.0001,
-          "note": "Jún 2026 musí sedieť na tabuľku dávok podľa druhu z hárku „statistiky“."
+          "note": "Posledný mesiac musí sedieť na tabuľku dávok podľa druhu z hárku „statistiky“."
         },
         {
           "kind": "sum",
@@ -620,15 +620,15 @@
       "file": "data/rrz_davky_mesacne.csv",
       "label": "Vyplácané dávky podľa druhu, mesačne",
       "unit": "dôchodkov",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Poc_davok_podla_druhu_doch_mes“ (spracované dáta Sociálnej poisťovne)",
-      "vintage": "január 2024 až jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "január 2024 až september 2026",
       "note": "Všetci poberatelia daného druhu bez ohľadu na krátenie a súbeh. Sirotské dôchodky v lete sezónne klesajú (skončené štúdium).",
       "checks": [
         {
           "kind": "sum",
           "column": "pocet",
           "where": {
-            "mesiac": "2026-06"
+            "mesiac": "2026-09"
           },
           "equalsDataset": {
             "dataset": "rrz_davky_druh",
@@ -638,7 +638,7 @@
             }
           },
           "tolerance": 0.0001,
-          "note": "Jún 2026 musí dať 1 778 143 dávok ako tabuľka dávok podľa druhu."
+          "note": "Posledný mesiac (september 2026) musí dať rovnaký počet dávok ako tabuľka dávok podľa druhu."
         }
       ],
       "columns": {
@@ -662,9 +662,9 @@
       "file": "data/rrz_sd_vyvoj.csv",
       "label": "Priemerný starobný dôchodok — vývoj",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Posledný dostupný mesiac roka: december 2024, december 2025 a jún 2026. „Reálne“ je v reporte RRZ „nekrátené bez iného dôchodku“.",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Posledný dostupný mesiac roka: december 2024, december 2025 a september 2026. „Reálne“ je v reporte RRZ „nekrátené bez iného dôchodku“.",
       "columns": {
         "rok": {
           "type": "year",
@@ -694,8 +694,8 @@
       "file": "data/rrz_sd_pohlavie.csv",
       "label": "Starobný dôchodok podľa pohlavia",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Reálne starobné dôchodky (v reporte RRZ „nekrátené bez iného dôchodku“).",
       "checks": [
         {
@@ -744,9 +744,9 @@
       "file": "data/rrz_vstup_vystup.csv",
       "label": "Novopriznaní a odchádzajúci poberatelia SD",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
-      "note": "Rok 2026 je stav k júnu 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – jún, nie celý rok.",
+      "note": "Rok 2026 je stav k septembru 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – september, nie celý rok.",
       "columns": {
         "rok": {
           "type": "year",
@@ -775,9 +775,9 @@
       "file": "data/rrz_kratenie.csv",
       "label": "Krátenie dôchodkov za účasť v II. pilieri",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
-      "note": "Rok 2026 je stav k júnu 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – jún, nie celý rok.",
+      "note": "Rok 2026 je stav k septembru 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – september, nie celý rok.",
       "columns": {
         "rok": {
           "type": "year",
@@ -820,7 +820,7 @@
       "file": "data/rrz_znizenie_pilier2.csv",
       "label": "Krátenie starobného dôchodku za II. pilier podľa roku priznania",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Znizenie_sd_percent_II_pilier“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "stav 2024, 2025 a 2026 (posledný dostupný mesiac roka)",
       "note": "Len poberatelia, ktorým sa starobný dôchodok kráti za obdobie účasti v II. pilieri. Roky priznania s menej než 10 krátenými dôchodkami sa nezverejňujú.",
       "columns": {
@@ -858,9 +858,9 @@
       "file": "data/rrz_doba_poberania.csv",
       "label": "Dĺžka poberania starobného dôchodku",
       "unit": "rokov",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
-      "note": "Odchádzajúci poberatelia — koľko rokov dôchodok poberali, kým zanikol. Rok 2026 je január – máj (posledný mesiac so známymi odchodmi).",
+      "note": "Odchádzajúci poberatelia — koľko rokov dôchodok poberali, kým zanikol. Rok 2026 je január – august (posledný mesiac so známymi odchodmi).",
       "columns": {
         "rok": {
           "type": "year",
@@ -889,9 +889,9 @@
       "file": "data/rrz_doba_histogram.csv",
       "label": "Odchádzajúci poberatelia SD podľa dĺžky poberania",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Poc_pober_podla_dlzky_poberania“ a „Pocet_exitov_SD_mesacne“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "2024, 2025, 2026 (január – máj)",
-      "note": "Poberatelia, ktorým starobný dôchodok v danom roku zanikol (takmer výlučne úmrtím), podľa toho, koľko celých rokov ho poberali. Rok 2026 je január – máj — posledný mesiac so známymi odchodmi.",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "2024, 2025, 2026 (január – august)",
+      "note": "Poberatelia, ktorým starobný dôchodok v danom roku zanikol (takmer výlučne úmrtím), podľa toho, koľko celých rokov ho poberali. Rok 2026 je január – august — posledný mesiac so známymi odchodmi.",
       "columns": {
         "rok": {
           "type": "year",
@@ -923,9 +923,9 @@
           "where": {
             "rok": 2025
           },
-          "equals": 41982,
+          "equals": 41970,
           "tolerance": 0.0001,
-          "note": "Odchody zo SD za rok 2025 = hárok Pocet_exitov_SD_mesacne."
+          "note": "Odchody zo SD za rok 2025 podľa mesačného prehľadu odchodov v reporte."
         }
       ]
     },
@@ -933,9 +933,9 @@
       "file": "data/rrz_odp.csv",
       "label": "Starobní a novopriznaní dôchodcovia podľa obdobia dôchodkového poistenia",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_poberatelov_SD_podla_ODP“, výťah data/zdroj/RRZ_detail_druhy.xlsx; novopriznaní: Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_ODP_novopriznani_rok“",
-      "vintage": "december 2024, december 2025, jún 2026",
-      "note": "Starobní: stav ku koncu roka (2026 jún) z reportu. Novopriznaní: noví poberatelia starobného dôchodku „z neaktivity“ (bez prechodov z predčasného a invalidného) za celý rok; 2024 bez januára, 2026 január – september. Podiel je v rámci pohlavia.",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Starobní: stav ku koncu roka (2026 september) z reportu. Novopriznaní: noví poberatelia starobného dôchodku „z neaktivity“ (bez prechodov z predčasného a invalidného) za celý rok; 2024 bez januára, 2026 január – september. Podiel je v rámci pohlavia.",
       "columns": {
         "rok": {
           "type": "year",
@@ -986,9 +986,9 @@
       "file": "data/rrz_naklady_druh.csv",
       "label": "Náklady na dôchodky podľa druhu",
       "unit": "mil. EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
-      "note": "Rok 2026 je január – jún a 13. dôchodok v ňom ešte nebol vyplatený, takže podiely za 2026 nie sú porovnateľné s plnými rokmi.",
+      "note": "Rok 2026 je január – september a 13. dôchodok v ňom ešte nebol vyplatený, takže podiely za 2026 nie sú porovnateľné s plnými rokmi.",
       "checks": [
         {
           "kind": "sum",
@@ -1030,8 +1030,8 @@
       "file": "data/rrz_decily.csv",
       "label": "Decily celkového dôchodkového príjmu",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „statistiky“ (spracované dáta Sociálnej poisťovne)",
-      "vintage": "jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "september 2026",
       "note": "Hranice desatín poberateľov starobného dôchodku zoradených podľa celkového dôchodkového príjmu. D1 je desatina s najnižším príjmom.",
       "columns": {
         "decil": {
@@ -1066,7 +1066,7 @@
       "file": "data/par_veliciny.csv",
       "label": "Výpočtové veličiny a valorizácia",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
       "note": "Valorizácia za rok 2024 sa v reporte neuvádza (mimoriadne úpravy), preto je prázdna.",
       "columns": {
@@ -1108,7 +1108,7 @@
       "file": "data/par_dochodkovy_vek.csv",
       "label": "Dôchodkový vek podľa ročníka a počtu detí",
       "unit": "rokov",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "ročníky 1964–1968",
       "note": "Ročník 1969 a mladší už nemá pevné číslo: vek sa určuje vyhláškou päť rokov vopred podľa strednej dĺžky života, pričom za každé vychované dieťa sa znižuje o 6 mesiacov, najviac o 18.",
       "columns": {
@@ -1139,7 +1139,7 @@
       "file": "data/par_minimalny_dochodok.csv",
       "label": "Minimálny dôchodok podľa rokov poistenia",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2025–2026",
       "note": "Suma je násobok životného minima; nárok vzniká od 30 rokov kvalifikovaného poistenia.",
       "columns": {
@@ -1170,7 +1170,7 @@
       "file": "data/par_trinasty_dochodok.csv",
       "label": "13. dôchodok podľa druhu dávky",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024, 2025–2028",
       "note": "Od roku 2025 je 13. dôchodok pevná suma zmrazená do roku 2028.",
       "columns": {
@@ -1195,7 +1195,7 @@
       "file": "data/par_vypocet.csv",
       "label": "Modelový výpočet novopriznaného dôchodku (2026)",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2026",
       "note": "Ilustračný výpočet podľa zákonného vzorca (POMB × ODP × ADH), nie oficiálny príklad Sociálnej poisťovne. Porovnanie s minimálnym dôchodkom predpokladá, že celé obdobie poistenia je kvalifikované.",
       "columns": {
@@ -1243,7 +1243,7 @@
       "file": "data/par_pomb_uprava.csv",
       "label": "Solidarizácia POMB podľa roku priznania",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2004–2016+",
       "note": "Vysoký osobný mzdový bod sa oreže, nízky sa dorovná. Čím vyššie je prvé číslo, tým menej sa orezáva; čím nižšie je druhé, tým menej sa dorovnáva — od roku 2004 sa posunuli oba smerom k nižšej solidarite. Posledný riadok „2016+\" platí pre rok 2016 a všetky neskoršie.",
       "columns": {
@@ -1281,7 +1281,7 @@
       "file": "data/par_odvody.csv",
       "label": "Sadzby odvodov na starobné poistenie",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2004–2026",
       "note": "Odvod do II. piliera znižuje časť zamestnávateľa v I. pilieri; súčet je po celý čas 22,75 % vymeriavacieho základu.",
       "columns": {
@@ -1330,7 +1330,7 @@
       "file": "data/par_narok.csv",
       "label": "Podmienky nároku na dôchodok",
       "unit": "",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2026",
       "columns": {
         "druh": {
@@ -1347,7 +1347,7 @@
       "file": "data/par_psd_pravidla.csv",
       "label": "Predčasný dôchodok — pravidlá pred a po 15. 5. 2024",
       "unit": "",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „parametre“",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
       "columns": {
         "parameter": {
@@ -1372,13 +1372,13 @@
       "file": "data/rrz_prac_decil_vek.csv",
       "label": "Pracujúci starobní dôchodcovia podľa decilu, veku a pohlavia",
       "unit": "osôb a %",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Prac_pocet_decil_vek“ a „Prac_podiel_decil_vek“ (aj za mužov a ženy), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Poberatelia starobného dôchodku okrem poberateľov aj iného dôchodku (cudzinový, výsluhový). Pracujúci v úzkej definícii: zamestnanec, SZČO, dohoda a ich kombinácie. Decily sú decily celkového dôchodkového príjmu poberateľov SD (vrátane napr. vdovského), hranice sú v datasete „Hranice decilov pracujúcich dôchodcov“. Veková skupina 55 – 59 (desiatky osôb) sa nepublikuje.",
       "columns": {
         "rok": {
           "type": "year",
-          "label": "Rok (stav ku koncu roka, 2026 jún)"
+          "label": "Rok (stav ku koncu roka, 2026 september)"
         },
         "pohlavie": {
           "type": "string",
@@ -1412,9 +1412,9 @@
             "rok": 2026,
             "pohlavie": "Spolu"
           },
-          "equals": 1055680,
+          "equals": 1056347,
           "tolerance": 0.0001,
-          "note": "Poberatelia SD v júni 2026 bez skupiny 55 – 59: 1 055 901 − 221."
+          "note": "Poberatelia SD v septembri 2026 bez skupiny 55 – 59: 1 056 556 − 209."
         }
       ]
     },
@@ -1422,8 +1422,8 @@
       "file": "data/rrz_prac_typ_decil.csv",
       "label": "Starobní dôchodcovia podľa typu práce a decilu dôchodkového príjmu",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Prac_pocet_typprace_decil“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Všetci poberatelia SD okrem poberateľov aj iného dôchodku, aj nepracujúci. Úzka definícia pracujúcich = zamestnanec, SZČO, dohoda a kombinácie; široká pridáva pracovný vzťah s nulovým vymeriavacím základom. „Iný vzťah“ (DPO, opatrovateľ, materská …) nie je ani v jednej.",
       "columns": {
         "rok": {
@@ -1456,9 +1456,9 @@
             "rok": 2026,
             "definicia": "Úzka definícia"
           },
-          "equals": 126496,
+          "equals": 125660,
           "tolerance": 0.0001,
-          "note": "Pracujúci v úzkej definícii, jún 2026 — číslo z pomocnej tabuľky reportu."
+          "note": "Pracujúci v úzkej definícii, september 2026 — číslo z pomocnej tabuľky reportu."
         },
         {
           "kind": "sum",
@@ -1466,9 +1466,9 @@
           "where": {
             "rok": 2026
           },
-          "equals": 1055901,
+          "equals": 1056556,
           "tolerance": 0.0001,
-          "note": "Všetci poberatelia SD bez iného dôchodku, jún 2026."
+          "note": "Všetci poberatelia SD bez iného dôchodku, september 2026."
         }
       ]
     },
@@ -1476,8 +1476,8 @@
       "file": "data/rrz_prac_typ_vek.csv",
       "label": "Pracujúci starobní dôchodcovia podľa typu práce a veku",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Prac_pocet_typprace_vek“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Len pracujúci v úzkej definícii. Veková skupina 55 – 59 sa nepublikuje.",
       "columns": {
         "rok": {
@@ -1509,9 +1509,9 @@
           "where": {
             "rok": 2026
           },
-          "equals": 126412,
+          "equals": 125585,
           "tolerance": 0.0001,
-          "note": "Pracujúci v úzkej definícii bez skupiny 55 – 59: 126 496 − 84."
+          "note": "Pracujúci v úzkej definícii bez skupiny 55 – 59: 125 660 − 75."
         }
       ]
     },
@@ -1519,8 +1519,8 @@
       "file": "data/rrz_prac_matice.csv",
       "label": "Matice pracujúcich dôchodcov: decil dôchodku × decil pracovného príjmu",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Prac_pocet_decildoch_decilprac“, „Prac_podiel_decildoch_decilprac“ a ich vekové varianty, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Podiel = percento všetkých pracujúcich dôchodcov danej skupiny (pohlavie, vek); bunky jednej matice dávajú spolu 100 %. Matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904) — 114 592 z 126 496 pracujúcich. Decily pracovného príjmu majú pevné hranice z reportu (D1 do 200 €) a nie sú rovnako početné.",
       "columns": {
         "rok": {
@@ -1576,9 +1576,9 @@
             "pohlavie": "Spolu",
             "vekova_skupina": "Všetky"
           },
-          "equals": 114592,
+          "equals": 111474,
           "tolerance": 0.0001,
-          "note": "126 496 pracujúcich bez 11 904, ktorí pracujú len ako SZČO."
+          "note": "125 660 pracujúcich bez 14 186, ktorí pracujú len ako SZČO."
         }
       ]
     },
@@ -1586,8 +1586,8 @@
       "file": "data/rrz_prac_decily.csv",
       "label": "Hranice decilov pracujúcich dôchodcov",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, popisy decilov v hárkoch „Prac_*“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Dôchodkový príjem = celkový dôchodkový príjem poberateľa SD. Prázdna hranica = otvorené pásmo (D1 pracovného príjmu „do“, D10 „nad“).",
       "columns": {
         "rok": {
@@ -1622,13 +1622,13 @@
       "file": "data/rrz_percentily_vek.csv",
       "label": "Celkový dôchodkový príjem podľa veku — percentily",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_percentily“ (vekové skupiny)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
       "note": "Percentily výšky dôchodku vo vekových skupinách; vek v celých rokoch k mesiacu stavu. Percentily len pri skupinách s aspoň 50 osobami. Ostatné druhy v reálnom vymedzení.",
       "columns": {
         "rok": {
           "type": "year",
-          "label": "Rok (stav 12/2024, 12/2025, 06/2026)"
+          "label": "Rok (stav 12/2024, 12/2025, 09/2026)"
         },
         "stav": {
           "type": "int",
@@ -1684,7 +1684,7 @@
       "file": "data/rrz_decily_mediany.csv",
       "label": "Medián dôchodku v každom decile",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_percentily“ (p05, p15, …, p95)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
       "note": "Medián k-teho decilu je (10k − 5). percentil celého rozdelenia. Deväť dôchodkov (celkový príjem, starobný v troch definíciách, ostatné druhy v reálnom vymedzení), všetko reálne údaje. Percentil podľa predvolenej definície Staty.",
       "columns": {
@@ -1720,7 +1720,7 @@
       "file": "data/rrz_kumulativ_prijem.csv",
       "label": "Kumulatívna distribúcia výšky dôchodku",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_pasma50“; hranice priemernej mzdy z manažérskeho prehľadu RRZ, hárok „Poc_SD_doch_prijem_nad_1000“",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
       "note": "Krivka z počtov poberateľov v pásmach po 50 €: bod na hornej hranici pásma je podiel poberateľov s nižšou sumou; nad 2 000 € krivka nepokračuje. Podiel pod hranicou priemernej mzdy je lineárna interpolácia v pásme (pri celkovom príjme sa od podielu v reporte líši najviac o 0,5 p. b.).",
       "columns": {
@@ -1772,9 +1772,9 @@
       "file": "data/rrz_prechody.csv",
       "label": "Prechody medzi stavmi po rokoch",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „New_SD“, „New_PSD“, „New_INVdo70“, „New_INVnad70“, „New_VD“, „New_SIR“ (prílev podľa pôvodu) a „Poc_davok_podla_druhu_doch_mes“ (stavy na dopočet odchodov), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "01/2024 → 12/2024, 12/2024 → 12/2025, 12/2025 → 06/2026 a súčet 01/2024 → 06/2026",
-      "note": "Prílev z neaktivity a prechody medzi druhmi sú z reportu. Odchody sú dopočítané: stav na začiatku + prílev − prechody do iných druhov − stav na konci. Zo starobného dôchodku je odchod takmer výlučne úmrtie (za 2025 dopočet 42 227, report 41 982 odchodov); pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia) od seba oddeliť nedajú. V hárku New_INVnad70 je prechod z invalidného do 70 % v stĺpci bez nadpisu („x“) — nadpis susedného, nulového stĺpca je v reporte chybný.",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "01/2024 → 12/2024, 12/2024 → 12/2025, 12/2025 → 09/2026 a súčet 01/2024 → 09/2026",
+      "note": "Prílev z neaktivity a prechody medzi druhmi sú z manažérskeho prehľadu RRZ. Odchody sú dopočítané: stav na začiatku + prílev − prechody do iných druhov − stav na konci. Zo starobného dôchodku je odchod takmer výlučne úmrtie (dopočet sa s počtom odchodov v prehľade zhoduje takmer presne); pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia) od seba oddeliť nedajú.",
       "columns": {
         "obdobie": {
           "type": "string",
@@ -1817,16 +1817,16 @@
           },
           "equals": 19433,
           "tolerance": 0.0001,
-          "note": "Prechody z predčasného na starobný v roku 2025 podľa hárku New_SD."
+          "note": "Prechody z predčasného na starobný v roku 2025 podľa reportu."
         },
         {
           "kind": "sum",
           "column": "pocet",
           "where": {
-            "obdobie": "Spolu II/2024 – VI/2026",
+            "obdobie": "Spolu II/2024 – IX/2026",
             "stav_od": "Bez dôchodku"
           },
-          "equals": 233914,
+          "equals": 251221,
           "tolerance": 0.0001,
           "note": "Súčet za celé obdobie = súčet troch období (prílev z neaktivity)."
         }
@@ -1836,7 +1836,7 @@
       "file": "data/rrz_rozdelenie_pasma.csv",
       "label": "Rozdelenie výšky dôchodku po pásmach 50 €",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_pasma50“",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
       "note": "Počet poberateľov v pásmach po 50 € (0 – 49,99 €, …, 1 950 – 1 999,99 €, 2 000 € a viac) a podiel na všetkých poberateľoch daného dôchodku. Reálne údaje pre všetkých deväť dôchodkov.",
       "columns": {
@@ -1875,8 +1875,8 @@
       "file": "data/rrz_davky_druh_pohlavie.csv",
       "label": "Reálny priemer podľa druhu dôchodku a pohlavia",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Statistiky_doch_podla_pohlavia“ (muži, ženy) a „Popisne_statistiky“ (spolu), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Reálne vymedzenie: nekrátený dôchodok poberateľa bez dôchodku z cudziny a výsluhového. Muži a ženy sa sčítajú na spolu (kontrola v importe).",
       "columns": {
         "rok": {
@@ -1928,9 +1928,9 @@
       "file": "data/rrz_vek_druh.csv",
       "label": "Poberatelia podľa veku, druhu dôchodku a pohlavia",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_vek_stav_odchody“",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Poberatelia k poslednému mesiacu roka (stav) a odchody počas roka (posledné pozorovanie pred posledným mesiacom, najmä úmrtia). Report RRZ v hárku „Pocet_pober_podla_veku_druhu“ ráta oboje spolu.",
+      "note": "Poberatelia k poslednému mesiacu roka (stav) a odchody počas roka (najmä úmrtia). Manažérsky prehľad RRZ ráta v tabuľke poberateľov podľa veku oboje spolu.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1987,8 +1987,8 @@
       "file": "data/rrz_vek_priemer.csv",
       "label": "Priemerný príjem zo Sociálnej poisťovne podľa veku",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Pocet_poberatelov_podla_veku“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Všetci poberatelia dôchodkov SP bez ohľadu na druh; príjem je súčet všetkých dôchodkov, ktoré človek zo SP poberá. Veky s menej než 10 poberateľmi sa nezverejňujú.",
       "columns": {
         "rok": {
@@ -2018,8 +2018,8 @@
       "file": "data/rrz_sucasne_poberanie.csv",
       "label": "Koľko dôchodkov poberá jeden človek",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Poc_sucasne_pober_doch_mesacne“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "január 2024 až jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "január 2024 až september 2026",
       "note": "Rátajú sa všetky druhy dôchodku vrátane výsluhového, cudzinového a štátneho, preto je dôchodkov viac než v súčte šiestich druhov.",
       "columns": {
         "mesiac": {
@@ -2049,7 +2049,7 @@
           },
           "equals": 1465729,
           "tolerance": 0.0001,
-          "note": "Dôchodcovia spolu, jún 2026."
+          "note": "Dôchodcovia spolu, september 2026."
         }
       ]
     },
@@ -2057,7 +2057,7 @@
       "file": "data/rrz_percentily_pohlavie.csv",
       "label": "Percentily výšky dôchodku mužov a žien",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_percentily“ (muži, ženy)",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
       "note": "Percentily výšky dôchodku mužov a žien pre všetkých deväť dôchodkov vrátane sólo poberateľov. Ostatné druhy v reálnom vymedzení.",
       "columns": {
@@ -2124,8 +2124,8 @@
       "file": "data/rrz_novopriznane.csv",
       "label": "Novopriznané dôchodky podľa pôvodu, mesačne",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „New_SD“, „New_PSD“, „New_INVdo70“, „New_INVnad70“, „New_VD“ a „New_SIR“, výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "február 2024 až jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "február 2024 až september 2026",
       "note": "Nový poberateľ druhu je každý, kto ho v mesiaci poberá a v predošlom mesiaci nepoberal: noví v systéme aj prechody z iného druhu. Invalidné dôchodky do a nad 70 % sú spolu; prechod medzi stupňami je samostatný pôvod.",
       "columns": {
         "mesiac": {
@@ -2152,8 +2152,8 @@
       "file": "data/rrz_kategorie.csv",
       "label": "Poberatelia podľa kategórie a ich dôchodok zo SP",
       "unit": "osôb",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárok „Popisne_statistiky“ (bloky všetci, nekrátené bez INÝCH, krátené bez INÝCH, s výsluhovým a s cudzinovým dôchodkom), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Kategórie skladajú všetkých poberateľov druhu; „ostatné kombinácie“ sú zvyšok do všetkých (napr. krátený s výsluhovým). Priemer a medián sú dávky druhu zo Sociálnej poisťovne — výsluhový dôchodok ani dôchodok z cudziny v nich nie sú. Pri menej než 10 osobách sa priemer nezverejňuje.",
       "columns": {
         "rok": {
@@ -2201,8 +2201,8 @@
       "file": "data/rrz_nahradovy_pomer.csv",
       "label": "Náhradový pomer podľa druhu dôchodku",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „Popisne_statistiky“ (priemerný reálny dôchodok) a „Poc_SD_doch_prijem_nad_1000“ (priemerná mzda), výťah data/zdroj/RRZ_detail_druhy.xlsx",
-      "vintage": "december 2024, december 2025, jún 2026",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
       "note": "Pomer priemerného reálneho dôchodku k priemernej mzde (benefit ratio), nie pomer dôchodku jednotlivca k jeho poslednej mzde. Priemerná mzda je tá, ktorú report používa pri hraniciach 50, 75 a 100 % priemernej mzdy.",
       "columns": {
         "rok": {
@@ -2240,9 +2240,9 @@
       "file": "data/rrz_rast_davok.csv",
       "label": "Valorizácia, aktuálna dôchodková hodnota, mzda a priemerný dôchodok — medziročný rast",
       "unit": "%",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — Manažérsky prehľad dôchodkového systému SR, hárky „parametre“ (valorizácia, ADH), „Poc_SD_doch_prijem_nad_1000“ (priemerná mzda) a „Popisne_statistiky“ (priemerný reálny starobný dôchodok)",
+      "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2025, 2026",
-      "note": "Rast priemerného reálneho starobného dôchodku je zmena stavu december oproti decembru; 2026 jún oproti decembru 2025. Valorizácia za rok 2024 sa v reporte neuvádza (mimoriadne úpravy), preto rad začína rokom 2025.",
+      "note": "Rast priemerného reálneho starobného dôchodku je zmena stavu december oproti decembru; 2026 september oproti decembru 2025. Valorizácia za rok 2024 sa v reporte neuvádza (mimoriadne úpravy), preto rad začína rokom 2025.",
       "columns": {
         "rok": {
           "type": "year",
@@ -2277,9 +2277,9 @@
       "file": "data/rrz_novopriznani_priemer.csv",
       "label": "Novopriznané a vyplácané dávky v reálnom vymedzení, mesačne",
       "unit": "EUR",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_novopriznani_mesacne“",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "február 2024 až september 2026",
-      "note": "Noví v mesiaci podľa definície hárkov New_* (aj prechody z iného druhu). Priemer novopriznaných a priemer všetkých vyplácaných dávok druhu, oba v reálnom vymedzení (nekrátená dávka, poberateľ bez výsluhového a cudzinového dôchodku).",
+      "note": "Noví v mesiaci podľa definície manažérskeho prehľadu RRZ (aj prechody z iného druhu). Priemer novopriznaných a priemer všetkých vyplácaných dávok druhu, oba v reálnom vymedzení (nekrátená dávka, poberateľ bez výsluhového a cudzinového dôchodku).",
       "columns": {
         "mesiac": {
           "type": "month",
@@ -2321,9 +2321,9 @@
       "file": "data/rrz_pomb_percentily.csv",
       "label": "POMB súčasných poberateľov podľa roku priznania",
       "unit": "POMB",
-      "source": "Kancelária Rady pre rozpočtovú zodpovednosť — agregáty z mikrodát Sociálnej poisťovne (export 03_Export_Web.do), výťah data/zdroj/RRZ_web_agregaty.xlsx, hárok „Web_POMB_percentily“",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024, 2025, 2026 (do septembra)",
-      "note": "Poberatelia, ktorí dávku v roku poberali, aj tí, čo počas roka odišli (ako hárky Priem_POMB_* reportu). Pred solidarizáciou len starobný dôchodok. Priemer pri aspoň 10 osobách, percentily pri aspoň 50.",
+      "note": "Poberatelia, ktorí dávku v roku poberali, aj tí, čo počas roka odišli. Pred solidarizáciou len starobný dôchodok. Priemer pri aspoň 10 osobách, percentily pri aspoň 50.",
       "columns": {
         "rok": {
           "type": "year",
@@ -2396,7 +2396,7 @@
     {
       "id": "prehlad",
       "label": "Prehľad",
-      "description": "Základné ukazovatele dôchodkového systému SR k júnu 2026: výška, počet a štruktúra vyplácaných dôchodkov a ich vývoj od roku 2024. Ak nie je uvedené inak, priemerné dôchodky sa na webe uvádzajú v reálnom vymedzení — nekrátené, bez dôchodku z cudziny a výsluhového —, ktoré dáva najmenej skreslený obraz o ich výške.",
+      "description": "Základné ukazovatele dôchodkového systému SR k septembru 2026: výška, počet a štruktúra vyplácaných dôchodkov a ich vývoj od roku 2024. Ak nie je uvedené inak, priemerné dôchodky sa na webe uvádzajú v reálnom vymedzení — nekrátené, bez dôchodku z cudziny a výsluhového —, ktoré dáva najmenej skreslený obraz o ich výške.",
       "views": [
         "kpi_prehlad",
         "rrz_sd_vyvoj_pohlady"
@@ -2430,7 +2430,7 @@
     {
       "id": "priemerne",
       "label": "Priemerné dôchodky",
-      "description": "Priemerná dávka podľa druhu dôchodku a pohlavia, jej pomer k priemernej mzde, rast v porovnaní s valorizáciou a mzdami a priemerný príjem zo Sociálnej poisťovne podľa veku; stav k 12/2024, 12/2025 a 06/2026.",
+      "description": "Priemerná dávka podľa druhu dôchodku a pohlavia, jej pomer k priemernej mzde, rast v porovnaní s valorizáciou a mzdami a priemerný príjem zo Sociálnej poisťovne podľa veku; stav k 12/2024, 12/2025 a 09/2026.",
       "views": [
         "priemer_druh_pohlavie",
         "nahradovy_pomer",
@@ -2694,7 +2694,7 @@
     {
       "id": "katalog",
       "label": "Dátový katalóg",
-      "description": "Zdrojové tabuľky tak, ako ich web číta. Každá sa dá stiahnuť ako CSV. Pôvodné zošity Sociálnej poisťovne sú v data/zdroj/.",
+      "description": "Zdrojové tabuľky tak, ako ich web zobrazuje. Každá sa dá stiahnuť ako CSV.",
       "views": [
         "tab_vydavky_rocne",
         "tab_pocty",
@@ -2750,7 +2750,7 @@
     "kpi_prehlad": {
       "type": "tiles",
       "title": "Systém v číslach",
-      "subtitle": "Stav k júnu 2026.",
+      "subtitle": "Stav k septembru 2026.",
       "dataset": "rrz_kpi",
       "span": 12,
       "tileColumns": 5,
@@ -2761,7 +2761,7 @@
           "value": "priemer_eur",
           "unit": "EUR",
           "decimals": 2,
-          "note": "Reálny priemer, jún 2026.",
+          "note": "Reálny priemer, september 2026.",
           "transform": [
             {
               "kind": "filter",
@@ -2787,7 +2787,7 @@
           "value": "priemer_eur",
           "unit": "EUR",
           "decimals": 2,
-          "note": "Reálny priemer, jún 2026.",
+          "note": "Reálny priemer, september 2026.",
           "transform": [
             {
               "kind": "filter",
@@ -2813,7 +2813,7 @@
           "value": "priemer_eur",
           "unit": "EUR",
           "decimals": 2,
-          "note": "Reálny priemer, do 70 % aj nad 70 % spolu (vážený počtom), jún 2026.",
+          "note": "Reálny priemer, do 70 % aj nad 70 % spolu (vážený počtom), september 2026.",
           "transform": [
             {
               "kind": "filter",
@@ -2870,7 +2870,7 @@
           "value": "priemer_eur",
           "unit": "EUR",
           "decimals": 2,
-          "note": "Reálny priemer, jún 2026.",
+          "note": "Reálny priemer, september 2026.",
           "transform": [
             {
               "kind": "filter",
@@ -2896,7 +2896,7 @@
           "value": "priemer_eur",
           "unit": "EUR",
           "decimals": 2,
-          "note": "Reálny priemer, jún 2026.",
+          "note": "Reálny priemer, september 2026.",
           "transform": [
             {
               "kind": "filter",
@@ -2939,7 +2939,7 @@
           "dataset": "rrz_kpi",
           "value": "hodnota",
           "unit": "%",
-          "note": "Podiel poberateľov starobného dôchodku s príjmom z práce, z ktorého sa platí poistné, jún 2026.",
+          "note": "Podiel poberateľov starobného dôchodku s príjmom z práce, z ktorého sa platí poistné, september 2026.",
           "decimals": 2,
           "transform": [
             {
@@ -2980,7 +2980,7 @@
           "dataset": "rrz_davky_druh",
           "value": "pocet",
           "unit": "dôchodkov",
-          "note": "Šesť druhov dôchodku spolu, jún 2026.",
+          "note": "Šesť druhov dôchodku spolu, september 2026.",
           "decimals": 0,
           "transform": [
             {
@@ -2999,7 +2999,7 @@
           "dataset": "rrz_sucasne_poberanie",
           "value": "osoby",
           "unit": "osôb",
-          "note": "Osoby, ktoré poberajú aspoň jeden dôchodok (aj výsluhový, z cudziny či štátny), jún 2026.",
+          "note": "Osoby, ktoré poberajú aspoň jeden dôchodok (aj výsluhový, z cudziny či štátny), september 2026.",
           "transform": [
             {
               "kind": "latest",
@@ -3167,7 +3167,7 @@
       "note": [
         "t−1 a t — každý faktor má dva príspevky: (t−1) z udalostí predošlého roka, ktoré sa v bežnom roku prejavia celých 12 mesiacov, a (t) z udalostí bežného roka. Dôchodok priznaný v júli 2024 sa v roku 2024 vyplácal 6 mesiacov, v roku 2025 celých 12.",
         "Paušálna valorizácia (t−1) — pri januárovej valorizácii je nula: valorizácia predošlého roka bola v jeho nákladoch už celých 12 mesiacov. Nenulová by bola len po zvýšení dôchodkov v priebehu predošlého roka.",
-        "2025 → 2026 (I.–VI.) — rok 2026 je v reporte zatiaľ len január – jún, preto sa porovnáva prvý polrok 2026 s prvým polrokom 2025."
+        "2025 → 2026 (I.–IX.) — rok 2026 je zatiaľ len január – september, preto sa porovnáva s rovnakým obdobím roka 2025."
       ],
       "tableColumns": [
         "porovnanie",
@@ -3772,7 +3772,7 @@
         "zdroj": "Zdroj"
       },
       "note": [
-        "Ako čítať — vľavo je, odkiaľ ľudia prišli, vpravo kam; šírka prúdu je počet prechodov za obdobie. Kto v stave zostal, v diagrame nie je — ukazuje len pohyb. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – jún) alebo súčet za celé obdobie (predvolený).",
+        "Ako čítať — vľavo je, odkiaľ ľudia prišli, vpravo kam; šírka prúdu je počet prechodov za obdobie. Kto v stave zostal, v diagrame nie je — ukazuje len pohyb. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – september) alebo súčet za celé obdobie (predvolený).",
         "Bez dôchodku — „noví v systéme“ podľa reportu: ľudia, ktorí predtým nepoberali žiadny z týchto dôchodkov (z práce, nezamestnanosti alebo neaktivity).",
         "Odchody — dopočítané zo zmeny počtu dávok. Zo starobného dôchodku je odchod takmer výlučne úmrtie (dopočet sa takmer presne zhoduje s počtom odchodov v reporte). Pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia, vdovský po roku) oddeliť nedajú.",
         "Čo v diagrame nie je — zo starobného sa nedá prejsť na iný druh a vdovský či sirotský dôchodok sa poberá popri inom, nie namiesto neho; report pre ne uvádza len nových poberateľov."
@@ -3841,7 +3841,7 @@
         "Reálne (v reporte RRZ „nekrátené bez iného dôchodku“) — dôchodky vyplácané v plnej sume poberateľom, ktorí nepoberajú dôchodok z cudziny ani výsluhový dôchodok.",
         "Sólo poberatelia — nekrátené dôchodky poberateľov bez akéhokoľvek ďalšieho dôchodku, teda aj bez vdovského či vdoveckého. Najužšie vymedzenie; pri starobnom dôchodku vylúčením ovdovených dôchodcov vychyľuje priemer nahor.",
         "Prečo reálny dôchodok — vyplácaná suma podhodnocuje dôchodkový príjem u poberateľov, ktorým sa dôchodok pri súbehu s iným dôchodkom kráti (§ 81 zákona č. 461/2003 Z. z.), a u poberateľov dôchodku z cudziny či výsluhového, ktorí majú v slovenskom systéme kratšie obdobie poistenia. Reálne vymedzenie obe skupiny vylučuje a pri starobnom dôchodku pritom zachováva deväť z desiatich poberateľov.",
-        "Stav v decembri 2024, decembri 2025 a júni 2026."
+        "Stav v decembri 2024, decembri 2025 a septembri 2026."
       ],
       "series": "pohlad",
       "transform": [
@@ -3986,7 +3986,7 @@
         }
       },
       "note": [
-        "Podiel na všetkých poberateľoch daného druhu; všetci poberatelia sú najširšie vymedzenie, preto vždy 100 %. Definície sú vysvetlené pri grafe „Tri definície jedného dôchodku“ na stránke Prehľad. Stav v decembri 2024, decembri 2025 a júni 2026."
+        "Podiel na všetkých poberateľoch daného druhu; všetci poberatelia sú najširšie vymedzenie, preto vždy 100 %. Definície sú vysvetlené pri grafe „Tri definície jedného dôchodku“ na stránke Prehľad. Stav v decembri 2024, decembri 2025 a septembri 2026."
       ]
     },
     "rrz_vstup_vystup_priemer": {
@@ -4358,7 +4358,7 @@
     "prac_matica": {
       "type": "heatmap",
       "title": "Dôchodok a pracovný príjem spolu",
-      "subtitle": "Za všetkých pracujúcich v júni 2026: najsilnejšia bunka je D10 × D10 — 5,2 % má zároveň najvyšší dôchodok aj najvyšší pracovný príjem; tretina (31,8 %) zarába do 200 € mesačne.",
+      "subtitle": "Za všetkých pracujúcich v septembri 2026: najsilnejšia bunka je D10 × D10 — 5,1 % má zároveň najvyšší dôchodok aj najvyšší pracovný príjem; tretina (32,0 %) zarába do 200 € mesačne.",
       "dataset": "rrz_prac_matice",
       "x": "decil_dochodku",
       "y": "decil_prace",
@@ -4396,15 +4396,15 @@
       },
       "note": [
         "Podiel — percento všetkých pracujúcich dôchodcov zvolenej skupiny; bunky jednej matice dávajú spolu 100 %.",
-        "Bez SZČO — matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904 z 126 496).",
-        "Decily pracovného príjmu — majú pevné hranice z reportu (D1 do 200 € mesačne) a nie sú rovnako početné; decily dôchodku sú desatiny poberateľov SD podľa celkového dôchodkového príjmu."
+        "Bez SZČO — matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 14 186 z 125 660).",
+        "Decily pracovného príjmu — majú hranice z reportu (D1 do 200 € mesačne) a nie sú rovnako početné; decily dôchodku sú desatiny poberateľov SD podľa celkového dôchodkového príjmu."
       ],
       "frameCorner": "left"
     },
     "prac_decily_doch": {
       "type": "table",
       "title": "Hranice decilov dôchodkového príjmu",
-      "subtitle": "Celkový dôchodkový príjem poberateľov SD, jún 2026 — desatiny rovnako početné.",
+      "subtitle": "Celkový dôchodkový príjem poberateľov SD, september 2026 — desatiny rovnako početné.",
       "dataset": "rrz_prac_decily",
       "span": 6,
       "transform": [
@@ -4438,7 +4438,7 @@
     "prac_decily_prac": {
       "type": "table",
       "title": "Hranice decilov pracovného príjmu",
-      "subtitle": "Pevné hranice z reportu, jún 2026 — desatiny nie sú rovnako početné.",
+      "subtitle": "Hranice z reportu, september 2026 — desatiny nie sú rovnako početné.",
       "dataset": "rrz_prac_decily",
       "span": 6,
       "transform": [
@@ -4746,7 +4746,7 @@
     "prac_a_podiel": {
       "type": "bar-grouped",
       "title": "Podiel pracujúcich podľa decilu dôchodkového príjmu",
-      "subtitle": "V najnižšom decile pracuje 6,5 % poberateľov SD (v širokej definícii 7,5 %), v najvyššom 26,8 % (29,2 %). Široká definícia pridáva v každom decile 1 – 2,5 p. b.",
+      "subtitle": "V najnižšom decile pracuje 6,8 % poberateľov SD (v širokej definícii 7,9 %), v najvyššom 25,8 % (28,7 %). Široká definícia pridáva v každom decile 1 – 3 p. b.",
       "dataset": "rrz_prac_typ_decil",
       "x": "decil",
       "y": "hodnota",
@@ -4853,7 +4853,7 @@
     "prac_a_typ": {
       "type": "bar-stacked",
       "title": "Počet pracujúcich podľa typu práce v decile dôchodkového príjmu",
-      "subtitle": "V najnižšom decile prevládajú dohody (3 840 zo 6 853 pracujúcich), v najvyššom zamestnanci (17 607 z 28 243).",
+      "subtitle": "V najnižšom decile prevládajú dohody (3 912 zo 7 192 pracujúcich), v najvyššom zamestnanci (16 527 z 27 241).",
       "dataset": "rrz_prac_typ_decil",
       "x": "decil",
       "y": "pocet",
@@ -4910,7 +4910,7 @@
     "prac_c_pocet": {
       "type": "bar-stacked",
       "title": "Počet pracujúcich podľa decilu dôchodkového príjmu a pásma pracovného príjmu",
-      "subtitle": "S pracovným príjmom nad 1 975 € je v najvyššom decile dôchodku 12 009 pracujúcich — viac než v ostatných deviatich decilech spolu (9 184).",
+      "subtitle": "S pracovným príjmom nad 1 935 € je v najvyššom decile dôchodku 11 027 pracujúcich — viac než v ostatných deviatich decilech spolu (7 511).",
       "dataset": "rrz_prac_matice",
       "x": "decil_dochodku",
       "y": "pocet",
@@ -4935,15 +4935,15 @@
           "column": "decil_prace",
           "map": {
             "D1": "P1: do 200 €",
-            "D2": "P2: 200 – 601 €",
-            "D3": "P3 – P4: 601 – 1 232 €",
-            "D4": "P3 – P4: 601 – 1 232 €",
-            "D5": "P5 – P7: 1 232 – 1 975 €",
-            "D6": "P5 – P7: 1 232 – 1 975 €",
-            "D7": "P5 – P7: 1 232 – 1 975 €",
-            "D8": "P8 – P10: nad 1 975 €",
-            "D9": "P8 – P10: nad 1 975 €",
-            "D10": "P8 – P10: nad 1 975 €"
+            "D2": "P2: 200 – 605 €",
+            "D3": "P3 – P4: 605 – 1 238 €",
+            "D4": "P3 – P4: 605 – 1 238 €",
+            "D5": "P5 – P7: 1 238 – 1 935 €",
+            "D6": "P5 – P7: 1 238 – 1 935 €",
+            "D7": "P5 – P7: 1 238 – 1 935 €",
+            "D8": "P8 – P10: nad 1 935 €",
+            "D9": "P8 – P10: nad 1 935 €",
+            "D10": "P8 – P10: nad 1 935 €"
           }
         },
         {
@@ -4970,12 +4970,246 @@
         "pocet": "Počet",
         "podiel": "Podiel (%)"
       },
-      "note": "Bez dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904) — ich príjem sa v maticiach nesleduje. Pásma sú decily pracovného príjmu z reportu (P1 = D1 …); hranice platia pre jún 2026, v rokoch 2024 a 2025 sa líšia o niekoľko eur."
+      "note": [
+        "B",
+        "e",
+        "z",
+        " ",
+        "d",
+        "ô",
+        "c",
+        "h",
+        "o",
+        "d",
+        "c",
+        "o",
+        "v",
+        ",",
+        " ",
+        "k",
+        "t",
+        "o",
+        "r",
+        "í",
+        " ",
+        "p",
+        "r",
+        "a",
+        "c",
+        "u",
+        "j",
+        "ú",
+        " ",
+        "l",
+        "e",
+        "n",
+        " ",
+        "a",
+        "k",
+        "o",
+        " ",
+        "S",
+        "Z",
+        "Č",
+        "O",
+        " ",
+        "(",
+        "2",
+        "0",
+        "2",
+        "6",
+        ":",
+        " ",
+        "1",
+        "1",
+        " ",
+        "9",
+        "0",
+        "4",
+        ")",
+        " ",
+        "—",
+        " ",
+        "i",
+        "c",
+        "h",
+        " ",
+        "p",
+        "r",
+        "í",
+        "j",
+        "e",
+        "m",
+        " ",
+        "s",
+        "a",
+        " ",
+        "v",
+        " ",
+        "m",
+        "a",
+        "t",
+        "i",
+        "c",
+        "i",
+        "a",
+        "c",
+        "h",
+        " ",
+        "n",
+        "e",
+        "s",
+        "l",
+        "e",
+        "d",
+        "u",
+        "j",
+        "e",
+        ".",
+        " ",
+        "P",
+        "á",
+        "s",
+        "m",
+        "a",
+        " ",
+        "s",
+        "ú",
+        " ",
+        "d",
+        "e",
+        "c",
+        "i",
+        "l",
+        "y",
+        " ",
+        "p",
+        "r",
+        "a",
+        "c",
+        "o",
+        "v",
+        "n",
+        "é",
+        "h",
+        "o",
+        " ",
+        "p",
+        "r",
+        "í",
+        "j",
+        "m",
+        "u",
+        " ",
+        "z",
+        " ",
+        "r",
+        "e",
+        "p",
+        "o",
+        "r",
+        "t",
+        "u",
+        " ",
+        "(",
+        "P",
+        "1",
+        " ",
+        "=",
+        " ",
+        "D",
+        "1",
+        " ",
+        "…",
+        ")",
+        ";",
+        " ",
+        "h",
+        "r",
+        "a",
+        "n",
+        "i",
+        "c",
+        "e",
+        " ",
+        "p",
+        "l",
+        "a",
+        "t",
+        "i",
+        "a",
+        " ",
+        "p",
+        "r",
+        "e",
+        " ",
+        "s",
+        "e",
+        "p",
+        "t",
+        "e",
+        "m",
+        "b",
+        "e",
+        "r",
+        " ",
+        "2",
+        "0",
+        "2",
+        "6",
+        ",",
+        " ",
+        "v",
+        " ",
+        "r",
+        "o",
+        "k",
+        "o",
+        "c",
+        "h",
+        " ",
+        "2",
+        "0",
+        "2",
+        "4",
+        " ",
+        "a",
+        " ",
+        "2",
+        "0",
+        "2",
+        "5",
+        " ",
+        "s",
+        "a",
+        " ",
+        "l",
+        "í",
+        "š",
+        "i",
+        "a",
+        " ",
+        "o",
+        " ",
+        "n",
+        "i",
+        "e",
+        "k",
+        "o",
+        "ľ",
+        "k",
+        "o",
+        " ",
+        "e",
+        "u",
+        "r",
+        "."
+      ]
     },
     "prac_b_podiel": {
       "type": "bar-grouped",
       "title": "Podiel pracujúcich podľa veku a pohlavia",
-      "subtitle": "Pracuje takmer tretina 60- až 64-ročných dôchodcov, po 70. roku zhruba desatina a po 80. roku 2,8 % mužov a 1,2 % žien.",
+      "subtitle": "Pracuje takmer tretina 60- až 64-ročných dôchodcov, po 70. roku zhruba desatina a po 80. roku 2,9 % mužov a 1,2 % žien.",
       "dataset": "rrz_prac_decil_vek",
       "x": "vekova_skupina",
       "y": "podiel",
@@ -5040,7 +5274,7 @@
     "prac_b_pocet": {
       "type": "bar-grouped",
       "title": "Počet pracujúcich podľa veku a pohlavia",
-      "subtitle": "Najviac pracujúcich je vo veku 65 – 69 rokov — okolo 53 tisíc, ženy a muži takmer rovnako (26 553 a 26 494).",
+      "subtitle": "Najviac pracujúcich je vo veku 65 – 69 rokov — okolo 53 tisíc, muži a ženy takmer rovnako (26 710 a 26 243).",
       "dataset": "rrz_prac_decil_vek",
       "x": "vekova_skupina",
       "y": "pracujuci",
@@ -5105,7 +5339,7 @@
     "prac_b_typ_podiel": {
       "type": "bar-stacked",
       "title": "Vo vyššom veku prevažujú dohody nad zamestnaním",
-      "subtitle": "Do 64 rokov sú zamestnanci 63 – 70 % pracujúcich; po 70. roku tvoria väčšinu dohody — po 80. roku 68 %.",
+      "subtitle": "Do 64 rokov sú zamestnanci 61 – 72 % pracujúcich; po 70. roku tvoria väčšinu dohody — po 80. roku 68 %.",
       "dataset": "rrz_prac_typ_vek",
       "x": "vekova_skupina",
       "y": "podiel",
@@ -5173,7 +5407,7 @@
     "prac_b_typ_pocet": {
       "type": "bar-stacked",
       "title": "Počet pracujúcich podľa typu práce vo vekových skupinách",
-      "subtitle": "Zamestnancov aj dohôd je najviac vo veku 65 – 69 rokov (26 187 a 18 770).",
+      "subtitle": "Zamestnancov aj dohôd je najviac vo veku 65 – 69 rokov (25 096 a 18 909).",
       "dataset": "rrz_prac_typ_vek",
       "x": "vekova_skupina",
       "y": "pocet",
@@ -5272,7 +5506,7 @@
         "priemer_eur": "Priemerná dávka (€)"
       },
       "note": [
-        "Definícia — reálny dôchodok pri každom druhu. Stav v decembri 2024, decembri 2025 a júni 2026.",
+        "Definícia — reálny dôchodok pri každom druhu. Stav v decembri 2024, decembri 2025 a septembri 2026.",
         "Vdovský/vdovecký — väčšina vdov a vdovcov má popri ňom starobný dôchodok a vdovský sa im kráti."
       ],
       "frameMark": false
@@ -5280,7 +5514,7 @@
     "doba_histogram": {
       "type": "mountain",
       "title": "Po koľkých rokoch poberania starobný dôchodok zanikol",
-      "subtitle": "Muži, ktorým dôchodok v roku 2026 zanikol, ho poberali najčastejšie 13 – 19 rokov a takmer štvrtina menej než 10 rokov; ženy najčastejšie 33 – 35 rokov a takmer polovica (47,5 %) aspoň 30 rokov. Vrchol žien sa každý rok posunie o rok (2024: 33, 2026: 35 rokov) — odchádzajú ženy, ktoré išli do dôchodku v roku 1991.",
+      "subtitle": "Muži, ktorým dôchodok v roku 2026 zanikol, ho poberali najčastejšie 10 – 19 rokov a takmer štvrtina menej než 10 rokov; ženy najčastejšie 33 – 35 rokov a takmer polovica (47,3 %) aspoň 30 rokov. Vrchol žien sa každý rok posunie o rok (2024: 33, 2026: 35 rokov) — odchádzajú ženy, ktoré išli do dôchodku v roku 1991.",
       "dataset": "rrz_doba_histogram",
       "x": "roky_poberania",
       "y": "pocet",
@@ -5316,7 +5550,7 @@
     "odp_starobni": {
       "type": "line",
       "title": "Starobní dôchodcovia podľa dĺžky poistenia",
-      "subtitle": "K júnu 2026 majú muži najčastejšie 44 – 46 rokov poistenia (46 rokov: 18 % mužov) a 79 % z nich aspoň 40 rokov. Rozdelenie žien je plochšie s vrcholom pri 36 – 37 rokoch; aspoň 40 rokov má 45 % žien.",
+      "subtitle": "K septembru 2026 majú muži najčastejšie 44 – 46 rokov poistenia (46 rokov: 18 % mužov) a 79 % z nich aspoň 40 rokov. Rozdelenie žien je plochšie s vrcholom pri 36 – 37 rokoch; aspoň 40 rokov má 45 % žien.",
       "dataset": "rrz_odp",
       "x": "odp_rokov",
       "y": "podiel_pct",
@@ -5845,7 +6079,7 @@
       },
       "note": [
         "Náhradový pomer — priemerný reálny dôchodok daného druhu delený priemernou mzdou v hospodárstve; nie pomer dôchodku jednotlivca k jeho poslednej mzde.",
-        "Stav — dôchodok v decembri 2024, decembri 2025 a júni 2026, mzda priemer za rok podľa reportu RRZ."
+        "Stav — dôchodok v decembri 2024, decembri 2025 a septembri 2026, mzda priemer za rok podľa reportu RRZ."
       ]
     },
     "valorizacia_rast": {
@@ -5878,7 +6112,7 @@
       "note": [
         "Valorizácia dôchodkov — štandardné zvýšenie vyplácaných dôchodkov od januára; rovná sa dôchodcovskej inflácii za január – september predošlého roka.",
         "Aktuálna dôchodková hodnota — hodnota bodu pre novopriznané dôchodky; rastie o 95 % nárastu priemernej mzdy za 3. štvrťrok predošlého roka.",
-        "Priemerný reálny starobný dôchodok — zmena stavu december oproti decembru; 2026 jún oproti decembru 2025."
+        "Priemerný reálny starobný dôchodok — zmena stavu december oproti decembru; 2026 september oproti decembru 2025."
       ]
     }
   }

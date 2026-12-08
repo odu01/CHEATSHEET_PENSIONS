@@ -47,10 +47,6 @@ nič viac, lebo repozitár je zároveň zverejnený web:
   Statistiky_doch_podla_pohlavia  počet, priemer, medián a smerodajná odchýlka podľa
                                   druhu za mužov a ženy, bloky „nekrátené bez INÝCH
                                   dôchodkov" (reálny dôchodok) a „všetci poberatelia"
-  Priem_POMB_R1 – R3              priemerný POMB súčasných poberateľov SD a invalidných
-                                  dôchodkov podľa roku priznania, tri stavy; len roky
-                                  s aspoň 10 poberateľmi
-  Priem_POMB_odsolidariz_R1 – R3  to isté pre SD pred solidarizáciou POMB
   Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
                                   podľa decilu × veku × pohlavia, typ práce podľa decilu
                                   a veku, matice decil dôchodku × decil pracovného príjmu;
@@ -88,11 +84,7 @@ BLOKY = (
     "poberatelia nekratenych dochodkov s vysluhovym dochodkom",
     "poberatelia nekratenych dochodkov s cudzinovym dochodkom",
 )
-# Priemerný POMB súčasných poberateľov podľa roku priznania; R1 – R3 sú tri stavy
-# (posledný rok priznania v hárku = rok stavu).
-POMB_HARKY = ("Priem_POMB_R1", "Priem_POMB_R2", "Priem_POMB_R3")
-POMB_ODSOL_HARKY = ("Priem_POMB_odsolidariz_R1", "Priem_POMB_odsolidariz_R2",
-                    "Priem_POMB_odsolidariz_R3")
+
 # Stĺpce mesačného hárku, ktoré sa publikujú — šesť druhov dôchodku v poradí reportu.
 MESACNE_STLPCE = (
     "Mesiac",
@@ -354,7 +346,7 @@ def main(src: Path) -> None:
                  "Poc_pober_podla_dlzky_poberania", "Pocet_poberatelov_SD_podla_ODP",
                  "Znizenie_sd_percent_II_pilier", "Pocet_pober_podla_veku_druhu",
                  "Pocet_poberatelov_podla_veku",
-                 *NEW_HARKY, *PRAC_HARKY, *POMB_HARKY, *POMB_ODSOL_HARKY):
+                 *NEW_HARKY, *PRAC_HARKY):
         if name not in wb.sheetnames:
             sys.exit(f"V zošite chýba hárok {name}")
     mesiacov = mesiacov_v_roku(wb["Mesacne_naklady_podla_druhu"])
@@ -386,8 +378,6 @@ def main(src: Path) -> None:
                         stlpce(wb["Pocet_pober_podla_veku_druhu"], 0, 17)),
                        ("Pocet_poberatelov_podla_veku",
                         stlpce(wb["Pocet_poberatelov_podla_veku"], 0, 3, (2, 10))),
-                       *((h, stlpce(wb[h], 0, 3, (2, 10))) for h in POMB_HARKY),
-                       *((h, stlpce(wb[h], 0, 2, (1, 10))) for h in POMB_ODSOL_HARKY),
                        *((h, bloky_prac(wb[h])) for h in PRAC_HARKY)):
         ws = out.create_sheet(name)
         for r in rows:

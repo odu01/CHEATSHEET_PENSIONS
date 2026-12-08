@@ -121,9 +121,12 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
   nezverejňujú.
 - Export Staty pre web (`03_Export_Web.do`, zadanie `docs/STATA_EXPORT_PRE_WEB.md`) je
   v `data/zdroj/RRZ_web_agregaty.xlsx`: percentily, pásma po 50 €, POMB, vek k stavu a
-  odchody, ODP novopriznaných a novopriznaní v reálnom vymedzení. Stav 2026 je v ňom
-  **september**, v reporte jún — grafy z exportu to majú v poznámke a vo vintage.
-- Report z 11/2026 má hárky premenované na `cheatsheet-statistiky` a
-  `cheatsheet-parametre` — hlavný výťah sa z neho preto zatiaľ neobnovoval.
-  Popis „september 2026“ pri júnových číslach je **zámer autorky reportu**, nie
-  chyba: neopravovať a neupozorňovať naň.
+  odchody, ODP novopriznaných a novopriznaní v reálnom vymedzení. Report aj export
+  sú k **septembru 2026**; import pri zhodnom mesiaci kontroluje, že sa zhodujú.
+- Report od 11/2026 má hárky `cheatsheet-statistiky` a `cheatsheet-parametre`;
+  `extract_rrz_sheets.py` ich prijme pod oboma názvami. Obdobia posledného roka
+  (prechody, rozklad, odchody) sa odvodzujú z dát, nie sú zapísané natvrdo — ale
+  podnadpisy s konkrétnymi číslami a kontroly v manifeste treba po novom reporte
+  prepočítať (`npm run validate` ukáže, ktoré).
+- Zdroj pod kartou je jednotný: „Sociálna poisťovňa; spracovanie: Kancelária Rady
+  pre rozpočtovú zodpovednosť“ — bez názvov súborov a hárkov (želanie autorky).
