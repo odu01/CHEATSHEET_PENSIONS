@@ -43,14 +43,16 @@ nad transformáciou `cumsum`. Zdroj dát zostáva tabuľka pásiem, akú zverej�
 
 Bez grafu: `tiles` (kľúčové čísla) · `table`
 
-Dvadsať stránok v ôsmich sekciách (sekcie v prvom riadku navigácie, stránky
+Devätnásť stránok v ôsmich sekciách (sekcie v prvom riadku navigácie, stránky
 vybranej sekcie v druhom; na telefóne namiesto pruhov jedna rozbaľovacia ponuka
 s celou mapou) a žiadna prázdna karta. Všetky karty stoja na dátach Sociálnej
 poisťovne v spracovaní Kancelárie RRZ — manažérsky prehľad dôchodkového systému a
 export agregátov zo Staty, obdobie január 2024 až september 2026. Staršie roky sa
 objavujú len tam, kde sú vlastnosťou dnešných poberateľov (rok priznania) alebo
 históriou parametrov z hárku `parametre`. Verejné zošity SP, Eurostat ani
-syntetické rady web nepoužíva.
+syntetické rady web nepoužíva. Výnimkou sú počet klientov a majetok II. piliera,
+ktoré v dátach RRZ nie sú: sú ručne prepísané z prehľadov ADSS a karta to uvádza
+v zdroji aj v poznámke.
 
 Evidencia zadaných ukazovateľov je v
 **[docs/POZADOVANE_UKAZOVATELE.md](docs/POZADOVANE_UKAZOVATELE.md)**. Posledná vizuálna kontrola a jej nálezy: **[docs/VIZUALNY_AUDIT.md](docs/VIZUALNY_AUDIT.md)**.
@@ -82,7 +84,7 @@ data/manifest.json         KONTRAKT: datasety, stránky, views
 data/manifest.schema.json  JSON Schema pre editor
 data/rrz_*.csv, par_*.csv  manažérsky prehľad RRZ (generované z data/zdroj/)
 data/zdroj/*.xlsx          výťahy z reportu a exportu RRZ (len publikované hárky)
-data/vstup/                ručný vstup — dnes prázdny, postup v data/vstup/README.md
+data/vstup/                ručný vstup — II. pilier z prehľadov ADSS, postup v data/vstup/README.md
 
 tools/serve.mjs            lokálny server bez závislostí
 tools/validate-manifest.mjs kontroluje, že všetko, čo stránka načíta, existuje
@@ -154,7 +156,7 @@ závislosť a tree-shaking by potreboval build step). Rozbor v
 - paleta prechádza limitmi pre farbosleposť a kontrast v oboch režimoch
 - CSV v `data/` sa zhodujú s výťahmi v `data/zdroj/` (pregenerovaním importu)
 
-Navyše `tools/screenshots.mjs --check` vykreslí všetkých 20 stránok v svetlom aj
+Navyše `tools/screenshots.mjs --check` vykreslí všetkých 19 stránok v svetlom aj
 tmavom režime a spadne na chybe v konzole, na neúspešnej požiadavke, na prázdnej
 ploche grafu, na pretekajúcej karte — a na varovaní Observable Plot. To posledné
 nie je prepis: Plot kreslí pri varovaní ⚠ priamo do grafu a jeho varovanie

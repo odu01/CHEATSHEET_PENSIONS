@@ -20,12 +20,12 @@ Prečo sú dáta rozdelené tak, ako sú: **`docs/DATOVA_ARCHITEKTURA.md`**.
 npm run serve         # http://localhost:8080
 npm run validate      # manifest + vstupné súbory + paleta + odtlačky  ← pred každým commitom
 npm run stamp         # po zmene app.js, lib/*.js alebo style.css: odtlačky v index.html
-npm run shots         # vykreslí 20 stránok × 3 prostredia, hľadá chyby
+npm run shots         # vykreslí 19 stránok × 3 prostredia, hľadá chyby
 npm run shots -- --check   # to isté bez ukladania PNG (beží aj v CI)
 
 npm run data:rrz      # výťahy reportu a exportu RRZ -> data/rrz_*.csv, par_*.csv
 npm run data:rrz:detail -- <report.xlsx>   # vývoj podľa druhu -> data/zdroj/RRZ_detail_druhy.xlsx
-npm run vstup         # kontrolné súčty a čo je v data/vstup/ (dnes prázdne)
+npm run vstup         # kontrolné súčty a kontrakt súborov v data/vstup/ (II. pilier z ADSS)
 python3 tools/extract_rrz_web.py <export.xlsx>   # export Staty (hárky Web_*) -> data/zdroj/RRZ_web_agregaty.xlsx
 ```
 
@@ -37,14 +37,17 @@ navyše overuje, že `data/*.csv` sa dá znova vyrobiť zo zošitov **byte na by
 | | vzniká | ručná úprava |
 |---|---|---|
 | `data/*.csv` | import z výťahov v `data/zdroj/` | **nie** — import ich prepíše a CI to zachytí |
-| `data/vstup/*.csv` | ručne (dnes žiadne) | **áno**, presne na to sú |
+| `data/vstup/*.csv` | ručne (prepis prehľadov ADSS pre II. pilier) | **áno**, presne na to sú |
 | `data/zdroj/*.xlsx` | výťahy z reportu a exportu RRZ | len novým výťahom |
 
 **Len vlastné dáta.** Web stojí výhradne na dátach Sociálnej poisťovne v spracovaní
 Kancelárie RRZ (report + export zo Staty, január 2024 – september 2026). Verejné
 zošity SP, Eurostat ani syntetické rady sa nepoužívajú (zmazané 12/2026) a roky
 pred 2024 sa neukazujú — okrem roku priznania dnešných poberateľov a histórie
-parametrov z hárku `parametre`.
+parametrov z hárku `parametre`. **Jediná výnimka:** počet klientov a majetok
+II. piliera (v dátach RRZ nie sú — report sleduje poberateľov, nie sporiteľov) sú
+ručne prepísané z prehľadov ADSS do `data/vstup/pilier2_*.csv`; zdroj pod kartou aj
+v poznámke je ADSS (`data/vstup/README.md`).
 
 ## Pravidlá, ktoré sa nedajú uhádnuť z kódu
 
@@ -133,3 +136,7 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
   prepočítať (`npm run validate` ukáže, ktoré).
 - Zdroj pod kartou je jednotný: „Sociálna poisťovňa; spracovanie: Kancelária Rady
   pre rozpočtovú zodpovednosť“ — bez názvov súborov a hárkov (želanie autorky).
+  Karty II. piliera s klientmi a majetkom majú „Asociácia dôchodkových správcovských
+  spoločností (ADSS); spracovanie: …“.
+- Poznámka pri view (`note`) je zoznam viet. Reťazec rozsypaný na písmená
+  (`list("…")` v pomocnom skripte) natiahol kartu na 5 000 px — validácia ho odmietne.

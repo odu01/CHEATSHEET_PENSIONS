@@ -66,7 +66,11 @@
     "Priemerný POMB": "blue",
     "Pred solidarizáciou": "navy",
     "Po solidarizácii": "blue",
-    "Priemerný reálny starobný dôchodok": "blue"
+    "Priemerný reálny starobný dôchodok": "blue",
+    "V predvolenej stratégii": "blue",
+    "Mimo predvolenej stratégie": "navy",
+    "Negarantované": "blue",
+    "Garantované dlhopisové": "navy"
   },
   "datasets": {
     "rozklad_naklady_sd": {
@@ -2097,6 +2101,91 @@
           "label": "95. percentil"
         }
       }
+    },
+    "pilier2_sporitelia": {
+      "file": "data/vstup/pilier2_sporitelia.csv",
+      "label": "Klienti II. piliera podľa investičnej stratégie",
+      "unit": "osôb",
+      "source": "Asociácia dôchodkových správcovských spoločností (ADSS); spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "január 2024 až október 2026",
+      "note": "Stav ku koncu mesiaca (k 1. dňu nasledujúceho mesiaca). Klienti sú sporitelia a asi 5 – 6 tis. poberateľov dávok z II. piliera. Predvolená investičná stratégia (PIS) je stratégia, do ktorej sú zaradení sporitelia, ktorí si fondy nevybrali sami. Nejde o dáta Sociálnej poisťovne.",
+      "columns": {
+        "mesiac": {
+          "type": "month",
+          "label": "Mesiac (stav ku koncu)"
+        },
+        "klienti": {
+          "type": "int",
+          "label": "Klienti spolu",
+          "unit": "osôb",
+          "measure": true
+        },
+        "sporitelia_pis": {
+          "type": "int",
+          "label": "V predvolenej investičnej stratégii",
+          "unit": "osôb",
+          "measure": true
+        },
+        "sporitelia_mimo_pis": {
+          "type": "int",
+          "label": "Mimo predvolenej stratégie",
+          "unit": "osôb",
+          "measure": true
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "klienti",
+          "where": {
+            "mesiac": "2026-10"
+          },
+          "equals": 2125174,
+          "tolerance": 0,
+          "note": "Klienti ku koncu októbra 2026 podľa ADSS."
+        }
+      ]
+    },
+    "pilier2_aktiva": {
+      "file": "data/vstup/pilier2_aktiva.csv",
+      "label": "Majetok sporiteľov v II. pilieri",
+      "unit": "mil. EUR",
+      "source": "Asociácia dôchodkových správcovských spoločností (ADSS); spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "27. 12. 2024, 23. 12. 2025, 27. 11. 2026",
+      "note": "Čistá hodnota majetku (NAV) všetkých dôchodkových fondov k poslednému zverejnenému dňu roka. Garantované sú dlhopisové fondy, negarantované akciové, zmiešané a indexové. Nejde o dáta Sociálnej poisťovne.",
+      "columns": {
+        "datum": {
+          "type": "date",
+          "label": "Dátum"
+        },
+        "stav": {
+          "type": "string",
+          "label": "Stav k"
+        },
+        "typ_fondov": {
+          "type": "string",
+          "label": "Fondy"
+        },
+        "aktiva_mil_eur": {
+          "type": "number",
+          "label": "Majetok",
+          "unit": "mil. EUR",
+          "decimals": 0,
+          "measure": true
+        }
+      },
+      "checks": [
+        {
+          "kind": "sum",
+          "column": "aktiva_mil_eur",
+          "where": {
+            "stav": "11/2026"
+          },
+          "equals": 22222.07,
+          "tolerance": 0.0001,
+          "note": "Majetok spolu k 27. 11. 2026: 22 222 077 118,90 € podľa ADSS."
+        }
+      ]
     }
   },
   "pages": [
@@ -2290,15 +2379,6 @@
       "group": "Výdavky a počty"
     },
     {
-      "id": "sezonnost",
-      "label": "Sezónnosť",
-      "description": "Mesačné náklady na dôchodky v mriežke rok × kalendárny mesiac. Vidno v nej januárovú valorizáciu aj decembrové vyplatenie 13. dôchodku.",
-      "views": [
-        "sezonnost_mriezka"
-      ],
-      "group": "Výdavky a počty"
-    },
-    {
       "id": "pohyb",
       "label": "Pohyb v čase",
       "description": "Ako sa dôchodcovia v čase vymieňajú: kto prichádza a odkiaľ, kto odchádza, s akým dôchodkom, a ako sa posúvajú celé druhy dôchodku.",
@@ -2379,11 +2459,13 @@
     {
       "id": "pilier2",
       "label": "II. pilier",
-      "description": "Vplyv účasti v II. pilieri na starobný dôchodok z I. piliera: krátenie dôchodku podľa roku priznania, počet krátených dôchodkov a úspora výdavkov I. piliera.",
+      "description": "Vplyv účasti v II. pilieri na starobný dôchodok z I. piliera — krátenie dôchodku podľa roku priznania, počet krátených dôchodkov a úspora výdavkov I. piliera — a rozsah II. piliera: počet klientov a majetok v dôchodkových fondoch. Klienti a majetok sú z prehľadov ADSS, ostatné údaje zo Sociálnej poisťovne.",
       "views": [
         "znizenie_pilier2",
         "rrz_kratenie_pocet",
-        "kratenie_uspora"
+        "kratenie_uspora",
+        "pilier2_sporitelia",
+        "pilier2_aktiva"
       ],
       "group": "II. pilier"
     },
@@ -4422,239 +4504,8 @@
         "podiel": "Podiel (%)"
       },
       "note": [
-        "B",
-        "e",
-        "z",
-        " ",
-        "d",
-        "ô",
-        "c",
-        "h",
-        "o",
-        "d",
-        "c",
-        "o",
-        "v",
-        ",",
-        " ",
-        "k",
-        "t",
-        "o",
-        "r",
-        "í",
-        " ",
-        "p",
-        "r",
-        "a",
-        "c",
-        "u",
-        "j",
-        "ú",
-        " ",
-        "l",
-        "e",
-        "n",
-        " ",
-        "a",
-        "k",
-        "o",
-        " ",
-        "S",
-        "Z",
-        "Č",
-        "O",
-        " ",
-        "(",
-        "2",
-        "0",
-        "2",
-        "6",
-        ":",
-        " ",
-        "1",
-        "1",
-        " ",
-        "9",
-        "0",
-        "4",
-        ")",
-        " ",
-        "—",
-        " ",
-        "i",
-        "c",
-        "h",
-        " ",
-        "p",
-        "r",
-        "í",
-        "j",
-        "e",
-        "m",
-        " ",
-        "s",
-        "a",
-        " ",
-        "v",
-        " ",
-        "m",
-        "a",
-        "t",
-        "i",
-        "c",
-        "i",
-        "a",
-        "c",
-        "h",
-        " ",
-        "n",
-        "e",
-        "s",
-        "l",
-        "e",
-        "d",
-        "u",
-        "j",
-        "e",
-        ".",
-        " ",
-        "P",
-        "á",
-        "s",
-        "m",
-        "a",
-        " ",
-        "s",
-        "ú",
-        " ",
-        "d",
-        "e",
-        "c",
-        "i",
-        "l",
-        "y",
-        " ",
-        "p",
-        "r",
-        "a",
-        "c",
-        "o",
-        "v",
-        "n",
-        "é",
-        "h",
-        "o",
-        " ",
-        "p",
-        "r",
-        "í",
-        "j",
-        "m",
-        "u",
-        " ",
-        "z",
-        " ",
-        "r",
-        "e",
-        "p",
-        "o",
-        "r",
-        "t",
-        "u",
-        " ",
-        "(",
-        "P",
-        "1",
-        " ",
-        "=",
-        " ",
-        "D",
-        "1",
-        " ",
-        "…",
-        ")",
-        ";",
-        " ",
-        "h",
-        "r",
-        "a",
-        "n",
-        "i",
-        "c",
-        "e",
-        " ",
-        "p",
-        "l",
-        "a",
-        "t",
-        "i",
-        "a",
-        " ",
-        "p",
-        "r",
-        "e",
-        " ",
-        "s",
-        "e",
-        "p",
-        "t",
-        "e",
-        "m",
-        "b",
-        "e",
-        "r",
-        " ",
-        "2",
-        "0",
-        "2",
-        "6",
-        ",",
-        " ",
-        "v",
-        " ",
-        "r",
-        "o",
-        "k",
-        "o",
-        "c",
-        "h",
-        " ",
-        "2",
-        "0",
-        "2",
-        "4",
-        " ",
-        "a",
-        " ",
-        "2",
-        "0",
-        "2",
-        "5",
-        " ",
-        "s",
-        "a",
-        " ",
-        "l",
-        "í",
-        "š",
-        "i",
-        "a",
-        " ",
-        "o",
-        " ",
-        "n",
-        "i",
-        "e",
-        "k",
-        "o",
-        "ľ",
-        "k",
-        "o",
-        " ",
-        "e",
-        "u",
-        "r",
-        "."
+        "Bez SZČO — dôchodcovia, ktorí pracujú len ako SZČO (2026: 14 186), v maticiach nie sú, lebo ich príjem sa v nich nesleduje.",
+        "Pásma — decily pracovného príjmu z reportu (P1 = D1 …); hranice platia pre september 2026, v rokoch 2024 a 2025 sa líšia o niekoľko eur."
       ]
     },
     "prac_b_podiel": {
@@ -5566,51 +5417,6 @@
         "Priemerný reálny starobný dôchodok — zmena stavu december oproti decembru; 2026 september oproti decembru 2025."
       ]
     },
-    "sezonnost_mriezka": {
-      "type": "heatmap",
-      "title": "Mesačné náklady na dôchodky: rok × mesiac",
-      "subtitle": "V roku 2024 mesačné náklady rástli postupne (z 893 na 934 mil. €), v rokoch 2025 a 2026 sa zvýšili najmä v januári a potom takmer stáli. December je takmer dvojnásobný: 1 751 mil. € v roku 2024 a 1 861 mil. € v roku 2025.",
-      "dataset": "rrz_davky_mesacne",
-      "x": "mesiac_roka",
-      "y": "rok",
-      "value": "naklady_mil_eur",
-      "unit": "mil. EUR",
-      "decimals": 0,
-      "xTickFormat": "monthName",
-      "size": "m",
-      "span": 12,
-      "transform": [
-        {
-          "kind": "year",
-          "from": "mesiac",
-          "into": "rok",
-          "monthInto": "mesiac_roka"
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "rok",
-            "mesiac_roka"
-          ],
-          "value": "naklady_mil_eur",
-          "as": "sum"
-        }
-      ],
-      "tableColumns": [
-        "rok",
-        "mesiac_roka",
-        "naklady_mil_eur"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "mesiac_roka": "Mesiac",
-        "naklady_mil_eur": "Náklady (mil. €)"
-      },
-      "note": [
-        "Náklady — všetky druhy dôchodku, 13. dôchodok a štátne dávky spolu.",
-        "Rok 2026 — október až december ešte nie sú v dátach."
-      ]
-    },
     "tab_naklady_rocne": {
       "type": "table",
       "title": "Náklady na dôchodky podľa druhu, ročne",
@@ -5775,6 +5581,86 @@
         "Roky — 2024 a 2025; rok 2026 je zatiaľ len január – september a s celými rokmi sa nedá porovnať."
       ],
       "frameAfterTransform": true
+    },
+    "pilier2_sporitelia": {
+      "type": "area-stacked",
+      "title": "Koľko ľudí sporí v II. pilieri",
+      "subtitle": "Klientov II. piliera pribudlo od konca januára 2024 do konca októbra 2026 z 1,86 na 2,13 mil. Takmer celý prírastok pripadá na predvolenú investičnú stratégiu (z 660 tis. na 920 tis.); mimo nej je stále okolo 1,2 mil. ľudí.",
+      "dataset": "pilier2_sporitelia",
+      "x": "mesiac",
+      "y": "pocet",
+      "series": "strategia",
+      "unit": "osôb",
+      "decimals": 0,
+      "xTickFormat": "month",
+      "yLabel": "klientov ku koncu mesiaca",
+      "size": "m",
+      "span": 6,
+      "transform": [
+        {
+          "kind": "unpivot",
+          "keep": [
+            "mesiac"
+          ],
+          "only": [
+            "sporitelia_pis",
+            "sporitelia_mimo_pis"
+          ],
+          "into": "strategia",
+          "value": "pocet"
+        },
+        {
+          "kind": "rename",
+          "column": "strategia",
+          "map": {
+            "sporitelia_pis": "V predvolenej stratégii",
+            "sporitelia_mimo_pis": "Mimo predvolenej stratégie"
+          }
+        }
+      ],
+      "tableColumns": [
+        "mesiac",
+        "strategia",
+        "pocet"
+      ],
+      "labels": {
+        "mesiac": "Mesiac",
+        "strategia": "Investičná stratégia",
+        "pocet": "Klienti"
+      },
+      "note": [
+        "Zdroj — Asociácia dôchodkových správcovských spoločností (ADSS), nie Sociálna poisťovňa. V dátach RRZ počet sporiteľov nie je: report aj export sledujú poberateľov dôchodkov, nie poistencov.",
+        "Klienti — sporitelia a asi 5 – 6 tis. poberateľov dávok z II. piliera, stav ku koncu mesiaca. Súčet oboch stratégií sa od počtu klientov v prehľade ADSS môže líšiť o desiatky osôb."
+      ]
+    },
+    "pilier2_aktiva": {
+      "type": "bar-stacked",
+      "title": "Majetok sporiteľov v II. pilieri",
+      "subtitle": "Majetok vzrástol zo 17,1 mld. € (koniec 2024) na 22,2 mld. € (27. 11. 2026). Negarantované fondy pribrali 6,1 mld. € (z 12,3 na 18,4 mld. €), garantované dlhopisové majú o 1,1 mld. € menej (3,8 mld. € oproti 4,9 mld. €).",
+      "dataset": "pilier2_aktiva",
+      "x": "stav",
+      "y": "aktiva_mil_eur",
+      "series": "typ_fondov",
+      "unit": "mil. EUR",
+      "decimals": 0,
+      "yLabel": "mil. €",
+      "size": "m",
+      "span": 6,
+      "tableColumns": [
+        "datum",
+        "typ_fondov",
+        "aktiva_mil_eur"
+      ],
+      "labels": {
+        "datum": "Dátum",
+        "stav": "Stav k",
+        "typ_fondov": "Fondy",
+        "aktiva_mil_eur": "Majetok (mil. €)"
+      },
+      "note": [
+        "Zdroj — Asociácia dôchodkových správcovských spoločností (ADSS), nie Sociálna poisťovňa. Z dát RRZ sa majetok dopočítať nedá: krátenie dôchodku z I. piliera závisí od dĺžky účasti v II. pilieri, nie od toho, koľko sporiteľ na účte má.",
+        "Majetok — čistá hodnota majetku (NAV) všetkých dôchodkových fondov k poslednému zverejnenému dňu roka (2026: 27. novembra)."
+      ]
     }
   }
 }

@@ -44,8 +44,8 @@ Všetkých osem prepne na reálne **jeden súbor**: `data/vstup/starobni_podla_v
 | Ukazovateľ | Stav | Súbor |
 |---|---|---|
 | Priemerná doba poberania dôchodku pre zomretých starobných dôchodcov | reálne 2024 – 2026 (dávka 8), syntetický rad zmazaný | `data/rrz_doba_poberania.csv`, `data/rrz_doba_histogram.csv` |
-| Aktíva dôchodkového systému v II. pilieri | zmazané v dávke 14 — nie je vo vlastných dátach | — |
-| Počet sporiteľov v II. pilieri | zmazané v dávke 14 — nie je vo vlastných dátach | — |
+| Aktíva dôchodkového systému v II. pilieri | hotové (dávka 15), prehľady ADSS | `data/vstup/pilier2_aktiva.csv` |
+| Počet sporiteľov v II. pilieri | hotové (dávka 15), prehľady ADSS | `data/vstup/pilier2_sporitelia.csv` |
 
 Ani jeden z týchto jedenástich ukazovateľov **nie je** v zošitoch, ktoré sú v
 `data/zdroj/`. Prehľadal som ich na kľúčové slová (vek, pohlavie, sporiteľ,
@@ -348,7 +348,7 @@ generácií a II. pilier (aktíva, sporitelia) a generátor `tools/gen_vstup.py`
 |---|---|---|---|
 | Mesačné náklady podľa druhu (vrátane 13. dôchodku a štátnych dávok) | hotové, hárok `Mesacne_naklady_podla_druhu` | *Výdavky* | `data/rrz_davky_mesacne.csv` |
 | Náklady ročne a podiely druhov 2024 – 2026 | hotové, súčet mesiacov; import kontroluje zhodu s ročnými nákladmi v hárku statistiky | *Výdavky* | `data/rrz_davky_mesacne.csv` |
-| Sezónnosť: mriežka rok × mesiac (namiesto 3D povrchu, ktorý pri troch rokoch nemá čo ukázať) | hotové | *Sezónnosť* | `data/rrz_davky_mesacne.csv` |
+| Sezónnosť: mriežka rok × mesiac (namiesto 3D povrchu, ktorý pri troch rokoch nemá čo ukázať) | zmazané v dávke 15 | — | `data/rrz_davky_mesacne.csv` |
 | Bubliny druhov: index 01/2024 = 100, mesačné snímky | hotové, počty, priemery (`Priemerne_dochodky_mesacne`) a náklady | *Pohyb v čase* | `data/rrz_davky_mesacne.csv` |
 | Miera odchodu zo starobného dôchodku podľa veku a pohlavia, 2024 a 2025 | hotové, export (stav + odchody podľa veku) | *Doba poistenia a poberania* | `data/rrz_vek_druh.csv` |
 | Dátový katalóg: náklady ročne, počty, priemery, dôchodcovia podľa počtu dôchodkov | hotové | *Dátový katalóg* | `rrz_naklady_druh`, `rrz_davky_mesacne`, `rrz_sucasne_poberanie` |
@@ -364,9 +364,34 @@ než náklady v reporte; od 2025 sedia presne (ostatné druhy sedia vždy). Web 
 
 ---
 
+## Dávka 15 (zadané 2026-12, II. pilier z ADSS, Sezónnosť preč)
+
+Stránka Sezónnosť je zmazaná. Na stránku II. pilier pribudli klienti podľa investičnej
+stratégie (mesačne, január 2024 – október 2026) a majetok fondov (garantované a
+negarantované, k 27. 12. 2024, 23. 12. 2025 a 27. 11. 2026) — ručný prepis z prehľadov
+ADSS, zdroj na karte je ADSS.
+
+Z dát RRZ sa to dopočítať nedá. Report a export opisujú poberateľov dôchodkov, nie
+poistencov, takže aktívnych sporiteľov v nich niet; krátení poberatelia (85 436
+v 2026, starobní a predčasní) sú len tí sporitelia, ktorí už poberajú dôchodok. Percento krátenia hovorí,
+koľko z I. piliera sporiteľ nedostane za roky účasti v II. pilieri — nie koľko má na
+účte; to závisí od odvedených príspevkov, výnosov fondov a poplatkov.
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Koľko ľudí sporí v II. pilieri (v predvolenej stratégii a mimo nej) | hotové, ADSS | *II. pilier* | `data/vstup/pilier2_sporitelia.csv` |
+| Majetok sporiteľov v II. pilieri (garantované a negarantované fondy) | hotové, ADSS | *II. pilier* | `data/vstup/pilier2_aktiva.csv` |
+
+Opravené: poznámka pod grafom pracujúcich podľa decilu a pásma príjmu bola rozsypaná na
+písmená (počet „len SZČO" prepočítaný na september 2026: 14 186); validácia to už odmietne.
+Časová os s dvomi až tromi rokmi má popisy len pri januári a júli.
+
+---
+
 ## Čo treba dodať
 
-Nič — všetky karty stoja na reporte a exporte zo Staty. Po novom reporte stačí
+Nič — všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS
+(po novom prehľade prepísať riadky v `data/vstup/pilier2_*.csv`). Po novom reporte stačí
 spustiť výťahy a import (`CLAUDE.md`, „Príkazy") a prepočítať podnadpisy a kontrolné
 čísla, ktoré `npm run validate` označí. Zadanie exportu je v
 [STATA_EXPORT_PRE_WEB.md](STATA_EXPORT_PRE_WEB.md).
@@ -375,7 +400,8 @@ spustiť výťahy a import (`CLAUDE.md`, „Príkazy") a prepočítať podnadpis
 
 ## Ako to na webe vyzerá dnes
 
-Dvadsať stránok, všetky s vlastnými dátami a bez prázdnej karty. Syntetické dáta ani
+Devätnásť stránok bez prázdnej karty, všetky s dátami RRZ okrem klientov a majetku
+II. piliera (ADSS). Syntetické dáta ani
 odznak „Syntetické dáta" na webe nie sú.
 
 ## Ďalšie dávky

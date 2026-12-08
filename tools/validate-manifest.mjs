@@ -232,6 +232,15 @@ for (const [id, v] of Object.entries(views)) {
   for (const key of req) if (v[key] == null) err(`view "${id}" (${v.type}): chýba povinný kľúč "${key}"`);
 
   if (!v.title) warn(`view "${id}": chýba "title"`);
+  // Poznámka je zoznam viet. Reťazec rozsypaný na písmená (list("…") v skripte)
+  // vykreslí pod grafom stĺpec po jednom znaku a kartu natiahne na tisíce pixelov.
+  if (v.note != null) {
+    const notes = Array.isArray(v.note) ? v.note : [v.note];
+    if (notes.some(n => typeof n !== 'string'))
+      err(`view "${id}": "note" má byť text alebo zoznam textov`);
+    else if (notes.length > 1 && notes.filter(n => n.trim().length <= 1).length >= 3)
+      err(`view "${id}": "note" je rozsypaný na jednotlivé znaky (${notes.length} položiek) — má byť zoznam viet`);
+  }
   // Dolná hranica šírky prepína plochu do posúvateľného režimu, takže preklep
   // („minWidth": "660") by graf ticho nechal na šírke okna.
   if (v.minWidth != null && (typeof v.minWidth !== 'number' || v.minWidth < 280))

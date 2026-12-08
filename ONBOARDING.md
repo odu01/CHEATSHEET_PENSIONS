@@ -1,7 +1,7 @@
 # Prehľad dôchodkového systému — odovzdanie projektu
 
 Vitaj. Tento repozitár je **dátové rozhranie k slovenskému dôchodkovému (PAYGO)
-systému**: 20 stránok, 62 grafov a tabuliek, 45 datasetov. Je to statický web bez
+systému**: 19 stránok, 63 grafov a tabuliek, 47 datasetov. Je to statický web bez
 build stepu — koreň repozitára je priamo to, čo sa nasadí na GitHub Pages.
 
 Tento dokument je úvod pre človeka aj pre Clauda. Operatívne pravidlá projektu
@@ -23,7 +23,7 @@ preklep v názve stĺpca spadne pri `npm run validate`, nie až na webe.
 ```bash
 npm run serve      # http://localhost:8080
 npm run validate   # musí prejsť: manifest + vstupné súbory + paleta
-npm run shots      # vykreslí 20 stránok × 3 prostredia do screenshots/
+npm run shots      # vykreslí 19 stránok × 3 prostredia do screenshots/
 ```
 
 `npm run shots` potrebuje Playwright (`npm install`); ostatné nemá žiadne
@@ -36,9 +36,11 @@ verziách.
 |---|---|---|
 | Manažérsky prehľad dôchodkového systému (Kancelária RRZ) | počty, priemery a náklady podľa druhu po mesiacoch, tri definície priemerného dôchodku, muži vs. ženy, prechody, pracujúci dôchodcovia, krátenie za II. pilier, dĺžka poberania, celá legislatívna parametrika | `data/rrz_*.csv`, `data/par_*.csv` |
 | Export agregátov zo Staty (Kancelária RRZ) | percentily, pásma po 50 €, POMB, vek k stavu a odchody, novopriznaní | `data/rrz_*.csv` |
+| ADSS — mesačné prehľady (ručný prepis) | klienti II. piliera podľa investičnej stratégie, majetok fondov | `data/vstup/pilier2_*.csv` |
 
 Oba zdroje sú dáta Sociálnej poisťovne v spracovaní Kancelárie RRZ, január 2024 –
-september 2026. Verejné zošity SP, Eurostat ani syntetické rady web nepoužíva.
+september 2026; jedinou výnimkou je II. pilier z ADSS. Verejné zošity SP, Eurostat
+ani syntetické rady web nepoužíva.
 Výťahy sú commitnuté v `data/zdroj/` a CI overuje, že sa z nich CSV dá znova
 vyrobiť **byte na byte**. Generované CSV sa preto neupravujú ručne — najbližší
 import ich prepíše a CI to zachytí.

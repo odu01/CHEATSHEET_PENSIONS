@@ -299,7 +299,8 @@ hlavičku. Názvy hárkov ani texty hlavičiek preto nemeň:
 Tieto dáta zo Sociálnej poisťovne nepochádzajú, a keďže web stojí len na vlastných
 dátach, od decembra 2026 ich nezobrazuje:
 
-- **II. pilier, aktíva a počet sporiteľov** (NBS, ADSS) — karty zmazané.
+- **II. pilier, aktíva a počet sporiteľov** — ručne prepísané z prehľadov ADSS
+  (`data/vstup/pilier2_*.csv`), zdroj na karte je ADSS.
 - **Prežitie generácií** (ŠÚ SR, Human Mortality Database) — karta zmazaná; stránka
   Doba poistenia a poberania namiesto nej ukazuje mieru odchodu zo SD podľa veku z
   hárku `Web_vek_stav_odchody`.
