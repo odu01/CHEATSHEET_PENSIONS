@@ -52,7 +52,7 @@ objavujú len tam, kde sú vlastnosťou dnešných poberateľov (rok priznania) 
 históriou parametrov z hárku `parametre`. Verejné zošity SP, Eurostat ani
 syntetické rady web nepoužíva. Výnimkou sú počet klientov a majetok II. piliera,
 ktoré v dátach RRZ nie sú: sú ručne prepísané z prehľadov ADSS a karta to uvádza
-v zdroji aj v poznámke.
+v zdroji.
 
 Evidencia zadaných ukazovateľov je v
 **[docs/POZADOVANE_UKAZOVATELE.md](docs/POZADOVANE_UKAZOVATELE.md)**. Posledná vizuálna kontrola a jej nálezy: **[docs/VIZUALNY_AUDIT.md](docs/VIZUALNY_AUDIT.md)**.

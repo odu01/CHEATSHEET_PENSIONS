@@ -5629,7 +5629,6 @@
         "pocet": "Klienti"
       },
       "note": [
-        "Zdroj — Asociácia dôchodkových správcovských spoločností (ADSS), nie Sociálna poisťovňa. V dátach RRZ počet sporiteľov nie je: report aj export sledujú poberateľov dôchodkov, nie poistencov.",
         "Klienti — sporitelia a asi 5 – 6 tis. poberateľov dávok z II. piliera, stav ku koncu mesiaca. Súčet oboch stratégií sa od počtu klientov v prehľade ADSS môže líšiť o desiatky osôb."
       ]
     },
@@ -5658,7 +5657,6 @@
         "aktiva_mil_eur": "Majetok (mil. €)"
       },
       "note": [
-        "Zdroj — Asociácia dôchodkových správcovských spoločností (ADSS), nie Sociálna poisťovňa. Z dát RRZ sa majetok dopočítať nedá: krátenie dôchodku z I. piliera závisí od dĺžky účasti v II. pilieri, nie od toho, koľko sporiteľ na účte má.",
         "Majetok — čistá hodnota majetku (NAV) všetkých dôchodkových fondov k poslednému zverejnenému dňu roka (2026: 27. novembra)."
       ]
     }

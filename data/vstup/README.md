@@ -13,7 +13,7 @@ súbory boli v decembri 2026 zmazané spolu s generátorom `tools/gen_vstup.py`.
 Report RRZ sleduje poberateľov dôchodkov, nie sporiteľov, preto počet klientov a
 majetok II. piliera z neho nevzniknú (krátenie dôchodku závisí od rokov účasti, nie
 od zostatku na účte). Oba súbory sú ručný prepis verejných prehľadov Asociácie
-dôchodkových správcovských spoločností (ADSS); karta uvádza ADSS v zdroji aj v poznámke.
+dôchodkových správcovských spoločností (ADSS); karta uvádza ADSS v zdroji.
 
 | Súbor | Obsah | Prehľad ADSS |
 |---|---|---|

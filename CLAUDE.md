@@ -46,8 +46,8 @@ zošity SP, Eurostat ani syntetické rady sa nepoužívajú (zmazané 12/2026) a
 pred 2024 sa neukazujú — okrem roku priznania dnešných poberateľov a histórie
 parametrov z hárku `parametre`. **Jediná výnimka:** počet klientov a majetok
 II. piliera (v dátach RRZ nie sú — report sleduje poberateľov, nie sporiteľov) sú
-ručne prepísané z prehľadov ADSS do `data/vstup/pilier2_*.csv`; zdroj pod kartou aj
-v poznámke je ADSS (`data/vstup/README.md`).
+ručne prepísané z prehľadov ADSS do `data/vstup/pilier2_*.csv`; zdroj pod kartou
+je ADSS (`data/vstup/README.md`), poznámka ho neopakuje.
 
 ## Pravidlá, ktoré sa nedajú uhádnuť z kódu
 
