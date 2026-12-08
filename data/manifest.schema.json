@@ -55,7 +55,7 @@
           "illustrative": {
             "type": "boolean",
             "default": false,
-            "description": "true = čísla nie sú merané. Karta dostane výstražný odznak a validácia prestane vyžadovať zdroj. Zároveň je to prepínač pre tools/gen_vstup.py: kým je nastavený, generátor smie súbor prepisovať; keď sa zmaže, súbor je považovaný za reálne dáta a generátor sa ho nedotkne."
+            "description": "true = čísla nie sú merané. Karta dostane výstražný odznak a validácia prestane vyžadovať zdroj."
           },
           "note": {
             "type": "string",

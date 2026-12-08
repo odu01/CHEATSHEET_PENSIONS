@@ -210,7 +210,7 @@ Skelet teda áno, jadro nie. Súčasný web má z toho projektu tvar, nie obsah.
 
 Nie je to v tejto dodávke, lebo si to nežiadal, ale je to logické pokračovanie:
 
-1. ~~**Skript na import z Excelu**~~ — hotové: `tools/import_sp.py` prevádza zošity
+1. ~~**Skript na import z Excelu**~~ — hotové (od 12/2026 zmazané spolu so zošitmi SP; web stojí len na dátach RRZ): `tools/import_sp.py` prevádzal zošity
    Sociálnej poisťovne z `data/zdroj/` a kontroluje súčty proti riadku „Celkom".
    Pozri `docs/ZDROJOVE_DATA.md`.
 2. **Vlastné rozpätie rokov ako filter** — filtre teraz filtrujú podľa hodnoty

@@ -1,7 +1,7 @@
 # Prehľad dôchodkového systému — odovzdanie projektu
 
 Vitaj. Tento repozitár je **dátové rozhranie k slovenskému dôchodkovému (PAYGO)
-systému**: 21 stránok, 65 grafov a tabuliek, 59 datasetov. Je to statický web bez
+systému**: 20 stránok, 62 grafov a tabuliek, 45 datasetov. Je to statický web bez
 build stepu — koreň repozitára je priamo to, čo sa nasadí na GitHub Pages.
 
 Tento dokument je úvod pre človeka aj pre Clauda. Operatívne pravidlá projektu
@@ -23,7 +23,7 @@ preklep v názve stĺpca spadne pri `npm run validate`, nie až na webe.
 ```bash
 npm run serve      # http://localhost:8080
 npm run validate   # musí prejsť: manifest + vstupné súbory + paleta
-npm run shots      # vykreslí 21 stránok × 3 prostredia do screenshots/
+npm run shots      # vykreslí 20 stránok × 3 prostredia do screenshots/
 ```
 
 `npm run shots` potrebuje Playwright (`npm install`); ostatné nemá žiadne
@@ -34,18 +34,14 @@ verziách.
 
 | zdroj | čo z neho je | kde |
 |---|---|---|
-| Sociálna poisťovňa — mesačné a ročné zošity | výdavky, počty, priemerné dôchodky 2009–2026 | `data/sp_*.csv` |
-| Manažérsky prehľad dôchodkového systému (Kancelária RRZ) | tri definície priemerného dôchodku, muži vs. ženy, krátenie za II. pilier, dĺžka poberania, náklady podľa druhu, celá legislatívna parametrika | `data/rrz_*.csv`, `data/par_*.csv` |
-| model kalibrovaný na zverejnené kotvy | to, čo v zošitoch nie je (rozdelenie po pásmach, prežitie generácií, matica prechodov) | `data/vstup/*.csv` |
+| Manažérsky prehľad dôchodkového systému (Kancelária RRZ) | počty, priemery a náklady podľa druhu po mesiacoch, tri definície priemerného dôchodku, muži vs. ženy, prechody, pracujúci dôchodcovia, krátenie za II. pilier, dĺžka poberania, celá legislatívna parametrika | `data/rrz_*.csv`, `data/par_*.csv` |
+| Export agregátov zo Staty (Kancelária RRZ) | percentily, pásma po 50 €, POMB, vek k stavu a odchody, novopriznaní | `data/rrz_*.csv` |
 
-Zdrojové zošity sú commitnuté v `data/zdroj/` a CI overuje, že sa z nich CSV dá
-znova vyrobiť **byte na byte**. Generované CSV sa preto neupravujú ručne —
-najbližší import ich prepíše a CI to zachytí.
-
-Syntetické datasety majú na karte odznak **„Syntetické dáta"** a v zdroji
-vypísané kotvy, na ktorých model stojí. Keď prídu reálne čísla, prepíšu sa
-hodnoty vo vstupnom súbore a v manifeste sa zmaže `illustrative` — generátor nad
-tým súborom stráca právo.
+Oba zdroje sú dáta Sociálnej poisťovne v spracovaní Kancelárie RRZ, január 2024 –
+september 2026. Verejné zošity SP, Eurostat ani syntetické rady web nepoužíva.
+Výťahy sú commitnuté v `data/zdroj/` a CI overuje, že sa z nich CSV dá znova
+vyrobiť **byte na byte**. Generované CSV sa preto neupravujú ručne — najbližší
+import ich prepíše a CI to zachytí.
 
 ## Čo je hotové a čo zostáva
 

@@ -59,7 +59,7 @@ Správna hranica nie je „veľa malých verzus jeden veľký", ale **granularit
 > dimenzií, patria do jedného súboru ako dva stĺpce. Dva javy s inou kombináciou
 > patria do dvoch súborov.
 
-Preto `pilier2.csv` má aktíva aj sporiteľov v jednom súbore (oboje je „za mesiac"),
+Preto `rrz_davky_mesacne.csv` má počet, priemer aj náklady v jednom súbore (všetko je „za mesiac × druh"),
 `doba_poberania.csv` má priemer aj počet zomretých (oboje „za rok × pohlavie"), a
 prežitie generácií je zvlášť (má dimenziu `kohorta`, ktorú nikto iný nemá).
 
@@ -147,13 +147,13 @@ nevedia, a ten, kto dáta dodáva, nemusí nič pivotovať.
 
 | | `data/*.csv` | `data/vstup/*.csv` |
 |---|---|---|
-| vzniká | `npm run data` zo zošitov v `data/zdroj/` | ručne (dnes `npm run vstup:gen`) |
+| vzniká | `npm run data:rrz` z výťahov v `data/zdroj/` | ručne (dnes prázdne) |
 | ručná úprava | nie, import prepíše | áno, presne na to sú |
-| kontroluje | kontrolné súčty proti riadku „Celkom" v zošite | `npm run vstup`: kontrakt, slovník, kontrolné súčty |
-| CI overuje | zhodu s zošitmi | zhodu s generátorom, kým je dataset syntetický |
+| kontroluje | kontrolné súčty proti riadkom „Spolu" v reporte | `npm run vstup`: kontrakt, slovník, kontrolné súčty |
+| CI overuje | zhodu s výťahmi | kontrakt |
 
-Keď do vstupného súboru prídu reálne čísla a v manifeste sa zmaže `illustrative`,
-generátor nad tým súborom stráca právo — už ho neprepíše a CI prestane porovnávať.
+Syntetický generátor (`tools/gen_vstup.py`) bol v decembri 2026 zmazaný spolu s
+poslednými syntetickými súbormi; web dnes zobrazuje len dáta RRZ.
 
 ## Zhrnutie pravidiel
 

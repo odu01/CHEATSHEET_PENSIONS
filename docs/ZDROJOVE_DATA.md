@@ -1,5 +1,12 @@
 # Zdrojové dáta Sociálnej poisťovne
 
+> **Historický dokument.** Od decembra 2026 web verejné zošity SP nepoužíva:
+> všetky karty stoja na dátach Sociálnej poisťovne v spracovaní Kancelárie RRZ
+> (manažérsky prehľad a export zo Staty, január 2024 – september 2026). Zošity
+> `SP_*.xlsx`, skript `tools/import_sp.py` a súbory `data/sp_*.csv` boli zmazané;
+> ostávajú v histórii gitu. Nižšie je pôvodný opis — hodí sa, ak by sa verejné
+> zošity niekedy vracali.
+
 Všetky čísla na webe pochádzajú z piatich zošitov v `data/zdroj/`. CSV v `data/`
 sú z nich vygenerované skriptom `tools/import_sp.py`, ktorý je commitnutý spolu s
 nimi — dá sa teda kedykoľvek overiť, čo z čoho vzniklo.

@@ -19,8 +19,13 @@ nič viac, lebo repozitár je zároveň zverejnený web:
                                   dôchodky na príspevky faktorov (t−1 a t), v eurách;
                                   ostatné stĺpce hárku (náklady podľa druhu, pomocné
                                   stĺpce grafu) sa nepublikujú
-  Mesacne_naklady_podla_druhu     len počet mesiacov v každom roku — hovorí, či je
-                                  rozklad za celý rok, alebo za jeho začiatok
+  Mesacne_naklady_podla_druhu     mesiac → náklady na osem položiek (šesť druhov,
+                                  13. dôchodok, štátne dávky) a ich súčet, v eurách;
+                                  medzimesačný rozklad vpravo sa nepublikuje. Z hárku sa
+                                  berie aj počet mesiacov v roku (či je rozklad za celý rok)
+  Priemerne_dochodky_mesacne      mesiac → priemerný dôchodok šiestich druhov za všetkých
+                                  poberateľov; priemery novopriznaných, starých,
+                                  odchádzajúcich a sólo dôchodkov sa nepublikujú
   Data_decilove_rozdelenie        medián každého decilu (= 5., 15., …, 95. percentil)
                                   troch mier dôchodku za 2024 – 2026 — z nich sú boxploty
   Distribucia_SD_50               počet reálnych SD po pásmach 50 € podľa pohlavia,
@@ -95,6 +100,29 @@ MESACNE_STLPCE = (
     "Vdovské/vdovecké dôchodkové dávky",
     "Sirotské dôchodkové dávky",
 )
+# Mesačné náklady podľa druhu (v eurách) — osem položiek a súčet v poradí reportu.
+NAKLADY_STLPCE = (
+    "Mesiac",
+    "Náklady na starobné dôchodky",
+    "Náklady na predčasné starobné dôchodky",
+    "Náklady na invalidné dôchodky do 70%",
+    "Náklady na invalidné dôchodky nad 70%",
+    "Náklady na vdovské/vdovecké dôchodky",
+    "Náklady na sirotské dôchodky",
+    "Náklady na 13. dôchodky",
+    "Náklady na štátne dávky",
+    "Súčet nákladov",
+)
+# Priemerný dôchodok za všetkých poberateľov druhu — šesť druhov v poradí reportu.
+PRIEMER_STLPCE = (
+    "Mesiac",
+    "Priemerný starobný dôchodok",
+    "Priemerný predčasný starobný dôchodok",
+    "Priemerný invalidný dôchodok do 70%",
+    "Priemerný invalidný dôchodok nad 70%",
+    "Priemerný vdovský/vdovecký dôchodok",
+    "Priemerný sirotský dôchodok",
+)
 # Hárky o pracujúcich dôchodcoch — bloky „Rok … | …" pod sebou, prvý stĺpec prázdny.
 PRAC_HARKY = (
     "Prac_pocet_decil_vek", "Prac_podiel_decil_vek",
@@ -161,25 +189,33 @@ def popisne_bloky(ws) -> list[list]:
     return out
 
 
-def mesacne_davky(ws) -> list[list]:
-    """Vyberie z mesačného hárku počet dávok šiestich druhov dôchodku.
+def mesacne_stlpce(ws, harok: str, stlpce: tuple[str, ...]) -> list[list]:
+    """Vyberie z mesačného hárku stĺpce podľa názvu, len riadky mesiacov.
 
     Vstup:  ws — hárok openpyxl (read-only); 1. riadok hlavička, ďalej riadok za mesiac
-            so stĺpcom A ako dátum
-    Výstup: list riadkov (list[7]) — hlavička MESACNE_STLPCE a riadky mesiacov
-    Príklad: 01/2024 – 06/2026 → 1 + 30 riadkov
+            so stĺpcom „Mesiac" ako dátum (pri viacerých stĺpcoch „Mesiac" platí prvý)
+            harok (str) — meno hárku do chybovej správy
+            stlpce (tuple[str]) — názvy stĺpcov v poradí výstupu, prvý je „Mesiac"
+    Výstup: list riadkov (list[len(stlpce)]) — hlavička stlpce a riadky mesiacov
+    Príklad: mesacne_stlpce(ws, "Poc_davok_podla_druhu_doch_mes", MESACNE_STLPCE)
+             → 01/2024 – 09/2026 = 1 + 33 riadkov
     """
     rows = list(ws.iter_rows(values_only=True))
     head = [str(v).strip() if v is not None else "" for v in rows[0]]
     idx = []
-    for name in MESACNE_STLPCE:
+    for name in stlpce:
         if name not in head:
-            sys.exit(f"Poc_davok_podla_druhu_doch_mes: chýba stĺpec „{name}“")
+            sys.exit(f"{harok}: chýba stĺpec „{name}“")
         idx.append(head.index(name))
-    out = [list(MESACNE_STLPCE)]
+    out = [list(stlpce)]
     for r in rows[1:]:
         if isinstance(r[idx[0]], datetime):
-            out.append([r[i] for i in idx])
+            vals = [r[i] for i in idx]
+            if any(not isinstance(v, (int, float)) for v in vals[1:]):
+                sys.exit(f"{harok}: mesiac {r[idx[0]]:%Y-%m} nemá všetky hodnoty")
+            out.append(vals)
+    if len(out) == 1:
+        sys.exit(f"{harok}: ani jeden riadok mesiaca")
     return out
 
 
@@ -345,7 +381,7 @@ def main(src: Path) -> None:
                  "Statistiky_doch_podla_pohlavia", "Pocet_exitov_SD_mesacne",
                  "Poc_pober_podla_dlzky_poberania", "Pocet_poberatelov_SD_podla_ODP",
                  "Znizenie_sd_percent_II_pilier", "Pocet_pober_podla_veku_druhu",
-                 "Pocet_poberatelov_podla_veku",
+                 "Pocet_poberatelov_podla_veku", "Priemerne_dochodky_mesacne",
                  *NEW_HARKY, *PRAC_HARKY):
         if name not in wb.sheetnames:
             sys.exit(f"V zošite chýba hárok {name}")
@@ -354,7 +390,14 @@ def main(src: Path) -> None:
     out.remove(out.active)
     for name, rows in (("Popisne_statistiky", popisne_bloky(wb["Popisne_statistiky"])),
                        ("Poc_davok_podla_druhu_doch_mes",
-                        mesacne_davky(wb["Poc_davok_podla_druhu_doch_mes"])),
+                        mesacne_stlpce(wb["Poc_davok_podla_druhu_doch_mes"],
+                                       "Poc_davok_podla_druhu_doch_mes", MESACNE_STLPCE)),
+                       ("Mesacne_naklady_podla_druhu",
+                        mesacne_stlpce(wb["Mesacne_naklady_podla_druhu"],
+                                       "Mesacne_naklady_podla_druhu", NAKLADY_STLPCE)),
+                       ("Priemerne_dochodky_mesacne",
+                        mesacne_stlpce(wb["Priemerne_dochodky_mesacne"],
+                                       "Priemerne_dochodky_mesacne", PRIEMER_STLPCE)),
                        ("Rozklad_zmeny_SD",
                         rozklad_sd(wb["Rocne_naklady_podla_druhu_doch"], mesiacov)),
                        ("Data_decilove_rozdelenie",

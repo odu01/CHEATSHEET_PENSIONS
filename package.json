@@ -11,8 +11,6 @@
     "validate:manifest": "node tools/validate-manifest.mjs",
     "validate:palette": "node tools/check-palette.mjs",
     "vstup": "node tools/check-vstup.mjs",
-    "vstup:gen": "python3 tools/gen_vstup.py",
-    "data": "python3 tools/import_sp.py",
     "data:rrz": "python3 tools/import_rrz.py",
     "data:rrz:extract": "python3 tools/extract_rrz_sheets.py",
     "data:rrz:detail": "python3 tools/extract_rrz_detail.py",

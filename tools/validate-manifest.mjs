@@ -71,6 +71,7 @@ function producedBy(pipeline) {
   const produced = new Set();
   for (const t of pipeline || []) {
     if (t.into) produced.add(t.into);
+    if (t.monthInto) produced.add(t.monthInto);      // year: kalendárny mesiac
     if (t.kind === 'unpivot') { produced.add(t.into || 'kategoria'); produced.add(t.value || 'hodnota'); }
     if (t.kind === 'aggregate') {
       if (t.values) for (const c of Object.keys(t.values)) produced.add(c);

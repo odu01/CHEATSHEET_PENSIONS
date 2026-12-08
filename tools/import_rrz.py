@@ -234,7 +234,7 @@ def doba_poberania(ws) -> None:
               ["rok", "pohlavie", "priemer_rokov", "median_rokov"], out)
 
 
-def naklady(ws) -> None:
+def naklady(ws) -> dict:
     top = find(ws, "Náklady podľa druhu dôchodku")
     head = find(ws, "Druh dôchodku", start=top)
     expect(ws, head, 2, "2024", "náklady podľa druhu")
@@ -263,6 +263,7 @@ def naklady(ws) -> None:
         for d in druhy:
             out.append([rok, d, r(sumy[d][j] / 1e6, 2), r(podiely[d][j], 4)])
     write_csv("rrz_naklady_druh.csv", ["rok", "druh", "naklady_mil_eur", "podiel_pct"], out)
+    return {(rok, d): v for rok, d, v, _ in out}
 
 
 def decily(ws) -> None:
@@ -534,25 +535,52 @@ def davky_druh_vyvoj(ws) -> list:
     return out
 
 
-def davky_mesacne(ws) -> None:
-    """Počet vyplácaných dávok podľa druhu po mesiacoch → rrz_davky_mesacne.csv.
+# Položky mesačných nákladov nad šesť druhov dôchodku — v poradí stĺpcov výťahu.
+NAKLADY_NAVYSE = ["13. dôchodok", "Štátne dávky"]
 
-    Vstup:  ws — hárok Poc_davok_podla_druhu_doch_mes z výťahu; hlavička + riadok za mesiac,
-            stĺpec A dátum, ďalej šesť druhov v poradí DRUHY
-    Výstup: žiadny; CSV s riadkom mesiac × druh (30 mesiacov × 6 = 180 riadkov)
-    Príklad: (2026-06, Starobný dôchodok) → 1125948
+
+def davky_mesacne(det, rocne: dict) -> None:
+    """Počet, priemer a náklady podľa druhu po mesiacoch → rrz_davky_mesacne.csv.
+
+    Vstup:  det — výťah RRZ_detail_druhy.xlsx; hárky Poc_davok_podla_druhu_doch_mes
+            (počet šiestich druhov), Priemerne_dochodky_mesacne (priemer za všetkých
+            poberateľov) a Mesacne_naklady_podla_druhu (osem položiek a súčet, v eurách);
+            hlavička + riadok za mesiac, stĺpec A dátum
+            rocne — výstup naklady() (dict {(rok, druh): mil. €}) na kontrolu súčtu
+    Výstup: žiadny; CSV s riadkom mesiac × druh: šesť druhov s počtom, priemerom a
+            nákladmi, 13. dôchodok a štátne dávky len s nákladmi (33 mesiacov × 8)
+    Príklad: (2026-09, Starobný dôchodok) → 1 127 540 dávok, 689,58 €, 777,528 mil. €
     """
-    rows = list(ws.iter_rows(values_only=True))
-    if clean(rows[0][0]) != "Mesiac" or len(rows[0]) < 7:
-        sys.exit("Poc_davok_podla_druhu_doch_mes: hlavička nesedí — vyrob výťah znova.")
-    out = []
-    for row in rows[1:]:
-        if row[0] is None:
-            continue
-        mesiac = row[0].strftime("%Y-%m")
-        for druh, v in zip(DRUHY, row[1:7]):
-            out.append([mesiac, druh, int(num(v))])
-    write_csv("rrz_davky_mesacne.csv", ["mesiac", "druh", "pocet"], out)
+    def harok(name: str, stlpcov: int) -> list:
+        rows = list(det[name].iter_rows(values_only=True))
+        if clean(rows[0][0]) != "Mesiac" or len(rows[0]) < stlpcov:
+            sys.exit(f"{name}: hlavička nesedí — vyrob výťah znova.")
+        return [r for r in rows[1:] if r[0] is not None]
+
+    pocty = harok("Poc_davok_podla_druhu_doch_mes", 7)
+    priemery = harok("Priemerne_dochodky_mesacne", 7)
+    naklady_m = harok("Mesacne_naklady_podla_druhu", 10)
+    if not ([r[0] for r in pocty] == [r[0] for r in priemery] == [r[0] for r in naklady_m]):
+        sys.exit("Počty, priemery a náklady po mesiacoch nemajú rovnaké mesiace.")
+    out, za_rok = [], {}
+    for rp, ra, rn in zip(pocty, priemery, naklady_m):
+        mesiac = rp[0].strftime("%Y-%m")
+        if abs(sum(rn[1:9]) - rn[9]) > 1:
+            sys.exit(f"Mesacne_naklady_podla_druhu {mesiac}: položky sa nesčítajú na súčet.")
+        for k, druh in enumerate(DRUHY + NAKLADY_NAVYSE):
+            je_druh = k < len(DRUHY)
+            out.append([mesiac, druh,
+                        int(num(rp[k + 1])) if je_druh else None,
+                        r(ra[k + 1], 2) if je_druh else None,
+                        r(rn[k + 1] / 1e6, 3)])
+            za_rok[(rp[0].year, druh)] = za_rok.get((rp[0].year, druh), 0) + rn[k + 1] / 1e6
+    # Ročné náklady v hárku statistiky sú súčtom tých istých mesiacov — keď nie,
+    # report a výťah sú z rôznych mesiacov alebo sa zmenila metodika.
+    for (rok, druh), v in rocne.items():
+        if abs(za_rok.get((rok, druh), 0) - v) > 0.05:
+            sys.exit(f"Náklady {rok} {druh}: súčet mesiacov {za_rok.get((rok, druh), 0):.2f} "
+                     f"≠ ročné {v:.2f} mil. € v hárku statistiky.")
+    write_csv("rrz_davky_mesacne.csv", ["mesiac", "druh", "pocet", "priemer_eur", "naklady_mil_eur"], out)
 
 
 # Faktory rozkladu v poradí stĺpcov hárku Rozklad_zmeny_SD; každý má dva stĺpce
@@ -1387,7 +1415,7 @@ def main() -> None:
     vstup_vystup(st)
     kratenie(st)
     doba_poberania(st)
-    naklady(st)
+    rocne_naklady = naklady(st)
     decily(st)
 
     velic = veliciny(par)
@@ -1409,7 +1437,7 @@ def main() -> None:
                  f"python3 tools/extract_rrz_web.py <export.xlsx>")
     web = openpyxl.load_workbook(SRC_WEB, data_only=True)
     druhy_vyvoj = davky_druh_vyvoj(det["Popisne_statistiky"])
-    davky_mesacne(det["Poc_davok_podla_druhu_doch_mes"])
+    davky_mesacne(det, rocne_naklady)
     rozklad_sd(det["Rozklad_zmeny_SD"])
     pracujuci(det)
     posledny_mesiac = max(r_[0].strftime("%Y-%m") for r_ in

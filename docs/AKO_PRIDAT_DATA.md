@@ -8,8 +8,8 @@ Ako sú dáta rozdelené a prečo (granularita, kódovníky, kontrolné súčty)
 
 Dve miesta, kde CSV žijú, a nemiešajú sa:
 
-- **`data/*.csv`** — generované zo zošitov v `data/zdroj/`: `npm run data`
-  (zošity Sociálnej poisťovne) a `npm run data:rrz` (manažérsky prehľad RRZ).
+- **`data/*.csv`** — generované z výťahov v `data/zdroj/`: `npm run data:rrz`
+  (manažérsky prehľad RRZ a export zo Staty).
   Ručne sa needitujú, najbližší import ich prepíše.
 - **`data/vstup/*.csv`** — ručný vstup. Sem sa dopĺňajú čísla, ktoré v zošitoch
   nie sú. Súbory tam už dáta majú (syntetické, viditeľne označené), takže
@@ -635,7 +635,7 @@ reálnymi hodnotami.
   "file": "data/vstup/pilier2.csv",
   "label": "II. pilier — aktíva a sporitelia",
   "unit": "rôzna",
-  "source": "Syntetické dáta (tools/gen_vstup.py) — kotvené na zverejnené koncoročné stavy",
+  "source": "Syntetické dáta — kotvené na zverejnené koncoročné stavy",
   "vintage": "modelované",
   "illustrative": true,
   "badge": "Syntetické dáta",
@@ -650,9 +650,8 @@ reálnymi hodnotami.
 Tri veci, ktoré to nastavuje:
 
 - **`illustrative: true`** — karta dostane výstražný odznak a validácia neprosí o
-  zdroj. Je to zároveň prepínač pre generátor: kým je nastavený, `npm run
-  vstup:gen` smie súbor prepísať; keď sa zmaže, generátor sa ho už nedotkne.
-  Prepísať reálne dáta modelom je presne ten tichý úraz, ktorý sa nesmie stať.
+  zdroj. (Generátor `tools/gen_vstup.py`, ktorý sa riadil týmto príznakom, bol
+  v decembri 2026 zmazaný — web dnes syntetické dáta nemá; príklad je historický.)
 - **`badge` / `badgeNote`** — čo za číslo to je. „Syntetické dáta" (rad z modelu
   na zverejnených kotvách) je iné tvrdenie než „Ilustračné dáta" (vymyslená
   ukážka) a čitateľ to má vidieť bez čítania zdroja.
@@ -660,8 +659,7 @@ Tri veci, ktoré to nastavuje:
   v tabuľke (dataset môže mať počty vedľa eur), `measure: true` označí stĺpec ako
   hodnotu, nie rozmer — podľa toho `npm run vstup` kontroluje duplicitné kľúče.
 
-Model a jeho kotvy sú v `tools/gen_vstup.py`; každý dataset si tam kontroluje
-súčtom, že kotvy naozaj drží, inak generátor skončí chybou. Postup dopĺňania
+Postup dopĺňania
 reálnych čísel je v [../data/vstup/README.md](../data/vstup/README.md), kontrola
 súboru je `npm run vstup`.
 

@@ -43,20 +43,16 @@ nad transformáciou `cumsum`. Zdroj dát zostáva tabuľka pásiem, akú zverej�
 
 Bez grafu: `tiles` (kľúčové čísla) · `table`
 
-Štrnásť stránok v šiestich sekciách (sekcie v prvom riadku navigácie, stránky
+Dvadsať stránok v ôsmich sekciách (sekcie v prvom riadku navigácie, stránky
 vybranej sekcie v druhom; na telefóne namiesto pruhov jedna rozbaľovacia ponuka
-s celou mapou) a žiadna prázdna karta. Deväť beží na reálnych dátach
-Sociálnej poisťovne (prehľad, výdavky, počty, priemerné dôchodky, novopriznané,
-sezónnosť s teplotnou mapou a 3D povrchom, pohyb v čase, demografia, dátový
-katalóg), päť na syntetických (rozdelenie dôchodkov, podľa veku a pohlavia, podľa
-kategórie, doba poberania, II. pilier).
+s celou mapou) a žiadna prázdna karta. Všetky karty stoja na dátach Sociálnej
+poisťovne v spracovaní Kancelárie RRZ — manažérsky prehľad dôchodkového systému a
+export agregátov zo Staty, obdobie január 2024 až september 2026. Staršie roky sa
+objavujú len tam, kde sú vlastnosťou dnešných poberateľov (rok priznania) alebo
+históriou parametrov z hárku `parametre`. Verejné zošity SP, Eurostat ani
+syntetické rady web nepoužíva.
 
-Syntetické neznamená vymyslené naslepo: sú to rady z modelu, ktorý drží
-zverejnené čísla a dopočítava len to, čo medzi nimi chýba. Každá taká karta má
-odznak **„Syntetické dáta"** a v zdroji vypísané kotvy, na ktorých model stojí.
-Vstupné súbory ležia v `data/vstup/` — doplniť reálne čísla znamená prepísať v
-nich hodnoty; postup je v **[data/vstup/README.md](data/vstup/README.md)**,
-kontrolu robí `npm run vstup`. Evidencia zadaných ukazovateľov je v
+Evidencia zadaných ukazovateľov je v
 **[docs/POZADOVANE_UKAZOVATELE.md](docs/POZADOVANE_UKAZOVATELE.md)**. Posledná vizuálna kontrola a jej nálezy: **[docs/VIZUALNY_AUDIT.md](docs/VIZUALNY_AUDIT.md)**.
 
 Každý graf dostane automaticky tabuľku s presnými hodnotami, export do CSV,
@@ -84,70 +80,54 @@ lib/view.js                zloží jednu kartu: graf + legenda + tabuľka + prov
 
 data/manifest.json         KONTRAKT: datasety, stránky, views
 data/manifest.schema.json  JSON Schema pre editor
-data/sp_*.csv              dátové súbory (generované z data/zdroj/)
 data/rrz_*.csv, par_*.csv  manažérsky prehľad RRZ (generované z data/zdroj/)
-data/zdroj/*.xlsx          pôvodné zošity Sociálnej poisťovne a RRZ
-data/vstup/*.csv           ručný vstup — sem sa dopĺňajú čísla, ktoré v zošitoch nie sú
+data/zdroj/*.xlsx          výťahy z reportu a exportu RRZ (len publikované hárky)
+data/vstup/                ručný vstup — dnes prázdny, postup v data/vstup/README.md
 
 tools/serve.mjs            lokálny server bez závislostí
 tools/validate-manifest.mjs kontroluje, že všetko, čo stránka načíta, existuje
 tools/check-palette.mjs    premeria paletu proti prístupnostným limitom
 tools/screenshots.mjs      vykreslí všetky stránky v oboch režimoch, hľadá chyby
-tools/import_sp.py         prevod zošitov SP na tidy CSV + kontrolné súčty
 tools/import_rrz.py        prevod manažérskeho prehľadu RRZ na tidy CSV
-tools/extract_rrz_sheets.py vyberie z reportu len hárky, ktoré sa publikujú
+tools/extract_rrz_sheets.py vyberie z reportu hárky statistiky a parametre
+tools/extract_rrz_detail.py vyberie z reportu vývoj podľa druhu a ďalšie publikované hárky
+tools/extract_rrz_web.py   overí export Staty (hárky Web_*) a uloží jeho výťah
 tools/lib/csv.mjs          jeden parser CSV pre všetky nástroje
 tools/check-vstup.mjs      čo je v data/vstup, čo v ňom chýba, či sedí na kontrakt
-tools/gen_vstup.py         model pre syntetické vstupné dáta (kalibrovaný na kotvy)
 
 vendor/                    d3 7.9.0, Observable Plot 0.6.17, Plotly gl3d 3.0.1
 ```
 
 ## Dáta
 
-Web stojí na reálnych dátach **Sociálnej poisťovne**: mesačná rada výdavkov,
-počtov a priemerných dôchodkov 2009-01 – 2026-04 a ročná štatistika dôchodkového
-poistenia 2021–2024. Zdrojové zošity sú commitnuté v `data/zdroj/` a CSV v `data/`
-sa z nich generujú skriptom:
+Web stojí na dátach **Sociálnej poisťovne v spracovaní Kancelárie RRZ**. Zdroje
+sú dva, oba za január 2024 až september 2026.
 
-```bash
-npm run data     # python3 tools/import_sp.py
-```
-
-Druhým zdrojom je **manažérsky prehľad dôchodkového systému Kancelárie RRZ**
-(hárky `statistiky` a `parametre`). Dáva to, čo v mesačných zošitoch SP nie je:
-tri definície priemerného dôchodku vedľa seba, rozdiel medzi mužmi a ženami,
+Prvým je **manažérsky prehľad dôchodkového systému Kancelárie RRZ** (hárky
+`statistiky` a `parametre` a ďalšie publikované hárky — mesačné počty, priemery a
+náklady podľa druhu, prechody, pracujúci dôchodcovia): tri definície priemerného dôchodku vedľa seba, rozdiel medzi mužmi a ženami,
 krátenie za II. pilier, dĺžku poberania, náklady podľa druhu a celú legislatívnu
 parametriku (dôchodková hodnota, dôchodkový vek, minimálny a 13. dôchodok,
 modelový výpočet, sadzby odvodov).
 
 ```bash
-npm run data:rrz:extract -- <report.xlsx>   # z plného reportu vyberie dva hárky
-npm run data:rrz                            # hárky -> data/rrz_*.csv a par_*.csv
+npm run data:rrz:extract -- <report.xlsx>   # hárky statistiky a parametre
+npm run data:rrz:detail -- <report.xlsx>    # vývoj podľa druhu a ďalšie hárky
+python3 tools/extract_rrz_web.py <export.xlsx>   # export Staty (hárky Web_*)
+npm run data:rrz                            # výťahy -> data/rrz_*.csv a par_*.csv
 ```
 
-Prvý krok existuje zámerne: plný report má okolo sedemdesiat hárkov a 4,3 MB,
-publikujú sa dva. Repozitár je zároveň zverejnený web, takže do `data/zdroj/`
-ide 18 KB výťah presne z toho, čo je na stránkach — nie celý zošit.
+Výťahy existujú zámerne: plný report má okolo sedemdesiat hárkov a 4,3 MB.
+Repozitár je zároveň zverejnený web, takže do `data/zdroj/` ide výťah presne z
+toho, čo je na stránkach — nie celý zošit. Druhým zdrojom je **export agregátov zo
+Staty** (percentily, pásma, POMB, vek k stavu a odchody, novopriznaní), ktorý
+`extract_rrz_web.py` pred uložením overí proti zadaniu a hraniciam dôvernosti.
 
-Skript rieši sedem pascí, ktoré sa pri ručnom prepise ľahko prehliadnu — počty
-uvedené v tisícoch, kumulatívne stĺpce výdavkov, dve rôzne definície priemerného
-dôchodku, rozdiel medzi počtom dôchodkov a počtom dôchodcov, definičné zlomy pri
-rodičovskom a 13. dôchodku, a rozdiel medzi hotovostnou a ročnou metodikou. Každú
-z nich kontroluje súčtom proti riadku „Celkom" v zošite a pri nezhode skončí
-chybou. Podrobne: **[docs/ZDROJOVE_DATA.md](docs/ZDROJOVE_DATA.md)**.
+Import kontroluje súčty proti riadkom „Spolu" v reporte (napr. mesačné náklady
+podľa druhu sa musia sčítať na ročné) a pri zhodnom mesiaci aj zhodu reportu s
+exportom; pri nezhode skončí chybou.
 
-Jediná výnimka je `data/vekova_struktura_2024.csv` — veková štruktúra prevzatá z
-projektu DYNAMIC_PYRAMID_WEB (Eurostat/UN).
-
-Súbory v `data/vstup/` sú ručný vstup pre ukazovatele, ktoré v zošitoch nie sú.
-Dnes v nich sú syntetické čísla z `tools/gen_vstup.py` — Silerov model úmrtnosti
-a rozdelenie dôchodkov, oboje kalibrované na zverejnené kotvy (stredná dĺžka
-života a kojenecká úmrtnosť v SR, počet a priemer starobných dôchodkov, počty nad
-1 000 / 2 000 / 2 500 €, koncoročné stavy II. piliera). Generátor si pri každom
-datasete kontroluje súčtom, že kotvy drží, inak skončí chybou.
-
-Čo v priložených zošitoch **nie je**: príjmy systému a saldo, HDP ako menovateľ
+Čo v dátach **nie je**: príjmy systému a saldo, HDP ako menovateľ
 pre podiely, priemerná mzda pre náhradový pomer. Web tieto ukazovatele
 nezobrazuje — pridaním ďalšieho CSV a bloku do manifestu pribudnú.
 
@@ -172,10 +152,9 @@ závislosť a tree-shaking by potreboval build step). Rozbor v
   „Muzi" namiesto „Muži" neprejde)
 - deklarované kontrolné súčty platia, vrátane krížových medzi dvoma súbormi
 - paleta prechádza limitmi pre farbosleposť a kontrast v oboch režimoch
-- CSV v `data/` sa zhodujú so zošitmi v `data/zdroj/` (pregenerovaním importu) a
-  syntetické súbory v `data/vstup/` so svojím generátorom (kým sú syntetické)
+- CSV v `data/` sa zhodujú s výťahmi v `data/zdroj/` (pregenerovaním importu)
 
-Navyše `tools/screenshots.mjs --check` vykreslí všetkých 21 stránok v svetlom aj
+Navyše `tools/screenshots.mjs --check` vykreslí všetkých 20 stránok v svetlom aj
 tmavom režime a spadne na chybe v konzole, na neúspešnej požiadavke, na prázdnej
 ploche grafu, na pretekajúcej karte — a na varovaní Observable Plot. To posledné
 nie je prepis: Plot kreslí pri varovaní ⚠ priamo do grafu a jeho varovanie
@@ -220,7 +199,7 @@ na GitHub Pages. Žiadny build.
 - **[docs/STATA_EXPORT_PRE_WEB.md](docs/STATA_EXPORT_PRE_WEB.md)** — zadanie pre
   Stata do-file (aj na vloženie do AI): ktoré agregáty z mikrodát nahradia všetky
   syntetické a odhadnuté dáta a ktoré hárky reportu sa nesmú zmeniť
-- **[docs/ZDROJOVE_DATA.md](docs/ZDROJOVE_DATA.md)** — zdrojové zošity, čo z čoho
-  vzniklo, sedem pascí v týchto dátach a čo dáta ešte neobsahujú
+- **[docs/ZDROJOVE_DATA.md](docs/ZDROJOVE_DATA.md)** — história: verejné zošity SP,
+  na ktorých web stál do decembra 2026, a pasce v nich (dnes sa nepoužívajú)
 - **[docs/ZHODNOTENIE_PRISTUPU.md](docs/ZHODNOTENIE_PRISTUPU.md)** — zhodnotenie
   prístupu z DYNAMIC_PYRAMID_WEB: čo som prevzal, čo nie a prečo

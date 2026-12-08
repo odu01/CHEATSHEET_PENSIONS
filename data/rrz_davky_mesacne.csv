@@ -1,199 +1,265 @@
-mesiac,druh,pocet
-2024-01,Starobný dôchodok,1095951
-2024-01,Predčasný dôchodok,16667
-2024-01,Invalidný dôchodok do 70 %,153320
-2024-01,Invalidný dôchodok nad 70 %,111349
-2024-01,Vdovský/vdovecký dôchodok,341408
-2024-01,Sirotský dôchodok,19563
-2024-02,Starobný dôchodok,1092569
-2024-02,Predčasný dôchodok,23749
-2024-02,Invalidný dôchodok do 70 %,152643
-2024-02,Invalidný dôchodok nad 70 %,110922
-2024-02,Vdovský/vdovecký dôchodok,339199
-2024-02,Sirotský dôchodok,20631
-2024-03,Starobný dôchodok,1093952
-2024-03,Predčasný dôchodok,29102
-2024-03,Invalidný dôchodok do 70 %,151648
-2024-03,Invalidný dôchodok nad 70 %,111082
-2024-03,Vdovský/vdovecký dôchodok,339649
-2024-03,Sirotský dôchodok,21048
-2024-04,Starobný dôchodok,1093736
-2024-04,Predčasný dôchodok,35045
-2024-04,Invalidný dôchodok do 70 %,150412
-2024-04,Invalidný dôchodok nad 70 %,111055
-2024-04,Vdovský/vdovecký dôchodok,339849
-2024-04,Sirotský dôchodok,20495
-2024-05,Starobný dôchodok,1095590
-2024-05,Predčasný dôchodok,40258
-2024-05,Invalidný dôchodok do 70 %,149245
-2024-05,Invalidný dôchodok nad 70 %,110921
-2024-05,Vdovský/vdovecký dôchodok,340728
-2024-05,Sirotský dôchodok,19723
-2024-06,Starobný dôchodok,1100058
-2024-06,Predčasný dôchodok,40869
-2024-06,Invalidný dôchodok do 70 %,149617
-2024-06,Invalidný dôchodok nad 70 %,111308
-2024-06,Vdovský/vdovecký dôchodok,341445
-2024-06,Sirotský dôchodok,19794
-2024-07,Starobný dôchodok,1102965
-2024-07,Predčasný dôchodok,42149
-2024-07,Invalidný dôchodok do 70 %,149814
-2024-07,Invalidný dôchodok nad 70 %,111470
-2024-07,Vdovský/vdovecký dôchodok,341838
-2024-07,Sirotský dôchodok,17179
-2024-08,Starobný dôchodok,1104700
-2024-08,Predčasný dôchodok,42741
-2024-08,Invalidný dôchodok do 70 %,149887
-2024-08,Invalidný dôchodok nad 70 %,111560
-2024-08,Vdovský/vdovecký dôchodok,341752
-2024-08,Sirotský dôchodok,17245
-2024-09,Starobný dôchodok,1106648
-2024-09,Predčasný dôchodok,41907
-2024-09,Invalidný dôchodok do 70 %,150052
-2024-09,Invalidný dôchodok nad 70 %,111673
-2024-09,Vdovský/vdovecký dôchodok,341851
-2024-09,Sirotský dôchodok,17238
-2024-10,Starobný dôchodok,1108623
-2024-10,Predčasný dôchodok,40919
-2024-10,Invalidný dôchodok do 70 %,150011
-2024-10,Invalidný dôchodok nad 70 %,111741
-2024-10,Vdovský/vdovecký dôchodok,342170
-2024-10,Sirotský dôchodok,17721
-2024-11,Starobný dôchodok,1112152
-2024-11,Predčasný dôchodok,39909
-2024-11,Invalidný dôchodok do 70 %,150276
-2024-11,Invalidný dôchodok nad 70 %,111878
-2024-11,Vdovský/vdovecký dôchodok,343139
-2024-11,Sirotský dôchodok,18862
-2024-12,Starobný dôchodok,1113714
-2024-12,Predčasný dôchodok,39055
-2024-12,Invalidný dôchodok do 70 %,150366
-2024-12,Invalidný dôchodok nad 70 %,111914
-2024-12,Vdovský/vdovecký dôchodok,343352
-2024-12,Sirotský dôchodok,20017
-2025-01,Starobný dôchodok,1115547
-2025-01,Predčasný dôchodok,37969
-2025-01,Invalidný dôchodok do 70 %,150441
-2025-01,Invalidný dôchodok nad 70 %,111907
-2025-01,Vdovský/vdovecký dôchodok,343622
-2025-01,Sirotský dôchodok,20636
-2025-02,Starobný dôchodok,1113141
-2025-02,Predčasný dôchodok,39991
-2025-02,Invalidný dôchodok do 70 %,150464
-2025-02,Invalidný dôchodok nad 70 %,111421
-2025-02,Vdovský/vdovecký dôchodok,341580
-2025-02,Sirotský dôchodok,21268
-2025-03,Starobný dôchodok,1114175
-2025-03,Predčasný dôchodok,42859
-2025-03,Invalidný dôchodok do 70 %,149644
-2025-03,Invalidný dôchodok nad 70 %,111279
-2025-03,Vdovský/vdovecký dôchodok,341561
-2025-03,Sirotský dôchodok,21470
-2025-04,Starobný dôchodok,1114753
-2025-04,Predčasný dôchodok,42538
-2025-04,Invalidný dôchodok do 70 %,150003
-2025-04,Invalidný dôchodok nad 70 %,111307
-2025-04,Vdovský/vdovecký dôchodok,342345
-2025-04,Sirotský dôchodok,20818
-2025-05,Starobný dôchodok,1115318
-2025-05,Predčasný dôchodok,41303
-2025-05,Invalidný dôchodok do 70 %,150395
-2025-05,Invalidný dôchodok nad 70 %,111313
-2025-05,Vdovský/vdovecký dôchodok,342623
-2025-05,Sirotský dôchodok,19994
-2025-06,Starobný dôchodok,1115573
-2025-06,Predčasný dôchodok,40184
-2025-06,Invalidný dôchodok do 70 %,150879
-2025-06,Invalidný dôchodok nad 70 %,111411
-2025-06,Vdovský/vdovecký dôchodok,342833
-2025-06,Sirotský dôchodok,20221
-2025-07,Starobný dôchodok,1116629
-2025-07,Predčasný dôchodok,38512
-2025-07,Invalidný dôchodok do 70 %,151375
-2025-07,Invalidný dôchodok nad 70 %,111509
-2025-07,Vdovský/vdovecký dôchodok,343080
-2025-07,Sirotský dôchodok,17449
-2025-08,Starobný dôchodok,1117288
-2025-08,Predčasný dôchodok,36957
-2025-08,Invalidný dôchodok do 70 %,151733
-2025-08,Invalidný dôchodok nad 70 %,111592
-2025-08,Vdovský/vdovecký dôchodok,342951
-2025-08,Sirotský dôchodok,17563
-2025-09,Starobný dôchodok,1118707
-2025-09,Predčasný dôchodok,35192
-2025-09,Invalidný dôchodok do 70 %,151919
-2025-09,Invalidný dôchodok nad 70 %,111521
-2025-09,Vdovský/vdovecký dôchodok,342864
-2025-09,Sirotský dôchodok,17791
-2025-10,Starobný dôchodok,1119874
-2025-10,Predčasný dôchodok,33572
-2025-10,Invalidný dôchodok do 70 %,151947
-2025-10,Invalidný dôchodok nad 70 %,111443
-2025-10,Vdovský/vdovecký dôchodok,342728
-2025-10,Sirotský dôchodok,18405
-2025-11,Starobný dôchodok,1122793
-2025-11,Predčasný dôchodok,32047
-2025-11,Invalidný dôchodok do 70 %,152153
-2025-11,Invalidný dôchodok nad 70 %,111514
-2025-11,Vdovský/vdovecký dôchodok,343464
-2025-11,Sirotský dôchodok,19461
-2025-12,Starobný dôchodok,1124170
-2025-12,Predčasný dôchodok,30619
-2025-12,Invalidný dôchodok do 70 %,152296
-2025-12,Invalidný dôchodok nad 70 %,111441
-2025-12,Vdovský/vdovecký dôchodok,343512
-2025-12,Sirotský dôchodok,20246
-2026-01,Starobný dôchodok,1125737
-2026-01,Predčasný dôchodok,29280
-2026-01,Invalidný dôchodok do 70 %,152477
-2026-01,Invalidný dôchodok nad 70 %,111460
-2026-01,Vdovský/vdovecký dôchodok,343626
-2026-01,Sirotský dôchodok,20793
-2026-02,Starobný dôchodok,1122117
-2026-02,Predčasný dôchodok,28415
-2026-02,Invalidný dôchodok do 70 %,152928
-2026-02,Invalidný dôchodok nad 70 %,110936
-2026-02,Vdovský/vdovecký dôchodok,341069
-2026-02,Sirotský dôchodok,21300
-2026-03,Starobný dôchodok,1123475
-2026-03,Predčasný dôchodok,27703
-2026-03,Invalidný dôchodok do 70 %,152912
-2026-03,Invalidný dôchodok nad 70 %,110817
-2026-03,Vdovský/vdovecký dôchodok,341361
-2026-03,Sirotský dôchodok,21494
-2026-04,Starobný dôchodok,1124145
-2026-04,Predčasný dôchodok,26708
-2026-04,Invalidný dôchodok do 70 %,153040
-2026-04,Invalidný dôchodok nad 70 %,110607
-2026-04,Vdovský/vdovecký dôchodok,341600
-2026-04,Sirotský dôchodok,20754
-2026-05,Starobný dôchodok,1124771
-2026-05,Predčasný dôchodok,26588
-2026-05,Invalidný dôchodok do 70 %,153091
-2026-05,Invalidný dôchodok nad 70 %,110454
-2026-05,Vdovský/vdovecký dôchodok,341742
-2026-05,Sirotský dôchodok,19917
-2026-06,Starobný dôchodok,1125948
-2026-06,Predčasný dôchodok,26454
-2026-06,Invalidný dôchodok do 70 %,153315
-2026-06,Invalidný dôchodok nad 70 %,110361
-2026-06,Vdovský/vdovecký dôchodok,342009
-2026-06,Sirotský dôchodok,20056
-2026-07,Starobný dôchodok,1126793
-2026-07,Predčasný dôchodok,25855
-2026-07,Invalidný dôchodok do 70 %,153573
-2026-07,Invalidný dôchodok nad 70 %,110301
-2026-07,Vdovský/vdovecký dôchodok,342018
-2026-07,Sirotský dôchodok,17233
-2026-08,Starobný dôchodok,1126896
-2026-08,Predčasný dôchodok,25372
-2026-08,Invalidný dôchodok do 70 %,153880
-2026-08,Invalidný dôchodok nad 70 %,110382
-2026-08,Vdovský/vdovecký dôchodok,341987
-2026-08,Sirotský dôchodok,17342
-2026-09,Starobný dôchodok,1127540
-2026-09,Predčasný dôchodok,24415
-2026-09,Invalidný dôchodok do 70 %,154107
-2026-09,Invalidný dôchodok nad 70 %,110358
-2026-09,Vdovský/vdovecký dôchodok,341703
-2026-09,Sirotský dôchodok,17581
+mesiac,druh,pocet,priemer_eur,naklady_mil_eur
+2024-01,Starobný dôchodok,1095951,630.73,691.252
+2024-01,Predčasný dôchodok,16667,730.39,12.173
+2024-01,Invalidný dôchodok do 70 %,153320,296.1,45.398
+2024-01,Invalidný dôchodok nad 70 %,111349,535.9,59.672
+2024-01,Vdovský/vdovecký dôchodok,341408,233.67,79.775
+2024-01,Sirotský dôchodok,19563,210.39,3.969
+2024-01,13. dôchodok,,,0.0
+2024-01,Štátne dávky,,,0.325
+2024-02,Starobný dôchodok,1092569,632.15,690.662
+2024-02,Predčasný dôchodok,23749,745.14,17.696
+2024-02,Invalidný dôchodok do 70 %,152643,296.75,45.298
+2024-02,Invalidný dôchodok nad 70 %,110922,537.18,59.585
+2024-02,Vdovský/vdovecký dôchodok,339199,234.04,79.385
+2024-02,Sirotský dôchodok,20631,211.7,4.226
+2024-02,13. dôchodok,,,0.0
+2024-02,Štátne dávky,,,0.32
+2024-03,Starobný dôchodok,1093952,632.72,692.168
+2024-03,Predčasný dôchodok,29102,751.88,21.881
+2024-03,Invalidný dôchodok do 70 %,151648,297.07,45.051
+2024-03,Invalidný dôchodok nad 70 %,111082,538.06,59.768
+2024-03,Vdovský/vdovecký dôchodok,339649,234.04,79.493
+2024-03,Sirotský dôchodok,21048,211.76,4.319
+2024-03,13. dôchodok,,,0.0
+2024-03,Štátne dávky,,,0.318
+2024-04,Starobný dôchodok,1093736,634.21,693.657
+2024-04,Predčasný dôchodok,35045,754.23,26.432
+2024-04,Invalidný dôchodok do 70 %,150412,297.54,44.754
+2024-04,Invalidný dôchodok nad 70 %,111055,538.91,59.849
+2024-04,Vdovský/vdovecký dôchodok,339849,234.05,79.541
+2024-04,Sirotský dôchodok,20495,209.97,4.174
+2024-04,13. dôchodok,,,0.0
+2024-04,Štátne dávky,,,0.317
+2024-05,Starobný dôchodok,1095590,635.13,695.847
+2024-05,Predčasný dôchodok,40258,752.88,30.309
+2024-05,Invalidný dôchodok do 70 %,149245,297.86,44.455
+2024-05,Invalidný dôchodok nad 70 %,110921,539.55,59.848
+2024-05,Vdovský/vdovecký dôchodok,340728,234.08,79.758
+2024-05,Sirotský dôchodok,19723,208.1,3.981
+2024-05,13. dôchodok,,,0.0
+2024-05,Štátne dávky,,,0.314
+2024-06,Starobný dôchodok,1100058,636.97,700.706
+2024-06,Predčasný dôchodok,40869,749.44,30.629
+2024-06,Invalidný dôchodok do 70 %,149617,299.28,44.778
+2024-06,Invalidný dôchodok nad 70 %,111308,541.17,60.236
+2024-06,Vdovský/vdovecký dôchodok,341445,234.12,79.94
+2024-06,Sirotský dôchodok,19794,208.02,4.0
+2024-06,13. dôchodok,,,0.0
+2024-06,Štátne dávky,,,0.312
+2024-07,Starobný dôchodok,1102965,637.59,703.235
+2024-07,Predčasný dôchodok,42149,743.53,31.339
+2024-07,Invalidný dôchodok do 70 %,149814,300.21,44.975
+2024-07,Invalidný dôchodok nad 70 %,111470,542.23,60.443
+2024-07,Vdovský/vdovecký dôchodok,341838,234.18,80.053
+2024-07,Sirotský dôchodok,17179,206.79,3.448
+2024-07,13. dôchodok,,,0.0
+2024-07,Štátne dávky,,,0.311
+2024-08,Starobný dôchodok,1104700,638.25,705.072
+2024-08,Predčasný dôchodok,42741,738.28,31.555
+2024-08,Invalidný dôchodok do 70 %,149887,301.13,45.135
+2024-08,Invalidný dôchodok nad 70 %,111560,543.13,60.591
+2024-08,Vdovský/vdovecký dôchodok,341752,234.23,80.048
+2024-08,Sirotský dôchodok,17245,205.5,3.461
+2024-08,13. dôchodok,,,0.0
+2024-08,Štátne dávky,,,0.309
+2024-09,Starobný dôchodok,1106648,638.93,707.068
+2024-09,Predčasný dôchodok,41907,736.55,30.866
+2024-09,Invalidný dôchodok do 70 %,150052,302.11,45.332
+2024-09,Invalidný dôchodok nad 70 %,111673,543.97,60.747
+2024-09,Vdovský/vdovecký dôchodok,341851,234.34,80.11
+2024-09,Sirotský dôchodok,17238,203.39,3.476
+2024-09,13. dôchodok,,,0.0
+2024-09,Štátne dávky,,,0.307
+2024-10,Starobný dôchodok,1108623,639.6,709.077
+2024-10,Predčasný dôchodok,40919,735.05,30.078
+2024-10,Invalidný dôchodok do 70 %,150011,302.99,45.451
+2024-10,Invalidný dôchodok nad 70 %,111741,544.57,60.851
+2024-10,Vdovský/vdovecký dôchodok,342170,234.52,80.246
+2024-10,Sirotský dôchodok,17721,204.25,3.601
+2024-10,13. dôchodok,,,0.0
+2024-10,Štátne dávky,,,0.307
+2024-11,Starobný dôchodok,1112152,641.27,713.187
+2024-11,Predčasný dôchodok,39909,732.23,29.223
+2024-11,Invalidný dôchodok do 70 %,150276,303.71,45.64
+2024-11,Invalidný dôchodok nad 70 %,111878,545.27,61.004
+2024-11,Vdovský/vdovecký dôchodok,343139,234.64,80.515
+2024-11,Sirotský dôchodok,18862,206.3,3.886
+2024-11,13. dôchodok,,,0.0
+2024-11,Štátne dávky,,,0.307
+2024-12,Starobný dôchodok,1113714,641.71,714.684
+2024-12,Predčasný dôchodok,39055,729.3,28.483
+2024-12,Invalidný dôchodok do 70 %,150366,304.24,45.747
+2024-12,Invalidný dôchodok nad 70 %,111914,545.69,61.071
+2024-12,Vdovský/vdovecký dôchodok,343352,234.78,80.612
+2024-12,Sirotský dôchodok,20017,207.85,4.156
+2024-12,13. dôchodok,,,815.589
+2024-12,Štátne dávky,,,0.306
+2025-01,Starobný dôchodok,1115547,655.65,731.409
+2025-01,Predčasný dôchodok,37969,742.75,28.202
+2025-01,Invalidný dôchodok do 70 %,150441,311.02,46.79
+2025-01,Invalidný dôchodok nad 70 %,111907,557.58,62.397
+2025-01,Vdovský/vdovecký dôchodok,343622,239.87,82.424
+2025-01,Sirotský dôchodok,20636,212.96,4.393
+2025-01,13. dôchodok,,,0.0
+2025-01,Štátne dávky,,,0.311
+2025-02,Starobný dôchodok,1113141,656.83,731.144
+2025-02,Predčasný dôchodok,39991,741.25,29.644
+2025-02,Invalidný dôchodok do 70 %,150464,311.82,46.918
+2025-02,Invalidný dôchodok nad 70 %,111421,558.64,62.244
+2025-02,Vdovský/vdovecký dôchodok,341580,240.28,82.075
+2025-02,Sirotský dôchodok,21268,213.74,4.546
+2025-02,13. dôchodok,,,0.0
+2025-02,Štátne dávky,,,0.307
+2025-03,Starobný dôchodok,1114175,657.37,732.423
+2025-03,Predčasný dôchodok,42859,742.35,31.816
+2025-03,Invalidný dôchodok do 70 %,149644,312.04,46.695
+2025-03,Invalidný dôchodok nad 70 %,111279,559.02,62.208
+2025-03,Vdovský/vdovecký dôchodok,341561,240.36,82.096
+2025-03,Sirotský dôchodok,21470,214.05,4.596
+2025-03,13. dôchodok,,,0.0
+2025-03,Štátne dávky,,,0.303
+2025-04,Starobný dôchodok,1114753,658.47,734.03
+2025-04,Predčasný dôchodok,42538,742.74,31.595
+2025-04,Invalidný dôchodok do 70 %,150003,312.78,46.918
+2025-04,Invalidný dôchodok nad 70 %,111307,559.7,62.299
+2025-04,Vdovský/vdovecký dôchodok,342345,240.55,82.351
+2025-04,Sirotský dôchodok,20818,212.51,4.424
+2025-04,13. dôchodok,,,0.0
+2025-04,Štátne dávky,,,0.301
+2025-05,Starobný dôchodok,1115318,658.81,734.782
+2025-05,Predčasný dôchodok,41303,739.81,30.556
+2025-05,Invalidný dôchodok do 70 %,150395,313.57,47.159
+2025-05,Invalidný dôchodok nad 70 %,111313,560.3,62.369
+2025-05,Vdovský/vdovecký dôchodok,342623,240.7,82.47
+2025-05,Sirotský dôchodok,19994,210.48,4.208
+2025-05,13. dôchodok,,,0.0
+2025-05,Štátne dávky,,,0.299
+2025-06,Starobný dôchodok,1115573,659.36,735.563
+2025-06,Predčasný dôchodok,40184,737.45,29.634
+2025-06,Invalidný dôchodok do 70 %,150879,314.34,47.428
+2025-06,Invalidný dôchodok nad 70 %,111411,560.91,62.492
+2025-06,Vdovský/vdovecký dôchodok,342833,240.81,82.557
+2025-06,Sirotský dôchodok,20221,210.97,4.266
+2025-06,13. dôchodok,,,0.0
+2025-06,Štátne dávky,,,0.297
+2025-07,Starobný dôchodok,1116629,659.68,736.622
+2025-07,Predčasný dôchodok,38512,734.59,28.291
+2025-07,Invalidný dôchodok do 70 %,151375,314.87,47.664
+2025-07,Invalidný dôchodok nad 70 %,111509,561.35,62.595
+2025-07,Vdovský/vdovecký dôchodok,343080,241.03,82.694
+2025-07,Sirotský dôchodok,17449,210.16,3.667
+2025-07,13. dôchodok,,,0.0
+2025-07,Štátne dávky,,,0.295
+2025-08,Starobný dôchodok,1117288,660.08,737.495
+2025-08,Predčasný dôchodok,36957,731.13,27.02
+2025-08,Invalidný dôchodok do 70 %,151733,315.45,47.865
+2025-08,Invalidný dôchodok nad 70 %,111592,561.72,62.684
+2025-08,Vdovský/vdovecký dôchodok,342951,241.14,82.7
+2025-08,Sirotský dôchodok,17563,210.19,3.692
+2025-08,13. dôchodok,,,0.0
+2025-08,Štátne dávky,,,0.293
+2025-09,Starobný dôchodok,1118707,660.4,738.792
+2025-09,Predčasný dôchodok,35192,727.93,25.617
+2025-09,Invalidný dôchodok do 70 %,151919,315.72,47.964
+2025-09,Invalidný dôchodok nad 70 %,111521,562.05,62.68
+2025-09,Vdovský/vdovecký dôchodok,342864,241.22,82.707
+2025-09,Sirotský dôchodok,17791,210.8,3.75
+2025-09,13. dôchodok,,,0.0
+2025-09,Štátne dávky,,,0.293
+2025-10,Starobný dôchodok,1119874,660.76,739.963
+2025-10,Predčasný dôchodok,33572,725.24,24.348
+2025-10,Invalidný dôchodok do 70 %,151947,315.98,48.012
+2025-10,Invalidný dôchodok nad 70 %,111443,562.32,62.666
+2025-10,Vdovský/vdovecký dôchodok,342728,241.4,82.736
+2025-10,Sirotský dôchodok,18405,212.32,3.908
+2025-10,13. dôchodok,,,0.0
+2025-10,Štátne dávky,,,0.292
+2025-11,Starobný dôchodok,1122793,660.89,742.048
+2025-11,Predčasný dôchodok,32047,722.91,23.167
+2025-11,Invalidný dôchodok do 70 %,152153,316.16,48.105
+2025-11,Invalidný dôchodok nad 70 %,111514,562.53,62.73
+2025-11,Vdovský/vdovecký dôchodok,343464,241.54,82.962
+2025-11,Sirotský dôchodok,19461,214.19,4.168
+2025-11,13. dôchodok,,,0.0
+2025-11,Štátne dávky,,,0.292
+2025-12,Starobný dôchodok,1124170,661.14,743.235
+2025-12,Predčasný dôchodok,30619,720.21,22.052
+2025-12,Invalidný dôchodok do 70 %,152296,316.31,48.173
+2025-12,Invalidný dôchodok nad 70 %,111441,562.61,62.698
+2025-12,Vdovský/vdovecký dôchodok,343512,241.69,83.023
+2025-12,Sirotský dôchodok,20246,215.14,4.356
+2025-12,13. dôchodok,,,896.877
+2025-12,Štátne dávky,,,0.291
+2026-01,Starobný dôchodok,1125737,685.82,772.057
+2026-01,Predčasný dôchodok,29280,744.01,21.785
+2026-01,Invalidný dôchodok do 70 %,152477,328.15,50.035
+2026-01,Invalidný dôchodok nad 70 %,111460,583.3,65.014
+2026-01,Vdovský/vdovecký dôchodok,343626,250.8,86.181
+2026-01,Sirotský dôchodok,20793,223.9,4.655
+2026-01,13. dôchodok,,,0.0
+2026-01,Štátne dávky,,,0.3
+2026-02,Starobný dôchodok,1122117,686.48,770.309
+2026-02,Predčasný dôchodok,28415,740.12,21.03
+2026-02,Invalidný dôchodok do 70 %,152928,328.37,50.217
+2026-02,Invalidný dôchodok nad 70 %,110936,583.87,64.772
+2026-02,Vdovský/vdovecký dôchodok,341069,251.33,85.721
+2026-02,Sirotský dôchodok,21300,224.58,4.784
+2026-02,13. dôchodok,,,0.0
+2026-02,Štátne dávky,,,0.294
+2026-03,Starobný dôchodok,1123475,686.99,771.821
+2026-03,Predčasný dôchodok,27703,737.82,20.44
+2026-03,Invalidný dôchodok do 70 %,152912,328.55,50.239
+2026-03,Invalidný dôchodok nad 70 %,110817,584.29,64.749
+2026-03,Vdovský/vdovecký dôchodok,341361,251.47,85.842
+2026-03,Sirotský dôchodok,21494,224.58,4.827
+2026-03,13. dôchodok,,,0.0
+2026-03,Štátne dávky,,,0.291
+2026-04,Starobný dôchodok,1124145,688.37,773.829
+2026-04,Predčasný dôchodok,26708,734.86,19.627
+2026-04,Invalidný dôchodok do 70 %,153040,328.62,50.292
+2026-04,Invalidný dôchodok nad 70 %,110607,584.69,64.671
+2026-04,Vdovský/vdovecký dôchodok,341600,251.65,85.963
+2026-04,Sirotský dôchodok,20754,222.91,4.626
+2026-04,13. dôchodok,,,0.0
+2026-04,Štátne dávky,,,0.289
+2026-05,Starobný dôchodok,1124771,688.65,774.568
+2026-05,Predčasný dôchodok,26588,735.33,19.551
+2026-05,Invalidný dôchodok do 70 %,153091,328.72,50.324
+2026-05,Invalidný dôchodok nad 70 %,110454,584.8,64.593
+2026-05,Vdovský/vdovecký dôchodok,341742,251.78,86.043
+2026-05,Sirotský dôchodok,19917,220.88,4.399
+2026-05,13. dôchodok,,,0.0
+2026-05,Štátne dávky,,,0.287
+2026-06,Starobný dôchodok,1125948,688.88,775.648
+2026-06,Predčasný dôchodok,26454,736.06,19.472
+2026-06,Invalidný dôchodok do 70 %,153315,328.7,50.394
+2026-06,Invalidný dôchodok nad 70 %,110361,585.08,64.57
+2026-06,Vdovský/vdovecký dôchodok,342009,251.9,86.151
+2026-06,Sirotský dôchodok,20056,221.46,4.442
+2026-06,13. dôchodok,,,0.0
+2026-06,Štátne dávky,,,0.285
+2026-07,Starobný dôchodok,1126793,689.14,776.522
+2026-07,Predčasný dôchodok,25855,732.96,18.951
+2026-07,Invalidný dôchodok do 70 %,153573,328.95,50.518
+2026-07,Invalidný dôchodok nad 70 %,110301,585.48,64.579
+2026-07,Vdovský/vdovecký dôchodok,342018,252.07,86.212
+2026-07,Sirotský dôchodok,17233,220.44,3.799
+2026-07,13. dôchodok,,,0.0
+2026-07,Štátne dávky,,,0.282
+2026-08,Starobný dôchodok,1126896,689.33,776.807
+2026-08,Predčasný dôchodok,25372,729.37,18.505
+2026-08,Invalidný dôchodok do 70 %,153880,329.08,50.639
+2026-08,Invalidný dôchodok nad 70 %,110382,585.91,64.674
+2026-08,Vdovský/vdovecký dôchodok,341987,252.27,86.272
+2026-08,Sirotský dôchodok,17342,220.62,3.826
+2026-08,13. dôchodok,,,0.0
+2026-08,Štátne dávky,,,0.28
+2026-09,Starobný dôchodok,1127540,689.58,777.528
+2026-09,Predčasný dôchodok,24415,725.8,17.721
+2026-09,Invalidný dôchodok do 70 %,154107,329.22,50.735
+2026-09,Invalidný dôchodok nad 70 %,110358,586.43,64.718
+2026-09,Vdovský/vdovecký dôchodok,341703,252.32,86.218
+2026-09,Sirotský dôchodok,17581,221.48,3.894
+2026-09,13. dôchodok,,,0.0
+2026-09,Štátne dávky,,,0.279

@@ -54,7 +54,6 @@
     "Vdovský/vdovecký": "navy",
     "Sirotský": "navy",
     "Vdovský a vdovecký": "navy",
-    "Rodičovský": "gold",
     "13. dôchodok": "purple",
     "Štátne dávky": "other",
     "Priemer": "blue",
@@ -70,62 +69,6 @@
     "Priemerný reálny starobný dôchodok": "blue"
   },
   "datasets": {
-    "vydavky_mesacne": {
-      "file": "data/sp_vydavky_mesacne.csv",
-      "label": "Výdavky na dôchodky, mesačne",
-      "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2009-01 až 2026-04",
-      "note": "Hotovostná metodika. Rodičovský dôchodok a 13. dôchodok sú samostatné kategórie, nie sú súčasťou starobného.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "druh": {
-          "type": "string"
-        },
-        "vydavky_tis_eur": {
-          "type": "number"
-        }
-      }
-    },
-    "vydavky_rocne": {
-      "file": "data/sp_vydavky_rocne.csv",
-      "label": "Výdavky na dôchodky, ročne",
-      "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2021–2024",
-      "note": "Z kumulatívneho stĺpca január–december. Rodičovský dôchodok je vyčlenený zo starobného, aby bola rada porovnateľná s rokmi, kde ešte neexistoval.",
-      "columns": {
-        "rok": {
-          "type": "year"
-        },
-        "druh": {
-          "type": "string"
-        },
-        "vydavky_tis_eur": {
-          "type": "number"
-        }
-      }
-    },
-    "vydavky_zmena": {
-      "file": "data/sp_vydavky_zmena.csv",
-      "label": "Rozklad zmeny výdavkov 2021 → 2024",
-      "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2021–2024",
-      "columns": {
-        "faktor": {
-          "type": "string"
-        },
-        "zmena_tis_eur": {
-          "type": "number"
-        },
-        "je_uroven": {
-          "type": "bool"
-        }
-      }
-    },
     "rozklad_naklady_sd": {
       "file": "data/rrz_rozklad_naklady_sd.csv",
       "label": "Rozklad medziročnej zmeny nákladov na starobné dôchodky",
@@ -190,266 +133,6 @@
           "note": "Zmena spolu 2025 = náklady na starobné dôchodky 2025 − 2024 v rrz_naklady_druh (8 837,51 − 8 416,61)."
         }
       ]
-    },
-    "vydavky_grid": {
-      "file": "data/sp_vydavky_rok_mesiac.csv",
-      "label": "Výdavky na dôchodky, mriežka rok × mesiac",
-      "unit": "tis. EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2009–2026",
-      "note": "Rok 2026 je zatiaľ neúplný (január–apríl); chýbajúce mesiace zostávajú prázdne, nedopočítavajú sa.",
-      "columns": {
-        "rok": {
-          "type": "year"
-        },
-        "mesiac": {
-          "type": "int"
-        },
-        "vydavky_tis_eur": {
-          "type": "number"
-        }
-      }
-    },
-    "pocty_mesacne": {
-      "file": "data/sp_pocty_mesacne.csv",
-      "label": "Počet vyplácaných dôchodkov",
-      "unit": "dôchodkov",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2009-01 až 2026-04",
-      "note": "Prepočítané z tisícov na jednotky. Počet DÔCHODKOV, nie dôchodcov.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "druh": {
-          "type": "string"
-        },
-        "pocet": {
-          "type": "int",
-          "measure": true
-        }
-      }
-    },
-    "dochodky_vs_dochodcovia": {
-      "file": "data/sp_dochodky_vs_dochodcovia.csv",
-      "label": "Dôchodky vs. dôchodcovia",
-      "unit": "počet",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2021–2024",
-      "note": "Rozdiel medzi radami je počet ľudí, ktorí poberajú viac než jeden dôchodok.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "ukazovatel": {
-          "type": "string"
-        },
-        "pocet": {
-          "type": "int",
-          "measure": true
-        }
-      }
-    },
-    "novopriznane": {
-      "file": "data/sp_novopriznane_mesacne.csv",
-      "label": "Novopriznané dôchodky",
-      "unit": "dôchodkov",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2009-01 až 2026-04",
-      "note": "01-09P zahŕňa aj čiastkové dôchodky a dôchodky priznané zo silového rezortu.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "druh": {
-          "type": "string"
-        },
-        "pocet": {
-          "type": "int",
-          "measure": true
-        }
-      }
-    },
-    "priemer_mesacne": {
-      "file": "data/sp_priemer_mesacne.csv",
-      "label": "Priemerný dôchodok",
-      "unit": "EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2012-01 až 2026-04",
-      "note": "Aritmetický priemer sólo A kráteného dôchodku. Iná definícia než sólo priemer z ročnej štatistiky — čísla sa nedajú miešať.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "druh": {
-          "type": "string"
-        },
-        "priemer_eur": {
-          "type": "number"
-        }
-      }
-    },
-    "priemer_solo": {
-      "file": "data/sp_priemer_solo_mesacne.csv",
-      "label": "Priemerná výška sólo dôchodkov",
-      "unit": "EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2021–2024",
-      "note": "Len samostatne vyplácané (sólo) dôchodky. Vyššie číslo než priemer zo mesačnej rady, ktorý zahŕňa aj krátené dôchodky.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "druh": {
-          "type": "string"
-        },
-        "priemer_eur": {
-          "type": "number"
-        }
-      }
-    },
-    "dochodcovia": {
-      "file": "data/sp_dochodcovia_mesacne.csv",
-      "label": "Počet dôchodcov",
-      "unit": "osôb",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2021–2024",
-      "note": "Osoby, nie dôchodky. Vdovský a vdovecký len sólo, teda samostatne vyplácané.",
-      "columns": {
-        "mesiac": {
-          "type": "month"
-        },
-        "kategoria": {
-          "type": "string"
-        },
-        "pocet": {
-          "type": "int",
-          "measure": true
-        }
-      }
-    },
-    "vekova_struktura": {
-      "file": "data/vekova_struktura_2024.csv",
-      "label": "Veková štruktúra 2024",
-      "unit": "tis. osôb",
-      "source": "Eurostat a OSN (World Population Prospects); spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2024",
-      "note": "5-ročné vekové pásma; hodnoty sú súčty za pásmo.",
-      "columns": {
-        "vekova_skupina": {
-          "type": "string"
-        },
-        "pohlavie": {
-          "type": "string"
-        },
-        "pocet_tis": {
-          "type": "number"
-        }
-      }
-    },
-    "pilier2": {
-      "file": "data/vstup/pilier2.csv",
-      "label": "II. pilier: aktíva a sporitelia",
-      "unit": "mil. EUR a počet",
-      "note": "Aktíva a sporitelia každý vo vlastnom grafe: rôzne jednotky, nikdy nie dve osi jedného grafu. Pokles majetku v roku 2022 je skutočný (trhy), nie chyba modelu.",
-      "columns": {
-        "mesiac": {
-          "type": "month",
-          "label": "Mesiac, 2024-01"
-        },
-        "aktiva_mil_eur": {
-          "type": "number",
-          "label": "Čistá hodnota aktív, mil. EUR",
-          "unit": "mil. EUR",
-          "decimals": 0
-        },
-        "pocet_sporitelov": {
-          "type": "int",
-          "label": "Počet sporiteľov",
-          "measure": true,
-          "unit": "osôb"
-        }
-      },
-      "source": "Syntetické dáta — model kalibrovaný na zverejnené údaje: koncoročné stavy sú zverejnené (ADSS, MPSVR, NBS: 14,1 mld. € a 1 838 665 sporiteľov ku koncu 2023, 1 949 000 sporiteľov ku koncu 2024, 19,1 mld. € ku koncu 2025, 21,57 mld. € v 09/2026), mesiace medzi nimi sú interpolované",
-      "vintage": "2013-12 až 2026-06 (medziročne kotvené, mesačne modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta",
-      "badgeNote": "Koncoročné body sú zverejnené čísla, mesiace medzi nimi sú hladká interpolácia — mesačná volatilita trhu tu chýba, lebo by bola vymyslená.",
-      "checks": [
-        {
-          "kind": "sum",
-          "column": "pocet_sporitelov",
-          "where": {
-            "mesiac": "2024-12"
-          },
-          "equals": 1949000,
-          "tolerance": 0.005,
-          "note": "Zverejnený stav sporiteľov ku koncu roka 2024 (ADSS)."
-        }
-      ]
-    },
-    "prezitie_kohort": {
-      "file": "data/vstup/prezitie_kohort.csv",
-      "label": "Prežitie generácií podľa veku",
-      "unit": "% generácie",
-      "source": "Syntetické dáta — model kalibrovaný na zverejnené údaje: Silerov model úmrtnosti kalibrovaný na strednú dĺžku života v SR (1970: 69,7 · 2019: 77,8 · 2021: 74,6 · 2023: 78,2), na kojeneckú úmrtnosť (1960: 31 ‰ · 1990: 14,7 ‰ · 2023: 5 ‰) a na nádej dožitia vo veku 65 v roku 2023 (18,4 roka)",
-      "vintage": "generácie 1930–2030 (modelované)",
-      "illustrative": true,
-      "badge": "Syntetické dáta",
-      "badgeNote": "Kohortné tabuľky života pre SR zverejnené nie sú — krivky sú dopočítané z modelu kalibrovaného na zverejnené strednú dĺžku života a kojeneckú úmrtnosť.",
-      "note": "Podiel generácie, ktorý sa dožil daného veku. U generácie 1990 a mladších je väčšina krivky projekcia — generácia 2030 sa ešte nezačala rodiť. Pre dôchodkový systém je kľúčové čítanie „koľko % sa dožije dôchodkového veku a ako dlho potom ešte žijú\".",
-      "columns": {
-        "kohorta": {
-          "type": "string",
-          "label": "Rok narodenia generácie"
-        },
-        "vek": {
-          "type": "int",
-          "label": "Vek v celých rokoch"
-        },
-        "prezitie_pct": {
-          "type": "number",
-          "label": "Podiel generácie, ktorý sa dožil veku (%)",
-          "unit": "%",
-          "decimals": 1
-        }
-      }
-    },
-    "druhy_mesacne": {
-      "file": "data/sp_druhy_mesacne.csv",
-      "label": "Druhy dôchodku mesačne: počet, priemer, výdavky",
-      "unit": "osôb, EUR, tis. EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "2012-01 až 2026-04",
-      "note": "Priemer je hotovostný (aritmetický priemer sólo a kráteného dôchodku), lebo pokrýva rovnaký rad ako počty. Sólo priemer je iná definícia a do jedného grafu s ním nepatrí. Počet × priemer nedá presne výdavky — výdavky obsahujú doplatky za spätne priznané dôchodky; import vypisuje odchýlku za každý druh.",
-      "columns": {
-        "mesiac": {
-          "type": "month",
-          "label": "Mesiac"
-        },
-        "druh": {
-          "type": "string",
-          "label": "Druh dôchodku"
-        },
-        "pocet": {
-          "type": "int",
-          "label": "Počet vyplácaných dôchodkov",
-          "unit": "dôchodkov",
-          "measure": true
-        },
-        "priemer_eur": {
-          "type": "number",
-          "label": "Priemerná výška, EUR/mesiac",
-          "unit": "EUR",
-          "decimals": 2
-        },
-        "vydavky_tis_eur": {
-          "type": "number",
-          "label": "Výdavky za mesiac, tis. EUR",
-          "unit": "tis. EUR",
-          "decimals": 0
-        }
-      }
     },
     "rrz_kpi": {
       "file": "data/rrz_kpi.csv",
@@ -618,11 +301,11 @@
     },
     "rrz_davky_mesacne": {
       "file": "data/rrz_davky_mesacne.csv",
-      "label": "Vyplácané dávky podľa druhu, mesačne",
+      "label": "Dávky podľa druhu dôchodku, mesačne: počet, priemer a náklady",
       "unit": "dôchodkov",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "január 2024 až september 2026",
-      "note": "Všetci poberatelia daného druhu bez ohľadu na krátenie a súbeh. Sirotské dôchodky v lete sezónne klesajú (skončené štúdium).",
+      "note": "Všetci poberatelia daného druhu bez ohľadu na krátenie a súbeh. Priemer je za všetkých poberateľov druhu, nie reálny dôchodok. Náklady sú v mil. € za mesiac; 13. dôchodok a štátne dávky majú len náklady. Sirotské dôchodky v lete sezónne klesajú (skončené štúdium).",
       "checks": [
         {
           "kind": "sum",
@@ -639,6 +322,16 @@
           },
           "tolerance": 0.0001,
           "note": "Posledný mesiac (september 2026) musí dať rovnaký počet dávok ako tabuľka dávok podľa druhu."
+        },
+        {
+          "kind": "sum",
+          "column": "naklady_mil_eur",
+          "where": {
+            "mesiac": "2025-12"
+          },
+          "equals": 1860.71,
+          "tolerance": 0.001,
+          "note": "December 2025 vrátane 13. dôchodku — kontrolné číslo, prepočítať po novom reporte."
         }
       ],
       "columns": {
@@ -654,6 +347,20 @@
           "type": "int",
           "label": "Počet dávok",
           "unit": "dôchodkov",
+          "measure": true
+        },
+        "priemer_eur": {
+          "type": "number",
+          "label": "Priemerný dôchodok",
+          "unit": "EUR",
+          "decimals": 2,
+          "measure": true
+        },
+        "naklady_mil_eur": {
+          "type": "number",
+          "label": "Náklady",
+          "unit": "mil. EUR",
+          "decimals": 1,
           "measure": true
         }
       }
@@ -2045,9 +1752,9 @@
           "kind": "sum",
           "column": "osoby",
           "where": {
-            "mesiac": "2026-06"
+            "mesiac": "2026-09"
           },
-          "equals": 1465729,
+          "equals": 1463091,
           "tolerance": 0.0001,
           "note": "Dôchodcovia spolu, september 2026."
         }
@@ -2585,9 +2292,9 @@
     {
       "id": "sezonnost",
       "label": "Sezónnosť",
-      "description": "Mesačné výdavky ako povrch rok × mesiac. Vidno na ňom rastúci trend aj vyplatenie 13. dôchodku.",
+      "description": "Mesačné náklady na dôchodky v mriežke rok × kalendárny mesiac. Vidno v nej januárovú valorizáciu aj decembrové vyplatenie 13. dôchodku.",
       "views": [
-        "sezonnost_3d"
+        "sezonnost_mriezka"
       ],
       "group": "Výdavky a počty"
     },
@@ -2599,16 +2306,6 @@
         "prechody_sankey",
         "rrz_vstup_vystup_priemer",
         "bublina_druhy"
-      ],
-      "group": "Dynamika"
-    },
-    {
-      "id": "demografia",
-      "label": "Demografia",
-      "description": "Demografia, z ktorej vyplýva, koľko ľudí je v akom veku, aká časť generácie sa dožije dôchodku a ako dlho ho potom poberá.",
-      "views": [
-        "pyramida_2024",
-        "prezitie_krivky"
       ],
       "group": "Dynamika"
     },
@@ -2645,12 +2342,13 @@
     {
       "id": "doba_poberania",
       "label": "Doba poistenia a poberania",
-      "description": "Dve dĺžky jedného dôchodkového života: koľko rokov sa platilo poistné (obdobie dôchodkového poistenia, ODP) a koľko rokov sa dôchodok poberal, kým zanikol.",
+      "description": "Dve dĺžky jedného dôchodkového života: koľko rokov sa platilo poistné (obdobie dôchodkového poistenia, ODP), koľko rokov sa dôchodok poberal, kým zanikol, a v akom veku poberatelia zo starobného dôchodku odchádzajú.",
       "views": [
         "doba_histogram",
         "rrz_doba_median",
         "odp_starobni",
-        "odp_novopriznani"
+        "odp_novopriznani",
+        "odchody_vek"
       ],
       "group": "Dynamika"
     },
@@ -2681,13 +2379,11 @@
     {
       "id": "pilier2",
       "label": "II. pilier",
-      "description": "Vplyv účasti v II. pilieri na starobný dôchodok z I. piliera — krátenie dôchodku podľa roku priznania, počet krátených dôchodkov a úspora výdavkov I. piliera — a rozsah II. piliera podľa čistej hodnoty aktív a počtu sporiteľov. Údaje o krátení pochádzajú z reportu RRZ; aktíva a počet sporiteľov sú ukotvené na zverejnené koncoročné stavy a medzi nimi modelované.",
+      "description": "Vplyv účasti v II. pilieri na starobný dôchodok z I. piliera: krátenie dôchodku podľa roku priznania, počet krátených dôchodkov a úspora výdavkov I. piliera.",
       "views": [
         "znizenie_pilier2",
         "rrz_kratenie_pocet",
-        "kratenie_uspora",
-        "pilier2_aktiva",
-        "pilier2_sporitelia"
+        "kratenie_uspora"
       ],
       "group": "II. pilier"
     },
@@ -2696,9 +2392,9 @@
       "label": "Dátový katalóg",
       "description": "Zdrojové tabuľky tak, ako ich web zobrazuje. Každá sa dá stiahnuť ako CSV.",
       "views": [
-        "tab_vydavky_rocne",
+        "tab_naklady_rocne",
         "tab_pocty",
-        "tab_priemer_solo",
+        "tab_priemer",
         "tab_dochodcovia"
       ],
       "group": "Dáta"
@@ -3016,10 +2712,11 @@
     },
     "vydavky_skladba_mesacne": {
       "type": "area-stacked",
-      "title": "Skladba mesačných výdavkov",
-      "dataset": "vydavky_mesacne",
+      "title": "Mesačné náklady na dôchodky podľa druhu",
+      "subtitle": "Bez 13. dôchodku stúpli mesačné náklady z 893 mil. € v januári 2024 na 1 001 mil. € v septembri 2026. V decembri ich 13. dôchodok takmer zdvojnásobí, v decembri 2025 na 1 861 mil. €.",
+      "dataset": "rrz_davky_mesacne",
       "x": "mesiac",
-      "y": "mil_eur",
+      "y": "naklady_mil_eur",
       "series": "druh",
       "unit": "mil. EUR",
       "decimals": 0,
@@ -3032,9 +2729,12 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Vdovský": "Vdovský, vdovecký a sirotský",
-            "Vdovecký": "Vdovský, vdovecký a sirotský",
-            "Sirotský": "Vdovský, vdovecký a sirotský"
+            "Starobný dôchodok": "Starobný",
+            "Predčasný dôchodok": "Predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný",
+            "Invalidný dôchodok nad 70 %": "Invalidný",
+            "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+            "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
           }
         },
         {
@@ -3043,16 +2743,8 @@
             "mesiac",
             "druh"
           ],
-          "value": "vydavky_tis_eur",
+          "value": "naklady_mil_eur",
           "as": "sum"
-        },
-        {
-          "kind": "derive",
-          "into": "mil_eur",
-          "expr": "v / 1000",
-          "vars": {
-            "v": "vydavky_tis_eur"
-          }
         },
         {
           "kind": "sort",
@@ -3062,20 +2754,26 @@
       "tableColumns": [
         "mesiac",
         "druh",
-        "mil_eur"
+        "naklady_mil_eur"
       ],
       "labels": {
         "mesiac": "Mesiac",
         "druh": "Druh dôchodku",
-        "mil_eur": "Výdavky (mil. €)"
-      }
+        "naklady_mil_eur": "Náklady (mil. €)"
+      },
+      "note": [
+        "Náklady — sumy dôchodkov podľa druhu v danom mesiaci; invalidné dôchodky do a nad 70 % sú spolu, vdovské, vdovecké a sirotské tiež.",
+        "13. dôchodok — vypláca sa v decembri, preto decembrový skok.",
+        "Štátne dávky — samostatná položka nákladov okolo 0,3 mil. € mesačne; v grafe je pri tejto mierke takmer neviditeľná, presné sumy sú v tabuľke."
+      ]
     },
     "vydavky_skladba_rocne": {
       "type": "bar-stacked",
-      "title": "Výdavky podľa druhu dôchodku, ročne",
-      "dataset": "vydavky_mesacne",
+      "title": "Náklady podľa druhu dôchodku, ročne",
+      "subtitle": "Náklady na dôchodky vzrástli z 11,83 mld. € v roku 2024 na 12,43 mld. € v roku 2025. Za január – september 2026 je to 9,00 mld. €, ešte bez 13. dôchodku.",
+      "dataset": "rrz_davky_mesacne",
       "x": "rok",
-      "y": "mil_eur",
+      "y": "naklady_mil_eur",
       "series": "druh",
       "unit": "mil. EUR",
       "decimals": 0,
@@ -3086,19 +2784,6 @@
         {
           "kind": "year",
           "from": "mesiac",
-          "into": "rok"
-        },
-        {
-          "kind": "filter",
-          "where": {
-            "rok": {
-              "gte": 2021
-            }
-          }
-        },
-        {
-          "kind": "year",
-          "from": "mesiac",
           "into": "rok",
           "partial": true
         },
@@ -3106,9 +2791,12 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Vdovský": "Vdovský, vdovecký a sirotský",
-            "Vdovecký": "Vdovský, vdovecký a sirotský",
-            "Sirotský": "Vdovský, vdovecký a sirotský"
+            "Starobný dôchodok": "Starobný",
+            "Predčasný dôchodok": "Predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný",
+            "Invalidný dôchodok nad 70 %": "Invalidný",
+            "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+            "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
           }
         },
         {
@@ -3117,32 +2805,23 @@
             "rok",
             "druh"
           ],
-          "value": "vydavky_tis_eur",
+          "value": "naklady_mil_eur",
           "as": "sum"
-        },
-        {
-          "kind": "derive",
-          "into": "mil_eur",
-          "expr": "v / 1000",
-          "vars": {
-            "v": "vydavky_tis_eur"
-          }
         }
       ],
       "note": [
-        "Zdroj — súčet mesačných hotovostných výdavkov Sociálnej poisťovne, teda ten istý rad ako mesačný graf vyššie. Ročný zošit SP je zatiaľ len do roku 2024 a za tento rok sa od súčtu mesiacov líši pri predčasnom dôchodku.",
-        "Neúplný rok — pri poslednom roku je v popise rozsah mesiacov dostupných v dátach.",
-        "Rodičovský dôchodok — vyplácal sa raz ročne v rokoch 2023 a 2024; od roku 2025 sa ako samostatná položka vykazujú len zvyškové sumy."
+        "Ročné stĺpce sú súčtom mesiacov z grafu vyššie.",
+        "Neúplný rok — 2026 je január – september; 13. dôchodok sa vypláca v decembri, preto v ňom ešte nie je."
       ],
       "tableColumns": [
         "rok",
         "druh",
-        "mil_eur"
+        "naklady_mil_eur"
       ],
       "labels": {
         "rok": "Rok",
         "druh": "Druh dôchodku",
-        "mil_eur": "Výdavky (mil. €)"
+        "naklady_mil_eur": "Náklady (mil. €)"
       }
     },
     "naklady_sd_rozklad_wf": {
@@ -3247,139 +2926,6 @@
         }
       }
     },
-    "sezonnost_3d": {
-      "type": "surface3d",
-      "title": "Mesačné výdavky ako 3D povrch: rok × mesiac",
-      "subtitle": "Výdavky ako funkcia roka a kalendárneho mesiaca: v smere rokov vidno dlhodobý rast, v smere mesiacov sezónny vrchol pri výplate 13. dôchodku. Perspektíva skresľuje porovnanie výšok, presné hodnoty sú preto v tabuľke pod grafom.",
-      "dataset": "vydavky_grid",
-      "x": "mesiac",
-      "y": "rok",
-      "z": "mil_eur",
-      "unit": "mil. EUR",
-      "decimals": 0,
-      "xLabel": "Mesiac",
-      "yLabel": "Rok",
-      "zLabel": "mil. EUR",
-      "size": "xl",
-      "span": 12,
-      "transform": [
-        {
-          "kind": "derive",
-          "into": "mil_eur",
-          "expr": "v / 1000",
-          "vars": {
-            "v": "vydavky_tis_eur"
-          }
-        }
-      ],
-      "tableColumns": [
-        "rok",
-        "mesiac",
-        "mil_eur"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "mesiac": "Mesiac",
-        "mil_eur": "Výdavky (mil. €)"
-      },
-      "xTickFormat": "monthName"
-    },
-    "pyramida_2024": {
-      "type": "pyramid",
-      "title": "Veková štruktúra, 2024",
-      "subtitle": "Silné ročníky okolo 45–49 rokov budú v dôchodku o 15–20 rokov.",
-      "dataset": "vekova_struktura",
-      "y": "vekova_skupina",
-      "value": "pocet_tis",
-      "series": "pohlavie",
-      "unit": "tis. osôb",
-      "xLabel": "tis. osôb",
-      "size": "xl",
-      "span": 6,
-      "tableColumns": [
-        "vekova_skupina",
-        "pohlavie",
-        "pocet_tis"
-      ],
-      "labels": {
-        "vekova_skupina": "Vek",
-        "pohlavie": "Pohlavie",
-        "pocet_tis": "Počet"
-      }
-    },
-    "tab_vydavky_rocne": {
-      "type": "table",
-      "title": "Výdavky na dôchodky, ročne",
-      "dataset": "vydavky_rocne",
-      "x": "rok",
-      "series": "druh",
-      "y": "vydavky_tis_eur",
-      "unit": "tis. EUR",
-      "decimals": 0,
-      "sortKey": "rok",
-      "sortDir": "desc",
-      "labels": {
-        "rok": "Rok",
-        "druh": "Druh dôchodku",
-        "vydavky_tis_eur": "Výdavky"
-      },
-      "span": 6
-    },
-    "tab_pocty": {
-      "type": "table",
-      "title": "Počet vyplácaných dôchodkov",
-      "dataset": "pocty_mesacne",
-      "x": "mesiac",
-      "series": "druh",
-      "y": "pocet",
-      "unit": "dôchodkov",
-      "sortKey": "mesiac",
-      "sortDir": "desc",
-      "labels": {
-        "mesiac": "Mesiac",
-        "druh": "Druh dôchodku",
-        "pocet": "Počet"
-      },
-      "span": 6
-    },
-    "tab_priemer_solo": {
-      "type": "table",
-      "title": "Priemerná výška sólo dôchodkov",
-      "dataset": "priemer_solo",
-      "x": "mesiac",
-      "series": "druh",
-      "y": "priemer_eur",
-      "unit": "EUR",
-      "decimals": 2,
-      "sortKey": "mesiac",
-      "sortDir": "desc",
-      "labels": {
-        "mesiac": "Mesiac",
-        "druh": "Druh dôchodku",
-        "priemer_eur": "Priemer"
-      },
-      "span": 6,
-      "note": [
-        "Definícia — nie reálny dôchodok: priemer samostatne vyplácaných (sólo) dôchodkov podľa ročnej štatistiky SP."
-      ]
-    },
-    "tab_dochodcovia": {
-      "type": "table",
-      "title": "Počet dôchodcov",
-      "dataset": "dochodcovia",
-      "x": "mesiac",
-      "series": "kategoria",
-      "y": "pocet",
-      "unit": "osôb",
-      "sortKey": "mesiac",
-      "sortDir": "desc",
-      "labels": {
-        "mesiac": "Mesiac",
-        "kategoria": "Kategória",
-        "pocet": "Počet"
-      },
-      "span": 6
-    },
     "veky_pyramida": {
       "type": "pyramid",
       "title": "Poberatelia podľa veku a pohlavia",
@@ -3430,91 +2976,40 @@
         "Ako čítať — vľavo muži, vpravo ženy; každý pruh je päťročné vekové pásmo. Kto poberá dva dôchodky, je pri každom z nich. Stav k poslednému mesiacu roka (2026: september); kto počas roka odišiel, sa nepočíta."
       ]
     },
-    "pilier2_aktiva": {
-      "type": "area",
-      "title": "Aktíva v II. pilieri",
-      "subtitle": "Čistá hodnota majetku v dôchodkových fondoch.",
-      "dataset": "pilier2",
-      "x": "mesiac",
-      "y": "aktiva_mil_eur",
-      "unit": "mil. EUR",
-      "decimals": 0,
-      "xTickFormat": "month",
-      "yLabel": "mil. EUR",
-      "size": "m",
-      "tableColumns": [
-        "mesiac",
-        "aktiva_mil_eur"
-      ],
-      "labels": {
-        "mesiac": "Mesiac",
-        "aktiva_mil_eur": "Aktíva (mil. €)"
-      },
-      "span": 6
-    },
-    "pilier2_sporitelia": {
-      "type": "line",
-      "title": "Počet sporiteľov v II. pilieri",
-      "dataset": "pilier2",
-      "x": "mesiac",
-      "y": "pocet_sporitelov",
-      "unit": "osôb",
-      "xTickFormat": "month",
-      "yLabel": "počet sporiteľov",
-      "size": "m",
-      "tableColumns": [
-        "mesiac",
-        "pocet_sporitelov"
-      ],
-      "labels": {
-        "mesiac": "Mesiac",
-        "pocet_sporitelov": "Sporitelia"
-      },
-      "span": 6
-    },
-    "prezitie_krivky": {
-      "type": "line",
-      "title": "Prežitie generácií: koľko % ročníka sa dožilo veku",
-      "subtitle": "Každá krivka je jedna generácia. Čím je krivka vyššie a plochejšie, tým viac ľudí sa dožíva dôchodku — a tým dlhšie ho poberajú.",
-      "dataset": "prezitie_kohort",
-      "x": "vek",
-      "y": "prezitie_pct",
-      "series": "kohorta",
-      "unit": "%",
-      "decimals": 1,
-      "xLabel": "Vek",
-      "yLabel": "% generácie",
-      "size": "xl",
-      "span": 6,
-      "labels": {
-        "vek": "Vek",
-        "kohorta": "Generácia",
-        "prezitie_pct": "Prežitie (%)"
-      }
-    },
     "bublina_druhy": {
       "type": "bubbles",
-      "title": "Kam sa druhy dôchodku pohli za 14 rokov",
-      "dataset": "druhy_mesacne",
+      "title": "Kam sa druhy dôchodku pohli od januára 2024",
+      "dataset": "rrz_davky_mesacne",
       "x": "priemer_idx",
       "y": "pocet_idx",
-      "radius": "vydavky_mil",
+      "radius": "naklady_mil_eur",
       "series": "druh",
       "label": "druh",
-      "frame": "rok",
-      "frameLabel": "Rok",
+      "frame": "mesiac",
+      "frameLabel": "Mesiac",
       "frameAfterTransform": true,
       "trail": true,
       "maxRadius": 36,
       "unit": "index",
       "decimals": 1,
       "xUnit": "index",
-      "xLabel": "Priemerný dôchodok, index 2012 = 100",
-      "yLabel": "Počet vyplácaných dôchodkov, index 2012 = 100",
-      "radiusLabel": "priemerné mesačné výdavky (mil. €)",
+      "xLabel": "Priemerný dôchodok, index 01/2024 = 100",
+      "yLabel": "Počet vyplácaných dôchodkov, index 01/2024 = 100",
+      "radiusLabel": "mesačné náklady (mil. €)",
       "size": "xl",
       "span": 12,
       "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "druh": {
+              "notIn": [
+                "13. dôchodok",
+                "Štátne dávky"
+              ]
+            }
+          }
+        },
         {
           "kind": "derive",
           "into": "objem",
@@ -3528,47 +3023,24 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Starobný": "Starobný a predčasný",
-            "Predčasný starobný": "Starobný a predčasný",
-            "Vdovský": "Vdovský a vdovecký",
-            "Vdovecký": "Vdovský a vdovecký"
+            "Starobný dôchodok": "Starobný a predčasný",
+            "Predčasný dôchodok": "Starobný a predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný",
+            "Invalidný dôchodok nad 70 %": "Invalidný",
+            "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+            "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
           }
-        },
-        {
-          "kind": "year",
-          "from": "mesiac",
-          "into": "rok"
         },
         {
           "kind": "aggregate",
           "by": [
-            "rok",
             "mesiac",
             "druh"
           ],
           "values": {
             "pocet": "sum",
             "objem": "sum",
-            "vydavky_tis_eur": "sum"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "mesiacov",
-          "expr": "1",
-          "vars": {}
-        },
-        {
-          "kind": "aggregate",
-          "by": [
-            "rok",
-            "druh"
-          ],
-          "values": {
-            "pocet": "sum",
-            "objem": "sum",
-            "vydavky_tis_eur": "sum",
-            "mesiacov": "sum"
+            "naklady_mil_eur": "sum"
           }
         },
         {
@@ -3581,73 +3053,57 @@
           }
         },
         {
-          "kind": "derive",
-          "into": "pocet_priemer",
-          "expr": "n / k",
-          "vars": {
-            "n": "pocet",
-            "k": "mesiacov"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "vydavky_mil",
-          "expr": "v / k / 1000",
-          "vars": {
-            "v": "vydavky_tis_eur",
-            "k": "mesiacov"
-          }
-        },
-        {
           "kind": "index",
           "value": "priemer_eur",
           "by": [
             "druh"
           ],
-          "on": "rok",
-          "at": 2012,
+          "on": "mesiac",
+          "at": "2024-01",
           "into": "priemer_idx"
         },
         {
           "kind": "index",
-          "value": "pocet_priemer",
+          "value": "pocet",
           "by": [
             "druh"
           ],
-          "on": "rok",
-          "at": 2012,
+          "on": "mesiac",
+          "at": "2024-01",
           "into": "pocet_idx"
         },
         {
           "kind": "sort",
-          "by": "rok"
+          "by": "mesiac"
         }
       ],
       "tableColumns": [
-        "rok",
+        "mesiac",
         "druh",
-        "pocet_priemer",
+        "pocet",
         "priemer_eur",
         "priemer_idx",
         "pocet_idx",
-        "vydavky_mil"
+        "naklady_mil_eur"
       ],
       "labels": {
-        "rok": "Rok",
+        "mesiac": "Mesiac",
         "druh": "Skupina",
-        "pocet_priemer": "Priemerný počet dôchodkov",
+        "pocet": "Počet dôchodkov",
         "priemer_eur": "Priemerný dôchodok (€)",
-        "priemer_idx": "Priemer, index 2012 = 100",
-        "pocet_idx": "Počet, index 2012 = 100",
-        "vydavky_mil": "Mesačné výdavky (mil. €)"
+        "priemer_idx": "Priemer, index 01/2024 = 100",
+        "pocet_idx": "Počet, index 01/2024 = 100",
+        "naklady_mil_eur": "Mesačné náklady (mil. €)"
       },
       "note": [
-        "Ako čítať — každá skupina začína v roku 2012 v bode 100 / 100. Čím ďalej doprava, tým viac vzrástol priemerný dôchodok; čím vyššie, tým viac pribudlo dôchodkov (pod 100 ubudlo). Bodky na čiare sú jednotlivé roky, veľkosť bubliny priemerné mesačné výdavky v danom roku.",
-        "Prečo index — starobných a predčasných dôchodkov je päťkrát viac než invalidných a trikrát viac než vdovských a vdoveckých, výdavky na ne sú takmer desaťnásobné. V absolútnych číslach by ostatné skupiny zostali pritlačené pri osi; index ukazuje pohyb každej skupiny voči jej vlastnému začiatku."
+        "Ako čítať — každá skupina začína v januári 2024 v bode 100 / 100. Čím ďalej doprava, tým viac vzrástol priemerný dôchodok; čím vyššie, tým viac pribudlo dôchodkov (pod 100 ubudlo). Bodky na čiare sú jednotlivé mesiace, veľkosť bubliny mesačné náklady bez 13. dôchodku.",
+        "Prečo index — starobných a predčasných dôchodkov je takmer päťkrát viac než invalidných a trikrát viac než vdovských, vdoveckých a sirotských, náklady na ne sú takmer desaťnásobné. V absolútnych číslach by ostatné skupiny zostali pritlačené pri osi; index ukazuje pohyb každej skupiny voči jej vlastnému začiatku.",
+        "Priemer skupiny — priemer za všetkých poberateľov, vážený počtom dôchodkov jednotlivých druhov."
       ],
       "trailCurve": "linear",
       "trailDots": true,
-      "radiusNote": false
+      "radiusNote": false,
+      "subtitle": "Od januára 2024 do septembra 2026 vzrástol priemerný dôchodok o 8 – 10 %, väčšinu prírastku priniesli januárové valorizácie 2025 a 2026. Starobných a predčasných dôchodkov pribudlo 3,5 %, počet invalidných a vdovských, vdoveckých a sirotských je takmer rovnaký ako na začiatku."
     },
     "hora_dochodky": {
       "type": "mountain",
@@ -3804,6 +3260,19 @@
       },
       "note": [
         "Všetci poberatelia daného druhu vrátane krátených dôchodkov a dôchodkov v súbehu; poberateľ viacerých dôchodkov je započítaný pri každom z nich."
+      ],
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "druh": {
+              "notIn": [
+                "13. dôchodok",
+                "Štátne dávky"
+              ]
+            }
+          }
+        }
       ]
     },
     "rrz_sd_vyvoj_pohlady": {
@@ -4517,30 +3986,18 @@
     "vydavky_podiel_druh": {
       "type": "barrank",
       "title": "Z čoho sa skladá euro na dôchodky",
-      "dataset": "vydavky_mesacne",
+      "subtitle": "Starobné dôchodky tvoria 71 % nákladov, invalidné takmer 11 %, vdovské, vdovecké a sirotské 8 % a 13. dôchodok 7 %. V roku 2026 je podiel starobných vyšší, lebo 13. dôchodok ešte nebol vyplatený.",
+      "dataset": "rrz_davky_mesacne",
       "x": "druh",
       "y": "podiel_pct",
       "frame": "rok",
       "frameLabel": "Rok",
       "unit": "%",
       "decimals": 1,
-      "xLabel": "% výdavkov na dôchodky v roku",
+      "xLabel": "% nákladov na dôchodky v roku",
       "size": "l",
       "span": 5,
       "transform": [
-        {
-          "kind": "year",
-          "from": "mesiac",
-          "into": "rok"
-        },
-        {
-          "kind": "filter",
-          "where": {
-            "rok": {
-              "gte": 2021
-            }
-          }
-        },
         {
           "kind": "year",
           "from": "mesiac",
@@ -4551,9 +4008,12 @@
           "kind": "rename",
           "column": "druh",
           "map": {
-            "Vdovský": "Vdovský, vdovecký a sirotský",
-            "Vdovecký": "Vdovský, vdovecký a sirotský",
-            "Sirotský": "Vdovský, vdovecký a sirotský"
+            "Starobný dôchodok": "Starobný",
+            "Predčasný dôchodok": "Predčasný",
+            "Invalidný dôchodok do 70 %": "Invalidný",
+            "Invalidný dôchodok nad 70 %": "Invalidný",
+            "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+            "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
           }
         },
         {
@@ -4562,42 +4022,33 @@
             "rok",
             "druh"
           ],
-          "value": "vydavky_tis_eur",
+          "value": "naklady_mil_eur",
           "as": "sum"
         },
         {
           "kind": "share",
-          "value": "vydavky_tis_eur",
+          "value": "naklady_mil_eur",
           "by": [
             "rok"
           ],
           "into": "podiel_pct"
-        },
-        {
-          "kind": "derive",
-          "into": "mil_eur",
-          "expr": "v / 1000",
-          "vars": {
-            "v": "vydavky_tis_eur"
-          }
         }
       ],
       "tableColumns": [
         "rok",
         "druh",
-        "mil_eur",
+        "naklady_mil_eur",
         "podiel_pct"
       ],
       "labels": {
         "rok": "Rok",
         "druh": "Druh dôchodku",
-        "mil_eur": "Výdavky (mil. €)",
+        "naklady_mil_eur": "Náklady (mil. €)",
         "podiel_pct": "Podiel (%)"
       },
       "note": [
-        "Zdroj — tie isté hotovostné výdavky Sociálnej poisťovne ako graf vľavo, podiely teda zodpovedajú jeho stĺpcom.",
-        "Neúplný rok — rok 2026 obsahuje len január – apríl, keď sa 13. dôchodok ešte nevypláca (vypláca sa koncom roka); jeho podiel je preto takmer nulový a podiely ostatných druhov sú vyššie ako za celý rok.",
-        "Rodičovský dôchodok — vyplácal sa raz ročne v rokoch 2023 a 2024; od roku 2025 sa ako samostatná položka vykazujú len zvyškové sumy."
+        "Podiely zodpovedajú stĺpcom grafu vľavo.",
+        "Neúplný rok — 2026 je január – september, bez 13. dôchodku (vypláca sa v decembri); podiely ostatných druhov sú preto vyššie ako za celý rok."
       ]
     },
     "box_vek": {
@@ -6114,6 +5565,216 @@
         "Aktuálna dôchodková hodnota — hodnota bodu pre novopriznané dôchodky; rastie o 95 % nárastu priemernej mzdy za 3. štvrťrok predošlého roka.",
         "Priemerný reálny starobný dôchodok — zmena stavu december oproti decembru; 2026 september oproti decembru 2025."
       ]
+    },
+    "sezonnost_mriezka": {
+      "type": "heatmap",
+      "title": "Mesačné náklady na dôchodky: rok × mesiac",
+      "subtitle": "V roku 2024 mesačné náklady rástli postupne (z 893 na 934 mil. €), v rokoch 2025 a 2026 sa zvýšili najmä v januári a potom takmer stáli. December je takmer dvojnásobný: 1 751 mil. € v roku 2024 a 1 861 mil. € v roku 2025.",
+      "dataset": "rrz_davky_mesacne",
+      "x": "mesiac_roka",
+      "y": "rok",
+      "value": "naklady_mil_eur",
+      "unit": "mil. EUR",
+      "decimals": 0,
+      "xTickFormat": "monthName",
+      "size": "m",
+      "span": 12,
+      "transform": [
+        {
+          "kind": "year",
+          "from": "mesiac",
+          "into": "rok",
+          "monthInto": "mesiac_roka"
+        },
+        {
+          "kind": "aggregate",
+          "by": [
+            "rok",
+            "mesiac_roka"
+          ],
+          "value": "naklady_mil_eur",
+          "as": "sum"
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "mesiac_roka",
+        "naklady_mil_eur"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "mesiac_roka": "Mesiac",
+        "naklady_mil_eur": "Náklady (mil. €)"
+      },
+      "note": [
+        "Náklady — všetky druhy dôchodku, 13. dôchodok a štátne dávky spolu.",
+        "Rok 2026 — október až december ešte nie sú v dátach."
+      ]
+    },
+    "tab_naklady_rocne": {
+      "type": "table",
+      "title": "Náklady na dôchodky podľa druhu, ročne",
+      "dataset": "rrz_naklady_druh",
+      "x": "rok",
+      "series": "druh",
+      "y": "naklady_mil_eur",
+      "unit": "mil. EUR",
+      "decimals": 1,
+      "sortKey": "rok",
+      "sortDir": "desc",
+      "labels": {
+        "rok": "Rok",
+        "druh": "Druh dôchodku",
+        "naklady_mil_eur": "Náklady (mil. €)"
+      },
+      "span": 6,
+      "note": [
+        "Rok 2026 — január až september, bez 13. dôchodku."
+      ]
+    },
+    "tab_pocty": {
+      "type": "table",
+      "title": "Počet vyplácaných dôchodkov",
+      "dataset": "rrz_davky_mesacne",
+      "x": "mesiac",
+      "series": "druh",
+      "y": "pocet",
+      "unit": "dôchodkov",
+      "sortKey": "mesiac",
+      "sortDir": "desc",
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "druh": {
+              "notIn": [
+                "13. dôchodok",
+                "Štátne dávky"
+              ]
+            }
+          }
+        }
+      ],
+      "labels": {
+        "mesiac": "Mesiac",
+        "druh": "Druh dôchodku",
+        "pocet": "Počet"
+      },
+      "span": 6
+    },
+    "tab_priemer": {
+      "type": "table",
+      "title": "Priemerná výška dôchodku podľa druhu",
+      "dataset": "rrz_davky_mesacne",
+      "x": "mesiac",
+      "series": "druh",
+      "y": "priemer_eur",
+      "unit": "EUR",
+      "decimals": 2,
+      "sortKey": "mesiac",
+      "sortDir": "desc",
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "druh": {
+              "notIn": [
+                "13. dôchodok",
+                "Štátne dávky"
+              ]
+            }
+          }
+        }
+      ],
+      "labels": {
+        "mesiac": "Mesiac",
+        "druh": "Druh dôchodku",
+        "priemer_eur": "Priemer"
+      },
+      "span": 6,
+      "note": [
+        "Definícia — priemer za všetkých poberateľov daného druhu vrátane krátených dôchodkov a súbehov, nie reálny dôchodok."
+      ]
+    },
+    "tab_dochodcovia": {
+      "type": "table",
+      "title": "Počet dôchodcov podľa počtu poberaných dôchodkov",
+      "dataset": "rrz_sucasne_poberanie",
+      "x": "mesiac",
+      "series": "skupina",
+      "y": "osoby",
+      "unit": "osôb",
+      "sortKey": "mesiac",
+      "sortDir": "desc",
+      "labels": {
+        "mesiac": "Mesiac",
+        "skupina": "Skupina",
+        "osoby": "Počet osôb"
+      },
+      "span": 6
+    },
+    "odchody_vek": {
+      "type": "line",
+      "title": "V akom veku poberatelia odchádzajú zo starobného dôchodku",
+      "subtitle": "Miera odchodu s vekom rýchlo rastie: v roku 2025 odišli v 65 rokoch 2,0 % mužov a 0,8 % žien, v 80 rokoch 6,3 % a 4,5 %, v 90 rokoch 16,3 % a 13,9 %. Muži odchádzajú v každom veku častejšie ako ženy.",
+      "dataset": "rrz_vek_druh",
+      "x": "vek",
+      "y": "miera_pct",
+      "series": "pohlavie",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "unit": "%",
+      "decimals": 1,
+      "xLabel": "Vek",
+      "yLabel": "% poberateľov daného veku, ktorí počas roka odišli",
+      "size": "l",
+      "span": 12,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "druh": "Starobný",
+            "rok": {
+              "lte": 2025
+            },
+            "vek": {
+              "gte": 63,
+              "lte": 95
+            }
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "miera_pct",
+          "expr": "100 * o / (s + o)",
+          "vars": {
+            "o": "odchody",
+            "s": "pocet"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "vek",
+        "pohlavie",
+        "pocet",
+        "odchody",
+        "miera_pct"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "vek": "Vek",
+        "pohlavie": "Pohlavie",
+        "pocet": "Poberatelia k stavu",
+        "odchody": "Odchody počas roka",
+        "miera_pct": "Miera odchodu (%)"
+      },
+      "note": [
+        "Miera odchodu — odchody počas roka delené súčtom poberateľov k decembru a odchodov; odchody sú najmä úmrtia.",
+        "Obmedzenia — nejde o úmrtnostné tabuľky: menovateľ nezohľadňuje, koľko mesiacov bol kto v roku poberateľom (noví poberatelia vstupujú počas roka), a odchod môže byť aj z iného dôvodu než úmrtie. Graf končí pri 95 rokoch; nad nimi je poberateľov málo a miera skáče z roka na rok.",
+        "Roky — 2024 a 2025; rok 2026 je zatiaľ len január – september a s celými rokmi sa nedá porovnať."
+      ],
+      "frameAfterTransform": true
     }
   }
 }

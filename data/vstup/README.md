@@ -1,73 +1,30 @@
-# data/vstup — sem sa dopĺňajú dáta
+# data/vstup — miesto na ručne dopĺňané dáta
 
 Toto je jediné miesto, kde sa čísla dopĺňajú **ručne**. Ostatné CSV v `data/`
-vznikajú skriptom zo zošitov v `data/zdroj/` a editovať sa nemajú — najbližší
-import ich prepíše.
+vznikajú skriptom `tools/import_rrz.py` z výťahov v `data/zdroj/` a editovať sa
+nemajú — najbližší import ich prepíše.
 
-Každý súbor tu **už dáta má**. Sú syntetické: z modelu kalibrovaného na
-zverejnené čísla, nie meranie. Na weboch má každá karta nad takým súborom
-výstražný odznak „Syntetické dáta" a v zdroji vypísané kotvy, na ktorých model
-stojí. Dôvod, prečo nie sú karty prázdne: prázdna karta sa nedá posúdiť. Pri
-grafe s číslami je hneď vidieť, či je zvolený tvar grafu ten správny, či os
-niečo neodreže a či sa dá z toho niečo prečítať.
+**Dnes je priečinok prázdny.** Web zobrazuje len dáta Sociálnej poisťovne
+v spracovaní Kancelárie RRZ (manažérsky prehľad a export zo Staty, január 2024 –
+september 2026). Posledné syntetické súbory — aktíva a sporitelia II. piliera a
+prežitie generácií — boli v decembri 2026 zmazané spolu s generátorom
+`tools/gen_vstup.py`, lebo nestáli na vlastných dátach. Rozdelenia, boxploty a
+rozklad nákladov pred rokom 2024 nahradil už skôr export Staty pre web
+(`data/zdroj/RRZ_web_agregaty.xlsx`, `tools/extract_rrz_web.py`).
 
-## Ako doplniť reálne dáta
+## Ako pridať ručne dopĺňaný súbor
 
-```bash
-npm run vstup            # vypíše, čo ktorý súbor obsahuje a čo v ňom treba
-```
+Len keď dáta nevzniknú z reportu ani z exportu Staty (inak patria do importu).
 
-1. **Prepíš hodnoty** v príslušnom `data/vstup/*.csv`. Hlavička sa nemení —
-   presne tie stĺpce, v tom poradí, s tými istými hodnotami v rozmeroch
-   (`Muži`/`Ženy`, názvy kategórií). Riadkov môže byť koľkokoľvek.
-2. **V `data/manifest.json`** v príslušnom datasete:
-   - zmaž `"illustrative": true`, `"badge"` a `"badgeNote"`,
-   - do `"source"` napíš, odkiaľ čísla sú, do `"vintage"` za aké obdobie.
+1. **Ulož súbor** ako `data/vstup/<nazov>.csv` — tidy tvar, jeden riadok za
+   kombináciu rozmerov, hlavička bez diakritiky.
+2. **V `data/manifest.json`** pridaj dataset s `"file": "data/vstup/<nazov>.csv"`,
+   `columns` (typ, `label`, pri hodnotách `measure: true`), `source` a `vintage`.
 3. `npm run vstup` — overí hlavičku, typy, prázdne hodnoty, duplicitné kľúče a
    diery v radoch rokov či vekov.
 4. `npm run validate && npm run shots` — a pozri sa na obrázky.
 
-Krok 2 nie je kozmetika. Kým je `illustrative` nastavené, `npm run vstup:gen`
-smie súbor prepísať modelom. Keď ho zmažeš, generátor sa toho súboru už
-nedotkne — dáta sú odvtedy tvoje.
+Prázdnu hlavičku podľa manifestu vypíše `node tools/check-vstup.mjs --sablona <dataset>`.
 
-Prázdnu hlavičku na začiatok vypíše `node tools/check-vstup.mjs --sablona <dataset>`.
-
-## Čo je v ktorom súbore
-
-| súbor | dataset | riadok = | stránka |
-|---|---|---|---|
-| `pilier2.csv` | `pilier2` | mesiac | II. pilier |
-| `prezitie_kohort.csv` | `prezitie_kohort` | generácia × vek | Demografia |
-
-Ostatné syntetické súbory (rozdelenia ostatných druhov, boxploty podľa veku, rozklad
-nákladov pred rokom 2024) nahradil export Staty pre web — `data/zdroj/RRZ_web_agregaty.xlsx`,
-`tools/extract_rrz_web.py` — a boli zmazané.
-
-Presné stĺpce, typy a významy sú v manifeste (`data/manifest.json`, kľúč
-`columns`) a vypíše ich `npm run vstup`. Tu sú len tie veci, ktoré sa z hlavičky
-nevyčítajú:
-
-**`pilier2.csv`** — aktíva a sporitelia zostávajú v dvoch stĺpcoch a v dvoch
-grafoch. Nikdy nie dve osi jedného grafu: eurá a osoby sa porovnávať nedajú.
-
-**`prezitie_kohort.csv`** — `prezitie_pct` je podiel *pôvodnej* generácie, ktorý
-sa dožil daného veku (kohortná, nie periódová tabuľka). Vo veku 0 je vždy 100.
-
-## Odkiaľ vzali čísla svoje rády
-
-Kotvy sú vypísané v `tools/gen_vstup.py` v sekcii 1, každá s prameňom. Zhrnutie:
-
-- stredná dĺžka života v SR: 1970 = 69,7 · 2019 = 77,8 · 2021 = 74,6 (pandémia)
-  · 2022 = 77,0 · 2023 = 78,2 (Eurostat/ŠÚ SR); nádej dožitia vo veku 65 v roku
-  2023 = 18,4 roka
-- kojenecká úmrtnosť: 1960 = 31 ‰ · 1990 = 14,7 ‰ · 2012–2023 = 5 ‰
-- roky 2015–2023 nie sú odhad: počet dôchodkov a priemer za každý december
-  generátor **prečíta z reálnych radov** v `data/` (`sp_pocty_mesacne.csv`,
-  `sp_priemer_mesacne.csv`), takže úroveň každého roku je číslo SP a model dopĺňa
-  len tvar rozdelenia. Preto má animácia cez desať rokov čo ukázať.
-- II. pilier: 14,1 mld. € a 1 838 665 sporiteľov ku koncu 2023, 1 949 000
-  sporiteľov ku koncu 2024, 19,1 mld. € ku koncu 2025, 21,57 mld. € v 06/2026
-
-Model dopočítava len to, čo medzi kotvami chýba, a pri každom datasete si
-kontroluje, že kotvy naozaj drží — inak generátor skončí chybou.
+Pravidlá z hlavného `CLAUDE.md` platia aj tu: jeden súbor na jednu granularitu,
+nikdy dve osi y, provenancia (`source` a `vintage`) je povinná.

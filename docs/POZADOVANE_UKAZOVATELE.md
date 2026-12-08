@@ -44,8 +44,8 @@ Všetkých osem prepne na reálne **jeden súbor**: `data/vstup/starobni_podla_v
 | Ukazovateľ | Stav | Súbor |
 |---|---|---|
 | Priemerná doba poberania dôchodku pre zomretých starobných dôchodcov | reálne 2024 – 2026 (dávka 8), syntetický rad zmazaný | `data/rrz_doba_poberania.csv`, `data/rrz_doba_histogram.csv` |
-| Aktíva dôchodkového systému v II. pilieri | syntetické | `data/vstup/pilier2.csv` |
-| Počet sporiteľov v II. pilieri | syntetické | `data/vstup/pilier2.csv` |
+| Aktíva dôchodkového systému v II. pilieri | zmazané v dávke 14 — nie je vo vlastných dátach | — |
+| Počet sporiteľov v II. pilieri | zmazané v dávke 14 — nie je vo vlastných dátach | — |
 
 Ani jeden z týchto jedenástich ukazovateľov **nie je** v zošitoch, ktoré sú v
 `data/zdroj/`. Prehľadal som ich na kľúčové slová (vek, pohlavie, sporiteľ,
@@ -65,7 +65,7 @@ vstupným súborom.
 
 | Graf | Stav | Stránka | Súbor |
 |---|---|---|---|
-| Prežitie generácií (koľko % ročníka sa dožilo veku) | syntetické | *Demografia* | `data/vstup/prezitie_kohort.csv` |
+| Prežitie generácií (koľko % ročníka sa dožilo veku) | zmazané v dávke 14 spolu so stránkou Demografia | — | — |
 | Nádej dožitia podľa už dosiahnutého veku | zrušené v dávke 10, súbor zmazaný | — | — |
 | Kumulatívna distribúcia výdavkov na dôchodky | zrušené v dávke 6, súbor zmazaný v dávke 7 | — | — |
 
@@ -141,14 +141,13 @@ z manažérskeho prehľadu RRZ.
 |---|---|---|---|
 | Rozklad zmeny nákladov na SD, t−1 vs. t, posuvník 2024 → 2025 a 2025 → 2026 (I.–VI.) | hotové, import z hárku `Rocne_naklady_podla_druhu_doch` | *Výdavky* | `data/rrz_rozklad_naklady_sd.csv` |
 | Rozklad za skoršie roky (2021 → 2022 až 2023 → 2024) | syntetické — report počíta rozklad z mesačných údajov od 01/2024; model z mesačných údajov SP kalibrovaný na 2024 → 2025 | *Výdavky* | `data/vstup/rozklad_naklady_sd_odhad.csv` |
-| Výdavky podľa druhu ročne 2021 – 2026 | hotové, súčet mesačných hotovostných výdavkov SP (2026 = január – apríl) | *Výdavky* | `data/sp_vydavky_mesacne.csv` |
+| Náklady podľa druhu ročne 2024 – 2026 | hotové, súčet mesačných nákladov z reportu (2026 = január – september); do dávky 14 hotovostné výdavky SP 2021 – 2026 | *Výdavky* | `data/rrz_davky_mesacne.csv` |
 
 Súčet 420,9 mil. € sedí presne na rozdiel nákladov na starobné dôchodky v
 `rrz_naklady_druh.csv` (8 837,51 − 8 416,61). Pozor na rozsah: rozklad je **len za
 starobné dôchodky** a v nákladovej metodike RRZ, kým ostatné karty na stránke
-ukazujú hotovostné výdavky SP za všetky druhy. `sp_vydavky_zmena.csv` (2021 →
-2024) sa ďalej generuje a dataset `vydavky_zmena` zostáva v manifeste, len ho
-dnes nezobrazuje žiadna stránka.
+ukazujú náklady na všetky druhy. (Hotovostné výdavky SP a ich rozklad 2021 → 2024
+boli zmazané v dávke 14.)
 
 Tabuľka na stránke *Rozdelenie dôchodkov* bola odvtedy **po deciloch, nie po
 pásmach** (transformácia `quantiles` nad syntetickým `dochodky_pasma.csv`). Od
@@ -212,7 +211,7 @@ p05 … p95; názvy dôchodkov ako vo filtri stránky) a v manifeste zmazať `il
 | Graf | Stav | Stránka | Súbor |
 |---|---|---|---|
 | Kto sa kam presunul — prílev z neaktivity, prechody medzi druhmi, odchody; posuvník 2024, 2025, 2026 (I. – VI.) a súčet | hotové, hárky `New_SD`, `New_PSD`, `New_INVdo70`, `New_INVnad70`, `New_VD`, `New_SIR`; odchody dopočítané zo zmeny stavu (`Poc_davok_podla_druhu_doch_mes`) | *Pohyb v čase* | `data/rrz_prechody.csv` |
-| Kam sa druhy dôchodku pohli za 14 rokov — index 2012 = 100 na oboch osiach, ročné snímky | hotové, mesačná rada SP | *Pohyb v čase* | `data/sp_druhy_mesacne.csv` |
+| Kam sa druhy dôchodku pohli — index 01/2024 = 100 na oboch osiach, mesačné snímky | hotové, počty, priemery a náklady z reportu (do dávky 14 mesačná rada SP od 2012) | *Pohyb v čase* | `data/rrz_davky_mesacne.csv` |
 | Ako sa rozdelenie posúvalo doprava — hora po pásmach 50 € s filtrom dôchodku | hotové pre celkový príjem, SD všetci a reálny; ostatné **syntetické** | *Rozdelenie dôchodkov* | `data/rrz_rozdelenie_pasma.csv`, `data/vstup/rozdelenie_pasma_odhad.csv` |
 
 Odchody z iných druhov než starobného nevedia oddeliť úmrtie od zániku nároku
@@ -333,52 +332,51 @@ ich zhodu. Obdobia posledného roka sa odvodzujú z dát. Zdroj pod kartami je j
 („Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť“), bez
 názvov súborov a hárkov.
 
-Mesačné hotovostné výdavky (stránky Výdavky a Sezónnosť) sú zo zverejnených údajov
-Sociálnej poisťovne a siahajú po apríl 2026 — report ich neobsahuje.
+Mesačné hotovostné výdavky (stránky Výdavky a Sezónnosť) boli v tejto dávke ešte zo
+zverejnených údajov Sociálnej poisťovne (po apríl 2026) — nahradila ich dávka 14.
+
+---
+
+## Dávka 14 (zadané 2026-12, len vlastné dáta, žiadne roky pred 2024)
+
+Web stojí len na dátach Sociálnej poisťovne v spracovaní Kancelárie RRZ — report a export
+zo Staty, január 2024 – september 2026. Zmazané: verejné zošity SP (`SP_*.xlsx`,
+`tools/import_sp.py`, `data/sp_*.csv`), veková štruktúra z Eurostatu, syntetické prežitie
+generácií a II. pilier (aktíva, sporitelia) a generátor `tools/gen_vstup.py`.
+
+| Graf | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Mesačné náklady podľa druhu (vrátane 13. dôchodku a štátnych dávok) | hotové, hárok `Mesacne_naklady_podla_druhu` | *Výdavky* | `data/rrz_davky_mesacne.csv` |
+| Náklady ročne a podiely druhov 2024 – 2026 | hotové, súčet mesiacov; import kontroluje zhodu s ročnými nákladmi v hárku statistiky | *Výdavky* | `data/rrz_davky_mesacne.csv` |
+| Sezónnosť: mriežka rok × mesiac (namiesto 3D povrchu, ktorý pri troch rokoch nemá čo ukázať) | hotové | *Sezónnosť* | `data/rrz_davky_mesacne.csv` |
+| Bubliny druhov: index 01/2024 = 100, mesačné snímky | hotové, počty, priemery (`Priemerne_dochodky_mesacne`) a náklady | *Pohyb v čase* | `data/rrz_davky_mesacne.csv` |
+| Miera odchodu zo starobného dôchodku podľa veku a pohlavia, 2024 a 2025 | hotové, export (stav + odchody podľa veku) | *Doba poistenia a poberania* | `data/rrz_vek_druh.csv` |
+| Dátový katalóg: náklady ročne, počty, priemery, dôchodcovia podľa počtu dôchodkov | hotové | *Dátový katalóg* | `rrz_naklady_druh`, `rrz_davky_mesacne`, `rrz_sucasne_poberanie` |
+
+Rodičovský dôchodok bol položkou hotovostných výdavkov SP (2023 a 2024); report ho
+nemá, náklady obsahujú „štátne dávky" (okolo 0,3 mil. € mesačne). Roky pred 2024 na
+webe ostávajú len ako vlastnosť dnešných poberateľov (rok priznania: krátenie za
+II. pilier, POMB) a ako história parametrov z hárku `parametre`.
+
+Pri sirotských dôchodkoch je v januári až auguste 2024 počet × priemer o 1 – 4 % vyšší
+než náklady v reporte; od 2025 sedia presne (ostatné druhy sedia vždy). Web zobrazuje
+čísla tak, ako sú v reporte.
 
 ---
 
 ## Čo treba dodať
 
-**Z mikrodát (Stata):** tri hárky `Web_percentily`, `Web_pasma50` a
-`Web_POMB_percentily` nahradia všetky syntetické rozdelenia a odhady. Presné
-zadanie, aj na vloženie do AI, je v [STATA_EXPORT_PRE_WEB.md](STATA_EXPORT_PRE_WEB.md).
-Nižšie sú dáta, ktoré z mikrodát nevzniknú.
-
-Súbory už existujú a majú správnu hlavičku. Doplniť = prepísať v nich hodnoty a
-v manifeste zmazať `illustrative` a `badge`. Presný postup a kontrola:
-[../data/vstup/README.md](../data/vstup/README.md), `npm run vstup`.
-
-### 1. `data/vstup/pilier2.csv`
-
-```csv
-mesiac,aktiva_mil_eur,pocet_sporitelov
-2024-12,18420.5,1998431
-```
-
-Aktíva a sporitelia v jednom súbore, ale vo dvoch stĺpcoch — sú to rôzne
-jednotky, takže web ich dá do dvoch samostatných grafov. Na jednu os s dvoma
-mierkami sa nedajú (viď `docs/AKO_PRIDAT_DATA.md`, „Ako si vybrať").
-
-### 2. `data/vstup/prezitie_kohort.csv`
-
-Toto sú demografické tabuľky, nie dôchodková štatistika — zdrojom je ŠÚ SR
-(tabuľky života) alebo Human Mortality Database. `prezitie_kohort.csv` chce
-**kohortnú** tabuľku (jeden ročník cez celý život), nie periódovú; ak sú k
-dispozícii len periódové, dajú sa kohortné dopočítať a vtedy to treba v `source`
-napísať.
+Nič — všetky karty stoja na reporte a exporte zo Staty. Po novom reporte stačí
+spustiť výťahy a import (`CLAUDE.md`, „Príkazy") a prepočítať podnadpisy a kontrolné
+čísla, ktoré `npm run validate` označí. Zadanie exportu je v
+[STATA_EXPORT_PRE_WEB.md](STATA_EXPORT_PRE_WEB.md).
 
 ---
 
 ## Ako to na webe vyzerá dnes
 
-Trinásť stránok, všetky s dátami a bez prázdnej karty. Kde čísla nie sú merané,
-má karta odznak **„Syntetické dáta"**, v zdroji vypísané kotvy, na ktorých model
-stojí, a v tooltipe odznaku vetu o tom, čo presne je modelované.
-
-Poistka proti tichému úrazu: kým má dataset `illustrative`, generátor
-`npm run vstup:gen` smie jeho súbor prepísať. Keď príznak zmažeš (lebo dáta sú
-reálne), generátor sa toho súboru už nedotkne.
+Dvadsať stránok, všetky s vlastnými dátami a bez prázdnej karty. Syntetické dáta ani
+odznak „Syntetické dáta" na webe nie sú.
 
 ## Ďalšie dávky
 

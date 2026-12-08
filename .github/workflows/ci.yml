@@ -47,21 +47,13 @@ jobs:
       - name: Check data/ matches the source workbooks
         run: |
           pip install --quiet openpyxl
-          python3 tools/import_sp.py
           python3 tools/import_rrz.py
           if ! git diff --quiet -- data/; then
             echo "::error::CSV v data/ nesúhlasia s zošitmi v data/zdroj/."
-            echo "Spusti 'npm run data' a commitni výsledok. Needituj generované CSV ručne."
+            echo "Spusti 'npm run data:rrz' a commitni výsledok. Needituj generované CSV ručne."
             git diff --stat -- data/
             exit 1
           fi
-
-      # Synthetic input files must be reproducible from their generator, the same
-      # way data/ must be reproducible from the workbooks. The check only covers
-      # files still flagged illustrative in the manifest — once real numbers
-      # arrive and the flag goes, the generator stops owning that file.
-      - name: Check synthetic input files match their generator
-        run: python3 tools/gen_vstup.py --check
 
       - name: Syntax-check every module
         run: |

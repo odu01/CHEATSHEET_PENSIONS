@@ -20,14 +20,12 @@ Prečo sú dáta rozdelené tak, ako sú: **`docs/DATOVA_ARCHITEKTURA.md`**.
 npm run serve         # http://localhost:8080
 npm run validate      # manifest + vstupné súbory + paleta + odtlačky  ← pred každým commitom
 npm run stamp         # po zmene app.js, lib/*.js alebo style.css: odtlačky v index.html
-npm run shots         # vykreslí 21 stránok × 3 prostredia, hľadá chyby
+npm run shots         # vykreslí 20 stránok × 3 prostredia, hľadá chyby
 npm run shots -- --check   # to isté bez ukladania PNG (beží aj v CI)
 
-npm run data          # zošity Sociálnej poisťovne  -> data/sp_*.csv
-npm run data:rrz      # manažérsky prehľad RRZ      -> data/rrz_*.csv, par_*.csv
+npm run data:rrz      # výťahy reportu a exportu RRZ -> data/rrz_*.csv, par_*.csv
 npm run data:rrz:detail -- <report.xlsx>   # vývoj podľa druhu -> data/zdroj/RRZ_detail_druhy.xlsx
-npm run vstup         # čo je v data/vstup/ a či to sedí na kontrakt
-npm run vstup:gen     # pregeneruje syntetické vstupné dáta z modelu
+npm run vstup         # kontrolné súčty a čo je v data/vstup/ (dnes prázdne)
 python3 tools/extract_rrz_web.py <export.xlsx>   # export Staty (hárky Web_*) -> data/zdroj/RRZ_web_agregaty.xlsx
 ```
 
@@ -38,12 +36,15 @@ navyše overuje, že `data/*.csv` sa dá znova vyrobiť zo zošitov **byte na by
 
 | | vzniká | ručná úprava |
 |---|---|---|
-| `data/*.csv` | import zo zošitov v `data/zdroj/` | **nie** — import ich prepíše a CI to zachytí |
-| `data/vstup/*.csv` | ručne (dnes generátor) | **áno**, presne na to sú |
-| `data/zdroj/*.xlsx` | pôvodné zošity | len výmenou za novšie |
+| `data/*.csv` | import z výťahov v `data/zdroj/` | **nie** — import ich prepíše a CI to zachytí |
+| `data/vstup/*.csv` | ručne (dnes žiadne) | **áno**, presne na to sú |
+| `data/zdroj/*.xlsx` | výťahy z reportu a exportu RRZ | len novým výťahom |
 
-Keď do vstupného súboru prídu reálne čísla, v manifeste sa zmaže `illustrative`
-a `badge` — generátor nad tým súborom stráca právo a CI prestane porovnávať.
+**Len vlastné dáta.** Web stojí výhradne na dátach Sociálnej poisťovne v spracovaní
+Kancelárie RRZ (report + export zo Staty, január 2024 – september 2026). Verejné
+zošity SP, Eurostat ani syntetické rady sa nepoužívajú (zmazané 12/2026) a roky
+pred 2024 sa neukazujú — okrem roku priznania dnešných poberateľov a histórie
+parametrov z hárku `parametre`.
 
 ## Pravidlá, ktoré sa nedajú uhádnuť z kódu
 
@@ -58,7 +59,7 @@ a `badge` — generátor nad tým súborom stráca právo a CI prestane porovná
   v každom grafe, sú v manifeste `colors` — starobný dôchodok (vo všetkých
   definíciách) je modrý, muži tmavomodrí, ženy červené. Druhy dôchodku majú farbu
   rodiny: predčasný červený, invalidné zelené, vdovský, vdovecký a sirotský tmavomodré,
-  rodičovský zlatý, 13. dôchodok fialový, štátne dávky sivé (`other`).
+  13. dôchodok fialový, štátne dávky sivé (`other`).
 - **Mriežka má 12 stĺpcov** a každý riadok stránky musí dať presne 12
   (`span` pri view). Validácia to odmietne.
 - **Vodorovné stĺpce (`bar`) sú len jednosériové alebo stohované**; viac sérií
@@ -105,7 +106,9 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
 - `screenshots/` — generovaný artefakt
 - plný manažérsky report RRZ. V `data/zdroj/` sú dva výťahy: hárky `statistiky`
   a `parametre` (`npm run data:rrz:extract -- <report.xlsx>`) a vývoj podľa druhu
-  dôchodku z hárkov `Popisne_statistiky` a `Poc_davok_podla_druhu_doch_mes`
+  dôchodku z hárkov `Popisne_statistiky`, `Poc_davok_podla_druhu_doch_mes`,
+  `Mesacne_naklady_podla_druhu` (osem položiek nákladov a súčet) a
+  `Priemerne_dochodky_mesacne` (priemer šiestich druhov za všetkých poberateľov)
   (`npm run data:rrz:detail -- <report.xlsx>`, len počet, priemer, medián a
   smerodajná odchýlka v troch definíciách a šesť druhov, za mužov a ženy v reálnom
   vymedzení a za všetkých poberateľov, plus skupiny mimo reálneho vymedzenia —

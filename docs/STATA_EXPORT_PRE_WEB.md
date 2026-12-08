@@ -296,13 +296,15 @@ hlavičku. Názvy hárkov ani texty hlavičiek preto nemeň:
 
 ## Čo do-file nerobí (mimo zadania)
 
-Tieto dáta zo Sociálnej poisťovne nepochádzajú. Web ich doplní z verejných
-zdrojov, nie z do-filu:
+Tieto dáta zo Sociálnej poisťovne nepochádzajú, a keďže web stojí len na vlastných
+dátach, od decembra 2026 ich nezobrazuje:
 
-- **II. pilier, aktíva a počet sporiteľov:** NBS, ADSS.
-- **Prežitie generácií:** tabuľky úmrtnosti zo ŠÚ SR alebo Human Mortality Database.
+- **II. pilier, aktíva a počet sporiteľov** (NBS, ADSS) — karty zmazané.
+- **Prežitie generácií** (ŠÚ SR, Human Mortality Database) — karta zmazaná; stránka
+  Doba poistenia a poberania namiesto nej ukazuje mieru odchodu zo SD podľa veku z
+  hárku `Web_vek_stav_odchody`.
 - **Rozklad zmeny nákladov pred rokom 2024:** mikrodáta sú až od 2024, syntetické
-  porovnania sa z webu vypustia.
+  porovnania sú z webu vypustené.
 
 ## Čo urobí web s novými hárkami
 
