@@ -325,6 +325,19 @@ Stav 2026 je v exporte september, v reporte jún.
 
 ---
 
+## Dávka 13 (zadané 2026-12, údaje k septembru 2026)
+
+Nový manažérsky prehľad (stav september 2026, odchody január – august) nahradil júnové
+údaje na celom webe; report aj export sú teraz z toho istého mesiaca a import kontroluje
+ich zhodu. Obdobia posledného roka sa odvodzujú z dát. Zdroj pod kartami je jednotný
+(„Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť“), bez
+názvov súborov a hárkov.
+
+Mesačné hotovostné výdavky (stránky Výdavky a Sezónnosť) sú zo zverejnených údajov
+Sociálnej poisťovne a siahajú po apríl 2026 — report ich neobsahuje.
+
+---
+
 ## Čo treba dodať
 
 **Z mikrodát (Stata):** tri hárky `Web_percentily`, `Web_pasma50` a
