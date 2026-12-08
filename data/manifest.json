@@ -2192,7 +2192,7 @@
     {
       "id": "prehlad",
       "label": "Prehľad",
-      "description": "Základné ukazovatele dôchodkového systému SR k septembru 2026: výška, počet a štruktúra vyplácaných dôchodkov a ich vývoj od roku 2024. Ak nie je uvedené inak, priemerné dôchodky sa na webe uvádzajú v reálnom vymedzení — nekrátené, bez dôchodku z cudziny a výsluhového —, ktoré dáva najmenej skreslený obraz o ich výške.",
+      "description": "Základné ukazovatele dôchodkového systému SR k septembru 2026: výška, počet a štruktúra vyplácaných dôchodkov a ich vývoj od roku 2024. Ak nie je uvedené inak, priemerné dôchodky sa na webe uvádzajú v reálnom vymedzení — nekrátené, bez dôchodku z cudziny a výsluhového.",
       "views": [
         "kpi_prehlad",
         "rrz_sd_vyvoj_pohlady"
