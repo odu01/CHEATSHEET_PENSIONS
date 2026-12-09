@@ -61,8 +61,9 @@ dôchodcoch (`Prac_*`, bez vekovej skupiny 55 – 59), mediány decilov
 (`Data_decilove_rozdelenie`) a histogram reálneho SD po 50 € (`Distribucia_SD_50`). Z hárku `Rocne_naklady_podla_druhu_doch`
 ide len rozklad zmeny (rok, zmena spolu, 12 príspevkov) a z `Mesacne_naklady_podla_druhu`
 len počet mesiacov v každom roku — podľa neho import napíše k neúplnému roku rozsah
-(„2025 → 2026 (I.–VI.)“). Po novom reporte si prečítaj podnadpis vodopádu na
-stránke *Výdavky*: hovorí o prvom polroku 2026 a sám sa neprepíše.
+(„2025 → 2026 (I.–IX.)“). Čísla v podnadpisoch, ktoré sú šablóna (časť 3,
+*Čísla v podnadpise*), sa po novom reporte dosadia samy; slovné tvrdenia a
+podnadpisy bez šablóny si prečítaj nad vykresleným grafom.
 
 Import hľadá každú tabuľku **podľa jej nadpisu**, nie podľa čísla riadku, takže
 pridaný riadok v reporte ho nerozsype. Hneď potom overuje, že hlavička sedí; keď
@@ -164,6 +165,41 @@ A pridaj id do niektorej stránky:
 ```json
 { "id": "vydavky", "label": "Výdavky", "views": ["vydavky_2027_trend", "..."] }
 ```
+
+### Čísla v podnadpise zo šablóny
+
+Podnadpis s číslom napísaným rukou zostarne s ďalším reportom. Preto môže mať
+zástupné znaky `{kluc}` a view v `values` povie, odkiaľ číslo vziať. Počíta sa
+v prehliadači nad tými istými riadkami ako graf a `npm run validate` každú
+šablónu vyhodnotí tiež — keď sa číslo nedá spočítať, zlyhá s menom view.
+
+```json
+"subtitle": "U starobného dôchodku stúpla {s0} v roku 2024 na {s1}.",
+"values": {
+  "s0": { "where": { "druh": "Starobný dôchodok", "obdobie": "2024" },
+          "column": "suma_eur", "fmt": "eur", "decimals": 2, "prep": "z" },
+  "s1": { "where": { "druh": "Starobný dôchodok", "obdobie": "2025–2028" },
+          "column": "suma_eur", "fmt": "eur", "decimals": 2 }
+}
+```
+
+| kľúč | význam |
+|---|---|
+| `dataset` | iný dataset než view (inak dataset view) |
+| `transform` | transformácie ako vo view, pred filtrom |
+| `where` | filter; `"first"`, `"last"`, `"lastFull"` = prvá, posledná, posledná celá hodnota stĺpca (mesiac, rok) — veta drží krok s reportom |
+| `column`, `agg` | stĺpec a agregácia: `sum`, `mean`, `min`, `max`, `count`, `first`, `last`, `growth` (rast v %), `change`, `argmax`/`argmin` s `of` (ktorý riadok má najviac) |
+| `by` + `then` | najprv agregovať po skupinách, potom cez skupiny |
+| `expr` | výraz nad skôr spočítanými kľúčmi: `"(kon / zac - 1) * 100"` |
+| `fmt` | `num`, `int`, `pct`, `pp`, `eur`, `month`, `monthName`, `date`, `year`, `text` |
+| `decimals`, `divide`, `scale` | desatinné miesta, delenie, `tis`/`mil`/`mld` |
+| `case` | pád mesiaca: `nom`, `gen`, `dat`, `loc` („v septembri") |
+| `prep` | predložka `z`/`v` pred číslom — zvolí „zo"/„vo" podľa výslovnosti (len SK) |
+| `abs`, `hidden` | absolútna hodnota; pomocný kľúč, ktorý sa nevypisuje |
+
+Šablóna nevie slovné tvrdenia („takmer štvrtina", „vrchol pri 36 rokoch") — tie
+ostávajú textom a po novom reporte ich treba prečítať. Zástupné znaky smú byť len
+v `subtitle`, nie v `title` ani `note`.
 
 ## 4. Typy grafov
 
@@ -735,3 +771,40 @@ npm run shots               # vykreslí všetky stránky do screenshots/ a nájd
 | graf ukazuje len jedno pohlavie a filter na stránke nie je | starý stav filtra z inej stránky; `openPage` ho pri zmene stránky maže |
 | „dataset je označený planned, ale súbor už existuje" | pridal si dáta, zruš príznak `planned` |
 | hodnoty sú 1000× menšie | `unit` hovorí „tis.", ale dáta sú surové (alebo naopak) |
+
+## 12. Anglická verzia
+
+Prepínač **EN / SK** je v hlavičke vedľa svetlého a tmavého režimu; adresa
+`?lang=en` otvorí anglickú verziu priamo a voľba sa pamätá v prehliadači.
+
+Slovenský `data/manifest.json` je jediný zdroj štruktúry. Preklad je v
+`data/manifest.en.json` s **rovnakými kľúčmi** (views, datasets, pages podľa id) —
+obsahuje len texty (`title`, `subtitle`, `note`, popisy osí, `label` stĺpcov,
+zdroje) a k tomu dva slovníky:
+
+- `values` — hodnoty kategórií z dát (`"Starobný dôchodok": "Old-age pension"`).
+  Prekladajú sa naraz v riadkoch pri načítaní aj vo všetkých reťazcoch views
+  (filtre, farby, poradia uzlov), takže filter `{ "druh": "Starobný dôchodok" }`
+  nájde riadok aj po anglicky.
+- `units` — jednotky (`"osôb": "persons"`, `"p. b.": "pp"`).
+
+Texty rozhrania (tlačidlá, chybové hlásenia, popisy pre čítačky) sú v
+`lib/i18n.js`. Šablóna podnadpisu sa v preklade píše s tými istými `{kluc}`;
+`values` šablóny sa do prekladu nepíšu (hodnoty vo `where` prejdú slovníkom samy)
+a čísla sa formátujú po anglicky („€893 million", „3.5%").
+
+Po pridaní karty alebo novej hodnoty v dátach treba doplniť preklad.
+`npm run validate` to stráži:
+
+| hlásenie | čo s tým |
+|---|---|
+| `"views.X.title" chýba preklad` | dopíš text do `manifest.en.json` pod tým istým kľúčom |
+| `hodnota „…" (dataset.stĺpec) nemá preklad vo "values"` | pridaj ju do slovníka `values` |
+| `„A" a „B" … sa obe prekladajú ako „…"` | dve kategórie by v grafe splynuli — rozlíš preklady |
+| `"values" prekladá „rok", čo je aj meno stĺpca` | slovník by premenoval stĺpec vo view; hodnotu v dátach alebo stĺpec premenuj |
+| `"views.X.y" v slovenskom manifeste nie je` | view bolo premenované alebo zmazané — preklad uprac |
+| `jednotka „…" → „…" mení formát` | anglická jednotka musí byť rovnakého druhu (počet, €, %, už škálované) |
+
+`npm run shots -- --check` prechádza aj anglickú verziu (`en`, `mobile-en`) a
+hlási každý slovenský znak vo vykreslenej stránke, v tabuľkách aj v `aria-label`.
+

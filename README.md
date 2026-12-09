@@ -1,7 +1,8 @@
 # CHEATSHEET_PENSIONS
 
 Dynamické grafy a tabuľky k dôchodkovému (PAYGO) systému. Dodáš CSV a jeden blok
-do manifestu, web z toho vykreslí graf, tabuľku a export — bez zmeny kódu..
+do manifestu, web z toho vykreslí graf, tabuľku a export — bez zmeny kódu.
+Web je po slovensky a po anglicky (prepínač EN/SK v hlavičke, `?lang=en`).
 
 Statická stránka: žiadny build step, žiadny bundler, žiadne runtime závislosti.
 Repozitár *je* stránka.
@@ -69,7 +70,9 @@ app.js                     controller: manifest → navigácia → načítanie �
 style.css                  RRZ téma, 12-stĺpcová mriežka, svetlý + tmavý režim, tlač
 
 lib/theme.js               dizajnové tokeny a paleta (zmerané hodnoty, nie od oka)
-lib/format.js              slovenské formátovanie čísel, percent, EUR, rokov
+lib/format.js              formátovanie čísel, percent, EUR, rokov (sk-SK / en-GB)
+lib/i18n.js                anglická verzia: texty rozhrania, preklad manifestu a hodnôt
+lib/template.js            čísla v podnadpisoch z dát ({kluc} + values)
 lib/data.js                načítanie CSV/TSV/JSON, typovanie, cache
 lib/transform.js           deklaratívne transformácie (filter, aggregate, index, …)
 lib/charts2d.js            2D grafy nad Observable Plot
@@ -81,6 +84,7 @@ lib/table.js               tabuľka s radením, CSV export, stat karty
 lib/view.js                zloží jednu kartu: graf + legenda + tabuľka + provenancia
 
 data/manifest.json         KONTRAKT: datasety, stránky, views
+data/manifest.en.json      anglický preklad: texty, slovník hodnôt a jednotiek
 data/manifest.schema.json  JSON Schema pre editor
 data/rrz_*.csv, par_*.csv  manažérsky prehľad RRZ (generované z data/zdroj/)
 data/zdroj/*.xlsx          výťahy z reportu a exportu RRZ (len publikované hárky)
@@ -155,9 +159,14 @@ závislosť a tree-shaking by potreboval build step). Rozbor v
 - deklarované kontrolné súčty platia, vrátane krížových medzi dvoma súbormi
 - paleta prechádza limitmi pre farbosleposť a kontrast v oboch režimoch
 - CSV v `data/` sa zhodujú s výťahmi v `data/zdroj/` (pregenerovaním importu)
+- každé číslo v podnadpise zo šablóny (`{kluc}` + `values`) sa dá spočítať z dát,
+  po slovensky aj po anglicky
+- anglický preklad (`data/manifest.en.json`) je úplný: každý text a každá hodnota
+  kategórie má preklad, slovník sa nezráža s menom stĺpca a dve hodnoty nesplynú
 
 Navyše `tools/screenshots.mjs --check` vykreslí všetkých 19 stránok v svetlom aj
-tmavom režime a spadne na chybe v konzole, na neúspešnej požiadavke, na prázdnej
+tmavom režime, na mobile a po anglicky a spadne na chybe v konzole, na slovenskom
+texte v anglickej verzii, na neúspešnej požiadavke, na prázdnej
 ploche grafu, na pretekajúcej karte — a na varovaní Observable Plot. To posledné
 nie je prepis: Plot kreslí pri varovaní ⚠ priamo do grafu a jeho varovanie
 zvyčajne pomenúva skutočnú chybu (stĺpec rokov ponechaný ako text natlačil 55

@@ -79,7 +79,7 @@
       "unit": "mil. EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024 → 2025 a 2025 → 2026 (január – september)",
-      "note": "Každý faktor má dva príspevky: (t−1) z udalostí predošlého roka a (t) z udalostí bežného roka. Zmena spolu 2025 (420,89 mil. €) sa rovná rozdielu nákladov na starobné dôchodky v datasete „Náklady na dôchodky podľa druhu“ (8 837,51 − 8 416,61 mil. €). Rok 2026 má v reporte len január – september, preto rozklad 2026 porovnáva prvý polrok 2026 s prvým polrokom 2025; stĺpec „porovnanie“ to nesie v popise a s ďalšími mesiacmi sa obnoví z reportu. Rozklad počíta report z mesačných údajov od januára 2024 — skoršie porovnanie v ňom nie je.",
+      "note": "Každý faktor má dva príspevky: (t−1) z udalostí predošlého roka a (t) z udalostí bežného roka. Zmena spolu 2025 (420,89 mil. €) sa rovná rozdielu nákladov na starobné dôchodky v datasete „Náklady na dôchodky podľa druhu“ (8 837,51 − 8 416,61 mil. €). Rok 2026 má v reporte len január – september, preto rozklad 2026 porovnáva január – september 2026 s rovnakým obdobím roka 2025; stĺpec „porovnanie“ to nesie v popise a s ďalšími mesiacmi sa obnoví z reportu. Rozklad počíta report z mesačných údajov od januára 2024 — skoršie porovnanie v ňom nie je.",
       "columns": {
         "rok": {
           "type": "year",

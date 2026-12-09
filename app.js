@@ -6,12 +6,15 @@
 // render its views -> keep the URL, the theme toggle and the filter row in sync.
 
 import { renderView } from './lib/view.js';
-import { loadDataset, clearCache } from './lib/data.js';
+import { loadDataset, clearCache, setValueTranslator } from './lib/data.js';
 import { resetTokens, activeMode, setEntityColors } from './lib/theme.js';
 import { applyTransforms } from './lib/transform.js';
 import { valueDatasets } from './lib/template.js';
+import { detectLang, setUiLang, t, localizeManifest, valueTranslator } from './lib/i18n.js';
+import { setLang } from './lib/format.js';
 
 const MANIFEST_URL = 'data/manifest.json';
+const MANIFEST_EN_URL = 'data/manifest.en.json';
 // Rovnaká hranica je v style.css (--nav-wide / media query). Nad ňou sú dva
 // pruhy, pod ňou rozbaľovacia ponuka.
 const NAV_WIDE = 780;
@@ -27,24 +30,42 @@ const $ = id => document.getElementById(id);
 
 // ─── boot ────────────────────────────────────────────────────────────────────
 
+async function fetchJson(url) {
+  const resp = await fetch(url, { cache: 'no-cache' });
+  if (!resp.ok) throw new Error(`${url}: HTTP ${resp.status}`);
+  return resp.json();
+}
+
 async function boot() {
+  // Jazyk sa volí pred čímkoľvek iným: formát čísel, texty rozhrania aj preklad
+  // hodnôt v dátach musia platiť už pri prvom vykreslení.
+  const lang = detectLang();
+  setUiLang(lang);
+  setLang(lang);
+  document.documentElement.lang = lang;
+  applyStaticTexts();
   try {
-    const resp = await fetch(MANIFEST_URL, { cache: 'no-cache' });
-    if (!resp.ok) throw new Error(`${MANIFEST_URL}: HTTP ${resp.status}`);
-    state.manifest = await resp.json();
+    let m = await fetchJson(MANIFEST_URL);
+    if (lang === 'en') {
+      const en = await fetchJson(MANIFEST_EN_URL);
+      m = localizeManifest(m, en);
+      setValueTranslator(valueTranslator(en.values));
+    }
+    state.manifest = m;
     setEntityColors(state.manifest.colors);
   } catch (err) {
-    fatal(`Nepodarilo sa načítať ${MANIFEST_URL}: ${err.message}`);
+    fatal(t('loadFailed', { x: err.message }));
     return;
   }
 
   const m = state.manifest;
-  document.title = m.title || 'Prehľad dôchodkového systému';
-  $('siteTitle').textContent = m.title || 'Prehľad dôchodkového systému';
+  document.title = m.title || t('siteTitle');
+  $('siteTitle').textContent = m.title || t('siteTitle');
   if (m.subtitle) $('siteSubtitle').textContent = m.subtitle;
 
   buildNav();
   initTheme();
+  initLangToggle(lang);
   // A different page starts with its own filters. Carrying them over looked
   // harmless while every page filtered a different column, but "pohlavie: Muži"
   // set on one page silently cut every other page that has a pohlavie column
@@ -137,7 +158,7 @@ function buildNavToggle() {
   btn.className = 'nav-toggle';
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'navMenu');
-  btn.setAttribute('aria-label', 'Otvoriť ponuku stránok');
+  btn.setAttribute('aria-label', t('menuOpen'));
 
   const icon = document.createElement('span');
   icon.className = 'nav-toggle-icon';
@@ -202,7 +223,7 @@ function setNavMenu(open) {
   if (!menu || !btn) return;
   menu.hidden = !open;
   btn.setAttribute('aria-expanded', String(open));
-  btn.setAttribute('aria-label', open ? 'Zavrieť ponuku stránok' : 'Otvoriť ponuku stránok');
+  btn.setAttribute('aria-label', open ? t('menuClose') : t('menuOpen'));
   btn.classList.toggle('is-open', open);
 }
 
@@ -294,9 +315,9 @@ function markNavMenu(active) {
 // ─── page rendering ──────────────────────────────────────────────────────────
 
 async function openPage(pageId, resetFilters = true) {
-  if (!pageId) { fatal('Manifest neobsahuje žiadne stránky.'); return; }
+  if (!pageId) { fatal(t('noPages')); return; }
   const page = (state.manifest.pages || []).find(p => p.id === pageId);
-  if (!page) { fatal(`Stránka "${pageId}" nie je v manifeste.`); return; }
+  if (!page) { fatal(t('noPage', { x: pageId })); return; }
 
   state.pageId = pageId;
   if (resetFilters) state.filters = {};
@@ -330,7 +351,7 @@ async function openPage(pageId, resetFilters = true) {
   const viewIds = page.views || [];
   const specs = viewIds.map(id => {
     const v = state.manifest.views?.[id];
-    if (!v) return { id, type: 'missing', title: `Chýbajúci view "${id}"` };
+    if (!v) return { id, type: 'missing', title: t('missingView', { x: id }) };
     return { ...v, id };
   });
 
@@ -382,7 +403,7 @@ async function drawViews(grid, specs, bundles) {
     const extras = (spec.append || []).map(id => [id, bundles[id]]);
     const broken = extras.find(([, b]) => !b || b.error);
     if (bundle && !bundle.error && broken) {
-      bundle = { error: broken[1]?.error || `Dataset "${broken[0]}" chýba.` };
+      bundle = { error: broken[1]?.error || t('missingDataset', { x: broken[0] }) };
     } else if (bundle && !bundle.error && extras.length) {
       // Riadky zo syntetického datasetu nesú značku, aby graf vedel povedať, kedy
       // ukazuje model — odznak pod kartou to hovorí o celej karte, nie o snímke.
@@ -398,7 +419,7 @@ async function drawViews(grid, specs, bundles) {
       h.textContent = spec.title || spec.id;
       const e = document.createElement('div');
       e.className = 'viz-error';
-      e.textContent = bundle?.error || `Dataset "${spec.dataset}" chýba.`;
+      e.textContent = bundle?.error || t('missingDataset', { x: spec.dataset });
       card.append(h, e);
       cards.push(card);
       continue;
@@ -488,7 +509,7 @@ function buildFilterRow(host, page, specs, bundles) {
     if (!def.required) {
       const all = document.createElement('option');
       all.value = '';
-      all.textContent = def.allLabel || 'Všetko';
+      all.textContent = def.allLabel || t('filterAll');
       sel.appendChild(all);
     }
     for (const v of values) {
@@ -514,7 +535,7 @@ function buildFilterRow(host, page, specs, bundles) {
 
     if (!bundle.rows.length) {
       sel.disabled = true;
-      sel.title = 'Dáta pre tento filter ešte nie sú dodané.';
+      sel.title = t('filterPending');
       wrap.classList.add('is-pending');
     }
 
@@ -525,7 +546,7 @@ function buildFilterRow(host, page, specs, bundles) {
   const reset = document.createElement('button');
   reset.type = 'button';
   reset.className = 'viz-btn filter-reset';
-  reset.textContent = 'Zrušiť filtre';
+  reset.textContent = t('filterReset');
   reset.addEventListener('click', () => openPage(state.pageId, true));
   host.appendChild(reset);
 }
@@ -539,8 +560,8 @@ function initTheme() {
   const sync = () => {
     const dark = activeMode() === 'dark';
     $('themeIcon').textContent = dark ? '☀' : '☾';
-    $('themeText').textContent = dark ? 'Svetlý režim' : 'Tmavý režim';
-    btn.setAttribute('aria-label', dark ? 'Prepnúť na svetlý režim' : 'Prepnúť na tmavý režim');
+    $('themeText').textContent = dark ? t('themeLight') : t('themeDark');
+    btn.setAttribute('aria-label', dark ? t('toLight') : t('toDark'));
   };
   sync();
   btn.addEventListener('click', async () => {
@@ -555,6 +576,53 @@ function initTheme() {
   });
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', () => {
     if (!document.documentElement.dataset.theme) { resetTokens(); sync(); openPage(state.pageId, false); }
+  });
+}
+
+// ─── jazyk: statické texty a prepínač SK/EN ─────────────────────────────────
+
+/**
+ * Texty, ktoré sú priamo v index.html (preskočenie na obsah, tlačidlá, päta).
+ * Slovenčina je v HTML pre prípad, že sa skript nenačíta; tu sa len prepíše.
+ */
+function applyStaticTexts() {
+  document.title = t('siteTitle');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('metaDescription'));
+  const skip = document.querySelector('.skip-link');
+  if (skip) skip.textContent = t('skip');
+  $('nav')?.setAttribute('aria-label', t('navSections'));
+  const reload = $('reloadBtn');
+  if (reload) {
+    reload.title = t('reloadTitle');
+    reload.setAttribute('aria-label', t('reloadAria'));
+    const txt = reload.querySelector('.btn-text');
+    if (txt) txt.textContent = t('reloadText');
+  }
+  const foot = $('footerText');
+  if (foot) foot.textContent = t('footer');
+  const loading = document.querySelector('#content > .viz-note');
+  if (loading) loading.textContent = t('loading');
+}
+
+/**
+ * Tlačidlo SK/EN vedľa prepínača režimu. Voľba sa zapíše do adresy (?lang=en),
+ * aby sa dal anglický odkaz poslať ďalej, a do prehliadača na ďalšiu návštevu.
+ * Stránka sa načíta znova: preložiť treba manifest, dáta aj navigáciu, a čisté
+ * načítanie je spoľahlivejšie než prekresľovať každú časť zvlášť.
+ */
+function initLangToggle(lang) {
+  const btn = $('langToggle');
+  if (!btn) return;
+  const next = lang === 'en' ? 'sk' : 'en';
+  btn.querySelector('.btn-text').textContent = t('langButton');
+  btn.setAttribute('aria-label', t('langAria'));
+  btn.setAttribute('lang', next);
+  btn.title = t('langAria');
+  btn.addEventListener('click', () => {
+    try { localStorage.setItem('rrz-lang', next); } catch { /* bez localStorage stačí adresa */ }
+    const url = new URL(location.href);
+    url.searchParams.set('lang', next);
+    location.assign(url.href);
   });
 }
 

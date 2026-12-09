@@ -1,0 +1,2318 @@
+{
+  "title": "Pension system overview",
+  "subtitle": "Social Insurance Agency data — expenditure, pension counts and average pensions",
+  "units": {
+    "mil. EUR": "EUR million",
+    "mil. €": "€ million",
+    "rôzna": "various",
+    "osôb": "persons",
+    "EUR": "EUR",
+    "%": "%",
+    "dôchodkov": "pensions",
+    "rokov": "years",
+    "mesiacov": "months",
+    "": "",
+    "osôb a %": "persons and %",
+    "dávok": "benefits",
+    "POMB": "APWP",
+    "€": "€",
+    "p. b.": "pp",
+    "index": "index"
+  },
+  "values": {
+    "0 detí": "0 children",
+    "0,3 % za každých 30 dní": "0.3% for every 30 days",
+    "0,5 % za každých 30 dní": "0.5% for every 30 days",
+    "1 dieťa": "1 child",
+    "1 dôchodok": "1 pension",
+    "100 % priemernej mzdy": "100% of average wage",
+    "13. dôchodok": "13th pension",
+    "2 deti": "2 children",
+    "2 dôchodky": "2 pensions",
+    "2024 (II. – XII.)": "2024 (Feb – Dec)",
+    "2025 → 2026 (I.–IX.)": "2025 → 2026 (Jan–Sep)",
+    "2026 (I. – IX.)": "2026 (Jan – Sep)",
+    "2026 (I. – VIII.)": "2026 (Jan – Aug)",
+    "3 a viac detí": "3 or more children",
+    "3 dôchodky": "3 pensions",
+    "4 dôchodky": "4 pensions",
+    "50 % priemernej mzdy": "50% of average wage",
+    "6 druhov dôchodkov, september 2026": "6 pension types, September 2026",
+    "75 % priemernej mzdy": "75% of average wage",
+    "Aktuálna dôchodková hodnota": "Current pension value",
+    "Bez dôchodku": "No pension",
+    "Celkový dôchodkový príjem": "Total pension income",
+    "Celoživotné zarábanie na úrovni celoštátneho priemeru.": "Lifetime earnings at the national average.",
+    "de jure SD (pozn. a), september 2026": "de jure old-age pension (note a), September 2026",
+    "Definícia potrebného odpracovaného obdobia": "Definition of the required period worked",
+    "Dlhá kariéra s priemerným príjmom výrazne zvyšuje výšku penzie.": "A long career on an average income raises the pension considerably.",
+    "do 15": "under 15",
+    "do 40": "under 40",
+    "do 60": "under 60",
+    "dopočítané zo zmeny stavu": "derived from the change in stock",
+    "dopočítané: zostali v druhu": "derived: stayed in type",
+    "Dávka určená pre nezaopatrené deti po zosnulom rodičovi, 40 % dôchodkových nárokov.": "Benefit for dependent children of a deceased parent; 40% of the parent's pension entitlement.",
+    "dôchodkov": "pensions",
+    "Dôchodkový príjem": "Pension income",
+    "EUR": "EUR",
+    "Fixných 40 rokov": "Fixed 40 years",
+    "Garantované dlhopisové": "Guaranteed bond",
+    "I. pilier — zamestnanec": "First pillar — employee",
+    "I. pilier — zamestnávateľ": "First pillar — employer",
+    "II. pilier": "Second pillar",
+    "Invalidný": "Disability",
+    "Invalidný do 70 %": "Disability up to 70%",
+    "Invalidný dôchodok (do 70 %)": "Disability pension (up to 70%)",
+    "Invalidný dôchodok (nad 70 %)": "Disability pension (over 70%)",
+    "Invalidný dôchodok do 70 %": "Disability pension up to 70%",
+    "Invalidný dôchodok nad 70 %": "Disability pension over 70%",
+    "Invalidný nad 70 %": "Disability over 70%",
+    "Iný vzťah": "Other",
+    "Iný vzťah (DPO, opatrovateľ, MD …)": "Other (voluntarily insured, carer, maternity …)",
+    "Kombinácie": "Combinations",
+    "Krátenie SD za II. pilier": "Second-pillar reduction of old-age pension",
+    "Krátenie: po odpracovaní potrebného obdobia": "Reduction: after the required period has been worked",
+    "Krátenie: štandardné (max. 2 roky do penzie)": "Reduction: standard (max. 2 years before retirement age)",
+    "Krátený pri súbehu": "Reduced when combined",
+    "Kumulatívna distribúcia": "Cumulative distribution",
+    "Len dohoda": "Work agreement only",
+    "Len SZČO": "Self-employed only",
+    "Len v širokej definícii": "Broad definition only",
+    "Len zamestnanec": "Employee only",
+    "Medián": "Median",
+    "Mimo predvolenej stratégie": "Outside the default strategy",
+    "Min. výška PSD pre priznanie [násobok ŽM]": "Min. early pension for entitlement [multiple of subsistence minimum]",
+    "mld. EUR": "EUR billion",
+    "Modelový príklad 40 rokov poistenia pri ~80 % priemernej mzdy.": "Model case of 40 years of insurance at ~80% of the average wage.",
+    "Muži": "Men",
+    "Muži vs. ženy": "Men vs. women",
+    "nadpriemerná mzda (~120 % priemeru)": "above-average wage (~120% of average)",
+    "Naviazané na dôchodkový vek": "Linked to retirement age",
+    "Negarantované": "Non-guaranteed",
+    "nekrátený, bez INÉHO dôch., september 2026": "unreduced, no OTHER pension, September 2026",
+    "Nepracuje": "Not working",
+    "nie": "no",
+    "Novopriznané": "Newly granted",
+    "Novopriznaní": "Newly granted",
+    "Novopriznaní dôchodcovia": "Newly retired",
+    "Novopriznaný starobný dôchodok": "Newly granted old-age pension",
+    "Noví poberatelia": "New recipients",
+    "Noví v systéme": "New to the system",
+    "Nový pozostalostný": "New survivor's",
+    "Náklady na dôchodky": "Pension expenditure",
+    "Nárok vzniká najviac 2 roky pred penziou alebo po odpracovaní potrebného obdobia; krátenie je 0,5 % za každých 30 dní.": "Entitlement arises at most 2 years before retirement age or after the required period has been worked; the reduction is 0.5% for every 30 days.",
+    "Odchody": "Exits",
+    "Odchádzajúci": "Exiting",
+    "Ostatné faktory": "Other factors",
+    "Ostatné kombinácie": "Other combinations",
+    "osôb": "persons",
+    "P1: do 200 €": "P1: up to €200",
+    "P2: 200 – 605 €": "P2: €200 – 605",
+    "P3 – P4: 605 – 1 238 €": "P3 – P4: €605 – 1,238",
+    "P5 – P7: 1 238 – 1 935 €": "P5 – P7: €1,238 – 1,935",
+    "P8 – P10: nad 1 935 €": "P8 – P10: over €1,935",
+    "Paušálna valorizácia": "Flat-rate indexation",
+    "Penzia patrí k najvyšším v modelovej matici.": "One of the highest pensions in the model matrix.",
+    "Plná invalidita pri poklese schopnosti vykonávať zárobkovú činnosť o viac ako 70 %.": "Full disability: capacity for gainful work reduced by more than 70%.",
+    "Po solidarizácii": "After solidarity adjustment",
+    "Poberatelia starobného dôchodku": "Old-age pension recipients",
+    "podpriemerná mzda (~80 % priemeru)": "below-average wage (~80% of average)",
+    "POMB 0,6 · 30 rokov": "APWP 0.6 · 30 years",
+    "POMB 0,6 · 40 rokov": "APWP 0.6 · 40 years",
+    "POMB 0,8 · 35 rokov": "APWP 0.8 · 35 years",
+    "POMB 0,8 · 40 rokov": "APWP 0.8 · 40 years",
+    "POMB 1,0 · 40 rokov": "APWP 1.0 · 40 years",
+    "POMB 1,0 · 45 rokov": "APWP 1.0 · 45 years",
+    "POMB 1,2 · 40 rokov": "APWP 1.2 · 40 years",
+    "POMB 1,2 · 45 rokov": "APWP 1.2 · 45 years",
+    "POMB 1,5 · 45 rokov": "APWP 1.5 · 45 years",
+    "Pozostalostná penzia pre vdovy a vdovcov; 60 % dôchodku, na ktorý mal nárok zomrelý manžel (manželka).": "Survivor's pension for widows and widowers; 60% of the pension the deceased spouse was entitled to.",
+    "Pracovný príjem": "Earnings",
+    "Pracovný vzťah s nulovým VZ": "Job with zero assessment base",
+    "Pracujúci dôchodcovia": "Working pensioners",
+    "Pred solidarizáciou": "Before solidarity adjustment",
+    "Predčasný": "Early old-age",
+    "Predčasný dôchodok": "Early old-age pension",
+    "Predčasný starobný": "Early old-age",
+    "Predčasný starobný dôchodok": "Early old-age pension",
+    "Prerušenie poberania": "Suspended payment",
+    "Priemer": "Mean",
+    "priemer u krátených SD, 2026": "average for reduced old-age pensions, 2026",
+    "priemer, január – september 2026": "average, January – September 2026",
+    "Priemerná mzda": "Average wage",
+    "priemerná mzda v hospodárstve": "average wage in the economy",
+    "priemerný nekrátený SD mužov vs. žien": "average unreduced old-age pension, men vs. women",
+    "Priemerný POMB": "Average APWP",
+    "Priemerný reálny starobný dôchodok": "Average real old-age pension",
+    "Priemerný starobný dôchodok": "Average old-age pension",
+    "Priznáva sa po dovŕšení dôchodkového veku a získaní aspoň 15 rokov dôchodkového poistenia.": "Granted on reaching retirement age with at least 15 years of pension insurance.",
+    "Príjmovo nadštandardný poistenec pred odchodom na penziu.": "An above-average earner shortly before retirement.",
+    "report": "report",
+    "Reálne": "Real",
+    "Reálny dôchodok": "Real pension",
+    "rok 2025, všetky druhy dávok": "2025, all benefit types",
+    "S dôchodkom z cudziny": "With a pension from abroad",
+    "S výsluhovým dôchodkom": "With a service pension",
+    "Sirotský": "Orphan's",
+    "Sirotský dôchodok": "Orphan's pension",
+    "spolu": "total",
+    "Spolu": "Total",
+    "Spolu II/2024 – IX/2026": "Total 02/2024 – 09/2026",
+    "Starobné": "Old-age",
+    "Starobné dôchodky": "Old-age pensions",
+    "Starobní dôchodcovia": "Old-age pensioners",
+    "Starobný": "Old-age",
+    "Starobný a predčasný": "Old-age and early old-age",
+    "Starobný dôchodok": "Old-age pension",
+    "Starobný — reálny": "Old-age — real",
+    "Starobný — sólo": "Old-age — sole",
+    "Starobný — všetci poberatelia": "Old-age — all recipients",
+    "SZČO + dohoda": "Self-employed + work agreement",
+    "Sólo poberatelia": "Sole recipients",
+    "Súbeh so zamestnaním / živnosťou": "Combining with employment / self-employment",
+    "V predvolenej stratégii": "In the default strategy",
+    "Valorizácia dôchodkov": "Pension indexation",
+    "Valorizácia nových": "Indexation of new pensions",
+    "Vdovecký dôchodok": "Widower's pension",
+    "Vdovský / vdovecký dôchodok": "Widow's / widower's pension",
+    "Vdovský a vdovecký": "Widow's and widower's",
+    "Vdovský dôchodok": "Widow's pension",
+    "Vdovský, vdovecký a sirotský": "Widow's, widower's and orphan's",
+    "Vdovský/vdovecký": "Widow's/widower's",
+    "Vdovský/vdovecký dôchodok": "Widow's/widower's pension",
+    "veľmi nízky príjem (SZČO na minime)": "very low income (self-employed at the minimum)",
+    "Vylúčený okrem výnimiek pre definované živnosti": "Not allowed, except for specified trades",
+    "Vyplácané": "In payment",
+    "Vyplácané dávky": "Benefits in payment",
+    "Vypočítaná suma je pod zákonným minimom, preto sa dôchodok zvyšuje na minimálny dôchodok pri 30 rokoch poistenia (časť 3).": "The calculated amount is below the statutory minimum, so the pension is raised to the minimum pension for 30 years of insurance (part 3).",
+    "vysoký príjem (~150 % priemeru)": "high income (~150% of average)",
+    "Výsluhový": "Service pension",
+    "Výsluhový a z cudziny": "Service and from abroad",
+    "Všetci poberatelia": "All recipients",
+    "Všetky": "All",
+    "z bežného roka (t)": "from the current year (t)",
+    "Z cudziny": "From abroad",
+    "Z invalidného": "From disability",
+    "z predošlého roka (t−1)": "from the previous year (t−1)",
+    "Z predčasného": "From early old-age",
+    "Z rozdielu pod POMB 1": "Of the gap below APWP 1",
+    "Zamestnanec + dohoda": "Employee + work agreement",
+    "Zamestnanec + SZČO": "Employee + self-employed",
+    "Zamestnanec + SZČO + dohoda": "Employee + self-employed + work agreement",
+    "Zmena spolu": "Total change",
+    "Zmena stupňa invalidity": "Change in degree of disability",
+    "Zo sumy nad POMB 1,25": "Of the amount above APWP 1.25",
+    "Zodpovedá zamestnancom v nízkopríjmových odvetviach.": "Typical of employees in low-wage sectors.",
+    "Zomrelí": "Deceased",
+    "Zomretí": "Deceased",
+    "Základná suma je mierne pod minimálnym dôchodkom pri 40 rokoch poistenia, preto sa dôchodok zvyšuje na minimum (časť 3).": "The basic amount is slightly below the minimum pension for 40 years of insurance, so the pension is raised to the minimum (part 3).",
+    "áno": "yes",
+    "Úmrtie alebo zánik nároku": "Death or end of entitlement",
+    "úzka def., % poberateľov SD, september 2026": "narrow def., % of old-age pension recipients, September 2026",
+    "Úzka definícia": "Narrow definition",
+    "Čiastočná invalidita pri poklese schopnosti vykonávať zárobkovú činnosť o viac ako 40 % až 70 %.": "Partial disability: capacity for gainful work reduced by more than 40% and up to 70%.",
+    "Široká definícia": "Broad definition",
+    "Špecialisti, manažment (odvody z vyšších vymeriavacích základov).": "Specialists, management (contributions from higher assessment bases).",
+    "Štátne dávky": "State benefits",
+    "Ženy": "Women"
+  },
+  "pages": {
+    "prehlad": {
+      "label": "Overview",
+      "group": "Overview",
+      "description": "Key indicators of the Slovak pension system as of September 2026: the amount, number and structure of pensions in payment and their development since 2024. Unless stated otherwise, average pensions on this site are given in the real definition — unreduced, with no pension from abroad or service pension."
+    },
+    "vydavky": {
+      "label": "Expenditure",
+      "group": "Expenditure and counts",
+      "description": "Composition of pension expenditure, the share of each pension type in expenditure and a decomposition of the year-on-year change in old-age pension expenditure."
+    },
+    "pocty": {
+      "label": "Counts",
+      "group": "Expenditure and counts",
+      "description": "Number of pensions in payment by type, combinations of several pensions drawn by one recipient, the share of recipients captured by each definition and the age structure of pensions in payment."
+    },
+    "priemerne": {
+      "label": "Average pensions",
+      "group": "Expenditure and counts",
+      "description": "Average benefit by pension type and sex, its ratio to the average wage, its growth compared with indexation and wages, and average income from the Social Insurance Agency by age; as of 12/2024, 12/2025 and 09/2026."
+    },
+    "rozdelenie": {
+      "label": "Pension distribution",
+      "group": "Distribution",
+      "description": "How pension amounts are distributed: how many recipients have a pension below a given amount (cumulative distribution with thresholds at 50, 75 and 100% of the average wage), what the median is in each decile and how the distribution has shifted to the right. The filter selects the pension for all three charts; the year is changed with the slider.",
+      "filters": [
+        {
+          "label": "Pension"
+        }
+      ]
+    },
+    "rozptyl": {
+      "label": "Pension dispersion",
+      "group": "Distribution",
+      "description": "Box plots: the box is the middle half of pensions (25th – 75th percentile), the line inside it is the median, the whiskers are the 5th and 95th percentiles. The filter selects the measure or pension type for both charts, the slider selects the year.",
+      "filters": [
+        {
+          "label": "Pension"
+        }
+      ]
+    },
+    "pracujuci": {
+      "label": "Working pensioners",
+      "group": "Working",
+      "description": "How many old-age pensioners work, in which pension decile and age group, and in what kind of work relationship. The narrow definition counts only those who have earnings in the month on which contributions are paid (employee, self-employed, work agreement and their combinations). The broad definition also adds a registered job with a zero assessment base — with no earnings in the month."
+    },
+    "prac_matice": {
+      "label": "Working pensioner matrices",
+      "group": "Working",
+      "description": "How pension amounts and earnings combine among working pensioners. The sex and age group filter applies to the matrix; the tables below it show decile thresholds for all working pensioners. The year is changed with the slider.",
+      "filters": [
+        {
+          "label": "Sex"
+        },
+        {
+          "label": "Age"
+        }
+      ]
+    },
+    "novopriznane": {
+      "label": "Newly granted",
+      "group": "Expenditure and counts",
+      "description": "The amount of newly granted pensions compared with pensions in payment, both in the real definition, and the number of awards in each month. The pension type filter applies to both charts.",
+      "filters": [
+        {
+          "label": "Pension type"
+        }
+      ]
+    },
+    "pohyb": {
+      "label": "Movement over time",
+      "group": "Dynamics",
+      "description": "How pensioners turn over time: who joins and from where, who leaves and with what pension, and how whole pension types shift."
+    },
+    "veky_pohlavie": {
+      "label": "By age, sex and category",
+      "group": "Distribution",
+      "description": "Recipients of each pension type by age and sex, and recipients outside the real definition — with a pension reduced when combined, with a service pension or with a pension from abroad — together with their pension from the Social Insurance Agency. The filter selects the pension type for all charts; the year is switched with the slider.",
+      "filters": [
+        {
+          "label": "Pension type"
+        }
+      ]
+    },
+    "doba_poberania": {
+      "label": "Insurance and receipt periods",
+      "group": "Dynamics",
+      "description": "Two lengths of one pension life: how many years contributions were paid (the pension insurance period), how many years the pension was drawn before it ended, and at what age recipients exit the old-age pension."
+    },
+    "pomb": {
+      "label": "Wage points (APWP)",
+      "group": "Dynamics",
+      "description": "Average personal wage point (APWP) of current recipients by year of award, and the effect of the solidarity adjustment on its level and range for the old-age pension. The filter selects the pension type for both charts; the latest data are shown.",
+      "filters": [
+        {
+          "label": "Pension type"
+        }
+      ]
+    },
+    "pilier2": {
+      "label": "Second pillar",
+      "group": "Second pillar",
+      "description": "Effect of second-pillar participation on the first-pillar old-age pension — the reduction by year of award, the number of reduced pensions and first-pillar expenditure savings — and the size of the second pillar: number of clients and assets in pension funds. Clients and assets are from ADSS reports; other data are from the Social Insurance Agency."
+    },
+    "katalog": {
+      "label": "Data catalogue",
+      "group": "Data",
+      "description": "Source tables as the site displays them. Each can be downloaded as CSV."
+    },
+    "param_veliciny": {
+      "label": "Key values and contributions",
+      "group": "Parameters",
+      "description": "The figures the law calculates with: pension value, indexation, subsistence minimum, reference amount — and the contribution rates that fund the whole insurance system."
+    },
+    "param_vek": {
+      "label": "Retirement age and entitlement",
+      "group": "Parameters",
+      "description": "When pension entitlement arises, how the retirement age shifts with year of birth and how much raising children takes off it."
+    },
+    "param_minimum": {
+      "label": "Minimum and 13th pension",
+      "group": "Parameters",
+      "description": "The floor of the system: the minimum pension linked to the subsistence minimum, and the 13th pension, which has been a fixed amount since 2025."
+    },
+    "param_vypocet": {
+      "label": "Pension calculation",
+      "group": "Parameters",
+      "description": "How wages and years worked become the amount on the pension award decision — and how the solidarity adjustment of the personal wage point affects it."
+    }
+  },
+  "views": {
+    "kpi_prehlad": {
+      "title": "The system in numbers",
+      "subtitle": "As of {m}.",
+      "tiles": [
+        {
+          "label": "Old-age pension",
+          "note": "Real average, September 2026.",
+          "deltaNote": "since 12/2025"
+        },
+        {
+          "label": "Early old-age pension",
+          "note": "Real average, September 2026.",
+          "deltaNote": "since 12/2025"
+        },
+        {
+          "label": "Disability pension",
+          "note": "Real average, up to 70% and over 70% combined (weighted by number), September 2026.",
+          "deltaNote": "since 12/2025"
+        },
+        {
+          "label": "Widow's / widower's pension",
+          "note": "Real average, September 2026.",
+          "deltaNote": "since 12/2025"
+        },
+        {
+          "label": "Orphan's pension",
+          "note": "Real average, September 2026.",
+          "deltaNote": "since 12/2025"
+        },
+        {
+          "label": "Men vs. women",
+          "note": "How much higher men's average real old-age pension is than women's."
+        },
+        {
+          "label": "Working pensioners",
+          "note": "Share of old-age pension recipients with earnings on which contributions are paid, September 2026."
+        },
+        {
+          "label": "Second-pillar reduction of old-age pension",
+          "note": "Average reduction for those whose pension is reduced. 2026.",
+          "deltaNote": "vs. 2025"
+        },
+        {
+          "label": "Total benefits in payment",
+          "note": "Six pension types combined, September 2026."
+        },
+        {
+          "label": "Total number of pensioners",
+          "note": "Persons receiving at least one pension (including a service pension, pension from abroad or state benefit), September 2026."
+        }
+      ]
+    },
+    "vydavky_skladba_mesacne": {
+      "title": "Monthly pension expenditure by type",
+      "subtitle": "Excluding the 13th pension, monthly expenditure rose from {n0} in {m0} to {n1} in {m1}. In December the 13th pension almost doubles it — in {md} to {nd}.",
+      "yLabel": "EUR million per month",
+      "note": [
+        "Expenditure — pension amounts by type in the given month; disability pensions up to and over 70% are combined, as are widow's, widower's and orphan's pensions.",
+        "13th pension — paid in December, hence the December jump.",
+        "State benefits — a separate expenditure item of around €0.3 million a month; at this scale it is almost invisible in the chart, exact amounts are in the table."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Pension type",
+        "naklady_mil_eur": "Expenditure (€ million)"
+      }
+    },
+    "vydavky_skladba_rocne": {
+      "title": "Expenditure by pension type, annual",
+      "subtitle": "Pension expenditure rose from {a} in {ya} to {b} in {yb}. January – {m1} adds up to {c}, before the 13th pension is paid.",
+      "yLabel": "EUR million per year",
+      "note": [
+        "Annual bars are the sum of the months in the chart above.",
+        "Incomplete year — 2026 covers January – September; the 13th pension is paid in December, so it is not yet included."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "naklady_mil_eur": "Expenditure (€ million)"
+      }
+    },
+    "naklady_sd_rozklad_wf": {
+      "title": "Decomposition of the change in old-age pension expenditure",
+      "subtitle": "Expenditure growth is driven mainly by new recipients and flat-rate indexation, and dampened by deaths of recipients. Indexation of new pensions, suspended payment and other factors have only a marginal effect.",
+      "yLabel": "EUR million",
+      "frameLabel": "Years compared",
+      "note": [
+        "t−1 and t — each factor has two contributions: (t−1) from events of the previous year, which take effect for the full 12 months in the current year, and (t) from events of the current year. A pension awarded in July 2024 was paid for 6 months in 2024 and for the full 12 in 2025.",
+        "Flat-rate indexation (t−1) — zero with January indexation: the previous year's indexation was already in that year's expenditure for the full 12 months. It would be non-zero only after a pension increase during the previous year.",
+        "2025 → 2026 (Jan–Sep) — 2026 so far covers only January – September, so it is compared with the same period of 2025."
+      ],
+      "labels": {
+        "porovnanie": "Comparison",
+        "faktor": "Factor",
+        "obdobie": "Contribution",
+        "zmena_mil_eur": "Change (€ million)"
+      }
+    },
+    "priemer_novo_vs_stav_trend": {
+      "title": "Newly granted versus in-payment pension",
+      "yLabel": "EUR per month",
+      "note": [
+        "Definition — real definition (not adjusted for inflation): unreduced benefit, recipient without a service pension or pension from abroad. Newly granted as defined in the CBR report (new in the month, including transitions from another type); in payment covers all benefits of the type in the same month."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Pension type",
+        "kategoria": "Category",
+        "priemer_eur": "Mean (€)",
+        "pocet_realne": "Newly granted, real definition"
+      }
+    },
+    "veky_pyramida": {
+      "title": "Recipients by age and sex",
+      "subtitle": "Age and sex structure of recipients of the pension selected in the filter.",
+      "xLabel": "persons",
+      "frameLabel": "Year",
+      "note": [
+        "How to read — men on the left, women on the right; each bar is a five-year age band. Anyone drawing two pensions is counted under each. Stock as of the last month of the year (2026: September); those who exited during the year are not counted."
+      ],
+      "labels": {
+        "vekova_skupina": "Age",
+        "pohlavie": "Sex",
+        "pocet": "Number"
+      }
+    },
+    "bublina_druhy": {
+      "title": "How pension types have moved since January 2024",
+      "subtitle": "Between {m0} and {m1} the average pension rose by {lo}–{hi}; most of the increase came from the January indexations of 2025 and 2026. The number of old-age and early old-age pensions grew by {sp}, while disability, widow's/widower's and orphan's pensions are almost as many as at the start.",
+      "xLabel": "Average pension, index 01/2024 = 100",
+      "yLabel": "Number of pensions in payment, index 01/2024 = 100",
+      "radiusLabel": "monthly expenditure (€ million)",
+      "frameLabel": "Month",
+      "note": [
+        "How to read — each group starts in January 2024 at 100 / 100. The further right, the more the average pension has grown; the higher, the more pensions have been added (below 100, their number has fallen). Dots on the line are individual months; bubble size is monthly expenditure excluding the 13th pension.",
+        "Why an index — there are almost five times as many old-age and early old-age pensions as disability pensions and three times as many as widow's, widower's and orphan's pensions, and expenditure on them is almost tenfold. In absolute numbers the other groups would be squashed against the axis; the index shows each group's movement relative to its own starting point.",
+        "Group average — average for all recipients, weighted by the number of pensions of each type."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Group",
+        "pocet": "Number of pensions",
+        "priemer_eur": "Average pension (€)",
+        "priemer_idx": "Average, index 01/2024 = 100",
+        "pocet_idx": "Number, index 01/2024 = 100",
+        "naklady_mil_eur": "Monthly expenditure (€ million)"
+      }
+    },
+    "hora_dochodky": {
+      "title": "How the pension distribution has shifted to the right",
+      "xLabel": "Monthly pension (€)",
+      "yLabel": "% of recipients",
+      "frameLabel": "Year",
+      "note": [
+        "How to read — pensions are grouped into €50 bands: €0 – 50, €50 – 100, €100 – 150 and so on. The horizontal axis shows the monthly pension amount, the vertical axis the share of recipients whose pension falls in the band — for example, the point above €600 is the share of those receiving €600 to €650. The peak of the mountain is the most common pension amount; a shift of the mountain to the right means pensions are higher. Pale outlines are previous years.",
+        "Bands — numbers of recipients in €50 bands from Social Insurance Agency data; the band of €2,000 and above is not shown."
+      ],
+      "labels": {
+        "rok": "Year",
+        "dochodok": "Pension",
+        "od_eur": "Band from (€)",
+        "podiel_pct": "Share in band (%)"
+      }
+    },
+    "prechody_sankey": {
+      "title": "Who moved where",
+      "frameLabel": "Period",
+      "note": [
+        "How to read — on the left are the stock at the start of the period and new recipients, on the right the stock at the end and exits; the width of each flow is the number of benefits. The slider selects the period: 2024 (inflow February – December), 2025, 2026 (January – September).",
+        "Stayed — the nodes on the left and right are the stocks of benefits at the start and end of the period (a column sums to more than the number of people — widow's and orphan's pensions are drawn alongside another pension).",
+        "No pension — “new to the system”: people who previously drew none of these pensions.",
+        "New survivor's — a new widow's or orphan's pension. It is drawn alongside another pension, so a new recipient may also have their own pension.",
+        "Exits — exit from the old-age pension is almost exclusively death. For other types, death and end of entitlement (e.g. orphan's pension after studies end, widow's pension after one year) cannot be separated."
+      ],
+      "labels": {
+        "obdobie": "Period",
+        "stav_od": "From",
+        "stav_do": "To",
+        "pocet": "Benefits",
+        "zdroj": "Source"
+      },
+      "layerLabels": [
+        "From",
+        "To"
+      ],
+      "toggle": {
+        "label": "Also show those who stayed in the same type"
+      }
+    },
+    "rrz_davky_pocet": {
+      "title": "How many pensions are paid",
+      "subtitle": "The number of old-age pensions has been rising slightly since the start of 2024. After early retirement after 40 years of insurance was introduced, the number of early old-age pensions more than doubled by {pk} and has been falling since.",
+      "xLabel": "pensions in payment",
+      "frameLabel": "Month",
+      "note": [
+        "All recipients of the given type, including reduced pensions and pensions drawn in combination; a recipient of several pensions is counted under each of them."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Pension type",
+        "pocet": "Number of benefits"
+      }
+    },
+    "rrz_sd_vyvoj_pohlady": {
+      "title": "Three definitions of one pension",
+      "subtitle": "The definitions diverge markedly only for the old-age and widow's/widower's pensions, where combination with another pension is common; for other types the averages are almost identical.",
+      "yLabel": "EUR per month",
+      "frameLabel": "Year",
+      "note": [
+        "All recipients — all pensions of the given type in payment, regardless of reduction or combination with another pension. The broadest definition, and the one in which the Social Insurance Agency normally reports its data.",
+        "Real (“unreduced, no other pension” in the CBR report) — pensions paid in full to recipients who receive neither a pension from abroad nor a service pension (not adjusted for inflation).",
+        "Sole recipients — unreduced pensions of recipients who receive no other pension at all, i.e. not even a widow's or widower's pension. The narrowest definition; for the old-age pension, excluding widowed pensioners biases the average upwards.",
+        "Why the real pension — the amount paid understates the pension income of recipients whose pension is reduced when combined with another pension (Section 81 of Act No. 461/2003 Coll.), and of recipients of a pension from abroad or a service pension, who have a shorter insurance period in the Slovak system. The real definition excludes both groups while still retaining nine in ten old-age pension recipients.",
+        "As of December 2024, December 2025 and September 2026."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "pohlad": "Definition",
+        "pocet": "Number of recipients",
+        "priemer_eur": "Average pension",
+        "median_eur": "Median pension"
+      }
+    },
+    "rrz_sd_definicie_pocet": {
+      "title": "How many recipients each definition captures",
+      "subtitle": "The real definition captures almost all recipients of early old-age, disability and orphan's pensions and most old-age pension recipients. For the widow's/widower's pension it captures only a minority, because most have it reduced when combined with an old-age pension.",
+      "yLabel": "% of all recipients of the type",
+      "frameLabel": "Year",
+      "note": [
+        "Share of all recipients of the given type; all recipients is the broadest definition, hence always 100%. The definitions are explained under the chart “Three definitions of one pension” on the Overview page. As of December 2024, December 2025 and September 2026."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "pohlad": "Definition",
+        "pocet": "Number of recipients in the definition",
+        "Všetci poberatelia": "All recipients of the type",
+        "podiel_pct": "Share of all recipients (%)"
+      }
+    },
+    "rrz_vstup_vystup_priemer": {
+      "title": "Average incoming and outgoing pension",
+      "note": [
+        "Definition — all newly granted and exiting old-age pension recipients."
+      ]
+    },
+    "rrz_kratenie_pocet": {
+      "title": "How many have their pension reduced"
+    },
+    "par_kpi": {
+      "title": "Parameters in force in 2026",
+      "subtitle": "Four numbers from which every newly granted pension is calculated, and two that set the floor.",
+      "tiles": [
+        {
+          "label": "Current pension value",
+          "note": "95% of average wage growth in Q3. Year 2026."
+        },
+        {
+          "label": "Standard indexation",
+          "note": "Pensioner inflation for January – September. Year 2026."
+        },
+        {
+          "label": "Subsistence minimum",
+          "note": "Adult, from 1 July 2026."
+        },
+        {
+          "label": "Reference amount for the second pillar",
+          "note": "Condition for programmed withdrawal from the second pillar. Year 2026."
+        },
+        {
+          "label": "Minimum pension",
+          "note": "30 years of qualifying insurance, year 2026."
+        },
+        {
+          "label": "13th pension (old-age)",
+          "note": "Fixed amount frozen for 2025 – 2028."
+        }
+      ]
+    },
+    "par_veliciny_tab": {
+      "title": "Calculation variables 2024 – 2026",
+      "subtitle": "What changed and by how much year on year."
+    },
+    "par_odvody_stack": {
+      "title": "Where the 22.75% of the assessment base goes",
+      "subtitle": "The old-age insurance rate has not changed once since 2004 — the only changes were how much of it goes to the second pillar and by how much the employer's part in the first pillar is reduced."
+    },
+    "par_vek_line": {
+      "title": "Retirement age by birth cohort and number of children",
+      "subtitle": "Each child raised lowers the age by half a year, up to a maximum of 18 months. For the 1967 and 1968 cohorts the age has already been set by decree on the basis of life expectancy, not by law."
+    },
+    "par_narok_tab": {
+      "title": "When entitlement arises",
+      "subtitle": "Entitlement condition by pension type."
+    },
+    "par_psd_tab": {
+      "title": "Early old-age pension before and after 15 May 2024",
+      "subtitle": "Three of the five parameters changed — most of all the reduction after the required period has been worked, which rose from 0.3% to 0.5% for every 30 days."
+    },
+    "par_min_bars": {
+      "title": "Minimum pension by years of insurance",
+      "subtitle": "The multiple of the subsistence minimum rises with years worked — from {k30}× at thirty years to {k50}× at fifty.",
+      "xLabel": "years of qualifying insurance"
+    },
+    "par_13_bars": {
+      "title": "13th pension by benefit type",
+      "subtitle": "A fixed amount for 2025 – 2028. For the old-age pension it rose from {s0} in 2024 to {s1}; earlier amounts are in the dataset."
+    },
+    "par_vypocet_bars": {
+      "title": "What the model calculation yields",
+      "subtitle": "Pension = APWP × years of insurance × current pension value, after the 2026 indexation. The two lowest cases would fall below the minimum pension and are raised to it."
+    },
+    "par_pomb_line": {
+      "title": "Solidarity adjustment of the personal wage point",
+      "subtitle": "An ever larger share of an above-average wage point is counted (40 → 68%) and an ever smaller share of the gap below average is topped up (60 → 20%). Both mean less solidarity; redistribution was greatest around 2011 – 2012.",
+      "note": "The last value applies to 2016 and all later years."
+    },
+    "rrz_doba_median": {
+      "title": "Median duration of receipt"
+    },
+    "prac_matica": {
+      "title": "Pension and earnings combined",
+      "subtitle": "All working pensioners, {m}: the strongest cell is D10 × D10 — {c} have both the highest pension and the highest earnings; a third ({d1}) earn up to €200 a month.",
+      "xLabel": "Pension income decile →",
+      "yLabel": "Earnings decile",
+      "frameLabel": "Year",
+      "note": [
+        "Share — percentage of all working pensioners in the selected group; the cells of one matrix add up to 100%.",
+        "Self-employed excluded — the matrices do not include pensioners who work only as self-employed (2026: 14,186 of 125,660).",
+        "Earnings deciles — have bounds taken from the report (D1 up to €200 a month) and are not equal in size; pension deciles are tenths of old-age pension recipients ranked by total pension income."
+      ],
+      "labels": {
+        "rok": "Year",
+        "pohlavie": "Sex",
+        "vekova_skupina": "Age",
+        "decil_dochodku": "Pension decile",
+        "decil_prace": "Earnings decile",
+        "pocet": "Number",
+        "podiel_pct": "Share (%)"
+      }
+    },
+    "prac_decily_doch": {
+      "title": "Pension income decile bounds",
+      "subtitle": "Total pension income of old-age pension recipients, {m} — deciles of equal size.",
+      "labels": {
+        "decil": "Decile",
+        "od_eur": "From (€)",
+        "do_eur": "To (€)"
+      }
+    },
+    "prac_decily_prac": {
+      "title": "Earnings decile bounds",
+      "subtitle": "Bounds from the report, {m} — the deciles are not of equal size.",
+      "labels": {
+        "decil": "Decile",
+        "od_eur": "From (€)",
+        "do_eur": "To (€)"
+      }
+    },
+    "box_pohlavie": {
+      "title": "Spread of pensions for men and women",
+      "subtitle": "The box marks the interquartile range (25th – 75th percentile), the line inside it the median, and the whiskers the 5th and 95th percentiles of the distribution of men's and women's pensions.",
+      "yLabel": "EUR per month",
+      "frameLabel": "Year",
+      "labels": {
+        "rok": "Year",
+        "dochodok": "Pension",
+        "pohlavie": "Sex",
+        "p05": "5th percentile",
+        "p25": "25th percentile",
+        "p50": "Median",
+        "p75": "75th percentile",
+        "p95": "95th percentile",
+        "pocet": "Number of recipients"
+      }
+    },
+    "vydavky_podiel_druh": {
+      "title": "What makes up each euro spent on pensions",
+      "subtitle": "Old-age pensions account for {s} of expenditure, disability pensions almost {i}, widow's, widower's and orphan's pensions {v} and the 13th pension {t}. In {y} the old-age share is higher because the 13th pension has not been paid yet.",
+      "xLabel": "% of pension expenditure in the year",
+      "frameLabel": "Year",
+      "note": [
+        "The shares match the bars in the chart on the left.",
+        "Incomplete year — 2026 covers January – September, without the 13th pension (paid in December); the shares of the other types are therefore higher than for a full year."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "naklady_mil_eur": "Expenditure (€ million)",
+        "podiel_pct": "Share (%)"
+      }
+    },
+    "box_vek": {
+      "title": "Pension amount by age",
+      "yLabel": "EUR per month",
+      "frameLabel": "Year",
+      "note": [
+        "How to read — the box is the middle half of pensions (25th – 75th percentile), the white line the median, the whiskers the 5th and 95th percentiles.",
+        "Whiskers — percentiles, not Tukey's 1.5 × IQR: the report does not provide individual-level data."
+      ],
+      "labels": {
+        "rok": "Year",
+        "dochodok": "Pension",
+        "vekova_skupina": "Age",
+        "p05": "5th percentile",
+        "p25": "25th percentile",
+        "p50": "Median",
+        "p75": "75th percentile",
+        "p95": "95th percentile",
+        "pocet": "Number of recipients"
+      }
+    },
+    "rozd_kumulativ": {
+      "title": "Cumulative distribution of pension amounts",
+      "xLabel": "Monthly amount (€)",
+      "yLabel": "Cumulative share of pensioners (%)",
+      "frameLabel": "Year",
+      "note": [
+        "How to read — for each amount on the x-axis, the curve shows what percentage of recipients have a lower pension (income). The dashed lines are 50, 75 and 100% of the average wage (€1,524 in 2024, €1,620 in 2025, €1,707 in 2026)."
+      ],
+      "labels": {
+        "rok": "Year",
+        "krivka": "Curve / threshold",
+        "prijem_eur": "Income (€)",
+        "kum_podiel_pct": "Cumulative share (%)"
+      }
+    },
+    "rozd_decily": {
+      "title": "Median pension in each decile",
+      "yLabel": "EUR per month",
+      "frameLabel": "Year",
+      "note": [
+        "How to read — recipients are ranked by pension amount and split into ten equally sized groups; each bar is the median of its group."
+      ],
+      "labels": {
+        "rok": "Year",
+        "dochodok": "Pension",
+        "decil": "Decile",
+        "median_eur": "Median in decile (€)"
+      }
+    },
+    "pocty_sucasne": {
+      "title": "Combination of pensions: how many pensions one person receives",
+      "yLabel": "persons",
+      "frameLabel": "Month",
+      "note": [
+        "Combination — concurrent receipt of several pensions, for example an old-age and a widow's pension. Covers all pension types, including service pensions, pensions from abroad and state benefits."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "skupina": "Number of pensions received",
+        "osoby": "Number of persons"
+      }
+    },
+    "prac_a_podiel": {
+      "title": "Share of working pensioners by pension income decile",
+      "subtitle": "In the lowest decile {u1} of old-age pension recipients work ({s1} in the broad definition), in the highest {u10} ({s10}). The broad definition adds {lo}–{hi} in every decile.",
+      "yLabel": "% of old-age pension recipients in the decile",
+      "frameLabel": "Year",
+      "note": [
+        "Narrow definition — a person counts as working if in the given month they have income from work on which contributions are paid: employee only, self-employed only, work agreement only, or a combination of these.",
+        "Broad definition — the narrow one plus “job with zero assessment base”: the relationship is registered with the Social Insurance Agency, but in the given month it produced no income on which contributions would be paid. Whether the person actually worked that month cannot be determined from the data.",
+        "Which definition where — only this chart compares the narrow and broad definitions; all others use the narrow one.",
+        "Decile — the bounds are on the Working pensioner matrices page."
+      ],
+      "labels": {
+        "rok": "Year",
+        "decil": "Decile",
+        "definicia": "Definition",
+        "hodnota": "Share of working pensioners (%)"
+      }
+    },
+    "prac_a_typ": {
+      "title": "Number of working pensioners by type of work in each pension income decile",
+      "subtitle": "Agreement-based work prevails in the lowest decile ({d1} of {p1} working pensioners), employees in the highest ({z10} of {p10}).",
+      "yLabel": "working pensioners",
+      "frameLabel": "Year",
+      "note": "Narrow definition. Combinations — employee + self-employed, employee + work agreement, self-employed + work agreement, and all three.",
+      "labels": {
+        "rok": "Year",
+        "decil": "Decile",
+        "typ_prace": "Type of work",
+        "pocet": "Number"
+      }
+    },
+    "prac_c_pocet": {
+      "title": "Number of working pensioners by pension income decile and earnings band",
+      "subtitle": "In the top pension decile {a} working pensioners earn over €1,935 — more than in the other nine deciles combined ({b}).",
+      "yLabel": "working pensioners",
+      "frameLabel": "Year",
+      "note": [
+        "Self-employed excluded — pensioners who work only as self-employed (2026: 14,186) are not in the matrices, because their income is not tracked there.",
+        "Bands — earnings deciles from the report (P1 = D1 …); the bounds apply to September 2026 and differ by a few euros in 2024 and 2025."
+      ],
+      "labels": {
+        "rok": "Year",
+        "decil_dochodku": "Pension decile",
+        "decil_prace": "Earnings band",
+        "pocet": "Number",
+        "podiel": "Share (%)"
+      }
+    },
+    "prac_b_podiel": {
+      "title": "Share of working pensioners by age and sex",
+      "subtitle": "Almost a third of pensioners aged 60 to 64 work, about a tenth of those over 70, and among those over 80, {m} of men and {z} of women.",
+      "yLabel": "% of old-age pension recipients in the age group",
+      "frameLabel": "Year",
+      "note": "Narrow definition. Men aged 60 – 62: only about 800 old-age pension recipients, so their share fluctuates more.",
+      "labels": {
+        "rok": "Year",
+        "pohlavie": "Sex",
+        "vekova_skupina": "Age",
+        "poberatelia": "Old-age pension recipients",
+        "pracujuci": "Working",
+        "podiel": "Share of working pensioners (%)"
+      }
+    },
+    "prac_b_pocet": {
+      "title": "Number of working pensioners by age and sex",
+      "subtitle": "Most working pensioners are aged 65 – 69 — about {t} thousand, men and women almost equally ({m} and {z}).",
+      "yLabel": "working pensioners",
+      "frameLabel": "Year",
+      "note": "Narrow definition. The numbers are derived from the number of recipients and the share working (given in the report to 0.1%), so they differ from the report's totals by tens of persons.",
+      "labels": {
+        "rok": "Year",
+        "pohlavie": "Sex",
+        "vekova_skupina": "Age",
+        "poberatelia": "Old-age pension recipients",
+        "pracujuci": "Working",
+        "podiel": "Share of working pensioners (%)"
+      }
+    },
+    "prac_b_typ_podiel": {
+      "title": "At older ages, work agreements outweigh employment",
+      "subtitle": "Up to age 64 employees make up {lo}–{hi} of working pensioners; over 70 agreements are the majority — {d} over 80.",
+      "yLabel": "% of working pensioners in the age group",
+      "frameLabel": "Year",
+      "note": "Narrow definition; combinations as in the chart by decile.",
+      "labels": {
+        "rok": "Year",
+        "vekova_skupina": "Age",
+        "typ_prace": "Type of work",
+        "pocet": "Number",
+        "podiel": "Share (%)"
+      }
+    },
+    "prac_b_typ_pocet": {
+      "title": "Number of working pensioners by type of work and age group",
+      "subtitle": "Both employees and agreement workers peak at ages 65 – 69 ({z} and {d}).",
+      "yLabel": "working pensioners",
+      "frameLabel": "Year",
+      "note": "Narrow definition.",
+      "labels": {
+        "rok": "Year",
+        "vekova_skupina": "Age",
+        "typ_prace": "Type of work",
+        "pocet": "Number",
+        "podiel": "Share (%)"
+      }
+    },
+    "priemer_druh_pohlavie": {
+      "title": "Average benefit by type and sex",
+      "subtitle": "Men have a higher average for all types except widow's and orphan's: women's widow's pensions exceed men's widower's pensions, and for orphan's pensions the differences are negligible.",
+      "yLabel": "EUR per month",
+      "frameLabel": "Year",
+      "note": [
+        "Definition — the real pension for each type. As of December 2024, December 2025 and September 2026.",
+        "Widow's/widower's — most widows and widowers also receive an old-age pension, and their widow's/widower's pension is reduced."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "pohlavie": "Sex",
+        "pocet": "Number of recipients",
+        "priemer_eur": "Average benefit (€)"
+      }
+    },
+    "doba_histogram": {
+      "title": "After how many years of receipt old-age pensions ended",
+      "subtitle": "Men whose pension ended in {y} had most often drawn it for 10 – 19 years and almost a quarter for less than 10 years; women most often for 33 – 35 years, and almost half ({w30}) for at least 30 years. The women's peak moves by one year every year ({y0}: {p0}, {y}: {p1} years) — the women leaving are those who retired in {r}.",
+      "xLabel": "Duration of old-age pension receipt (years)",
+      "yLabel": "number of exiting recipients",
+      "frameLabel": "Year of exit",
+      "note": [
+        "How to read — the height is the number of recipients whose old-age pension ended in the given year (almost always through death) after that many years of receipt; the areas for men and women overlap."
+      ],
+      "labels": {
+        "obdobie": "Year of exit",
+        "pohlavie": "Sex",
+        "roky_poberania": "Years of receipt",
+        "pocet": "Persons"
+      }
+    },
+    "odp_starobni": {
+      "title": "Old-age pensioners by length of insurance",
+      "subtitle": "As of {m}, men most often have 44 – 46 years of insurance ({pm} years: {pv} of men) and {m40} of them at least 40 years. The distribution for women is flatter, peaking at 36 – 37 years; {z40} of women have at least 40 years.",
+      "xLabel": "Pension insurance period (years)",
+      "yLabel": "% of men or of women",
+      "frameLabel": "Year",
+      "note": [
+        "Years of insurance — the pension insurance period: years for which contributions were paid (including by the state, e.g. during childcare). The share is calculated within each sex."
+      ],
+      "labels": {
+        "rok": "Year",
+        "pohlavie": "Sex",
+        "odp_rokov": "Insurance period (years)",
+        "pocet": "Persons",
+        "podiel_pct": "Share (%)"
+      }
+    },
+    "odp_novopriznani": {
+      "title": "Newly retired by length of insurance",
+      "subtitle": "New old-age pensioners most often have 46 – 47 years of insurance, but roughly a fifth of men and a sixth of women have fewer than 30.",
+      "xLabel": "Pension insurance period (years)",
+      "yLabel": "% of men or of women",
+      "frameLabel": "Year",
+      "note": [
+        "Newly granted — new old-age pension recipients “from inactivity”, i.e. excluding transitions from early old-age and disability pensions, for the whole year; 2024 excluding January, 2026 January – September."
+      ],
+      "labels": {
+        "rok": "Year",
+        "pohlavie": "Sex",
+        "odp_rokov": "Insurance period (years)",
+        "pocet": "Persons",
+        "podiel_pct": "Share (%)"
+      }
+    },
+    "znizenie_pilier2": {
+      "title": "Second-pillar reduction of old-age pensions by year of award",
+      "xLabel": "Year of pension award",
+      "yLabel": "pension reduction (%)",
+      "note": [
+        "How to read — by how many per cent the old-age pension is lower for those whose pension is reduced for the period of second-pillar participation, by the year in which it was awarded. The chart always shows the latest available position (2026). Years of award with fewer than 10 reduced pensions are not shown."
+      ],
+      "labels": {
+        "rok": "As of year",
+        "rok_priznania": "Year of award",
+        "pocet": "Reduced",
+        "ukazovatel": "Indicator",
+        "hodnota": "Reduction (%)"
+      }
+    },
+    "kratenie_uspora": {
+      "title": "How much the second-pillar reduction saves",
+      "subtitle": "Reducing old-age and early old-age pensions for second-pillar participation lowers first-pillar expenditure."
+    },
+    "vek_druh_skladba": {
+      "title": "Which pensions are paid at which age",
+      "subtitle": "Disability pensions prevail under the age of 60; around retirement age early old-age and old-age pensions are roughly even, and at older ages the old-age pension dominates. The share of widow's and widower's pensions rises with age.",
+      "xLabel": "Age",
+      "yLabel": "number of pensions in payment",
+      "frameLabel": "Year",
+      "note": [
+        "Pensions, not persons — a recipient of both an old-age and a widow's pension is counted in both layers.",
+        "Groups — disability pensions up to 70% and over 70% are combined; orphan's pensions are grouped with widow's and widower's, as they hardly overlap in age."
+      ],
+      "labels": {
+        "rok": "Year",
+        "vek": "Age",
+        "druh": "Type",
+        "pocet": "Pensions"
+      }
+    },
+    "vek_priemer": {
+      "title": "Average income from the Social Insurance Agency by age",
+      "subtitle": "All recipients of Social Insurance Agency pensions; income is the sum of all pensions a person receives (for example, old-age and widow's together).",
+      "xLabel": "Age",
+      "yLabel": "EUR per month",
+      "frameLabel": "Year",
+      "note": [
+        "Composition — up to age 26 these are orphan's pensions, between 30 and 60 mostly disability pensions. Ages with fewer than 10 recipients are not published."
+      ],
+      "labels": {
+        "rok": "Year",
+        "vek": "Age",
+        "pocet": "Recipients",
+        "priemer_eur": "Mean (€)"
+      }
+    },
+    "novo_pocet_trend": {
+      "title": "Pensions granted per month",
+      "yLabel": "new recipients per month",
+      "note": [
+        "Calculation — following the CBR report: a new recipient of a pension type is anyone who receives it in a given month but did not in the previous month. This includes people new to the system as well as transitions from another type — a new old-age pensioner is also someone whose early old-age or disability pension was converted to an old-age pension. The Social Insurance Agency does not count such a transition as a new award, so it reports fewer newly granted old-age pensions.",
+        "Disability — a transition from the other degree of disability (up to 70% ↔ over 70%) is a separate layer."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Pension type",
+        "povod": "Origin",
+        "pocet": "New recipients"
+      }
+    },
+    "kat_mimo": {
+      "title": "Recipients outside the real definition",
+      "subtitle": "Share of recipients of the selected type whose pension is not included in the real averages.",
+      "yLabel": "% of all recipients of the type",
+      "frameLabel": "Year",
+      "emptyText": "The categories are reported for six types of Social Insurance Agency pension; a service pension or a pension from abroad is itself a category of recipients of these types.",
+      "note": [
+        "Reduced when combined — a pension paid at a lower amount because the person also receives another Social Insurance Agency pension (most often an old-age pension alongside a widow's pension).",
+        "With a service pension and with a pension from abroad — the unreduced pension of recipients who also have a service pension (armed forces) or a pension from abroad; part of their career was therefore not insured in the Slovak system.",
+        "Other combinations — the remainder up to all recipients, for example a reduced pension with a service pension."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "kategoria": "Category",
+        "pocet": "Number of recipients",
+        "podiel_pct": "Share of all (%)"
+      }
+    },
+    "kat_priemer": {
+      "title": "Social Insurance Agency pension by category",
+      "subtitle": "Recipients with a service pension or a pension from abroad receive a lower pension from the Social Insurance Agency than recipients of the real pension; the pension reduced when combined is the lowest.",
+      "yLabel": "mean, EUR per month",
+      "frameLabel": "Year",
+      "emptyText": "The categories are reported for six types of Social Insurance Agency pension; a service pension or a pension from abroad is itself a category of recipients of these types.",
+      "note": [
+        "What the figure covers — only the Social Insurance Agency benefit of the selected type; it excludes the service pension and the pension from abroad, so these people's total pension income is higher. The mean is not published for fewer than 10 recipients."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "kategoria": "Category",
+        "pocet": "Number of recipients",
+        "priemer_eur": "Mean (€)",
+        "median_eur": "Median (€)"
+      }
+    },
+    "pomb_trend": {
+      "title": "Average APWP by year of award",
+      "subtitle": "For old-age pensions, the average APWP is lower in more recent years of award; for disability pensions it has risen slightly since 2010. The solidarity adjustment raises the average APWP of old-age pensioners.",
+      "xLabel": "Year of award",
+      "yLabel": "APWP (1 = average wage)",
+      "emptyText": "No data for this selection.",
+      "note": [
+        "APWP — average personal wage point: the ratio of the insured person's earnings to the average wage in the economy, averaged over the insurance period (1 = average wage). Together with the insurance period and the current pension value, it determines the amount of the pension.",
+        "Before solidarity adjustment — APWP without the adjustment that counts only part of an above-average wage point and raises a below-average one (parameters on the Pension calculation page); the data include it only for old-age pensions.",
+        "Recipients — average over those who received the pension during the year, including those who exited during the year; the latest year is shown, years of award from 2004 (Act No. 461/2003 Coll.), and the latest year of award is incomplete."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "rok_priznania": "Year of award",
+        "miera": "Measure",
+        "pocet": "Number of recipients",
+        "priemer": "Average APWP"
+      }
+    },
+    "pomb_box": {
+      "title": "APWP spread before and after solidarity adjustment by year of award",
+      "subtitle": "The solidarity adjustment narrows the APWP spread of old-age pensioners: it raises the lower percentiles, lowers the upper ones and changes the median only slightly. For disability pensions, APWP before the solidarity adjustment is not available.",
+      "xLabel": "Year of award",
+      "yLabel": "APWP (1 = average wage)",
+      "note": [
+        "How to read — the box spans the 25th–75th percentile, the line inside it is the median, the whiskers are the 5th and 95th percentiles; for each year of award, APWP before the solidarity adjustment is on the left and after it on the right (old-age pension only)."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "rok_priznania": "Year of award",
+        "miera": "Measure",
+        "pocet": "Number of recipients",
+        "p05": "5th percentile",
+        "p25": "25th percentile",
+        "p50": "Median",
+        "p75": "75th percentile",
+        "p95": "95th percentile"
+      }
+    },
+    "nahradovy_pomer": {
+      "title": "Benefit ratio: average pension relative to the average wage",
+      "subtitle": "Average pensions grow more slowly than the average wage, so their ratio to the wage is falling for all types.",
+      "yLabel": "% of average wage",
+      "note": [
+        "Benefit ratio — the average real pension of a given type divided by the average wage in the economy; not the ratio of an individual's pension to their last wage.",
+        "Reference period — pension in December 2024, December 2025 and September 2026; wage is the annual average according to the CBR report."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "priemer_eur": "Average real pension (€)",
+        "priemerna_mzda_eur": "Average wage (€)",
+        "pomer_pct": "Benefit ratio (%)"
+      }
+    },
+    "valorizacia_rast": {
+      "title": "Indexation, wages and the average pension",
+      "subtitle": "Indexation raises pensions in payment more slowly than wages grow. The average pension grows faster than indexation because new pensioners have higher pensions than those leaving the system.",
+      "yLabel": "year-on-year growth, %",
+      "note": [
+        "Pension indexation — the standard increase in pensions in payment from January; it equals pensioner inflation for January – September of the previous year.",
+        "Current pension value — the value of a point for newly granted pensions; it rises by 95% of the growth in the average wage in the third quarter of the previous year.",
+        "Average real old-age pension — change in level, December on December; for 2026, September on December 2025."
+      ],
+      "labels": {
+        "rok": "Year",
+        "ukazovatel": "Indicator",
+        "hodnota_predtym": "Previous year",
+        "hodnota": "Given year",
+        "rast_pct": "Growth (%)"
+      }
+    },
+    "tab_naklady_rocne": {
+      "title": "Pension expenditure by type, annual",
+      "note": [
+        "2026 — January to September, excluding the 13th pension."
+      ],
+      "labels": {
+        "rok": "Year",
+        "druh": "Pension type",
+        "naklady_mil_eur": "Expenditure (€ million)"
+      }
+    },
+    "tab_pocty": {
+      "title": "Number of pensions in payment",
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Pension type",
+        "pocet": "Number"
+      }
+    },
+    "tab_priemer": {
+      "title": "Average pension by type",
+      "note": [
+        "Definition — the mean over all recipients of the given type, including reduced pensions and combinations; not the real pension."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Pension type",
+        "priemer_eur": "Mean"
+      }
+    },
+    "tab_dochodcovia": {
+      "title": "Number of pensioners by number of pensions received",
+      "labels": {
+        "mesiac": "Month",
+        "skupina": "Group",
+        "osoby": "Number of persons"
+      }
+    },
+    "odchody_vek": {
+      "title": "At what age recipients exit the old-age pension",
+      "subtitle": "The exit rate rises fast with age: in {y}, {m65} of men and {z65} of women aged 65 left, {m80} and {z80} at 80, {m90} and {z90} at 90. Men leave more often than women at every age.",
+      "xLabel": "Age",
+      "yLabel": "% of recipients of a given age who exited during the year",
+      "frameLabel": "Year",
+      "note": [
+        "Exit rate — exits during the year divided by the sum of recipients as of December and exits; exits are mostly deaths.",
+        "Limitations — these are not life tables: the denominator does not reflect how many months each person was a recipient during the year (new recipients enter during the year), and an exit may be for a reason other than death. The chart ends at age 95; above that there are few recipients and the rate jumps from year to year.",
+        "Years — 2024 and 2025; 2026 so far covers only January – September and cannot be compared with full years."
+      ],
+      "labels": {
+        "rok": "Year",
+        "vek": "Age",
+        "pohlavie": "Sex",
+        "pocet": "Recipients (stock)",
+        "odchody": "Exits during the year",
+        "miera_pct": "Exit rate (%)"
+      }
+    },
+    "pilier2_sporitelia": {
+      "title": "How many people save in the second pillar",
+      "subtitle": "Second-pillar clients grew from {k0e} at the end of {m0} to {k1} at the end of {m1}. Almost all of the increase is in the default investment strategy (from {p0} to {p1}); about {o1} people remain outside it.",
+      "yLabel": "clients at month-end",
+      "note": [
+        "Clients — savers plus about 5–6 thousand recipients of second-pillar benefits, as at month-end. The sum of the two strategies may differ from the number of clients in the ADSS overview by tens of persons."
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "strategia": "Investment strategy",
+        "pocet": "Clients"
+      }
+    },
+    "pilier2_aktiva": {
+      "title": "Savers' assets in the second pillar",
+      "subtitle": "Assets grew from {a0} (end of {y0}) to {a1} ({d1}). Non-guaranteed funds gained {ng} (from {n0e} to {n1}); guaranteed bond funds hold {gd} less ({g1} against {g0}).",
+      "yLabel": "€ million",
+      "note": [
+        "Assets — net asset value (NAV) of all pension funds as of the last published day of the year (2026: 27 November)."
+      ],
+      "labels": {
+        "datum": "Date",
+        "stav": "As of",
+        "typ_fondov": "Funds",
+        "aktiva_mil_eur": "Assets (€ million)"
+      }
+    }
+  },
+  "datasets": {
+    "rozklad_naklady_sd": {
+      "label": "Decomposition of the year-on-year change in old-age pension expenditure",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "2024 → 2025 and 2025 → 2026 (January – September)",
+      "note": "Each factor has two contributions: (t−1) from events of the previous year and (t) from events of the current year. The total change for 2025 (€420.89 million) equals the difference in old-age pension expenditure in the dataset “Pension expenditure by type” (€8,837.51 million − €8,416.61 million). The report covers only January – September 2026, so the 2026 decomposition compares January – September 2026 with the same period of 2025; the “comparison” column states this in its description and will be updated from the report as further months arrive. The report computes the decomposition from monthly data starting in January 2024 — it contains no earlier comparison.",
+      "columns": {
+        "rok": {
+          "label": "Year t (current year of the decomposition)"
+        },
+        "porovnanie": {
+          "label": "Years compared"
+        },
+        "faktor": {
+          "label": "Expenditure change factor"
+        },
+        "obdobie": {
+          "label": "Period the contribution comes from"
+        },
+        "zmena_mil_eur": {
+          "label": "Contribution to the change in expenditure, € million"
+        },
+        "je_spolu": {
+          "label": "1 = total change row"
+        }
+      }
+    },
+    "rrz_kpi": {
+      "label": "Key figures of the pension system",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "September 2026",
+      "note": "Header of the management overview — the eight figures the report opens with, together with the descriptions its author gave them. The unit is given separately for each figure because it differs.",
+      "columns": {
+        "ukazovatel": {
+          "label": "Indicator"
+        },
+        "hodnota": {
+          "label": "Value"
+        },
+        "jednotka": {
+          "label": "Unit"
+        },
+        "popis": {
+          "label": "Definition"
+        }
+      }
+    },
+    "rrz_davky_druh": {
+      "label": "Benefits by pension type (September 2026)",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "September 2026",
+      "note": "Three definitions of the same pension: “all recipients”, “real” (in the CBR report “unreduced, no other pension”: not reduced because of a combination, and without a pension from abroad or a service pension) and “sole” (no combination with any other pension). They differ by tens of euros, so they must not be mixed in one series. The share is derived within each definition.",
+      "columns": {
+        "druh": {
+          "label": "Pension type"
+        },
+        "pohlad": {
+          "label": "Definition"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "priemer_eur": {
+          "label": "Average benefit"
+        },
+        "podiel_pct": {
+          "label": "Share of benefits"
+        }
+      }
+    },
+    "rrz_davky_druh_vyvoj": {
+      "label": "Benefits by type and definition — trend",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Number, mean, median and standard deviation in three definitions for six pension types. “Real” is “unreduced, no OTHER pensions” in the report. 2026 is the position as of September.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pohlad": {
+          "label": "Definition"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "priemer_eur": {
+          "label": "Average benefit"
+        },
+        "median_eur": {
+          "label": "Median benefit, EUR"
+        },
+        "sd_eur": {
+          "label": "Standard deviation of benefit, EUR"
+        }
+      }
+    },
+    "rrz_davky_mesacne": {
+      "label": "Benefits by pension type, monthly: number, mean and expenditure",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "January 2024 to September 2026",
+      "note": "All recipients of the given type, regardless of reduction or combination. The mean covers all recipients of the type, not the real pension. Expenditure is in € million per month; the 13th pension and state benefits have expenditure only. Orphan's pensions fall seasonally in summer (end of studies).",
+      "columns": {
+        "mesiac": {
+          "label": "Month"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pocet": {
+          "label": "Number of benefits"
+        },
+        "priemer_eur": {
+          "label": "Average pension"
+        },
+        "naklady_mil_eur": {
+          "label": "Expenditure"
+        }
+      }
+    },
+    "rrz_sd_vyvoj": {
+      "label": "Average old-age pension — trend",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Latest available month of each year: December 2024, December 2025 and September 2026. “Real” is “unreduced, no other pension” in the CBR report.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "pohlad": {
+          "label": "Definition"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "priemer_eur": {
+          "label": "Average pension"
+        }
+      }
+    },
+    "rrz_vstup_vystup": {
+      "label": "Newly granted and exiting old-age pension recipients",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "smer": {
+          "label": "Direction"
+        },
+        "pocet": {
+          "label": "Number of persons"
+        },
+        "priemer_eur": {
+          "label": "Average pension"
+        }
+      }
+    },
+    "rrz_kratenie": {
+      "label": "Reduction of pensions for second-pillar participation",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pocet": {
+          "label": "Persons with a reduced pension"
+        },
+        "kratenie_pct": {
+          "label": "Average reduction"
+        },
+        "kratenie_eur": {
+          "label": "Average reduction amount"
+        },
+        "uspora_mil_eur": {
+          "label": "Savings from reduction"
+        }
+      }
+    },
+    "rrz_znizenie_pilier2": {
+      "label": "Second-pillar reduction of old-age pensions by year of award",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "as of 2024, 2025 and 2026 (latest available month of each year)",
+      "note": "Only recipients whose old-age pension is reduced for the period of second-pillar participation. Years of award with fewer than 10 reduced pensions are not published.",
+      "columns": {
+        "rok": {
+          "label": "As of year"
+        },
+        "rok_priznania": {
+          "label": "Year of award"
+        },
+        "pocet": {
+          "label": "Number reduced"
+        },
+        "priemer_pct": {
+          "label": "Average reduction (%)"
+        },
+        "median_pct": {
+          "label": "Median reduction (%)"
+        }
+      }
+    },
+    "rrz_doba_poberania": {
+      "label": "Duration of old-age pension receipt",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "note": "Exiting recipients — how many years they received the pension before it ended. 2026 covers January – August (the latest month with known exits).",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "pohlavie": {
+          "label": "Sex"
+        },
+        "priemer_rokov": {
+          "label": "Mean"
+        },
+        "median_rokov": {
+          "label": "Median"
+        }
+      }
+    },
+    "rrz_doba_histogram": {
+      "label": "Exiting old-age pension recipients by duration of receipt",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "2024, 2025, 2026 (January – August)",
+      "note": "Recipients whose old-age pension ended in the given year (almost exclusively through death), by the number of full years they received it. 2026 covers January – August — the latest month with known exits.",
+      "columns": {
+        "rok": {
+          "label": "Year of exit"
+        },
+        "obdobie": {
+          "label": "Period"
+        },
+        "pohlavie": {
+          "label": "Sex"
+        },
+        "roky_poberania": {
+          "label": "Duration of receipt (years)"
+        },
+        "pocet": {
+          "label": "Number of persons"
+        }
+      }
+    },
+    "rrz_odp": {
+      "label": "Old-age and newly retired pensioners by pension insurance period",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Old-age pensioners: stock at year end (September for 2026) from the report. Newly retired: new old-age pension recipients “from inactivity” (excluding transitions from early old-age and disability pensions) over the whole year; 2024 excluding January, 2026 January – September. The share is within each sex.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "skupina": {
+          "label": "Group"
+        },
+        "pohlavie": {
+          "label": "Sex"
+        },
+        "odp_rokov": {
+          "label": "Insurance period (years)"
+        },
+        "pocet": {
+          "label": "Number of persons"
+        },
+        "podiel_pct": {
+          "label": "Share within sex (%)"
+        }
+      }
+    },
+    "rrz_naklady_druh": {
+      "label": "Pension expenditure by type",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "note": "2026 covers January – September and the 13th pension had not yet been paid in it, so the 2026 shares are not comparable with full years.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "naklady_mil_eur": {
+          "label": "Expenditure"
+        },
+        "podiel_pct": {
+          "label": "Share of expenditure"
+        }
+      }
+    },
+    "par_veliciny": {
+      "label": "Calculation parameters and indexation",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "note": "Indexation for 2024 is not given in the report (extraordinary adjustments), so it is left blank.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "adh_eur": {
+          "label": "Current pension value"
+        },
+        "valorizacia_pct": {
+          "label": "Standard indexation"
+        },
+        "zivotne_minimum_eur": {
+          "label": "Subsistence minimum from 1 July"
+        },
+        "referencna_suma_eur": {
+          "label": "Reference amount for the second pillar"
+        }
+      }
+    },
+    "par_dochodkovy_vek": {
+      "label": "Retirement age by birth cohort and number of children",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "cohorts 1964–1968",
+      "note": "Cohorts born in 1969 or later no longer have a fixed figure: the age is set by decree five years in advance according to life expectancy, and is reduced by 6 months for each child raised, by up to 18 months.",
+      "columns": {
+        "rocnik": {
+          "label": "Year of birth"
+        },
+        "deti": {
+          "label": "Children raised"
+        },
+        "vek_mesiacov": {
+          "label": "Age in months"
+        },
+        "vek_rokov": {
+          "label": "Retirement age"
+        }
+      }
+    },
+    "par_minimalny_dochodok": {
+      "label": "Minimum pension by years of insurance",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "note": "The amount is a multiple of the subsistence minimum; entitlement arises from 30 years of qualifying insurance.",
+      "columns": {
+        "roky_poistenia": {
+          "label": "Years of qualifying insurance"
+        },
+        "rok": {
+          "label": "Year"
+        },
+        "nasobok_zm": {
+          "label": "Multiple of subsistence minimum"
+        },
+        "suma_eur": {
+          "label": "Minimum pension"
+        }
+      }
+    },
+    "par_trinasty_dochodok": {
+      "label": "13th pension by benefit type",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "note": "Since 2025 the 13th pension has been a fixed amount, frozen until 2028.",
+      "columns": {
+        "druh": {
+          "label": "Type of pension received"
+        },
+        "obdobie": {
+          "label": "Period"
+        },
+        "suma_eur": {
+          "label": "13th pension amount"
+        }
+      }
+    },
+    "par_vypocet": {
+      "label": "Model calculation of a newly granted pension (2026)",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "note": "Illustrative calculation using the statutory formula (APWP × years of insurance × current pension value), not an official example from the Social Insurance Agency. The comparison with the minimum pension assumes that the whole insurance period is qualifying.",
+      "columns": {
+        "profil": {
+          "label": "Income profile"
+        },
+        "pripad": {
+          "label": "Case"
+        },
+        "pomb": {
+          "label": "APWP"
+        },
+        "odp_rokov": {
+          "label": "Insurance period"
+        },
+        "zakladna_eur": {
+          "label": "Basic amount"
+        },
+        "po_valorizacii_eur": {
+          "label": "After 2026 indexation"
+        },
+        "komentar": {
+          "label": "Comment"
+        }
+      }
+    },
+    "par_pomb_uprava": {
+      "label": "Solidarity adjustment of APWP by year of award",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "note": "A high personal wage point is trimmed and a low one topped up. The higher the first figure, the less is trimmed; the lower the second, the less is topped up — since 2004 both have shifted towards less solidarity. The last row “2016+” applies to 2016 and all later years.",
+      "columns": {
+        "rok_priznania": {
+          "label": "Year of pension award"
+        },
+        "rok": {
+          "label": "Year of award (numeric)"
+        },
+        "nad_125_pct": {
+          "label": "Of the amount above APWP 1.25, share counted"
+        },
+        "pod_1_pct": {
+          "label": "Of the gap below APWP 1, share added"
+        },
+        "max_pomb": {
+          "label": "Maximum APWP"
+        }
+      }
+    },
+    "par_odvody": {
+      "label": "Contribution rates for old-age insurance",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "note": "The second-pillar contribution reduces the employer's share in the first pillar; the total is 22.75% of the assessment base throughout.",
+      "columns": {
+        "obdobie": {
+          "label": "Period"
+        },
+        "zamestnanec_pct": {
+          "label": "First pillar — employee"
+        },
+        "zamestnavatel_pct": {
+          "label": "First pillar — employer"
+        },
+        "i_pilier_pct": {
+          "label": "First pillar total"
+        },
+        "ii_pilier_pct": {
+          "label": "Second pillar"
+        },
+        "spolu_pct": {
+          "label": "Old-age insurance total"
+        }
+      }
+    },
+    "par_narok": {
+      "label": "Conditions of pension entitlement",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "columns": {
+        "druh": {
+          "label": "Pension type"
+        },
+        "podmienka": {
+          "label": "Entitlement condition"
+        }
+      }
+    },
+    "par_psd_pravidla": {
+      "label": "Early old-age pension — rules before and after 15 May 2024",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "columns": {
+        "parameter": {
+          "label": "Parameter / condition"
+        },
+        "do_15_5_2024": {
+          "label": "Until 14 May 2024"
+        },
+        "od_15_5_2024": {
+          "label": "From 15 May 2024"
+        },
+        "zmena": {
+          "label": "Changed"
+        }
+      }
+    },
+    "rrz_prac_decil_vek": {
+      "label": "Working old-age pensioners by decile, age and sex",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Old-age pension recipients, excluding those who also receive another pension (from abroad, service). Working in the narrow definition: employee, self-employed, work agreement and their combinations. Deciles are deciles of the total pension income of old-age pension recipients (including e.g. widow's pension); the thresholds are in the dataset “Decile thresholds for working pensioners”. The 55 – 59 age group (dozens of persons) is not published.",
+      "columns": {
+        "rok": {
+          "label": "Year (stock at year end; September for 2026)"
+        },
+        "pohlavie": {
+          "label": "Sex (Total, Men, Women)"
+        },
+        "decil": {
+          "label": "Decile of total pension income"
+        },
+        "vekova_skupina": {
+          "label": "Age group"
+        },
+        "poberatelia": {
+          "label": "Number of old-age pension recipients"
+        },
+        "podiel_pct": {
+          "label": "Share working (narrow definition), %"
+        }
+      }
+    },
+    "rrz_prac_typ_decil": {
+      "label": "Old-age pensioners by type of work and pension income decile",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "All old-age pension recipients except those who also receive another pension, including those not working. Narrow definition of working = employee, self-employed, work agreement and combinations; the broad definition adds jobs with a zero assessment base. “Other” (voluntarily insured, carer, maternity …) is in neither.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "decil": {
+          "label": "Decile of total pension income"
+        },
+        "typ_prace": {
+          "label": "Type of work"
+        },
+        "definicia": {
+          "label": "Narrow definition / Broad definition only / Not working / Other"
+        },
+        "pocet": {
+          "label": "Number of persons"
+        }
+      }
+    },
+    "rrz_prac_typ_vek": {
+      "label": "Working old-age pensioners by type of work and age",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Only those working in the narrow definition. The 55 – 59 age group is not published.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "vekova_skupina": {
+          "label": "Age group"
+        },
+        "typ_prace": {
+          "label": "Type of work"
+        },
+        "definicia": {
+          "label": "Definition"
+        },
+        "pocet": {
+          "label": "Number working"
+        }
+      }
+    },
+    "rrz_prac_matice": {
+      "label": "Working pensioner matrices: pension decile × earnings decile",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Share = percentage of all working pensioners in the given group (sex, age); the cells of one matrix sum to 100%. The matrices exclude pensioners who work only as self-employed (2026: 11,904) — they cover 114,592 of 126,496 working pensioners. Earnings deciles have fixed thresholds from the report (D1 up to €200) and are not equally sized.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "pohlavie": {
+          "label": "Sex (Total, Men, Women)"
+        },
+        "vekova_skupina": {
+          "label": "Age group (All, or five-year groups from age 63)"
+        },
+        "decil_dochodku": {
+          "label": "Decile of total pension income"
+        },
+        "decil_prace": {
+          "label": "Earnings decile"
+        },
+        "pocet": {
+          "label": "Number working"
+        },
+        "podiel_pct": {
+          "label": "Share of working pensioners in the group, %"
+        }
+      }
+    },
+    "rrz_prac_decily": {
+      "label": "Decile thresholds for working pensioners",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Pension income = total pension income of the old-age pension recipient. An empty threshold = open-ended band (earnings D1 “up to”, D10 “over”).",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh_decilu": {
+          "label": "Pension income / Earnings"
+        },
+        "decil": {
+          "label": "Decile"
+        },
+        "poradie": {
+          "label": "Decile number"
+        },
+        "od_eur": {
+          "label": "From (€ per month)"
+        },
+        "do_eur": {
+          "label": "To (€ per month)"
+        }
+      }
+    },
+    "rrz_percentily_vek": {
+      "label": "Total pension income by age — percentiles",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Percentiles of pension amounts within age groups; age in completed years at the reference month. Percentiles only for groups of at least 50 persons. Other types in the real definition.",
+      "columns": {
+        "rok": {
+          "label": "Year (stock 12/2024, 12/2025, 09/2026)"
+        },
+        "stav": {
+          "label": "Reference month (YYYYMM)"
+        },
+        "dochodok": {
+          "label": "Measure or pension type"
+        },
+        "vekova_skupina": {
+          "label": "Age group"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "p05": {
+          "label": "5th percentile (€ per month)"
+        },
+        "p25": {
+          "label": "25th percentile"
+        },
+        "p50": {
+          "label": "Median"
+        },
+        "p75": {
+          "label": "75th percentile"
+        },
+        "p95": {
+          "label": "95th percentile"
+        }
+      }
+    },
+    "rrz_decily_mediany": {
+      "label": "Median pension in each decile",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "The median of the k-th decile is the (10k − 5)th percentile of the whole distribution. Nine pensions (total income, old-age pension in three definitions, other types in the real definition), all actual data. Percentiles use Stata's default definition.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "stav": {
+          "label": "Reference month (YYYYMM)"
+        },
+        "dochodok": {
+          "label": "Measure or pension type"
+        },
+        "decil": {
+          "label": "Decile"
+        },
+        "poradie": {
+          "label": "Decile number"
+        },
+        "median_eur": {
+          "label": "Median within decile (€ per month)"
+        }
+      }
+    },
+    "rrz_kumulativ_prijem": {
+      "label": "Cumulative distribution of pension amounts",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Curve built from recipient counts in €50 bands: the point at a band's upper bound is the share of recipients with a lower amount; the curve does not continue above €2,000. The share below the average-wage threshold is a linear interpolation within the band (for total income it differs from the share in the report by at most 0.5 pp).",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "stav": {
+          "label": "Reference month (YYYYMM)"
+        },
+        "dochodok": {
+          "label": "Measure or pension type"
+        },
+        "krivka": {
+          "label": "Curve or threshold"
+        },
+        "prijem_eur": {
+          "label": "Monthly amount (€)"
+        },
+        "kum_podiel_pct": {
+          "label": "Cumulative share of pensioners (%)"
+        }
+      }
+    },
+    "rrz_prechody": {
+      "label": "Transitions between states by year",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "note": "Inflow from inactivity and transitions between types are from the CBR management overview. Exits are derived: opening stock + inflow − transitions to other types − closing stock. Exits from the old-age pension are almost exclusively deaths (the derived figure matches the number of exits in the overview almost exactly); for other types, death and end of entitlement (e.g. orphan's pension after the end of studies) cannot be separated. Stayed in type = closing stock − inflow (a lower bound; where it comes out negative, the row is missing).",
+      "columns": {
+        "obdobie": {
+          "label": "Period"
+        },
+        "vrstva_od": {
+          "label": "Source layer (0)"
+        },
+        "stav_od": {
+          "label": "From"
+        },
+        "vrstva_do": {
+          "label": "Target layer (1)"
+        },
+        "stav_do": {
+          "label": "To"
+        },
+        "pocet": {
+          "label": "Number of benefits"
+        },
+        "zdroj": {
+          "label": "From report or derived"
+        }
+      }
+    },
+    "rrz_rozdelenie_pasma": {
+      "label": "Distribution of pension amounts in €50 bands",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Number of recipients in €50 bands (€0 – 49.99, …, €1,950 – 1,999.99, €2,000 and over) and share of all recipients of the given pension. Actual data for all nine pensions.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "stav": {
+          "label": "Reference month (YYYYMM)"
+        },
+        "dochodok": {
+          "label": "Measure or pension type"
+        },
+        "od_eur": {
+          "label": "Band from (€)"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "podiel_pct": {
+          "label": "Share of recipients in band (%)"
+        }
+      }
+    },
+    "rrz_davky_druh_pohlavie": {
+      "label": "Average real pension by type and sex",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Real definition: the unreduced pension of a recipient without a pension from abroad or a service pension. Men and women add up to the total (checked on import).",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pohlavie": {
+          "label": "Total / Men / Women"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "priemer_eur": {
+          "label": "Average benefit (€)"
+        }
+      }
+    },
+    "rrz_vek_druh": {
+      "label": "Recipients by age, pension type and sex",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Recipients in the last month of the year (stock) and exits during the year (mainly deaths). The CBR management overview counts both together in its table of recipients by age.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "vek": {
+          "label": "Age (completed years)"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pohlavie": {
+          "label": "Sex"
+        },
+        "pocet": {
+          "label": "Recipients (stock)"
+        },
+        "odchody": {
+          "label": "Exits during the year"
+        }
+      }
+    },
+    "rrz_vek_priemer": {
+      "label": "Average income from the Social Insurance Agency by age",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "All recipients of Social Insurance Agency pensions regardless of type; income is the sum of all pensions a person receives from the Agency. Ages with fewer than 10 recipients are not published.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "vek": {
+          "label": "Age (completed years)"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "priemer_eur": {
+          "label": "Average income from the Social Insurance Agency (€ per month)"
+        }
+      }
+    },
+    "rrz_sucasne_poberanie": {
+      "label": "How many pensions one person receives",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "January 2024 to September 2026",
+      "note": "All pension types are counted, including service pensions, pensions from abroad and state benefits, so there are more pensions than in the sum of the six types.",
+      "columns": {
+        "mesiac": {
+          "label": "Month"
+        },
+        "pocet_dochodkov": {
+          "label": "Number of pensions per person"
+        },
+        "skupina": {
+          "label": "Group"
+        },
+        "osoby": {
+          "label": "Number of persons"
+        }
+      }
+    },
+    "rrz_percentily_pohlavie": {
+      "label": "Percentiles of pension amounts for men and women",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Percentiles of pension amounts for men and women for all nine pensions, including sole recipients. Other types in the real definition.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "stav": {
+          "label": "Reference month (YYYYMM)"
+        },
+        "dochodok": {
+          "label": "Pension"
+        },
+        "pohlavie": {
+          "label": "Sex"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "p05": {
+          "label": "5th percentile"
+        },
+        "p25": {
+          "label": "25th percentile"
+        },
+        "p50": {
+          "label": "Median"
+        },
+        "p75": {
+          "label": "75th percentile"
+        },
+        "p95": {
+          "label": "95th percentile"
+        }
+      }
+    },
+    "rrz_novopriznane": {
+      "label": "Newly granted pensions by origin, monthly",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "February 2024 to September 2026",
+      "note": "A new recipient of a type is anyone who receives it in a given month and did not receive it in the previous month: both those new to the system and transitions from another type. Disability pensions up to and over 70% are combined; a transition between degrees is a separate origin.",
+      "columns": {
+        "mesiac": {
+          "label": "Month"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "povod": {
+          "label": "Origin"
+        },
+        "pocet": {
+          "label": "Newly granted"
+        }
+      }
+    },
+    "rrz_kategorie": {
+      "label": "Recipients by category and their Social Insurance Agency pension",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "The categories make up all recipients of a type; “other combinations” are the remainder (e.g. reduced with a service pension). The mean and median refer to the type's benefits from the Social Insurance Agency — service pensions and pensions from abroad are not included. The mean is not published for fewer than 10 persons.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "kategoria": {
+          "label": "Category"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "podiel_pct": {
+          "label": "Share of all recipients of the type"
+        },
+        "priemer_eur": {
+          "label": "Mean Social Insurance Agency pension"
+        },
+        "median_eur": {
+          "label": "Median Social Insurance Agency pension"
+        }
+      }
+    },
+    "rrz_nahradovy_pomer": {
+      "label": "Benefit ratio by pension type",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "December 2024, December 2025, September 2026",
+      "note": "Ratio of the average real pension to the average wage (benefit ratio), not the ratio of an individual's pension to their last wage. The average wage is the one the report uses for the thresholds of 50, 75 and 100% of the average wage.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "priemer_eur": {
+          "label": "Average real pension"
+        },
+        "priemerna_mzda_eur": {
+          "label": "Average wage"
+        },
+        "pomer_pct": {
+          "label": "Benefit ratio"
+        }
+      }
+    },
+    "rrz_rast_davok": {
+      "label": "Indexation, current pension value, wages and average pension — year-on-year growth",
+      "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
+      "note": "Growth of the average real old-age pension is the change in the stock from December to December; for 2026, September versus December 2025. Indexation for 2024 is not given in the report (extraordinary adjustments), so the series starts in 2025.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "ukazovatel": {
+          "label": "Indicator"
+        },
+        "hodnota_predtym": {
+          "label": "Previous year"
+        },
+        "hodnota": {
+          "label": "Given year"
+        },
+        "rast_pct": {
+          "label": "Year-on-year growth"
+        }
+      }
+    },
+    "rrz_novopriznani_priemer": {
+      "label": "Newly granted and in-payment benefits in the real definition, monthly",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "February 2024 to September 2026",
+      "note": "New in the month according to the CBR management overview definition (including transitions from another type). Mean of newly granted benefits and mean of all benefits of the type in payment, both in the real definition (unreduced benefit, recipient without a service pension or pension from abroad).",
+      "columns": {
+        "mesiac": {
+          "label": "Month"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pocet_novych": {
+          "label": "New recipients"
+        },
+        "pocet_realne": {
+          "label": "Of which in the real definition"
+        },
+        "priemer_novych_eur": {
+          "label": "Mean newly granted benefit"
+        },
+        "priemer_vyplacanych_eur": {
+          "label": "Mean benefit in payment"
+        }
+      }
+    },
+    "rrz_pomb_percentily": {
+      "label": "APWP of current recipients by year of award",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "vintage": "2024, 2025, 2026 (to September)",
+      "note": "Recipients who received the benefit during the year, including those who left during the year. Before solidarity adjustment: old-age pension only. Mean for at least 10 persons, percentiles for at least 50.",
+      "columns": {
+        "rok": {
+          "label": "Year"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "rok_priznania": {
+          "label": "Year of award"
+        },
+        "miera": {
+          "label": "Measure"
+        },
+        "pocet": {
+          "label": "Number of recipients"
+        },
+        "priemer": {
+          "label": "Average APWP"
+        },
+        "p05": {
+          "label": "5th percentile"
+        },
+        "p25": {
+          "label": "25th percentile"
+        },
+        "p50": {
+          "label": "Median"
+        },
+        "p75": {
+          "label": "75th percentile"
+        },
+        "p95": {
+          "label": "95th percentile"
+        }
+      }
+    },
+    "pilier2_sporitelia": {
+      "label": "Second-pillar clients by investment strategy",
+      "source": "Association of Pension Fund Management Companies (ADSS); processed by the Office of the Council for Budget Responsibility",
+      "vintage": "January 2024 to October 2026",
+      "note": "Stock at month end (as of the 1st day of the following month). Clients are savers plus about 5–6 thousand recipients of second-pillar benefits. The default investment strategy (PIS) is the strategy to which savers who have not chosen funds themselves are assigned. Not Social Insurance Agency data.",
+      "columns": {
+        "mesiac": {
+          "label": "Month (end-of-month stock)"
+        },
+        "klienti": {
+          "label": "Total clients"
+        },
+        "sporitelia_pis": {
+          "label": "In the default investment strategy"
+        },
+        "sporitelia_mimo_pis": {
+          "label": "Outside the default strategy"
+        }
+      }
+    },
+    "pilier2_aktiva": {
+      "label": "Savers' assets in the second pillar",
+      "source": "Association of Pension Fund Management Companies (ADSS); processed by the Office of the Council for Budget Responsibility",
+      "note": "Net asset value (NAV) of all pension funds on the last published day of the year. Guaranteed funds are bond funds; non-guaranteed funds are equity, mixed and index funds. Not Social Insurance Agency data.",
+      "columns": {
+        "datum": {
+          "label": "Date"
+        },
+        "stav": {
+          "label": "As of"
+        },
+        "typ_fondov": {
+          "label": "Funds"
+        },
+        "aktiva_mil_eur": {
+          "label": "Assets"
+        }
+      }
+    }
+  }
+}

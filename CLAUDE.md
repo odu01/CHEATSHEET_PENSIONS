@@ -20,7 +20,7 @@ Prečo sú dáta rozdelené tak, ako sú: **`docs/DATOVA_ARCHITEKTURA.md`**.
 npm run serve         # http://localhost:8080
 npm run validate      # manifest + vstupné súbory + paleta + odtlačky  ← pred každým commitom
 npm run stamp         # po zmene app.js, lib/*.js alebo style.css: odtlačky v index.html
-npm run shots         # vykreslí 19 stránok × 3 prostredia, hľadá chyby
+npm run shots         # vykreslí 19 stránok × 5 prostredí (SK svetlý/tmavý/mobil, EN, EN mobil)
 npm run shots -- --check   # to isté bez ukladania PNG (beží aj v CI)
 
 npm run data:rrz      # výťahy reportu a exportu RRZ -> data/rrz_*.csv, par_*.csv
@@ -94,12 +94,26 @@ je ADSS (`data/vstup/README.md`), poznámka ho neopakuje.
   10 minút kreslil nový manifest starým kódom — nové voľby ticho ignoroval.
 - Pri písaní podnadpisu grafu si **pozri vykreslený graf**. Dve tvrdenia už
   opisovali opak toho, čo krivka robí.
+- Číslo v podnadpise, ktoré sa dá spočítať z dát, patrí do **šablóny**
+  (`{kluc}` v `subtitle` + `values` vo view, `lib/template.js`), nie do textu —
+  inak po ďalšom reporte tvrdí staré číslo. Validácia vyhodnotí každú šablónu
+  v SK aj EN. Slovné tvrdenia („takmer štvrtina") šablóna nevie, tie treba
+  prečítať ručne. Postup: `docs/AKO_PRIDAT_DATA.md`, časť 3.
+- Nová karta, nová hodnota kategórie v dátach alebo zmenený text = aj
+  **anglický preklad** v `data/manifest.en.json` (rovnaké kľúče ako manifest,
+  slovníky `values` a `units`). Validácia hlási chýbajúci preklad, kolíziu
+  slovníka s menom stĺpca aj dve hodnoty s rovnakým prekladom; `shots` hlási
+  slovenský znak v anglickej stránke. Postup: `docs/AKO_PRIDAT_DATA.md`, časť 12.
 
 ## Jazyk a tón
 
 Web aj dokumentácia sú **po slovensky**, vrátane komentárov v novšom kóde.
+Web má aj **anglickú verziu** (prepínač EN/SK v hlavičke, `?lang=en`): štruktúra
+je len v slovenskom manifeste, `data/manifest.en.json` nesie texty a slovníky,
+texty rozhrania sú v `lib/i18n.js`. Zdroj pod kartou po anglicky: „Social
+Insurance Agency; processed by the Office of the Council for Budget Responsibility“.
 Podnadpis karty hovorí, čo v dátach vidno, nie čo graf zobrazuje. Čísla sa
-formátujú slovensky (desatinná čiarka, medzera v tisícoch) — to robí
+formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky) — to robí
 `lib/format.js` podľa `unit` v manifeste, neformátuj ručne.
 
 ## Čo v repozitári nie je

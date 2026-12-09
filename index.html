@@ -6,7 +6,7 @@
   <title>Prehľad dôchodkového systému</title>
   <meta name="description" content="Dynamické grafy a tabuľky k dôchodkovému (PAYGO) systému — dátovo riadený prehľad.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=fb2bf6fc48">
+  <link rel="stylesheet" href="style.css?v=2de9797613">
 
   <!-- Libraries are vendored at pinned versions rather than pulled from a CDN
        range: a floating "@0.6" would let an upstream release silently change the
@@ -50,6 +50,12 @@
             aria-label="Znova načítať dátové súbory">
       <span class="btn-icon" aria-hidden="true">↻</span><span class="btn-text">Načítať dáta</span>
     </button>
+    <!-- Prepínač jazyka: krátky kód cieľového jazyka (EN / SK), aby sa zmestil
+         aj na telefón vedľa ikon. Prístupné meno je celá veta v cieľovom jazyku. -->
+    <button type="button" id="langToggle" class="viz-btn ghost lang-btn" lang="en"
+            aria-label="Switch to English" title="Switch to English">
+      <span class="btn-text">EN</span>
+    </button>
     <button type="button" id="themeToggle" class="viz-btn ghost icon-btn">
       <span class="btn-icon" id="themeIcon" aria-hidden="true">☾</span><span class="btn-text" id="themeText">Tmavý režim</span>
     </button>
@@ -63,7 +69,7 @@
 </main>
 
 <footer class="app-footer">
-  <p>
+  <p id="footerText">
     Údaje: Sociálna poisťovňa; klienti a majetok II. piliera: Asociácia dôchodkových správcovských spoločností (ADSS). Spracovanie a vizualizácia: Kancelária Rady pre rozpočtovú zodpovednosť.
   </p>
 </footer>
@@ -74,23 +80,24 @@
 <script type="importmap">
 {
   "imports": {
-    "./app.js": "./app.js?v=87dbf031a0",
-    "./lib/charts2d.js": "./lib/charts2d.js?v=a02aaefbd0",
-    "./lib/charts3d.js": "./lib/charts3d.js?v=9b5b38b2b2",
-    "./lib/data.js": "./lib/data.js?v=2afd6abf81",
-    "./lib/format.js": "./lib/format.js?v=0de0c9d1a4",
-    "./lib/frame.js": "./lib/frame.js?v=07cf9a39e4",
+    "./app.js": "./app.js?v=fec411ec8a",
+    "./lib/charts2d.js": "./lib/charts2d.js?v=c5ad604b5e",
+    "./lib/charts3d.js": "./lib/charts3d.js?v=c789b1983d",
+    "./lib/data.js": "./lib/data.js?v=43833d3510",
+    "./lib/format.js": "./lib/format.js?v=926feba40b",
+    "./lib/frame.js": "./lib/frame.js?v=a810246c34",
     "./lib/hover.js": "./lib/hover.js?v=f99ae2778e",
+    "./lib/i18n.js": "./lib/i18n.js?v=2f0e023078",
     "./lib/sankey.js": "./lib/sankey.js?v=35a1ef3d29",
     "./lib/table.js": "./lib/table.js?v=0641567c82",
     "./lib/template.js": "./lib/template.js?v=ed140dd787",
     "./lib/theme.js": "./lib/theme.js?v=1cd6546932",
-    "./lib/transform.js": "./lib/transform.js?v=095314336a",
-    "./lib/view.js": "./lib/view.js?v=1587e60fe7"
+    "./lib/transform.js": "./lib/transform.js?v=c079b85a88",
+    "./lib/view.js": "./lib/view.js?v=b62d77dfa3"
   }
 }
 </script>
 <!-- importmap:end -->
-<script type="module" src="app.js?v=87dbf031a0"></script>
+<script type="module" src="app.js?v=fec411ec8a"></script>
 </body>
 </html>

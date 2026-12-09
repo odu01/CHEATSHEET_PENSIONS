@@ -33,6 +33,10 @@ const TARGETS = [
   { name: 'light',  colorScheme: 'light', viewport: { width: 1440, height: 1000 } },
   { name: 'dark',   colorScheme: 'dark',  viewport: { width: 1440, height: 1000 } },
   { name: 'mobile', colorScheme: 'light', viewport: { width: 390, height: 844 }, phone: true },
+  // Anglická verzia (?lang=en): iné dĺžky textov lámu hlavičku a popisy osí inak,
+  // a slovenské slovo, ktoré prekladu ušlo, vidno len vo vykreslenej stránke.
+  { name: 'en',        colorScheme: 'light', viewport: { width: 1440, height: 1000 }, lang: 'en' },
+  { name: 'mobile-en', colorScheme: 'light', viewport: { width: 390, height: 844 }, phone: true, lang: 'en' },
 ].filter(t => !ONLY || t.name === ONLY);
 
 // Playwright môže byť lokálna devDependency alebo globálne predinštalovaný
@@ -106,7 +110,7 @@ try {
       viewport: target.viewport,
       deviceScaleFactor: 2,
       colorScheme: target.colorScheme,
-      locale: 'sk-SK',
+      locale: target.lang === 'en' ? 'en-GB' : 'sk-SK',
       isMobile: !!target.phone,
       hasTouch: !!target.phone,
     });
@@ -141,7 +145,8 @@ try {
     for (const id of pages) {
       // A fresh page per view: the hash router re-renders in place, but starting
       // clean means one page's failure cannot mask the next one's.
-      await page.goto(`${BASE}/#${encodeURIComponent(id)}`, { waitUntil: 'networkidle' });
+      const query = target.lang ? `?lang=${target.lang}` : '';
+      await page.goto(`${BASE}/${query}#${encodeURIComponent(id)}`, { waitUntil: 'networkidle' });
       // 3D scenes and ResizeObserver redraws settle a beat after networkidle
       await page.waitForTimeout(id === 'citlivost' ? 2500 : 900);
 
@@ -269,7 +274,31 @@ try {
       });
       for (const o of overflow) problems.push(`[${mode}] ${id}: karta preteká — ${o}`);
 
-      if (target.phone) await checkPhone(page, id, problems, !CHECK_ONLY);
+      // V anglickej verzii nesmie ostať slovenský text — ani v tabuľke, popise osi
+      // či aria-label. Výnimka: tlačidlo jazyka hovorí po slovensky zámerne.
+      if (target.lang === 'en') {
+        const sk = await page.evaluate(() => {
+          const re = /[áäčďéíĺľňóôŕšťúýžÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]/;
+          const out = new Set();
+          const skip = n => n.parentElement?.closest('script, style, #langToggle');
+          const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n; (n = w.nextNode());) {
+            const s = n.textContent.trim();
+            if (s && re.test(s) && !skip(n)) out.add(s.slice(0, 100));
+          }
+          for (const el of document.querySelectorAll('[aria-label], [title]')) {
+            if (el.closest('#langToggle')) continue;
+            for (const a of ['aria-label', 'title']) {
+              const v = el.getAttribute(a);
+              if (v && re.test(v)) out.add(`${a}: ${v.slice(0, 100)}`);
+            }
+          }
+          return [...out];
+        });
+        for (const s of sk) problems.push(`[${mode}] ${id}: slovenský text v anglickej verzii — „${s}"`);
+      }
+
+      if (target.phone) await checkPhone(page, id, problems, !CHECK_ONLY, mode);
 
       if (!CHECK_ONLY) {
         await page.screenshot({ path: join(OUT, `${id}-${mode}.png`), fullPage: true });
@@ -294,7 +323,7 @@ try {
  * is — plus the panel that replaced it has to open, list every page, and close on
  * Escape, because a navigation you cannot close is worse than none.
  */
-async function checkPhone(page, id, problems, shoot) {
+async function checkPhone(page, id, problems, shoot, mode = 'mobile') {
   const m = await page.evaluate(() => {
     const strips = [];
     for (const row of document.querySelectorAll('.nav-row')) {
@@ -313,14 +342,14 @@ async function checkPhone(page, id, problems, shoot) {
   });
 
   for (const st of m.strips)
-    problems.push(`[mobile] ${id}: navigačný pruh preteká bez ovládania — ${st}`);
+    problems.push(`[${mode}] ${id}: navigačný pruh preteká bez ovládania — ${st}`);
   if (m.docWidth > m.winWidth + 2)
-    problems.push(`[mobile] ${id}: stránka sa posúva nabok (${m.docWidth} > ${m.winWidth})`);
+    problems.push(`[${mode}] ${id}: stránka sa posúva nabok (${m.docWidth} > ${m.winWidth})`);
   if (!m.toggle)
-    problems.push(`[mobile] ${id}: chýba tlačidlo ponuky stránok`);
+    problems.push(`[${mode}] ${id}: chýba tlačidlo ponuky stránok`);
   // A quarter of a 844 px screen spent on a header nobody reads twice.
   if (m.headerH > 120)
-    problems.push(`[mobile] ${id}: hlavička je vysoká ${m.headerH} px`);
+    problems.push(`[${mode}] ${id}: hlavička je vysoká ${m.headerH} px`);
 
   await page.locator('.nav-toggle').click();
   const open = await page.evaluate(() => ({
@@ -332,23 +361,23 @@ async function checkPhone(page, id, problems, shoot) {
       .filter(a => a.scrollWidth > a.clientWidth + 2).length,
   }));
   if (open.expanded !== 'true' || open.hidden)
-    problems.push(`[mobile] ${id}: ponuka sa neotvorila (aria-expanded=${open.expanded})`);
+    problems.push(`[${mode}] ${id}: ponuka sa neotvorila (aria-expanded=${open.expanded})`);
   if (open.links !== pages.length)
-    problems.push(`[mobile] ${id}: ponuka ukazuje ${open.links} z ${pages.length} stránok`);
+    problems.push(`[${mode}] ${id}: ponuka ukazuje ${open.links} z ${pages.length} stránok`);
   if (open.active !== 1)
-    problems.push(`[mobile] ${id}: v ponuke je ${open.active} označených stránok, má byť práve jedna`);
+    problems.push(`[${mode}] ${id}: v ponuke je ${open.active} označených stránok, má byť práve jedna`);
   if (open.clipped)
-    problems.push(`[mobile] ${id}: ${open.clipped} názvov v ponuke je odrezaných`);
+    problems.push(`[${mode}] ${id}: ${open.clipped} názvov v ponuke je odrezaných`);
 
   // One picture of the open panel is worth having; fourteen identical ones are not.
   if (shoot && id === pages[0]) {
-    await page.screenshot({ path: join(OUT, 'nav-menu-mobile.png') });
-    console.log('  screenshots/nav-menu-mobile.png');
+    await page.screenshot({ path: join(OUT, `nav-menu-${mode}.png`) });
+    console.log(`  screenshots/nav-menu-${mode}.png`);
   }
 
   await page.keyboard.press('Escape');
   const stillOpen = await page.evaluate(() => !document.querySelector('.nav-menu')?.hidden);
-  if (stillOpen) problems.push(`[mobile] ${id}: ponuka sa nezavrela klávesom Escape`);
+  if (stillOpen) problems.push(`[${mode}] ${id}: ponuka sa nezavrela klávesom Escape`);
 }
 
 if (problems.length) {

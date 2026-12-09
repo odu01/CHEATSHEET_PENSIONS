@@ -22,9 +22,10 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv } from './lib/csv.mjs';
-import { parseDatasetText } from '../lib/data.js';
+import { parseDatasetText, setValueTranslator } from '../lib/data.js';
 import { fillTemplate, placeholders } from '../lib/template.js';
-import { setLang } from '../lib/format.js';
+import { setLang, unitKind } from '../lib/format.js';
+import { localizeManifest, valueTranslator } from '../lib/i18n.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -455,36 +456,43 @@ for (const f of ['app.js', ...readdirSync(join(ROOT, 'lib')).filter(f => f.endsW
 // filter už nič nenájde (napr. obdobie „2025–2028" v parametroch zmizlo).
 const VALUE_KEYS = new Set(['dataset', 'where', 'transform', 'column', 'agg', 'of', 'by', 'then',
   'expr', 'fmt', 'decimals', 'divide', 'scale', 'case', 'abs', 'prep', 'hidden']);
-const parsedBundles = {};
-const bundleProxy = new Proxy({}, {
-  get(_, id) {
-    if (typeof id !== 'string') return undefined;
-    if (id in parsedBundles) return parsedBundles[id];
-    const def = manifest.datasets?.[id];
-    let b;
-    try {
-      b = def ? parseDatasetText(readFileSync(join(ROOT, def.file), 'utf8'), def.file,
-        { ...def, __codelists: manifest.dimensions }) : undefined;
-    } catch (e) { b = { error: e.message }; }
-    return (parsedBundles[id] = b);
-  },
-});
+// Datasety sa parsujú lenivo a raz na jazyk: v EN prejdú riadky slovníkom hodnôt.
+function makeBundles(m) {
+  const cache = {};
+  return new Proxy({}, {
+    get(_, id) {
+      if (typeof id !== 'string') return undefined;
+      if (id in cache) return cache[id];
+      const def = m.datasets?.[id];
+      let b;
+      try {
+        b = def ? parseDatasetText(readFileSync(join(ROOT, def.file), 'utf8'), def.file,
+          { ...def, __codelists: m.dimensions }) : undefined;
+      } catch (e) { b = { error: e.message }; }
+      return (cache[id] = b);
+    },
+  });
+}
+const bundleProxy = makeBundles(manifest);
 let templated = 0;
-function checkTemplates(lang, textOf) {
+function checkTemplates(lang, vs, bundles) {
   setLang(lang);
-  for (const [vid, v] of Object.entries(views)) {
+  for (const [vid, v] of Object.entries(vs)) {
     for (const field of ['title', 'note']) {
       if ([].concat(v[field] || []).some(t => placeholders(t).length))
         err(`view "${vid}" (${lang}): zástupné znaky {…} sú len v "subtitle", nie v "${field}"`);
     }
-    const sub = textOf(vid, v);
+    const sub = v.subtitle;
     if (!placeholders(sub).length) continue;
     if (lang === 'sk') templated++;
-    const { errors: es } = fillTemplate(sub, v.values, { bundles: bundleProxy, dataset: v.dataset });
+    const { text, errors: es } = fillTemplate(sub, v.values, { bundles, dataset: v.dataset });
     for (const e of es) err(`view "${vid}" (${lang}): podnadpis ${e}`);
+    if (lang === 'en' && SK_LETTERS.test(text))
+      err(`view "${vid}" (en): dosadený podnadpis obsahuje slovenský text — „${text.slice(0, 120)}"`);
   }
   setLang('sk');
 }
+const SK_LETTERS = /[áäčďéíĺľňóôŕšťúýžÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]/;
 for (const [vid, v] of Object.entries(views)) {
   for (const [k, def] of Object.entries(v.values || {})) {
     for (const key of Object.keys(def)) {
@@ -496,7 +504,101 @@ for (const [vid, v] of Object.entries(views)) {
   if (v.values && !placeholders(v.subtitle).length)
     warn(`view "${vid}": má "values", ale podnadpis nemá žiadne {…}`);
 }
-checkTemplates('sk', (vid, v) => v.subtitle);
+checkTemplates('sk', views, bundleProxy);
+
+// ── 7. anglická verzia (data/manifest.en.json) ──────────────────────────────
+// Preklad má rovnaké kľúče ako manifest. Zlyhania, ktoré odtiaľto hrozia, sú
+// tiché: premenované view nechá mŕtvy preklad a karta ostane po slovensky;
+// slovník hodnôt, ktorý sa zhoduje s menom stĺpca, premenuje stĺpec vo view a
+// graf ostane prázdny; dve slovenské hodnoty s rovnakým prekladom splynú.
+const enPath = join(ROOT, 'data', 'manifest.en.json');
+let en = null;
+try { en = JSON.parse(readFileSync(enPath, 'utf8')); }
+catch (e) { err(`data/manifest.en.json: ${e.message}`); }
+
+if (en) {
+  // 7a. každá cesta prekladu existuje v slovenskom manifeste
+  const walk = (over, base, path) => {
+    if (base === undefined) { err(`manifest.en.json: "${path}" v slovenskom manifeste nie je`); return; }
+    if (Array.isArray(over)) {
+      if (!Array.isArray(base)) return;
+      if (base.length !== over.length && over.some(o => o && typeof o === 'object'))
+        err(`manifest.en.json: "${path}" má ${over.length} prvkov, slovenský manifest ${base.length}`);
+      over.forEach((o, i) => { if (o && typeof o === 'object' && base[i] !== undefined) walk(o, base[i], `${path}[${i}]`); });
+      return;
+    }
+    if (over && typeof over === 'object') {
+      for (const [k, v] of Object.entries(over)) walk(v, base?.[k], `${path}.${k}`);
+    }
+  };
+  for (const part of ['views', 'datasets']) for (const [id, o] of Object.entries(en[part] || {})) walk(o, manifest[part]?.[id], `${part}.${id}`);
+  const pageById = Object.fromEntries((manifest.pages || []).map(p => [p.id, p]));
+  for (const [id, o] of Object.entries(en.pages || {})) walk(o, pageById[id], `pages.${id}`);
+
+  // 7b. jednotky: anglická jednotka sa formátuje rovnako ako slovenská
+  for (const [sk, e] of Object.entries(en.units || {})) {
+    if (unitKind(sk) !== unitKind(e))
+      err(`manifest.en.json: jednotka „${sk}" → „${e}" mení formát (${unitKind(sk)} → ${unitKind(e)})`);
+  }
+
+  // 7c. slovník hodnôt: hodnoty z dát, nie mená stĺpcov; v stĺpci jednoznačný
+  setValueTranslator(null);
+  const dict = en.values || {};
+  const allColumns = new Set(Object.values(headers).flatMap(h => [...h]));
+  const dataValues = new Set();
+  for (const id of Object.keys(manifest.datasets || {})) {
+    const b = bundleProxy[id];
+    if (!b?.rows) continue;
+    for (const [c, type] of Object.entries(b.columns)) {
+      if (type !== 'string') continue;
+      allColumns.add(c);
+      const vals = new Set(b.rows.map(r => r[c]).filter(v => typeof v === 'string' && v));
+      const back = new Map();
+      for (const v of vals) {
+        dataValues.add(v);
+        // hodnota s písmenami musí mať preklad (kódy ako „D10" či „55 – 59" nie)
+        if (/[a-záäčďéíĺľňóôŕšťúýž]{2}/i.test(v) && !/^[A-Z]{1,4}\d*$/.test(v) && !Object.hasOwn(dict, v))
+          err(`manifest.en.json: hodnota „${v}" (${id}.${c}) nemá preklad vo "values"`);
+        const t = Object.hasOwn(dict, v) ? dict[v] : v;
+        if (back.has(t) && back.get(t) !== v)
+          err(`manifest.en.json: „${back.get(t)}" a „${v}" (${id}.${c}) sa obe prekladajú ako „${t}"`);
+        back.set(t, v);
+      }
+    }
+  }
+  for (const k of Object.keys(dict)) {
+    if (allColumns.has(k)) err(`manifest.en.json: "values" prekladá „${k}", čo je aj meno stĺpca`);
+    if (manifest.datasets?.[k]) err(`manifest.en.json: "values" prekladá „${k}", čo je aj id datasetu`);
+  }
+
+  // 7d. lokalizovaný manifest: žiadny slovenský text, šablóny prejdú aj v EN
+  const lm = localizeManifest(manifest, en);
+  const TEXT = new Set(['title', 'subtitle', 'note', 'notes', 'intro', 'source', 'xLabel', 'yLabel',
+    'radiusLabel', 'frameLabel', 'emptyText', 'sizeLabel', 'legendTitle', 'layerLabels', 'deltaNote',
+    'label', 'labels', 'unit', 'xUnit', 'yUnit', 'deltaUnit', 'badge', 'description']);
+  const scan = (o, path, inText) => {
+    if (typeof o === 'string') {
+      if (inText && SK_LETTERS.test(o)) err(`manifest.en.json: "${path}" chýba preklad — „${o.slice(0, 90)}"`);
+      return;
+    }
+    if (Array.isArray(o)) { o.forEach((x, i) => scan(x, `${path}[${i}]`, inText)); return; }
+    // checks sú kontroly importu (vidí ich len validácia), nie text webu
+    if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {
+      if (k !== 'checks') scan(v, `${path}.${k}`, inText || TEXT.has(k));
+    }
+  };
+  for (const [id, v] of Object.entries(lm.views)) {
+    const { values: _skipValues, ...rest } = v;
+    scan(rest, `views.${id}`, false);
+  }
+  for (const [id, d] of Object.entries(lm.datasets)) scan(d, `datasets.${id}`, false);
+  lm.pages.forEach(p => scan(p, `pages.${p.id}`, false));
+  scan({ title: lm.title, subtitle: lm.subtitle }, '', false);
+
+  setValueTranslator(valueTranslator(dict));
+  checkTemplates('en', lm.views, makeBundles(lm));
+  setValueTranslator(null);
+}
 
 // ── report ─────────────────────────────────────────────────────────────────
 const datasetCount = Object.keys(manifest.datasets || {}).length;

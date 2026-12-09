@@ -154,6 +154,7 @@ body {
   .icon-btn .btn-text { display: none; }
   .icon-btn { padding: 8px 10px; }
   .icon-btn .btn-icon { font-size: 1rem; }
+  .lang-btn { padding: 8px 10px; min-width: 0; }
 }
 
 @media (max-width: 779px) {
@@ -616,6 +617,8 @@ body {
 .viz-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .viz-btn.ghost { background: transparent; }
 .icon-btn { display: inline-flex; align-items: center; gap: 6px; }
+/* SK/EN: kód jazyka je celý obsah tlačidla, na telefóne sa neskrýva. */
+.lang-btn { font-weight: 600; letter-spacing: 0.04em; min-width: 2.75rem; }
 .icon-btn .btn-icon { font-size: 0.9rem; line-height: 1; }
 
 /* ── frame: time as a slider ─────────────────────────────────────────────── */
