@@ -171,19 +171,6 @@ def sd_vyvoj(ws) -> None:
     write_csv("rrz_sd_vyvoj.csv", ["rok", "pohlad", "pocet", "priemer_eur"], out)
 
 
-def sd_pohlavie(ws) -> None:
-    top = find(ws, "Starobný dôchodok podľa pohlavia")
-    expect(ws, top + 2, 2, "Muži", "SD podľa pohlavia")
-    expect(ws, top + 2, 4, "Ženy", "SD podľa pohlavia")
-    out = []
-    for i in range(3):
-        row = top + 4 + i
-        rok = int(ws.cell(row, 1).value)
-        for pohlavie, c in (("Muži", 2), ("Ženy", 4)):
-            out.append([rok, pohlavie, int(num(ws.cell(row, c).value)),
-                        r(num(ws.cell(row, c + 1).value))])
-    write_csv("rrz_sd_pohlavie.csv", ["rok", "pohlavie", "pocet", "priemer_eur"], out)
-
 
 def vstup_vystup(ws) -> None:
     top = find(ws, "Novopriznaní a odchádzajúci poberatelia")
@@ -265,19 +252,6 @@ def naklady(ws) -> dict:
     write_csv("rrz_naklady_druh.csv", ["rok", "druh", "naklady_mil_eur", "podiel_pct"], out)
     return {(rok, d): v for rok, d, v, _ in out}
 
-
-def decily(ws) -> None:
-    """Hranice decilov dôchodkového príjmu — popisy osi X pri grafoch pracujúcich."""
-    first = find(ws, "D1", col=8)
-    out = []
-    for i in range(10):
-        label = clean(ws.cell(first + i, 8).value)
-        m = re.match(r"D(\d+)\s*(\d+)\s*–\s*(\d+)", label)
-        if not m:
-            sys.exit(f"Popis decilu sa nedá prečítať: {label!r}")
-        d, lo, hi = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        out.append([f"D{d}", d, lo, hi, hi - lo])
-    write_csv("rrz_decily.csv", ["decil", "poradie", "od_eur", "do_eur", "sirka_eur"], out)
 
 
 # ── hárok `parametre` ────────────────────────────────────────────────────────
@@ -702,7 +676,7 @@ def pracujuci(det) -> None:
 
     Decil dôchodku je decil CELKOVÉHO dôchodkového príjmu poberateľov SD (vrátane
     vdovského a pod.) — hárky ho volajú „decil starobného dôchodku", ale hranice sú
-    tie isté ako v rrz_decily.csv. Pracujúci sú v úzkej definícii.
+    tie isté ako hranice decilov v hárku statistiky. Pracujúci sú v úzkej definícii.
 
     Vstup:  det — výťah RRZ_detail_druhy.xlsx (openpyxl)
     Výstup: žiadny; zapíše CSV. Hranice decilov sa kontrolujú: rovnaký decil v tom istom
@@ -935,6 +909,9 @@ def novopriznane(det) -> None:
 # Hodnota stĺpca `zdroj` pri prúde „zostali v druhu" — prepínač v manifeste ju
 # skrýva podľa tohto textu, takže zmena tu = zmena v `toggle` pri prechody_sankey.
 ZOSTALI = "dopočítané: zostali v druhu"
+# Zdroj prílevu do pozostalostných dôchodkov (namiesto „Bez dôchodku").
+POZOSTALOSTNE = ("Vdovský/vdovecký", "Sirotský")
+NOVY_NAROK = "Nový pozostalostný"
 
 
 def prechody(det) -> None:
@@ -997,6 +974,10 @@ def prechody(det) -> None:
             if od < mes <= do:
                 toky[(povod, ciel)] = toky.get((povod, ciel), 0) + v
         for (povod, ciel), v in sorted(toky.items()):
+            # Vdovský a sirotský sa poberá popri inom dôchodku: nový poberateľ
+            # často má vlastný dôchodok, takže „Bez dôchodku" by klamalo.
+            if povod == "Bez dôchodku" and ciel in POZOSTALOSTNE:
+                povod = NOVY_NAROK
             out.append([nazov, 0, povod, 1, ciel, v, "report"])
         for st, i in STAV_DRUH.items():
             pri = sum(v for (p_, c_), v in toky.items() if c_ == st)
@@ -1432,12 +1413,10 @@ def main() -> None:
     kpi(st)
     davky_podla_druhu(st)
     sd_vyvoj(st)
-    sd_pohlavie(st)
     vstup_vystup(st)
     kratenie(st)
     doba_poberania(st)
     rocne_naklady = naklady(st)
-    decily(st)
 
     velic = veliciny(par)
     dochodkovy_vek(par)

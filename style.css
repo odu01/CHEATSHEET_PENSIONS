@@ -470,6 +470,9 @@ body {
 .viz-legend-item:hover { background: color-mix(in oklab, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
 .viz-legend-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .viz-legend-item.is-off { opacity: 0.42; text-decoration: line-through; }
+/* Legenda, ktorá je len popis (bez skrývania): nevyzerá ako tlačidlo. */
+.viz-legend-static .viz-legend-item { cursor: default; }
+.viz-legend-static .viz-legend-item:hover { background: none; color: inherit; }
 .viz-legend-swatch { flex: none; }
 /* the legend mirrors the mark: rect for fills, line for lines, dot for scatter */
 .viz-legend-rect { width: 11px; height: 11px; border-radius: 2px; }

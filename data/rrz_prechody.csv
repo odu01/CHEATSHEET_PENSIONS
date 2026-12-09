@@ -2,9 +2,9 @@ obdobie,vrstva_od,stav_od,vrstva_do,stav_do,pocet,zdroj
 2024 (II. – XII.),0,Bez dôchodku,1,Invalidný do 70 %,14926,report
 2024 (II. – XII.),0,Bez dôchodku,1,Invalidný nad 70 %,6473,report
 2024 (II. – XII.),0,Bez dôchodku,1,Predčasný,32933,report
-2024 (II. – XII.),0,Bez dôchodku,1,Sirotský,12844,report
+2024 (II. – XII.),0,Nový pozostalostný,1,Sirotský,12844,report
 2024 (II. – XII.),0,Bez dôchodku,1,Starobný,30872,report
-2024 (II. – XII.),0,Bez dôchodku,1,Vdovský/vdovecký,21689,report
+2024 (II. – XII.),0,Nový pozostalostný,1,Vdovský/vdovecký,21689,report
 2024 (II. – XII.),0,Invalidný do 70 %,1,Invalidný nad 70 %,4271,report
 2024 (II. – XII.),0,Invalidný do 70 %,1,Predčasný,5935,report
 2024 (II. – XII.),0,Invalidný do 70 %,1,Starobný,6798,report
@@ -26,9 +26,9 @@ obdobie,vrstva_od,stav_od,vrstva_do,stav_do,pocet,zdroj
 2025,0,Bez dôchodku,1,Invalidný do 70 %,12873,report
 2025,0,Bez dôchodku,1,Invalidný nad 70 %,5304,report
 2025,0,Bez dôchodku,1,Predčasný,9273,report
-2025,0,Bez dôchodku,1,Sirotský,3405,report
+2025,0,Nový pozostalostný,1,Sirotský,3405,report
 2025,0,Bez dôchodku,1,Starobný,24603,report
-2025,0,Bez dôchodku,1,Vdovský/vdovecký,20265,report
+2025,0,Nový pozostalostný,1,Vdovský/vdovecký,20265,report
 2025,0,Invalidný do 70 %,1,Invalidný nad 70 %,3146,report
 2025,0,Invalidný do 70 %,1,Predčasný,1901,report
 2025,0,Invalidný do 70 %,1,Starobný,5241,report
@@ -51,9 +51,9 @@ obdobie,vrstva_od,stav_od,vrstva_do,stav_do,pocet,zdroj
 2026 (I. – IX.),0,Bez dôchodku,1,Invalidný do 70 %,9594,report
 2026 (I. – IX.),0,Bez dôchodku,1,Invalidný nad 70 %,3991,report
 2026 (I. – IX.),0,Bez dôchodku,1,Predčasný,4357,report
-2026 (I. – IX.),0,Bez dôchodku,1,Sirotský,1914,report
+2026 (I. – IX.),0,Nový pozostalostný,1,Sirotský,1914,report
 2026 (I. – IX.),0,Bez dôchodku,1,Starobný,20668,report
-2026 (I. – IX.),0,Bez dôchodku,1,Vdovský/vdovecký,15237,report
+2026 (I. – IX.),0,Nový pozostalostný,1,Vdovský/vdovecký,15237,report
 2026 (I. – IX.),0,Invalidný do 70 %,1,Invalidný nad 70 %,1900,report
 2026 (I. – IX.),0,Invalidný do 70 %,1,Predčasný,761,report
 2026 (I. – IX.),0,Invalidný do 70 %,1,Starobný,4471,report
@@ -76,9 +76,9 @@ obdobie,vrstva_od,stav_od,vrstva_do,stav_do,pocet,zdroj
 Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Invalidný do 70 %,37393,report
 Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Invalidný nad 70 %,15768,report
 Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Predčasný,46563,report
-Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Sirotský,18163,report
+Spolu II/2024 – IX/2026,0,Nový pozostalostný,1,Sirotský,18163,report
 Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Starobný,76143,report
-Spolu II/2024 – IX/2026,0,Bez dôchodku,1,Vdovský/vdovecký,57191,report
+Spolu II/2024 – IX/2026,0,Nový pozostalostný,1,Vdovský/vdovecký,57191,report
 Spolu II/2024 – IX/2026,0,Invalidný do 70 %,1,Invalidný nad 70 %,9317,report
 Spolu II/2024 – IX/2026,0,Invalidný do 70 %,1,Predčasný,8597,report
 Spolu II/2024 – IX/2026,0,Invalidný do 70 %,1,Starobný,16510,report

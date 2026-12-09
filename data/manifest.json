@@ -401,56 +401,6 @@
         }
       }
     },
-    "rrz_sd_pohlavie": {
-      "file": "data/rrz_sd_pohlavie.csv",
-      "label": "Starobný dôchodok podľa pohlavia",
-      "unit": "EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "december 2024, december 2025, september 2026",
-      "note": "Reálne starobné dôchodky (v reporte RRZ „nekrátené bez iného dôchodku“).",
-      "checks": [
-        {
-          "kind": "sum",
-          "column": "pocet",
-          "where": {
-            "rok": 2026
-          },
-          "equalsDataset": {
-            "dataset": "rrz_sd_vyvoj",
-            "column": "pocet",
-            "where": {
-              "rok": 2026,
-              "pohlad": "Nekrátené bez iného dôchodku"
-            }
-          },
-          "tolerance": 0.0001,
-          "note": "Muži a ženy spolu musia dať ten istý počet, aký vykazuje rad za oba pohlavia."
-        }
-      ],
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok"
-        },
-        "pohlavie": {
-          "type": "string",
-          "label": "Pohlavie"
-        },
-        "pocet": {
-          "type": "int",
-          "measure": true,
-          "unit": "osôb",
-          "label": "Počet poberateľov"
-        },
-        "priemer_eur": {
-          "type": "number",
-          "measure": true,
-          "unit": "EUR",
-          "decimals": 2,
-          "label": "Priemerný dôchodok"
-        }
-      }
-    },
     "rrz_vstup_vystup": {
       "file": "data/rrz_vstup_vystup.csv",
       "label": "Novopriznaní a odchádzajúci poberatelia SD",
@@ -734,42 +684,6 @@
           "unit": "%",
           "decimals": 2,
           "label": "Podiel na nákladoch"
-        }
-      }
-    },
-    "rrz_decily": {
-      "file": "data/rrz_decily.csv",
-      "label": "Decily celkového dôchodkového príjmu",
-      "unit": "EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "september 2026",
-      "note": "Hranice desatín poberateľov starobného dôchodku zoradených podľa celkového dôchodkového príjmu. D1 je desatina s najnižším príjmom.",
-      "columns": {
-        "decil": {
-          "type": "string",
-          "label": "Decil"
-        },
-        "poradie": {
-          "type": "int",
-          "label": "Poradie decilu"
-        },
-        "od_eur": {
-          "type": "int",
-          "measure": true,
-          "unit": "EUR",
-          "label": "Od"
-        },
-        "do_eur": {
-          "type": "int",
-          "measure": true,
-          "unit": "EUR",
-          "label": "Do"
-        },
-        "sirka_eur": {
-          "type": "int",
-          "measure": true,
-          "unit": "EUR",
-          "label": "Šírka pásma"
         }
       }
     },
@@ -1482,9 +1396,9 @@
     "rrz_prechody": {
       "file": "data/rrz_prechody.csv",
       "label": "Prechody medzi stavmi po rokoch",
-      "unit": "osôb",
+      "unit": "dávok",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "01/2024 → 12/2024, 12/2024 → 12/2025, 12/2025 → 09/2026 a súčet 01/2024 → 09/2026",
+      "vintage": "01/2024 → 12/2024, 12/2024 → 12/2025, 12/2025 → 09/2026",
       "note": "Prílev z neaktivity a prechody medzi druhmi sú z manažérskeho prehľadu RRZ. Odchody sú dopočítané: stav na začiatku + prílev − prechody do iných druhov − stav na konci. Zo starobného dôchodku je odchod takmer výlučne úmrtie (dopočet sa s počtom odchodov v prehľade zhoduje takmer presne); pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia) od seba oddeliť nedajú. Zostali v druhu = stav na konci − prílev (spodná hranica; keď vyjde záporne, riadok chýba).",
       "columns": {
         "obdobie": {
@@ -1509,7 +1423,7 @@
         },
         "pocet": {
           "type": "int",
-          "label": "Počet osôb",
+          "label": "Počet dávok",
           "measure": true
         },
         "zdroj": {
@@ -1537,9 +1451,9 @@
             "obdobie": "Spolu II/2024 – IX/2026",
             "stav_od": "Bez dôchodku"
           },
-          "equals": 251221,
+          "equals": 175867,
           "tolerance": 0.0001,
-          "note": "Súčet za celé obdobie = súčet troch období (prílev z neaktivity)."
+          "note": "Súčet za celé obdobie = súčet troch období (prílev do vlastných dôchodkov z neaktivity; vdovský a sirotský majú vlastný zdroj „Nový pozostalostný“)."
         },
         {
           "kind": "sum",
@@ -3278,13 +3192,14 @@
         "Invalidný do 70 %",
         "Invalidný nad 70 %",
         "Starobný",
+        "Nový pozostalostný",
         "Vdovský/vdovecký",
         "Sirotský",
         "Zomretí",
         "Úmrtie alebo zánik nároku"
       ],
       "groups": {
-        "Bez dôchodku": "Bez dôchodku (neaktivita)",
+        "Bez dôchodku": "Noví poberatelia",
         "Starobný": "Starobný dôchodok",
         "Predčasný": "Predčasný dôchodok",
         "Invalidný do 70 %": "Invalidný dôchodok do 70 %",
@@ -3292,7 +3207,8 @@
         "Vdovský/vdovecký": "Vdovský/vdovecký dôchodok",
         "Sirotský": "Sirotský dôchodok",
         "Zomretí": "Odchody",
-        "Úmrtie alebo zánik nároku": "Odchody"
+        "Úmrtie alebo zánik nároku": "Odchody",
+        "Nový pozostalostný": "Noví poberatelia"
       },
       "groupOrder": [
         "Starobný dôchodok",
@@ -3301,14 +3217,14 @@
         "Invalidný dôchodok nad 70 %",
         "Vdovský/vdovecký dôchodok",
         "Sirotský dôchodok",
-        "Bez dôchodku (neaktivita)",
+        "Noví poberatelia",
         "Odchody"
       ],
       "mutedGroups": [
         "Odchody"
       ],
       "nodePad": 18,
-      "unit": "osôb",
+      "unit": "dávok",
       "decimals": 0,
       "size": "xxl",
       "span": 12,
@@ -3325,15 +3241,29 @@
         "obdobie": "Obdobie",
         "stav_od": "Odkiaľ",
         "stav_do": "Kam",
-        "pocet": "Osôb",
+        "pocet": "Dávok",
         "zdroj": "Zdroj"
       },
       "note": [
-        "Ako čítať — vľavo je stav na začiatku obdobia a prílev z neaktivity, vpravo stav na konci a odchody; šírka prúdu je počet osôb. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – september).",
+        "Ako čítať — vľavo je stav na začiatku obdobia a noví poberatelia, vpravo stav na konci a odchody; šírka prúdu je počet dávok. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – september).",
         "Zostali — uzly vľavo a vpravo sú stavy dávok na začiatku a na konci obdobia (súčet stĺpca je viac než počet ľudí — vdovský a sirotský sa poberá popri inom dôchodku).",
         "Bez dôchodku — „noví v systéme“: ľudia, ktorí predtým nepoberali žiadny z týchto dôchodkov.",
+        "Nový pozostalostný — nový vdovský alebo sirotský dôchodok. Poberá sa popri inom dôchodku, takže nový poberateľ môže mať aj vlastný dôchodok.",
         "Odchody — zo starobného dôchodku je odchod takmer výlučne úmrtie. Pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia, vdovský po roku) oddeliť nedajú."
-      ]
+      ],
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "obdobie": {
+              "notIn": [
+                "Spolu II/2024 – IX/2026"
+              ]
+            }
+          }
+        }
+      ],
+      "frameAfterTransform": true
     },
     "rrz_davky_pocet": {
       "type": "barrank",
