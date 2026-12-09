@@ -3329,11 +3329,10 @@
         "zdroj": "Zdroj"
       },
       "note": [
-        "Ako čítať — vľavo je stav na začiatku obdobia a prílev z neaktivity, vpravo stav na konci a odchody; šírka prúdu je počet osôb. Bledý prúd z druhu do toho istého druhu sú tí, čo v ňom zostali — je desaťkrát širší než všetok pohyb, preto sa dá vypnúť a prechody sa zväčšia. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – september) alebo súčet za celé obdobie (predvolený).",
-        "Zostali — dopočítané: stav na konci mínus prílev (= stav na začiatku mínus prechody a odchody), takže uzly vľavo a vpravo sú stavy dávok na začiatku a na konci obdobia (súčet stĺpca je viac než počet ľudí — vdovský a sirotský sa poberá popri inom dôchodku). Je to spodná hranica: kto do druhu prišiel a v tom istom roku z neho odišiel (predčasný → starobný), je v príleve aj v odchode. Čím dlhšie obdobie a kratší pobyt v druhu, tým je hranica nižšia: pri predčasnom v roku 2024 a za celé obdobie a pri sirotskom za celé obdobie vychádza záporne, preto tam prúd nie je a uzol ukazuje len prechody, nie stav.",
-        "Bez dôchodku — „noví v systéme“ podľa reportu: ľudia, ktorí predtým nepoberali žiadny z týchto dôchodkov (z práce, nezamestnanosti alebo neaktivity).",
-        "Odchody — dopočítané zo zmeny počtu dávok. Zo starobného dôchodku je odchod takmer výlučne úmrtie (dopočet sa takmer presne zhoduje s počtom odchodov v reporte). Pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia, vdovský po roku) oddeliť nedajú.",
-        "Čo v diagrame nie je — zo starobného sa nedá prejsť na iný druh a vdovský či sirotský dôchodok sa poberá popri inom, nie namiesto neho; report pre ne uvádza len nových poberateľov."
+        "Ako čítať — vľavo je stav na začiatku obdobia a prílev z neaktivity, vpravo stav na konci a odchody; šírka prúdu je počet osôb. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – september).",
+        "Zostali — uzly vľavo a vpravo sú stavy dávok na začiatku a na konci obdobia (súčet stĺpca je viac než počet ľudí — vdovský a sirotský sa poberá popri inom dôchodku).",
+        "Bez dôchodku — „noví v systéme“: ľudia, ktorí predtým nepoberali žiadny z týchto dôchodkov.",
+        "Odchody — zo starobného dôchodku je odchod takmer výlučne úmrtie. Pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia, vdovský po roku) oddeliť nedajú."
       ]
     },
     "rrz_davky_pocet": {
