@@ -478,11 +478,23 @@ uzly, takže „zostal v tom istom stave" je viditeľný prúd a nie skrytý zvy
 Vrstvu určuje `layers` — dva stĺpce s časom. Reťazenie na tri a viac stĺpcov
 funguje samo: stačí do súboru pridať riadky za ďalší rok.
 
-Diagram na stránke *Pohyb v čase* ukazuje len **pohyb** (kto zostal, nekreslí) a
-obdobia prepína posuvníkom (`frame`); posledná snímka je súčet za celé obdobie,
-lebo text („Spolu …“) sa radí za roky. Odchody, ktoré report nemá, sú dopočítané
-zo zmeny stavu (`tools/import_rrz.py`, `prechody`) — stĺpec `zdroj` to v tabuľke
-priznáva.
+Diagram na stránke *Pohyb v čase* obdobia prepína posuvníkom (`frame`); posledná
+snímka je súčet za celé obdobie, lebo text („Spolu …“) sa radí za roky. Odchody,
+ktoré report nemá, sú dopočítané zo zmeny stavu (`tools/import_rrz.py`, `prechody`)
+— stĺpec `zdroj` to v tabuľke priznáva.
+
+Kto v druhu **zostal**, je dopočítaný zvyšok (stav na konci − prílev, spodná hranica)
+a kreslí sa ako prúd z druhu do toho istého druhu. Je desaťkrát širší než všetok
+pohyb, preto je bledší (`"stayOpacity": 0.16`) a dá sa vypnúť prepínačom:
+
+```json
+"toggle": { "column": "zdroj", "value": "dopočítané: zostali v druhu",
+            "label": "Ukázať aj tých, čo v druhu zostali", "default": true }
+```
+
+`toggle` funguje pri každom grafe: vypnuté riadky sa vyhodia z dát (ako skrytá
+séria), takže mierka sa prepočíta len zo zvyšku. Hodnota musí sedieť na text, ktorý
+píše import (`ZOSTALI` v `tools/import_rrz.py`).
 
 Na čo si dať pozor v dátach:
 

@@ -388,6 +388,17 @@ písmená (počet „len SZČO" prepočítaný na september 2026: 14 186); valid
 
 ---
 
+## Dávka 16 (zadané 2026-12, prúdový diagram aj s tými, čo zostali)
+
+Diagram *Kto sa kam presunul* (Pohyb v čase) kreslí aj tých, čo v druhu zostali —
+bledý prúd z druhu do toho istého druhu, vypínateľný prepínačom pod posuvníkom.
+Dopočet: zostali = stav na konci − prílev (= stav na začiatku − prechody − odchody),
+uzly sú potom stavy dávok. Je to spodná hranica (kto prišiel a v tom istom období
+odišiel, je v oboch tokoch); keď vyjde záporne — predčasný 2024 a za celé obdobie,
+sirotský za celé obdobie —, prúd chýba. Kontrola: starobný 2025 = 1 071 487.
+
+---
+
 ## Čo treba dodať
 
 Nič — všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS

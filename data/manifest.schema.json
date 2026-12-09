@@ -519,6 +519,18 @@
             },
             "description": "Série skryté pri prvom zobrazení."
           },
+          "toggle": {
+            "type": "object",
+            "required": ["column", "value", "label"],
+            "properties": {
+              "column": { "type": "string" },
+              "value": { "type": ["string", "number"] },
+              "label": { "type": "string" },
+              "default": { "type": "boolean", "default": true }
+            },
+            "additionalProperties": false,
+            "description": "Zaškrtávacie políčko pod grafom: keď je vypnuté, riadky s column = value sa z dát vyhodia a mierka sa prepočíta bez nich (napr. prúd „zostali“ v prúdovom diagrame)."
+          },
           "scale": {
             "enum": [
               "sequential",
@@ -751,6 +763,10 @@
             "type": "number",
             "default": 0.42,
             "description": "sankey: krytie stužky."
+          },
+          "stayOpacity": {
+            "type": "number",
+            "description": "sankey: krytie stužky zo stavu do toho istého stavu („zostali“). Bledšia než prechody, aby nezatienila pohyb; bez nej rovnaká ako flowOpacity."
           },
           "tileColumns": {
             "type": "integer",

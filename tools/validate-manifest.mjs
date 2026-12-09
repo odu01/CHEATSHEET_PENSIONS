@@ -116,6 +116,8 @@ try {
 
 // ── 2. datasets: file exists, header matches declared columns ───────────────
 const headers = {};      // datasetId -> Set(column names)
+// Hodnoty stĺpcov CSV (dataset → stĺpec → množina hodnôt) — pre kontrolu `toggle`.
+const csvValues = {};
 
 for (const [id, def] of Object.entries(manifest.datasets || {})) {
   if (!def.file) { err(`dataset "${id}": chýba "file"`); continue; }
@@ -159,6 +161,10 @@ for (const [id, def] of Object.entries(manifest.datasets || {})) {
     cols = (grid[0] || []).map(s => s.trim());
     const bad = grid.findIndex((r, i) => i > 0 && r.length !== cols.length);
     if (bad > 0) err(`dataset "${id}": ${def.file} riadok ${bad + 1} má iný počet stĺpcov než hlavička`);
+    csvValues[id] = col => {
+      const j = cols.indexOf(col);
+      return new Set(grid.slice(1).map(r => (r[j] ?? '').trim()));
+    };
   }
   headers[id] = new Set(cols);
 
@@ -232,6 +238,16 @@ for (const [id, v] of Object.entries(views)) {
   for (const key of req) if (v[key] == null) err(`view "${id}" (${v.type}): chýba povinný kľúč "${key}"`);
 
   if (!v.title) warn(`view "${id}": chýba "title"`);
+  // Prepínač, ktorého hodnota v dátach nie je, by nerobil nič a tváril sa, že funguje.
+  if (v.toggle) {
+    const tg = v.toggle;
+    if (!tg.column || tg.value == null || !tg.label)
+      err(`view "${id}": "toggle" potrebuje column, value a label`);
+    else if (headers[v.dataset] && !headers[v.dataset].has(tg.column))
+      err(`view "${id}": "toggle" filtruje stĺpec "${tg.column}", ktorý v datasete nie je`);
+    else if (csvValues[v.dataset] && !csvValues[v.dataset](tg.column).has(String(tg.value)))
+      err(`view "${id}": hodnota "${tg.value}" z "toggle" v stĺpci "${tg.column}" nie je — prepínač by nič neskryl`);
+  }
   // Poznámka je zoznam viet. Reťazec rozsypaný na písmená (list("…") v skripte)
   // vykreslí pod grafom stĺpec po jednom znaku a kartu natiahne na tisíce pixelov.
   if (v.note != null) {

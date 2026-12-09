@@ -932,6 +932,11 @@ def novopriznane(det) -> None:
     write_csv("rrz_novopriznane.csv", ["mesiac", "druh", "povod", "pocet"], rows)
 
 
+# Hodnota stĺpca `zdroj` pri prúde „zostali v druhu" — prepínač v manifeste ju
+# skrýva podľa tohto textu, takže zmena tu = zmena v `toggle` pri prechody_sankey.
+ZOSTALI = "dopočítané: zostali v druhu"
+
+
 def prechody(det) -> None:
     """Prechody medzi stavmi po rokoch → rrz_prechody.csv (prúdový diagram).
 
@@ -941,13 +946,20 @@ def prechody(det) -> None:
         odchod = stav na začiatku + prílev − prechody do iných druhov − stav na konci.
     Zo starobného je odchod takmer výlučne úmrtie („Zomretí"; za 2025 sa zhoduje
     s počtom odchodov v reporte na 0,6 %), z ostatných druhov úmrtie alebo zánik nároku.
+    Kto v druhu zostal, je zvyšok tej istej rovnice:
+        zostali = stav na konci − prílev = stav na začiatku − prechody von − odchod.
+    Uzol vľavo je potom presne stav na začiatku, vpravo stav na konci. Kto do druhu
+    prišiel a v tom istom období z neho aj odišiel (predčasný → starobný v jednom roku),
+    je v prílevu aj v prechodoch von, takže „zostali" sú spodná hranica — nie počet
+    ľudí, ktorí v druhu boli celé obdobie. Čím dlhšie obdobie a kratší pobyt v druhu,
+    tým je hranica nižšia; keď vyjde záporne, prúd sa vynechá.
 
     Obdobia: 01/2024 → 12/2024 (prílev II. – XII.), 12/2024 → 12/2025, 12/2025 → posledný
     mesiac a súčet za celé obdobie (počet prechodov, jeden človek ich môže mať viac).
 
     Vstup:  det — výťah; New_*, Poc_davok_podla_druhu_doch_mes
     Výstup: žiadny; CSV obdobie × odkiaľ × kam → počet osôb (+ či je to z reportu)
-    Príklad: 2025, Predčasný → Starobný: 19 433
+    Príklad: 2025, Predčasný → Starobný: 19 433; Predčasný → Predčasný (zostali): 19 243
     """
     stav = {}
     for r_ in list(det["Poc_davok_podla_druhu_doch_mes"].iter_rows(values_only=True))[1:]:
@@ -992,6 +1004,15 @@ def prechody(det) -> None:
             odchod = stav[od][i] + pri - von - stav[do][i]
             if odchod < 0:
                 sys.exit(f"prechody: {nazov} {st} — záporný odchod {odchod}, skontroluj hárky New_*.")
+            # Záporný zvyšok (predčasný 2024 a za celé obdobie — kto prišiel, do roka
+            # dvoch prejde na starobný; sirotský za celé obdobie) sa nekreslí:
+            # spodná hranica 0 nič nehovorí a nula by tvrdila, že nezostal nikto.
+            zostali = stav[do][i] - pri
+            assert zostali == stav[od][i] - von - odchod
+            if zostali > 0:
+                out.append([nazov, 0, st, 1, st, zostali, ZOSTALI])
+            else:
+                print(f"  prechody: {nazov} {st} — zostali by vyšlo {zostali}, prúd vynechaný")
             ciel = "Zomretí" if st == "Starobný" else "Úmrtie alebo zánik nároku"
             out.append([nazov, 0, st, 1, ciel, odchod, "dopočítané zo zmeny stavu"])
     write_csv("rrz_prechody.csv",
