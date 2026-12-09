@@ -870,7 +870,7 @@
       "unit": "%",
       "source": "Sociálna poisťovňa a platná legislatíva SR; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2004–2016+",
-      "note": "Vysoký osobný mzdový bod sa oreže, nízky sa dorovná. Čím vyššie je prvé číslo, tým menej sa orezáva; čím nižšie je druhé, tým menej sa dorovnáva — od roku 2004 sa posunuli oba smerom k nižšej solidarite. Posledný riadok „2016+\" platí pre rok 2016 a všetky neskoršie.",
+      "note": "Vysoký osobný mzdový bod sa oreže, nízky sa dorovná. Čím vyššie je prvé číslo, tým menej sa orezáva; čím nižšie je druhé, tým menej sa dorovnáva. Pri dôchodkoch priznaných do roku 2012 sa oba posúvali k nižšej solidarite, od roku 2013 sa solidarita čiastočne vrátila; dnešné hodnoty sú stále menej solidárne ako v roku 2004. Posledný riadok „2016+\" platí pre rok 2016 a všetky neskoršie.",
       "columns": {
         "rok_priznania": {
           "type": "string",
@@ -4227,7 +4227,73 @@
     "par_pomb_line": {
       "type": "line",
       "title": "Solidarizácia osobného mzdového bodu",
-      "subtitle": "Z nadpriemerného mzdového bodu sa započítava stále väčšia časť (40 → 68 %) a z podpriemerného sa dopláca stále menšia (60 → 20 %). Oboje znamená menej solidarity; najviac sa prerozdeľovalo okolo rokov 2011 – 2012.",
+      "subtitle": "Pri dôchodkoch priznaných do roku {ymax} sa solidarita oslabovala: zo sumy nad POMB 1,25 sa započítavalo stále viac ({n0} → {nmax}) a z rozdielu pod POMB 1 sa pripočítavalo stále menej ({p0} → {pmin}). Od roku {y1} sa čiastočne vrátila — pri dôchodkoch priznaných od roku {yl} sa započíta {nl} a pripočíta {pl}, stále menej solidárne ako v roku {y0}.",
+      "values": {
+        "y0": {
+          "column": "rok",
+          "agg": "min",
+          "fmt": "year"
+        },
+        "ymax": {
+          "column": "rok",
+          "agg": "argmax",
+          "of": "nad_125_pct",
+          "fmt": "year"
+        },
+        "y1": {
+          "expr": "ymax + 1",
+          "fmt": "year"
+        },
+        "yl": {
+          "column": "rok",
+          "agg": "max",
+          "fmt": "year"
+        },
+        "n0": {
+          "where": {
+            "rok": "first"
+          },
+          "column": "nad_125_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "nmax": {
+          "column": "nad_125_pct",
+          "agg": "max",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "nl": {
+          "where": {
+            "rok": "last"
+          },
+          "column": "nad_125_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "p0": {
+          "where": {
+            "rok": "first"
+          },
+          "column": "pod_1_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "pmin": {
+          "column": "pod_1_pct",
+          "agg": "min",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "pl": {
+          "where": {
+            "rok": "last"
+          },
+          "column": "pod_1_pct",
+          "fmt": "pct",
+          "decimals": 0
+        }
+      },
       "dataset": "par_pomb_uprava",
       "x": "rok",
       "y": "podiel_pct",

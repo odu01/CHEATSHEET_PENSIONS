@@ -662,7 +662,7 @@
     },
     "par_pomb_line": {
       "title": "Solidarity adjustment of the personal wage point",
-      "subtitle": "An ever larger share of an above-average wage point is counted (40 → 68%) and an ever smaller share of the gap below average is topped up (60 → 20%). Both mean less solidarity; redistribution was greatest around 2011 – 2012.",
+      "subtitle": "For pensions awarded up to {ymax}, solidarity weakened: an ever larger share of the amount above APWP 1.25 was counted ({n0} → {nmax}) and an ever smaller share of the gap below APWP 1 was added ({p0} → {pmin}). From {y1} it partly returned — for pensions awarded from {yl} on, {nl} is counted and {pl} added, still less solidarity than in {y0}.",
       "note": "The last value applies to 2016 and all later years."
     },
     "rrz_doba_median": {
@@ -1642,7 +1642,7 @@
     "par_pomb_uprava": {
       "label": "Solidarity adjustment of APWP by year of award",
       "source": "Social Insurance Agency and current Slovak legislation; processed by the Office of the Council for Budget Responsibility",
-      "note": "A high personal wage point is trimmed and a low one topped up. The higher the first figure, the less is trimmed; the lower the second, the less is topped up — since 2004 both have shifted towards less solidarity. The last row “2016+” applies to 2016 and all later years.",
+      "note": "A high personal wage point is trimmed and a low one topped up. The higher the first figure, the less is trimmed; the lower the second, the less is topped up. For pensions awarded up to 2012 both moved towards less solidarity; from 2013 solidarity partly returned, and today's values still mean less solidarity than in 2004. The last row “2016+” applies to 2016 and all later years.",
       "columns": {
         "rok_priznania": {
           "label": "Year of pension award"
