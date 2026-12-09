@@ -22,6 +22,9 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv } from './lib/csv.mjs';
+import { parseDatasetText } from '../lib/data.js';
+import { fillTemplate, placeholders } from '../lib/template.js';
+import { setLang } from '../lib/format.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -446,6 +449,55 @@ for (const f of ['app.js', ...readdirSync(join(ROOT, 'lib')).filter(f => f.endsW
   else if (!existsSync(join(ROOT, m[1]))) err(`lib/charts3d.js: SRC "${m[1]}" neexistuje`);
 }
 
+// ── 6. šablóny podnadpisov: každé {cislo} sa dá spočítať z dát ──────────────
+// Rovnaký kód ako v prehliadači (lib/template.js nad lib/data.js), takže čo
+// prejde tu, vykreslí sa aj na webe. Po novom reporte to zachytí hodnotu, ktorej
+// filter už nič nenájde (napr. obdobie „2025–2028" v parametroch zmizlo).
+const VALUE_KEYS = new Set(['dataset', 'where', 'transform', 'column', 'agg', 'of', 'by', 'then',
+  'expr', 'fmt', 'decimals', 'divide', 'scale', 'case', 'abs', 'prep', 'hidden']);
+const parsedBundles = {};
+const bundleProxy = new Proxy({}, {
+  get(_, id) {
+    if (typeof id !== 'string') return undefined;
+    if (id in parsedBundles) return parsedBundles[id];
+    const def = manifest.datasets?.[id];
+    let b;
+    try {
+      b = def ? parseDatasetText(readFileSync(join(ROOT, def.file), 'utf8'), def.file,
+        { ...def, __codelists: manifest.dimensions }) : undefined;
+    } catch (e) { b = { error: e.message }; }
+    return (parsedBundles[id] = b);
+  },
+});
+let templated = 0;
+function checkTemplates(lang, textOf) {
+  setLang(lang);
+  for (const [vid, v] of Object.entries(views)) {
+    for (const field of ['title', 'note']) {
+      if ([].concat(v[field] || []).some(t => placeholders(t).length))
+        err(`view "${vid}" (${lang}): zástupné znaky {…} sú len v "subtitle", nie v "${field}"`);
+    }
+    const sub = textOf(vid, v);
+    if (!placeholders(sub).length) continue;
+    if (lang === 'sk') templated++;
+    const { errors: es } = fillTemplate(sub, v.values, { bundles: bundleProxy, dataset: v.dataset });
+    for (const e of es) err(`view "${vid}" (${lang}): podnadpis ${e}`);
+  }
+  setLang('sk');
+}
+for (const [vid, v] of Object.entries(views)) {
+  for (const [k, def] of Object.entries(v.values || {})) {
+    for (const key of Object.keys(def)) {
+      if (!VALUE_KEYS.has(key)) err(`view "${vid}": values.${k} má neznámy kľúč "${key}"`);
+    }
+    if (def.dataset && !manifest.datasets?.[def.dataset])
+      err(`view "${vid}": values.${k} odkazuje na dataset "${def.dataset}", ktorý nie je v manifeste`);
+  }
+  if (v.values && !placeholders(v.subtitle).length)
+    warn(`view "${vid}": má "values", ale podnadpis nemá žiadne {…}`);
+}
+checkTemplates('sk', (vid, v) => v.subtitle);
+
 // ── report ─────────────────────────────────────────────────────────────────
 const datasetCount = Object.keys(manifest.datasets || {}).length;
 const viewCount = Object.keys(views).length;
@@ -454,7 +506,7 @@ const pageCount = (manifest.pages || []).length;
 for (const w of warnings) console.warn(`  WARN  ${w}`);
 for (const e of errors) console.error(`  FAIL  ${e}`);
 
-console.log(`\nmanifest: ${pageCount} stránok, ${viewCount} views, ${datasetCount} datasetov` +
-  ` — ${errors.length} chýb, ${warnings.length} upozornení`);
+console.log(`\nmanifest: ${pageCount} stránok, ${viewCount} views, ${datasetCount} datasetov, ` +
+  `${templated} podnadpisov zo šablóny — ${errors.length} chýb, ${warnings.length} upozornení`);
 
 process.exit(errors.length ? 1 : 0);

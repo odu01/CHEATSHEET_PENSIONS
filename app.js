@@ -9,6 +9,7 @@ import { renderView } from './lib/view.js';
 import { loadDataset, clearCache } from './lib/data.js';
 import { resetTokens, activeMode, setEntityColors } from './lib/theme.js';
 import { applyTransforms } from './lib/transform.js';
+import { valueDatasets } from './lib/template.js';
 
 const MANIFEST_URL = 'data/manifest.json';
 // Rovnaká hranica je v style.css (--nav-wide / media query). Nad ňou sú dva
@@ -335,8 +336,10 @@ async function openPage(pageId, resetFilters = true) {
 
   // Load every dataset this page needs, once, in parallel. Tiles may name their
   // own dataset, so a KPI row can pull from several files — those count too.
+  // Podnadpis môže brať čísla aj z iného datasetu (mesiac stavu z mesačného radu).
   const needed = [...new Set(specs.flatMap(s =>
-    [s.dataset, ...(s.append || []), ...(s.tiles || []).map(t => t.dataset)]).filter(Boolean))];
+    [s.dataset, ...(s.append || []), ...(s.tiles || []).map(t => t.dataset),
+     ...valueDatasets(s.values)]).filter(Boolean))];
   const bundles = {};
   await Promise.all(needed.map(async ds => {
     const def = state.manifest.datasets?.[ds];

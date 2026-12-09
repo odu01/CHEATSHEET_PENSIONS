@@ -791,6 +791,122 @@
               "lead"
             ],
             "description": "lead = hlavná karta stránky: odlíšený podklad, väčší nadpis, zdroje zbalené do jedného riadku s inštitúciami."
+          },
+          "values": {
+            "type": "object",
+            "description": "Čísla do podnadpisu: {kluc} v \"subtitle\" sa nahradí hodnotou spočítanou z dát (lib/template.js). Kľúče sa rátajú v poradí zápisu; \"expr\" smie použiť kľúče nad sebou.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "dataset": {
+                  "type": "string",
+                  "description": "Predvolene dataset view."
+                },
+                "transform": {
+                  "type": "array",
+                  "description": "Transformácie pred filtrom (rovnaké ako pri view)."
+                },
+                "where": {
+                  "type": "object",
+                  "description": "Filter; hodnota \"first\" / \"last\" / \"lastFull\" = prvá / posledná / posledná číselná (celý rok) hodnota stĺpca."
+                },
+                "column": {
+                  "type": "string"
+                },
+                "agg": {
+                  "enum": [
+                    "sum",
+                    "mean",
+                    "min",
+                    "max",
+                    "count",
+                    "first",
+                    "last",
+                    "growth",
+                    "change",
+                    "argmax",
+                    "argmin"
+                  ],
+                  "description": "Predvolene last. growth = (posledná/prvá − 1)·100; argmax vráti \"column\" riadku s najvyšším \"of\"."
+                },
+                "of": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "description": "agg po skupinách, potom \"then\" naprieč skupinami."
+                },
+                "then": {
+                  "enum": [
+                    "sum",
+                    "mean",
+                    "min",
+                    "max",
+                    "first",
+                    "last"
+                  ]
+                },
+                "expr": {
+                  "type": "string",
+                  "description": "Aritmetika nad skôr spočítanými kľúčmi."
+                },
+                "fmt": {
+                  "enum": [
+                    "num",
+                    "int",
+                    "pct",
+                    "pp",
+                    "eur",
+                    "month",
+                    "monthName",
+                    "date",
+                    "year",
+                    "text"
+                  ]
+                },
+                "decimals": {
+                  "type": "integer"
+                },
+                "divide": {
+                  "type": "number"
+                },
+                "scale": {
+                  "enum": [
+                    "tis",
+                    "mil",
+                    "mld"
+                  ],
+                  "description": "Slovo mierky za číslom (tis. / thousand …)."
+                },
+                "case": {
+                  "enum": [
+                    "nom",
+                    "gen",
+                    "dat",
+                    "loc"
+                  ],
+                  "description": "Pád mesiaca (len po slovensky)."
+                },
+                "abs": {
+                  "type": "boolean"
+                },
+                "prep": {
+                  "enum": [
+                    "z",
+                    "v"
+                  ],
+                  "description": "Predložka pred hodnotou, len po slovensky: z/zo podľa čísla, v/vo podľa mesiaca."
+                },
+                "hidden": {
+                  "type": "boolean",
+                  "description": "Len medzivýsledok pre expr, do textu nejde."
+                }
+              }
+            }
           }
         }
       }

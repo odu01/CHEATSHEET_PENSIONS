@@ -2454,7 +2454,16 @@
     "kpi_prehlad": {
       "type": "tiles",
       "title": "Systém v číslach",
-      "subtitle": "Stav k septembru 2026.",
+      "subtitle": "Stav k {m}.",
+      "values": {
+        "m": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "dat"
+        }
+      },
       "dataset": "rrz_kpi",
       "span": 12,
       "tileColumns": 5,
@@ -2721,7 +2730,94 @@
     "vydavky_skladba_mesacne": {
       "type": "area-stacked",
       "title": "Mesačné náklady na dôchodky podľa druhu",
-      "subtitle": "Bez 13. dôchodku stúpli mesačné náklady z 893 mil. € v januári 2024 na 1 001 mil. € v septembri 2026. V decembri ich 13. dôchodok takmer zdvojnásobí, v decembri 2025 na 1 861 mil. €.",
+      "subtitle": "Bez 13. dôchodku stúpli mesačné náklady {n0} {m0} na {n1} {m1}. V decembri ich 13. dôchodok takmer zdvojnásobí, {md} na {nd}.",
+      "values": {
+        "n0": {
+          "column": "naklady_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mil",
+          "decimals": 0,
+          "where": {
+            "druh": {
+              "notIn": [
+                "13. dôchodok"
+              ]
+            },
+            "mesiac": "first"
+          },
+          "prep": "z"
+        },
+        "m0": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "first",
+          "fmt": "month",
+          "case": "loc",
+          "prep": "v"
+        },
+        "n1": {
+          "column": "naklady_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mil",
+          "decimals": 0,
+          "where": {
+            "druh": {
+              "notIn": [
+                "13. dôchodok"
+              ]
+            },
+            "mesiac": "last"
+          }
+        },
+        "m1": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "loc",
+          "prep": "v"
+        },
+        "md": {
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "monthInto": "mesiac_roka"
+            }
+          ],
+          "where": {
+            "mesiac_roka": 12,
+            "mesiac": "last"
+          },
+          "column": "mesiac",
+          "agg": "first",
+          "fmt": "month",
+          "case": "loc",
+          "prep": "v"
+        },
+        "nd": {
+          "column": "naklady_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mil",
+          "decimals": 0,
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "monthInto": "mesiac_roka"
+            }
+          ],
+          "where": {
+            "mesiac_roka": 12,
+            "mesiac": "last"
+          }
+        }
+      },
       "dataset": "rrz_davky_mesacne",
       "x": "mesiac",
       "y": "naklady_mil_eur",
@@ -2778,7 +2874,106 @@
     "vydavky_skladba_rocne": {
       "type": "bar-stacked",
       "title": "Náklady podľa druhu dôchodku, ročne",
-      "subtitle": "Náklady na dôchodky vzrástli z 11,83 mld. € v roku 2024 na 12,43 mld. € v roku 2025. Za január – september 2026 je to 9,00 mld. €, ešte bez 13. dôchodku.",
+      "subtitle": "Náklady na dôchodky vzrástli {a} v roku {ya} na {b} v roku {yb}. Za január – {m1} je to {c}, ešte bez 13. dôchodku.",
+      "values": {
+        "a": {
+          "column": "naklady_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 2,
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            }
+          ],
+          "where": {
+            "rok": "first"
+          },
+          "prep": "z"
+        },
+        "ya": {
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            }
+          ],
+          "where": {
+            "rok": "first"
+          },
+          "column": "rok",
+          "agg": "first",
+          "fmt": "year"
+        },
+        "b": {
+          "column": "naklady_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 2,
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            }
+          ],
+          "where": {
+            "rok": "lastFull"
+          }
+        },
+        "yb": {
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            }
+          ],
+          "where": {
+            "rok": "lastFull"
+          },
+          "column": "rok",
+          "agg": "first",
+          "fmt": "year"
+        },
+        "m1": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "nom"
+        },
+        "c": {
+          "column": "naklady_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 2,
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            }
+          ],
+          "where": {
+            "rok": "last"
+          }
+        }
+      },
       "dataset": "rrz_davky_mesacne",
       "x": "rok",
       "y": "naklady_mil_eur",
@@ -3111,7 +3306,184 @@
       "trailCurve": "linear",
       "trailDots": true,
       "radiusNote": false,
-      "subtitle": "Od januára 2024 do septembra 2026 vzrástol priemerný dôchodok o 8 – 10 %, väčšinu prírastku priniesli januárové valorizácie 2025 a 2026. Starobných a predčasných dôchodkov pribudlo 3,5 %, počet invalidných a vdovských, vdoveckých a sirotských je takmer rovnaký ako na začiatku."
+      "subtitle": "Od {m0} do {m1} vzrástol priemerný dôchodok o {lo} – {hi}, väčšinu prírastku priniesli januárové valorizácie 2025 a 2026. Starobných a predčasných dôchodkov pribudlo {sp}, počet invalidných a vdovských, vdoveckých a sirotských je takmer rovnaký ako na začiatku.",
+      "values": {
+        "m0": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "first",
+          "fmt": "month",
+          "case": "gen"
+        },
+        "m1": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "gen"
+        },
+        "lo": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": {
+                  "notIn": [
+                    "13. dôchodok",
+                    "Štátne dávky"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "objem",
+              "expr": "n * p",
+              "vars": {
+                "n": "pocet",
+                "p": "priemer_eur"
+              }
+            },
+            {
+              "kind": "rename",
+              "column": "druh",
+              "map": {
+                "Starobný dôchodok": "Starobný a predčasný",
+                "Predčasný dôchodok": "Starobný a predčasný",
+                "Invalidný dôchodok do 70 %": "Invalidný",
+                "Invalidný dôchodok nad 70 %": "Invalidný",
+                "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+                "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "mesiac",
+                "druh"
+              ],
+              "values": {
+                "pocet": "sum",
+                "objem": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "priemer_eur",
+              "expr": "o / n",
+              "vars": {
+                "o": "objem",
+                "n": "pocet"
+              }
+            },
+            {
+              "kind": "sort",
+              "by": "mesiac"
+            }
+          ],
+          "by": "druh",
+          "column": "priemer_eur",
+          "agg": "growth",
+          "then": "min",
+          "fmt": "num",
+          "decimals": 0
+        },
+        "hi": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": {
+                  "notIn": [
+                    "13. dôchodok",
+                    "Štátne dávky"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "objem",
+              "expr": "n * p",
+              "vars": {
+                "n": "pocet",
+                "p": "priemer_eur"
+              }
+            },
+            {
+              "kind": "rename",
+              "column": "druh",
+              "map": {
+                "Starobný dôchodok": "Starobný a predčasný",
+                "Predčasný dôchodok": "Starobný a predčasný",
+                "Invalidný dôchodok do 70 %": "Invalidný",
+                "Invalidný dôchodok nad 70 %": "Invalidný",
+                "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+                "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "mesiac",
+                "druh"
+              ],
+              "values": {
+                "pocet": "sum",
+                "objem": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "priemer_eur",
+              "expr": "o / n",
+              "vars": {
+                "o": "objem",
+                "n": "pocet"
+              }
+            },
+            {
+              "kind": "sort",
+              "by": "mesiac"
+            }
+          ],
+          "by": "druh",
+          "column": "priemer_eur",
+          "agg": "growth",
+          "then": "max",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "sp": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": [
+                  "Starobný dôchodok",
+                  "Predčasný dôchodok"
+                ]
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "mesiac"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "sort",
+              "by": "mesiac"
+            }
+          ],
+          "column": "pocet",
+          "agg": "growth",
+          "fmt": "pct",
+          "decimals": 1
+        }
+      }
     },
     "hora_dochodky": {
       "type": "mountain",
@@ -3268,7 +3640,19 @@
     "rrz_davky_pocet": {
       "type": "barrank",
       "title": "Koľko dôchodkov sa vypláca",
-      "subtitle": "Počet starobných dôchodkov od začiatku roka 2024 mierne rastie. Počet predčasných dôchodkov sa po zavedení nároku po 40 rokoch poistenia do marca 2025 viac ako zdvojnásobil a odvtedy klesá.",
+      "subtitle": "Počet starobných dôchodkov od začiatku roka 2024 mierne rastie. Počet predčasných dôchodkov sa po zavedení nároku po 40 rokoch poistenia do {pk} viac ako zdvojnásobil a odvtedy klesá.",
+      "values": {
+        "pk": {
+          "where": {
+            "druh": "Predčasný dôchodok"
+          },
+          "column": "mesiac",
+          "agg": "argmax",
+          "of": "pocet",
+          "fmt": "month",
+          "case": "gen"
+        }
+      },
       "dataset": "rrz_davky_mesacne",
       "x": "druh",
       "y": "pocet",
@@ -3729,7 +4113,27 @@
     "par_min_bars": {
       "type": "bar-grouped",
       "title": "Minimálny dôchodok podľa rokov poistenia",
-      "subtitle": "Násobok životného minima rastie s odpracovanými rokmi — od 1,45× pri tridsiatich po 2,03× pri päťdesiatich.",
+      "subtitle": "Násobok životného minima rastie s odpracovanými rokmi — od {k30}× pri tridsiatich po {k50}× pri päťdesiatich.",
+      "values": {
+        "k30": {
+          "where": {
+            "roky_poistenia": 30,
+            "rok": "last"
+          },
+          "column": "nasobok_zm",
+          "fmt": "num",
+          "decimals": 2
+        },
+        "k50": {
+          "where": {
+            "roky_poistenia": 50,
+            "rok": "last"
+          },
+          "column": "nasobok_zm",
+          "fmt": "num",
+          "decimals": 2
+        }
+      },
       "dataset": "par_minimalny_dochodok",
       "x": "roky_poistenia",
       "y": "suma_eur",
@@ -3749,7 +4153,28 @@
     "par_13_bars": {
       "type": "bar",
       "title": "13. dôchodok podľa druhu dávky",
-      "subtitle": "Pevná suma pre roky 2025 – 2028. U starobného dôchodku stúpla zo 606,30 € v roku 2024 na 667,30 €; staršie sumy sú v datasete.",
+      "subtitle": "Pevná suma pre roky 2025 – 2028. U starobného dôchodku stúpla {s0} v roku 2024 na {s1}; staršie sumy sú v datasete.",
+      "values": {
+        "s0": {
+          "where": {
+            "druh": "Starobný dôchodok",
+            "obdobie": "2024"
+          },
+          "column": "suma_eur",
+          "fmt": "eur",
+          "decimals": 2,
+          "prep": "z"
+        },
+        "s1": {
+          "where": {
+            "druh": "Starobný dôchodok",
+            "obdobie": "2025–2028"
+          },
+          "column": "suma_eur",
+          "fmt": "eur",
+          "decimals": 2
+        }
+      },
       "dataset": "par_trinasty_dochodok",
       "x": "druh",
       "y": "suma_eur",
@@ -3858,7 +4283,41 @@
     "prac_matica": {
       "type": "heatmap",
       "title": "Dôchodok a pracovný príjem spolu",
-      "subtitle": "Za všetkých pracujúcich v septembri 2026: najsilnejšia bunka je D10 × D10 — 5,1 % má zároveň najvyšší dôchodok aj najvyšší pracovný príjem; tretina (32,0 %) zarába do 200 € mesačne.",
+      "subtitle": "Za všetkých pracujúcich {m}: najsilnejšia bunka je D10 × D10 — {c} má zároveň najvyšší dôchodok aj najvyšší pracovný príjem; tretina ({d1}) zarába do 200 € mesačne.",
+      "values": {
+        "m": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "loc",
+          "prep": "v"
+        },
+        "c": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Spolu",
+            "vekova_skupina": "Všetky",
+            "decil_dochodku": "D10",
+            "decil_prace": "D10"
+          },
+          "column": "podiel_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "d1": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Spolu",
+            "vekova_skupina": "Všetky",
+            "decil_prace": "D1"
+          },
+          "column": "podiel_pct",
+          "agg": "sum",
+          "fmt": "pct",
+          "decimals": 1
+        }
+      },
       "dataset": "rrz_prac_matice",
       "x": "decil_dochodku",
       "y": "decil_prace",
@@ -3904,7 +4363,16 @@
     "prac_decily_doch": {
       "type": "table",
       "title": "Hranice decilov dôchodkového príjmu",
-      "subtitle": "Celkový dôchodkový príjem poberateľov SD, september 2026 — desatiny rovnako početné.",
+      "subtitle": "Celkový dôchodkový príjem poberateľov SD, {m} — desatiny rovnako početné.",
+      "values": {
+        "m": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "nom"
+        }
+      },
       "dataset": "rrz_prac_decily",
       "span": 6,
       "transform": [
@@ -3938,7 +4406,16 @@
     "prac_decily_prac": {
       "type": "table",
       "title": "Hranice decilov pracovného príjmu",
-      "subtitle": "Hranice z reportu, september 2026 — desatiny nie sú rovnako početné.",
+      "subtitle": "Hranice z reportu, {m} — desatiny nie sú rovnako početné.",
+      "values": {
+        "m": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "nom"
+        }
+      },
       "dataset": "rrz_prac_decily",
       "span": 6,
       "transform": [
@@ -4017,7 +4494,198 @@
     "vydavky_podiel_druh": {
       "type": "barrank",
       "title": "Z čoho sa skladá euro na dôchodky",
-      "subtitle": "Starobné dôchodky tvoria 71 % nákladov, invalidné takmer 11 %, vdovské, vdovecké a sirotské 8 % a 13. dôchodok 7 %. V roku 2026 je podiel starobných vyšší, lebo 13. dôchodok ešte nebol vyplatený.",
+      "subtitle": "Starobné dôchodky tvoria {s} nákladov, invalidné takmer {i}, vdovské, vdovecké a sirotské {v} a 13. dôchodok {t}. V roku {y} je podiel starobných vyšší, lebo 13. dôchodok ešte nebol vyplatený.",
+      "values": {
+        "s": {
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            },
+            {
+              "kind": "rename",
+              "column": "druh",
+              "map": {
+                "Starobný dôchodok": "Starobný",
+                "Predčasný dôchodok": "Predčasný",
+                "Invalidný dôchodok do 70 %": "Invalidný",
+                "Invalidný dôchodok nad 70 %": "Invalidný",
+                "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+                "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "druh"
+              ],
+              "value": "naklady_mil_eur",
+              "as": "sum"
+            },
+            {
+              "kind": "share",
+              "value": "naklady_mil_eur",
+              "by": [
+                "rok"
+              ],
+              "into": "podiel_pct"
+            }
+          ],
+          "where": {
+            "rok": "lastFull",
+            "druh": "Starobný"
+          },
+          "column": "podiel_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "i": {
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            },
+            {
+              "kind": "rename",
+              "column": "druh",
+              "map": {
+                "Starobný dôchodok": "Starobný",
+                "Predčasný dôchodok": "Predčasný",
+                "Invalidný dôchodok do 70 %": "Invalidný",
+                "Invalidný dôchodok nad 70 %": "Invalidný",
+                "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+                "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "druh"
+              ],
+              "value": "naklady_mil_eur",
+              "as": "sum"
+            },
+            {
+              "kind": "share",
+              "value": "naklady_mil_eur",
+              "by": [
+                "rok"
+              ],
+              "into": "podiel_pct"
+            }
+          ],
+          "where": {
+            "rok": "lastFull",
+            "druh": "Invalidný"
+          },
+          "column": "podiel_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "v": {
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            },
+            {
+              "kind": "rename",
+              "column": "druh",
+              "map": {
+                "Starobný dôchodok": "Starobný",
+                "Predčasný dôchodok": "Predčasný",
+                "Invalidný dôchodok do 70 %": "Invalidný",
+                "Invalidný dôchodok nad 70 %": "Invalidný",
+                "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+                "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "druh"
+              ],
+              "value": "naklady_mil_eur",
+              "as": "sum"
+            },
+            {
+              "kind": "share",
+              "value": "naklady_mil_eur",
+              "by": [
+                "rok"
+              ],
+              "into": "podiel_pct"
+            }
+          ],
+          "where": {
+            "rok": "lastFull",
+            "druh": "Vdovský, vdovecký a sirotský"
+          },
+          "column": "podiel_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "t": {
+          "transform": [
+            {
+              "kind": "year",
+              "from": "mesiac",
+              "into": "rok",
+              "partial": true
+            },
+            {
+              "kind": "rename",
+              "column": "druh",
+              "map": {
+                "Starobný dôchodok": "Starobný",
+                "Predčasný dôchodok": "Predčasný",
+                "Invalidný dôchodok do 70 %": "Invalidný",
+                "Invalidný dôchodok nad 70 %": "Invalidný",
+                "Vdovský/vdovecký dôchodok": "Vdovský, vdovecký a sirotský",
+                "Sirotský dôchodok": "Vdovský, vdovecký a sirotský"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "druh"
+              ],
+              "value": "naklady_mil_eur",
+              "as": "sum"
+            },
+            {
+              "kind": "share",
+              "value": "naklady_mil_eur",
+              "by": [
+                "rok"
+              ],
+              "into": "podiel_pct"
+            }
+          ],
+          "where": {
+            "rok": "lastFull",
+            "druh": "13. dôchodok"
+          },
+          "column": "podiel_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "y": {
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "year"
+        }
+      },
       "dataset": "rrz_davky_mesacne",
       "x": "druh",
       "y": "podiel_pct",
@@ -4228,7 +4896,423 @@
     "prac_a_podiel": {
       "type": "bar-grouped",
       "title": "Podiel pracujúcich podľa decilu dôchodkového príjmu",
-      "subtitle": "V najnižšom decile pracuje 6,8 % poberateľov SD (v širokej definícii 7,9 %), v najvyššom 25,8 % (28,7 %). Široká definícia pridáva v každom decile 1 – 3 p. b.",
+      "subtitle": "V najnižšom decile pracuje {u1} poberateľov SD (v širokej definícii {s1}), v najvyššom {u10} ({s10}). Široká definícia pridáva v každom decile {lo} – {hi}.",
+      "values": {
+        "u1": {
+          "transform": [
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "decil",
+                "definicia"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "pivot",
+              "key": "definicia",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "decil"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "pob",
+              "expr": "a + b + c + d",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "c": "Nepracuje",
+                "d": "Iný vzťah"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "uzka",
+              "expr": "a / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "siroka",
+              "expr": "(a + b) / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "rozdiel",
+              "expr": "s - u",
+              "vars": {
+                "s": "siroka",
+                "u": "uzka"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D1"
+          },
+          "column": "uzka",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "s1": {
+          "transform": [
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "decil",
+                "definicia"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "pivot",
+              "key": "definicia",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "decil"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "pob",
+              "expr": "a + b + c + d",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "c": "Nepracuje",
+                "d": "Iný vzťah"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "uzka",
+              "expr": "a / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "siroka",
+              "expr": "(a + b) / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "rozdiel",
+              "expr": "s - u",
+              "vars": {
+                "s": "siroka",
+                "u": "uzka"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D1"
+          },
+          "column": "siroka",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "u10": {
+          "transform": [
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "decil",
+                "definicia"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "pivot",
+              "key": "definicia",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "decil"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "pob",
+              "expr": "a + b + c + d",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "c": "Nepracuje",
+                "d": "Iný vzťah"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "uzka",
+              "expr": "a / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "siroka",
+              "expr": "(a + b) / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "rozdiel",
+              "expr": "s - u",
+              "vars": {
+                "s": "siroka",
+                "u": "uzka"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D10"
+          },
+          "column": "uzka",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "s10": {
+          "transform": [
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "decil",
+                "definicia"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "pivot",
+              "key": "definicia",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "decil"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "pob",
+              "expr": "a + b + c + d",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "c": "Nepracuje",
+                "d": "Iný vzťah"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "uzka",
+              "expr": "a / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "siroka",
+              "expr": "(a + b) / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "rozdiel",
+              "expr": "s - u",
+              "vars": {
+                "s": "siroka",
+                "u": "uzka"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D10"
+          },
+          "column": "siroka",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "lo": {
+          "transform": [
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "decil",
+                "definicia"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "pivot",
+              "key": "definicia",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "decil"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "pob",
+              "expr": "a + b + c + d",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "c": "Nepracuje",
+                "d": "Iný vzťah"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "uzka",
+              "expr": "a / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "siroka",
+              "expr": "(a + b) / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "rozdiel",
+              "expr": "s - u",
+              "vars": {
+                "s": "siroka",
+                "u": "uzka"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last"
+          },
+          "column": "rozdiel",
+          "agg": "min",
+          "fmt": "num",
+          "decimals": 0
+        },
+        "hi": {
+          "transform": [
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "decil",
+                "definicia"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "pivot",
+              "key": "definicia",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "decil"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "pob",
+              "expr": "a + b + c + d",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "c": "Nepracuje",
+                "d": "Iný vzťah"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "uzka",
+              "expr": "a / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "siroka",
+              "expr": "(a + b) / p * 100",
+              "vars": {
+                "a": "Úzka definícia",
+                "b": "Len v širokej definícii",
+                "p": "pob"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "rozdiel",
+              "expr": "s - u",
+              "vars": {
+                "s": "siroka",
+                "u": "uzka"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last"
+          },
+          "column": "rozdiel",
+          "agg": "max",
+          "fmt": "pp",
+          "decimals": 0
+        }
+      },
       "dataset": "rrz_prac_typ_decil",
       "x": "decil",
       "y": "hodnota",
@@ -4335,7 +5419,81 @@
     "prac_a_typ": {
       "type": "bar-stacked",
       "title": "Počet pracujúcich podľa typu práce v decile dôchodkového príjmu",
-      "subtitle": "V najnižšom decile prevládajú dohody (3 912 zo 7 192 pracujúcich), v najvyššom zamestnanci (16 527 z 27 241).",
+      "subtitle": "V najnižšom decile prevládajú dohody ({d1} {p1} pracujúcich), v najvyššom zamestnanci ({z10} {p10}).",
+      "values": {
+        "d1": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D1",
+            "typ_prace": "Len dohoda"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "p1": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D1"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int",
+          "prep": "z"
+        },
+        "z10": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D10",
+            "typ_prace": "Len zamestnanec"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "p10": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "decil": "D10"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int",
+          "prep": "z"
+        }
+      },
       "dataset": "rrz_prac_typ_decil",
       "x": "decil",
       "y": "pocet",
@@ -4392,7 +5550,45 @@
     "prac_c_pocet": {
       "type": "bar-stacked",
       "title": "Počet pracujúcich podľa decilu dôchodkového príjmu a pásma pracovného príjmu",
-      "subtitle": "S pracovným príjmom nad 1 935 € je v najvyššom decile dôchodku 11 027 pracujúcich — viac než v ostatných deviatich decilech spolu (7 511).",
+      "subtitle": "S pracovným príjmom nad 1 935 € je v najvyššom decile dôchodku {a} pracujúcich — viac než v ostatných deviatich decilech spolu ({b}).",
+      "values": {
+        "a": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Spolu",
+            "vekova_skupina": "Všetky",
+            "decil_dochodku": "D10",
+            "decil_prace": [
+              "D8",
+              "D9",
+              "D10"
+            ]
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "b": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Spolu",
+            "vekova_skupina": "Všetky",
+            "decil_dochodku": {
+              "notIn": [
+                "D10"
+              ]
+            },
+            "decil_prace": [
+              "D8",
+              "D9",
+              "D10"
+            ]
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        }
+      },
       "dataset": "rrz_prac_matice",
       "x": "decil_dochodku",
       "y": "pocet",
@@ -4460,7 +5656,93 @@
     "prac_b_podiel": {
       "type": "bar-grouped",
       "title": "Podiel pracujúcich podľa veku a pohlavia",
-      "subtitle": "Pracuje takmer tretina 60- až 64-ročných dôchodcov, po 70. roku zhruba desatina a po 80. roku 2,9 % mužov a 1,2 % žien.",
+      "subtitle": "Pracuje takmer tretina 60- až 64-ročných dôchodcov, po 70. roku zhruba desatina a po 80. roku {m} mužov a {z} žien.",
+      "values": {
+        "m": {
+          "transform": [
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "pohlavie",
+                "vekova_skupina"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "80+",
+            "pohlavie": "Muži"
+          },
+          "column": "podiel",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "z": {
+          "transform": [
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "pohlavie",
+                "vekova_skupina"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "80+",
+            "pohlavie": "Ženy"
+          },
+          "column": "podiel",
+          "fmt": "pct",
+          "decimals": 1
+        }
+      },
       "dataset": "rrz_prac_decil_vek",
       "x": "vekova_skupina",
       "y": "podiel",
@@ -4525,7 +5807,134 @@
     "prac_b_pocet": {
       "type": "bar-grouped",
       "title": "Počet pracujúcich podľa veku a pohlavia",
-      "subtitle": "Najviac pracujúcich je vo veku 65 – 69 rokov — okolo 53 tisíc, muži a ženy takmer rovnako (26 710 a 26 243).",
+      "subtitle": "Najviac pracujúcich je vo veku 65 – 69 rokov — okolo {t} tisíc, muži a ženy takmer rovnako ({m} a {z}).",
+      "values": {
+        "t": {
+          "transform": [
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "pohlavie",
+                "vekova_skupina"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "65 – 69",
+            "pohlavie": "Spolu"
+          },
+          "column": "pracujuci",
+          "fmt": "num",
+          "divide": 1000,
+          "decimals": 0
+        },
+        "m": {
+          "transform": [
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "pohlavie",
+                "vekova_skupina"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "65 – 69",
+            "pohlavie": "Muži"
+          },
+          "column": "pracujuci",
+          "fmt": "int"
+        },
+        "z": {
+          "transform": [
+            {
+              "kind": "derive",
+              "into": "pracujuci",
+              "expr": "n * p / 100",
+              "vars": {
+                "n": "poberatelia",
+                "p": "podiel_pct"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "pohlavie",
+                "vekova_skupina"
+              ],
+              "values": {
+                "poberatelia": "sum",
+                "pracujuci": "sum"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "podiel",
+              "expr": "a / b * 100",
+              "vars": {
+                "a": "pracujuci",
+                "b": "poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "65 – 69",
+            "pohlavie": "Ženy"
+          },
+          "column": "pracujuci",
+          "fmt": "int"
+        }
+      },
       "dataset": "rrz_prac_decil_vek",
       "x": "vekova_skupina",
       "y": "pracujuci",
@@ -4590,7 +5999,158 @@
     "prac_b_typ_podiel": {
       "type": "bar-stacked",
       "title": "Vo vyššom veku prevažujú dohody nad zamestnaním",
-      "subtitle": "Do 64 rokov sú zamestnanci 61 – 72 % pracujúcich; po 70. roku tvoria väčšinu dohody — po 80. roku 68 %.",
+      "subtitle": "Do 64 rokov sú zamestnanci {lo} – {hi} pracujúcich; po 70. roku tvoria väčšinu dohody — po 80. roku {d}.",
+      "values": {
+        "lo": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            },
+            {
+              "kind": "rename",
+              "column": "typ_prace",
+              "map": {
+                "Zamestnanec + SZČO": "Kombinácie",
+                "Zamestnanec + dohoda": "Kombinácie",
+                "SZČO + dohoda": "Kombinácie",
+                "Zamestnanec + SZČO + dohoda": "Kombinácie"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "vekova_skupina",
+                "typ_prace"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "share",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "vekova_skupina"
+              ],
+              "into": "podiel"
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": [
+              "60 – 62",
+              "63 – 64"
+            ],
+            "typ_prace": "Len zamestnanec"
+          },
+          "column": "podiel",
+          "agg": "min",
+          "fmt": "num",
+          "decimals": 0
+        },
+        "hi": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            },
+            {
+              "kind": "rename",
+              "column": "typ_prace",
+              "map": {
+                "Zamestnanec + SZČO": "Kombinácie",
+                "Zamestnanec + dohoda": "Kombinácie",
+                "SZČO + dohoda": "Kombinácie",
+                "Zamestnanec + SZČO + dohoda": "Kombinácie"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "vekova_skupina",
+                "typ_prace"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "share",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "vekova_skupina"
+              ],
+              "into": "podiel"
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": [
+              "60 – 62",
+              "63 – 64"
+            ],
+            "typ_prace": "Len zamestnanec"
+          },
+          "column": "podiel",
+          "agg": "max",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "d": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            },
+            {
+              "kind": "rename",
+              "column": "typ_prace",
+              "map": {
+                "Zamestnanec + SZČO": "Kombinácie",
+                "Zamestnanec + dohoda": "Kombinácie",
+                "SZČO + dohoda": "Kombinácie",
+                "Zamestnanec + SZČO + dohoda": "Kombinácie"
+              }
+            },
+            {
+              "kind": "aggregate",
+              "by": [
+                "rok",
+                "vekova_skupina",
+                "typ_prace"
+              ],
+              "value": "pocet",
+              "as": "sum"
+            },
+            {
+              "kind": "share",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "vekova_skupina"
+              ],
+              "into": "podiel"
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "80+",
+            "typ_prace": "Len dohoda"
+          },
+          "column": "podiel",
+          "fmt": "pct",
+          "decimals": 0
+        }
+      },
       "dataset": "rrz_prac_typ_vek",
       "x": "vekova_skupina",
       "y": "podiel",
@@ -4658,7 +6218,45 @@
     "prac_b_typ_pocet": {
       "type": "bar-stacked",
       "title": "Počet pracujúcich podľa typu práce vo vekových skupinách",
-      "subtitle": "Zamestnancov aj dohôd je najviac vo veku 65 – 69 rokov (25 096 a 18 909).",
+      "subtitle": "Zamestnancov aj dohôd je najviac vo veku 65 – 69 rokov ({z} a {d}).",
+      "values": {
+        "z": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "65 – 69",
+            "typ_prace": "Len zamestnanec"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "d": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "definicia": "Úzka definícia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "65 – 69",
+            "typ_prace": "Len dohoda"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        }
+      },
       "dataset": "rrz_prac_typ_vek",
       "x": "vekova_skupina",
       "y": "pocet",
@@ -4765,7 +6363,69 @@
     "doba_histogram": {
       "type": "mountain",
       "title": "Po koľkých rokoch poberania starobný dôchodok zanikol",
-      "subtitle": "Muži, ktorým dôchodok v roku 2026 zanikol, ho poberali najčastejšie 10 – 19 rokov a takmer štvrtina menej než 10 rokov; ženy najčastejšie 33 – 35 rokov a takmer polovica (47,3 %) aspoň 30 rokov. Vrchol žien sa každý rok posunie o rok (2024: 33, 2026: 35 rokov) — odchádzajú ženy, ktoré išli do dôchodku v roku 1991.",
+      "subtitle": "Muži, ktorým dôchodok v roku {y} zanikol, ho poberali najčastejšie 10 – 19 rokov a takmer štvrtina menej než 10 rokov; ženy najčastejšie 33 – 35 rokov a takmer polovica ({w30}) aspoň 30 rokov. Vrchol žien sa každý rok posunie o rok ({y0}: {p0}, {y}: {p1} rokov) — odchádzajú ženy, ktoré išli do dôchodku v roku {r}.",
+      "values": {
+        "y": {
+          "column": "rok",
+          "agg": "last",
+          "fmt": "year"
+        },
+        "wa": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Ženy",
+            "roky_poberania": {
+              "gte": 30
+            }
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "hidden": true
+        },
+        "wt": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Ženy"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "hidden": true
+        },
+        "w30": {
+          "expr": "wa / wt * 100",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "y0": {
+          "column": "rok",
+          "agg": "first",
+          "fmt": "year"
+        },
+        "p0": {
+          "where": {
+            "rok": "first",
+            "pohlavie": "Ženy"
+          },
+          "column": "roky_poberania",
+          "agg": "argmax",
+          "of": "pocet",
+          "fmt": "int"
+        },
+        "p1": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Ženy"
+          },
+          "column": "roky_poberania",
+          "agg": "argmax",
+          "of": "pocet",
+          "fmt": "int"
+        },
+        "r": {
+          "expr": "y - p1",
+          "fmt": "year"
+        }
+      },
       "dataset": "rrz_doba_histogram",
       "x": "roky_poberania",
       "y": "pocet",
@@ -4801,7 +6461,66 @@
     "odp_starobni": {
       "type": "line",
       "title": "Starobní dôchodcovia podľa dĺžky poistenia",
-      "subtitle": "K septembru 2026 majú muži najčastejšie 44 – 46 rokov poistenia (46 rokov: 18 % mužov) a 79 % z nich aspoň 40 rokov. Rozdelenie žien je plochšie s vrcholom pri 36 – 37 rokoch; aspoň 40 rokov má 45 % žien.",
+      "subtitle": "K {m} majú muži najčastejšie 44 – 46 rokov poistenia ({pm} rokov: {pv} mužov) a {m40} z nich aspoň 40 rokov. Rozdelenie žien je plochšie s vrcholom pri 36 – 37 rokoch; aspoň 40 rokov má {z40} žien.",
+      "values": {
+        "m": {
+          "dataset": "rrz_davky_mesacne",
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "dat"
+        },
+        "pm": {
+          "where": {
+            "skupina": "Starobní dôchodcovia",
+            "rok": "last",
+            "pohlavie": "Muži"
+          },
+          "column": "odp_rokov",
+          "agg": "argmax",
+          "of": "podiel_pct",
+          "fmt": "int"
+        },
+        "pv": {
+          "where": {
+            "skupina": "Starobní dôchodcovia",
+            "rok": "last",
+            "pohlavie": "Muži"
+          },
+          "column": "podiel_pct",
+          "agg": "max",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "m40": {
+          "where": {
+            "skupina": "Starobní dôchodcovia",
+            "rok": "last",
+            "pohlavie": "Muži",
+            "odp_rokov": {
+              "gte": 40
+            }
+          },
+          "column": "podiel_pct",
+          "agg": "sum",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "z40": {
+          "where": {
+            "skupina": "Starobní dôchodcovia",
+            "rok": "last",
+            "pohlavie": "Ženy",
+            "odp_rokov": {
+              "gte": 40
+            }
+          },
+          "column": "podiel_pct",
+          "agg": "sum",
+          "fmt": "pct",
+          "decimals": 0
+        }
+      },
       "dataset": "rrz_odp",
       "x": "odp_rokov",
       "y": "podiel_pct",
@@ -5471,7 +7190,242 @@
     "odchody_vek": {
       "type": "line",
       "title": "V akom veku poberatelia odchádzajú zo starobného dôchodku",
-      "subtitle": "Miera odchodu s vekom rýchlo rastie: v roku 2025 odišli v 65 rokoch 2,0 % mužov a 0,8 % žien, v 80 rokoch 6,3 % a 4,5 %, v 90 rokoch 16,3 % a 13,9 %. Muži odchádzajú v každom veku častejšie ako ženy.",
+      "subtitle": "Miera odchodu s vekom rýchlo rastie: v roku {y} odišli v 65 rokoch {m65} mužov a {z65} žien, v 80 rokoch {m80} a {z80}, v 90 rokoch {m90} a {z90}. Muži odchádzajú v každom veku častejšie ako ženy.",
+      "values": {
+        "y": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "rok": {
+                  "lte": 2025
+                },
+                "vek": {
+                  "gte": 63,
+                  "lte": 95
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "miera_pct",
+              "expr": "100 * o / (s + o)",
+              "vars": {
+                "o": "odchody",
+                "s": "pocet"
+              }
+            }
+          ],
+          "column": "rok",
+          "agg": "max",
+          "fmt": "year"
+        },
+        "m65": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "rok": {
+                  "lte": 2025
+                },
+                "vek": {
+                  "gte": 63,
+                  "lte": 95
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "miera_pct",
+              "expr": "100 * o / (s + o)",
+              "vars": {
+                "o": "odchody",
+                "s": "pocet"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vek": 65,
+            "pohlavie": "Muži"
+          },
+          "column": "miera_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "z65": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "rok": {
+                  "lte": 2025
+                },
+                "vek": {
+                  "gte": 63,
+                  "lte": 95
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "miera_pct",
+              "expr": "100 * o / (s + o)",
+              "vars": {
+                "o": "odchody",
+                "s": "pocet"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vek": 65,
+            "pohlavie": "Ženy"
+          },
+          "column": "miera_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "m80": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "rok": {
+                  "lte": 2025
+                },
+                "vek": {
+                  "gte": 63,
+                  "lte": 95
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "miera_pct",
+              "expr": "100 * o / (s + o)",
+              "vars": {
+                "o": "odchody",
+                "s": "pocet"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vek": 80,
+            "pohlavie": "Muži"
+          },
+          "column": "miera_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "z80": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "rok": {
+                  "lte": 2025
+                },
+                "vek": {
+                  "gte": 63,
+                  "lte": 95
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "miera_pct",
+              "expr": "100 * o / (s + o)",
+              "vars": {
+                "o": "odchody",
+                "s": "pocet"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vek": 80,
+            "pohlavie": "Ženy"
+          },
+          "column": "miera_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "m90": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "rok": {
+                  "lte": 2025
+                },
+                "vek": {
+                  "gte": 63,
+                  "lte": 95
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "miera_pct",
+              "expr": "100 * o / (s + o)",
+              "vars": {
+                "o": "odchody",
+                "s": "pocet"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vek": 90,
+            "pohlavie": "Muži"
+          },
+          "column": "miera_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "z90": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "rok": {
+                  "lte": 2025
+                },
+                "vek": {
+                  "gte": 63,
+                  "lte": 95
+                }
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "miera_pct",
+              "expr": "100 * o / (s + o)",
+              "vars": {
+                "o": "odchody",
+                "s": "pocet"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vek": 90,
+            "pohlavie": "Ženy"
+          },
+          "column": "miera_pct",
+          "fmt": "pct",
+          "decimals": 1
+        }
+      },
       "dataset": "rrz_vek_druh",
       "x": "vek",
       "y": "miera_pct",
@@ -5534,7 +7488,70 @@
     "pilier2_sporitelia": {
       "type": "area-stacked",
       "title": "Koľko ľudí sporí v II. pilieri",
-      "subtitle": "Klientov II. piliera pribudlo od konca januára 2024 do konca októbra 2026 z 1,86 na 2,13 mil. Takmer celý prírastok pripadá na predvolenú investičnú stratégiu (z 660 tis. na 920 tis.); mimo nej je stále okolo 1,2 mil. ľudí.",
+      "subtitle": "Klientov II. piliera pribudlo od konca {m0} do konca {m1} {k0} na {k1}. Takmer celý prírastok pripadá na predvolenú investičnú stratégiu ({p0} na {p1}); mimo nej je stále okolo {o1} ľudí.",
+      "values": {
+        "m0": {
+          "column": "mesiac",
+          "agg": "first",
+          "fmt": "month",
+          "case": "gen"
+        },
+        "m1": {
+          "column": "mesiac",
+          "agg": "last",
+          "fmt": "month",
+          "case": "gen"
+        },
+        "k0": {
+          "column": "klienti",
+          "agg": "first",
+          "fmt": "num",
+          "divide": 1000000.0,
+          "decimals": 2,
+          "prep": "z"
+        },
+        "k0e": {
+          "column": "klienti",
+          "agg": "first",
+          "fmt": "num",
+          "scale": "mil",
+          "divide": 1000000.0,
+          "decimals": 2
+        },
+        "k1": {
+          "column": "klienti",
+          "agg": "last",
+          "fmt": "num",
+          "scale": "mil",
+          "divide": 1000000.0,
+          "decimals": 2
+        },
+        "p0": {
+          "column": "sporitelia_pis",
+          "agg": "first",
+          "fmt": "num",
+          "scale": "tis",
+          "divide": 1000.0,
+          "decimals": 0,
+          "prep": "z"
+        },
+        "p1": {
+          "column": "sporitelia_pis",
+          "agg": "last",
+          "fmt": "num",
+          "scale": "tis",
+          "divide": 1000.0,
+          "decimals": 0
+        },
+        "o1": {
+          "column": "sporitelia_mimo_pis",
+          "agg": "last",
+          "fmt": "num",
+          "scale": "mil",
+          "divide": 1000000.0,
+          "decimals": 1
+        }
+      },
       "dataset": "pilier2_sporitelia",
       "x": "mesiac",
       "y": "pocet",
@@ -5584,7 +7601,125 @@
     "pilier2_aktiva": {
       "type": "bar-stacked",
       "title": "Majetok sporiteľov v II. pilieri",
-      "subtitle": "Majetok vzrástol zo 17,1 mld. € (koniec 2024) na 22,2 mld. € (27. 11. 2026). Negarantované fondy pribrali 6,1 mld. € (z 12,3 na 18,4 mld. €), garantované dlhopisové majú o 1,1 mld. € menej (3,8 mld. € oproti 4,9 mld. €).",
+      "subtitle": "Majetok vzrástol {a0} (koniec {y0}) na {a1} ({d1}). Negarantované fondy pribrali {ng} ({n0} na {n1}), garantované dlhopisové majú o {gd} menej ({g1} oproti {g0}).",
+      "values": {
+        "a0": {
+          "where": {
+            "datum": "first"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1,
+          "prep": "z"
+        },
+        "y0": {
+          "column": "datum",
+          "agg": "first",
+          "fmt": "year"
+        },
+        "a1": {
+          "where": {
+            "datum": "last"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1
+        },
+        "d1": {
+          "column": "datum",
+          "agg": "last",
+          "fmt": "date"
+        },
+        "ng": {
+          "where": {
+            "typ_fondov": "Negarantované"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "change",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1
+        },
+        "n0": {
+          "where": {
+            "typ_fondov": "Negarantované",
+            "datum": "first"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "sum",
+          "fmt": "num",
+          "divide": 1000,
+          "decimals": 1,
+          "prep": "z"
+        },
+        "n0e": {
+          "where": {
+            "typ_fondov": "Negarantované",
+            "datum": "first"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1
+        },
+        "n1": {
+          "where": {
+            "typ_fondov": "Negarantované",
+            "datum": "last"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1
+        },
+        "gd": {
+          "where": {
+            "typ_fondov": "Garantované dlhopisové"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "change",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1,
+          "abs": true
+        },
+        "g1": {
+          "where": {
+            "typ_fondov": "Garantované dlhopisové",
+            "datum": "last"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1
+        },
+        "g0": {
+          "where": {
+            "typ_fondov": "Garantované dlhopisové",
+            "datum": "first"
+          },
+          "column": "aktiva_mil_eur",
+          "agg": "sum",
+          "fmt": "eur",
+          "scale": "mld",
+          "divide": 1000,
+          "decimals": 1
+        }
+      },
       "dataset": "pilier2_aktiva",
       "x": "stav",
       "y": "aktiva_mil_eur",
