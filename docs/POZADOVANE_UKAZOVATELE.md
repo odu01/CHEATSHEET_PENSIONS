@@ -401,7 +401,12 @@ sirotský za celé obdobie —, prúd chýba. Kontrola: starobný 2025 = 1 071 4
 
 ## Čo treba dodať
 
-Nič — všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS
+Hárok `Web_prechody` z exportu zo Staty: presná matica prechodov osôb medzi stavom
+na začiatku a na konci obdobia (zadanie `docs/STATA_EXPORT_PRECHODY.md`). Nahradí
+dopočet „zostali“ z mesačných súčtov, ktorý je len spodnou hranicou a pri
+predčasnom a sirotskom vychádza záporne.
+
+Inak všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS
 (po novom prehľade prepísať riadky v `data/vstup/pilier2_*.csv`). Po novom reporte stačí
 spustiť výťahy a import (`CLAUDE.md`, „Príkazy") a prepočítať podnadpisy a kontrolné
 čísla, ktoré `npm run validate` označí. Zadanie exportu je v

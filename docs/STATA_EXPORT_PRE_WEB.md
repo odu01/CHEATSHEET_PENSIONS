@@ -2,6 +2,8 @@
 
 > **Stav (12/2026):** export dodaný (`03_Export_Web.do`, stav 2026 = september) a
 > zapojený — výťah `data/zdroj/RRZ_web_agregaty.xlsx`, `tools/extract_rrz_web.py`.
+> Doplnok — presné prechody medzi druhmi (hárok `Web_prechody`) — je samostatné
+> zadanie v `docs/STATA_EXPORT_PRECHODY.md`.
 
 > **Ako použiť.** Celý tento súbor vlož do AI spolu so svojím do-filom, ktorý
 > vyrába manažérsky report (Excel). Zadanie pre AI je v časti *Úloha* a všetko
