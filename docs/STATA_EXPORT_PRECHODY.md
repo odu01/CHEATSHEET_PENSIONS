@@ -1,7 +1,11 @@
 # Zadanie pre AI: presné prechody medzi druhmi dôchodku (hárok `Web_prechody`)
 
-> **Stav (12/2026):** zadané, čaká na dodanie. Doplnok k exportu pre web
-> (`03_Export_Web.do`, `docs/STATA_EXPORT_PRE_WEB.md`).
+> **Stav (12/2026):** dodané (export z 10. 12. 2026) a zapojené — hárky
+> `Web_prechody` a `Web_prechodni` sú vo výťahu `data/zdroj/RRZ_web_agregaty.xlsx`,
+> import z nich vyrába `data/rrz_prechody.csv` a `data/rrz_prechodni.csv`. Dáta nemajú
+> dátum úmrtia, preto zostal stav `odchod`. Kontroly 1, 2 a 4 (horná hranica) sedia;
+> pri kontrole 3 má obdobie 12/2025 → 09/2026 o 62 starobných a 51 vdovských príchodov
+> viac než súčet `New_*` a sirotský sa líši (osoby vs. dávky), import to vypisuje.
 
 > **Ako použiť.** Celý tento súbor vlož do AI spolu s do-filom `03_Export_Web.do`
 > a s časťou do-filu reportu, ktorá vyrába hárky `New_*` a

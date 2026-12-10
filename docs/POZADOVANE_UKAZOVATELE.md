@@ -399,14 +399,23 @@ sirotský za celé obdobie —, prúd chýba. Kontrola: starobný 2025 = 1 071 4
 
 ---
 
+## Dávka 17 (dodané 2026-12, presné prechody osôb)
+
+Export zo Staty z 10. 12. 2026 priniesol hárky `Web_prechody` (matica osôb medzi
+stavom v prvom a poslednom mesiaci obdobia) a `Web_prechodni` (druh poberaný len
+počas obdobia). Diagram *Kto sa kam presunul* už nestojí na dopočte: uzly sú počty
+osôb, „zostali“ sú presné aj pri predčasnom a sirotskom, odchody sú z dát. Podnadpis
+uvádza za posledný celý rok prechody z predčasného na starobný a tých, čo predčasný
+poberali len časť roka. Kontroly: stavy osôb = počty dávok v reporte (vlastné
+dôchodky a vdovský presne, sirotský v 01/2024 o 2 431 menej osôb než dávok), príchody
+nanajvýš mesačný prílev z `New_*` s toleranciou 0,5 % (12/2025 → 09/2026 je
+v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
+
+---
+
 ## Čo treba dodať
 
-Hárok `Web_prechody` z exportu zo Staty: presná matica prechodov osôb medzi stavom
-na začiatku a na konci obdobia (zadanie `docs/STATA_EXPORT_PRECHODY.md`). Nahradí
-dopočet „zostali“ z mesačných súčtov, ktorý je len spodnou hranicou a pri
-predčasnom a sirotskom vychádza záporne.
-
-Inak všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS
+Všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS
 (po novom prehľade prepísať riadky v `data/vstup/pilier2_*.csv`). Po novom reporte stačí
 spustiť výťahy a import (`CLAUDE.md`, „Príkazy") a prepočítať podnadpisy a kontrolné
 čísla, ktoré `npm run validate` označí. Zadanie exportu je v

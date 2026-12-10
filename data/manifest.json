@@ -1395,15 +1395,19 @@
     },
     "rrz_prechody": {
       "file": "data/rrz_prechody.csv",
-      "label": "Prechody medzi stavmi po rokoch",
-      "unit": "dávok",
+      "label": "Prechody osôb medzi druhmi dôchodku po rokoch",
+      "unit": "osôb",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "01/2024 → 12/2024, 12/2024 → 12/2025, 12/2025 → 09/2026",
-      "note": "Prílev z neaktivity a prechody medzi druhmi sú z manažérskeho prehľadu RRZ. Odchody sú dopočítané: stav na začiatku + prílev − prechody do iných druhov − stav na konci. Zo starobného dôchodku je odchod takmer výlučne úmrtie (dopočet sa s počtom odchodov v prehľade zhoduje takmer presne); pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia) od seba oddeliť nedajú. Zostali v druhu = stav na konci − prílev (spodná hranica; keď vyjde záporne, riadok chýba).",
+      "note": "Stav každej osoby v prvom a v poslednom mesiaci obdobia, zvlášť vo vlastnom dôchodku (starobný, predčasný, invalidné), vo vdovskom/vdoveckom a v sirotskom dôchodku — kto poberá vlastný aj vdovský, je v oboch. Odchod znamená, že osoba v poslednom mesiaci obdobia druh nepoberá: úmrtie, zánik nároku aj prerušenie výplaty (dáta nemajú dátum úmrtia; zo starobného je to takmer výlučne úmrtie). Kto druh poberal len medzi prvým a posledným mesiacom, v matici nie je (dataset „Druh poberaný len počas obdobia“). Pri sirotskom sa počítajú osoby, kým počty na stránke Počty sú dávky: v januári 2024 je osôb o 2 431 menej než dávok, v decembri 2024 o 41, od decembra 2025 sa zhodujú.",
       "columns": {
         "obdobie": {
           "type": "string",
           "label": "Obdobie"
+        },
+        "rok": {
+          "type": "year",
+          "label": "Celý kalendárny rok (december → december), inak prázdne"
         },
         "vrstva_od": {
           "type": "int",
@@ -1423,12 +1427,12 @@
         },
         "pocet": {
           "type": "int",
-          "label": "Počet dávok",
+          "label": "Počet osôb",
           "measure": true
         },
-        "zdroj": {
+        "tok": {
           "type": "string",
-          "label": "Z reportu alebo dopočítané"
+          "label": "Tok"
         }
       },
       "checks": [
@@ -1440,9 +1444,9 @@
             "stav_od": "Predčasný",
             "stav_do": "Starobný"
           },
-          "equals": 19433,
+          "equals": 15879,
           "tolerance": 0.0001,
-          "note": "Prechody z predčasného na starobný v roku 2025 podľa reportu."
+          "note": "Osoby, ktoré v 12/2024 poberali predčasný a v 12/2025 starobný."
         },
         {
           "kind": "sum",
@@ -1451,9 +1455,9 @@
             "obdobie": "Spolu II/2024 – IX/2026",
             "stav_od": "Bez dôchodku"
           },
-          "equals": 175867,
+          "equals": 171373,
           "tolerance": 0.0001,
-          "note": "Súčet za celé obdobie = súčet troch období (prílev do vlastných dôchodkov z neaktivity; vdovský a sirotský majú vlastný zdroj „Nový pozostalostný“)."
+          "note": "Noví poberatelia vlastného dôchodku: v 01/2024 bez vlastného dôchodku, v 09/2026 s ním."
         },
         {
           "kind": "sum",
@@ -1463,11 +1467,38 @@
             "stav_od": "Starobný",
             "stav_do": "Starobný"
           },
-          "equals": 1071487,
+          "equals": 1071552,
           "tolerance": 0.0001,
-          "note": "Zostali v starobnom 2025 = stav 12/2024 (1 113 714) − zomretí (42 227)."
+          "note": "Zostali v starobnom 2025 = 1 113 714 v 12/2024 − 42 155 odchodov − 7 prechodov na iný druh."
         }
       ]
+    },
+    "rrz_prechodni": {
+      "file": "data/rrz_prechodni.csv",
+      "label": "Druh poberaný len počas obdobia",
+      "unit": "osôb",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "01/2024 → 12/2024, 12/2024 → 12/2025, 12/2025 → 09/2026",
+      "note": "Osoby, ktoré druh poberali aspoň v jednom mesiaci obdobia, ale ani v prvom, ani v poslednom mesiaci (napr. predčasný od marca, od novembra už starobný). V prúdovom diagrame nie sú — ten porovnáva len prvý a posledný mesiac.",
+      "columns": {
+        "obdobie": {
+          "type": "string",
+          "label": "Obdobie"
+        },
+        "rok": {
+          "type": "year",
+          "label": "Celý kalendárny rok (december → december), inak prázdne"
+        },
+        "druh": {
+          "type": "string",
+          "label": "Druh dôchodku"
+        },
+        "pocet": {
+          "type": "int",
+          "label": "Počet osôb",
+          "measure": true
+        }
+      }
     },
     "rrz_rozdelenie_pasma": {
       "file": "data/rrz_rozdelenie_pasma.csv",
@@ -3536,6 +3567,47 @@
       "type": "sankey",
       "minWidth": 660,
       "title": "Kto sa kam presunul",
+      "subtitle": "V roku {r} prešlo z predčasného na starobný {ps} ľudí a {pp} v predčasnom zostalo. Ďalších {pt} poberalo predčasný len časť roka — na začiatku ani na konci roka nie, preto v diagrame nie sú.",
+      "values": {
+        "r": {
+          "where": {
+            "rok": "last"
+          },
+          "column": "rok",
+          "agg": "first",
+          "fmt": "year"
+        },
+        "ps": {
+          "where": {
+            "rok": "last",
+            "stav_od": "Predčasný",
+            "stav_do": "Starobný"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "pp": {
+          "where": {
+            "rok": "last",
+            "stav_od": "Predčasný",
+            "stav_do": "Predčasný"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "pt": {
+          "dataset": "rrz_prechodni",
+          "where": {
+            "rok": "last",
+            "druh": "Predčasný"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        }
+      },
       "dataset": "rrz_prechody",
       "source": "stav_od",
       "target": "stav_do",
@@ -3552,8 +3624,8 @@
       "frameLabel": "Obdobie",
       "frameMark": false,
       "toggle": {
-        "column": "zdroj",
-        "value": "dopočítané: zostali v druhu",
+        "column": "tok",
+        "value": "Zostali v druhu",
         "label": "Ukázať aj tých, čo v druhu zostali",
         "default": true
       },
@@ -3596,7 +3668,7 @@
         "Odchody"
       ],
       "nodePad": 18,
-      "unit": "dávok",
+      "unit": "osôb",
       "decimals": 0,
       "size": "xxl",
       "span": 12,
@@ -3605,7 +3677,7 @@
         "stav_od",
         "stav_do",
         "pocet",
-        "zdroj"
+        "tok"
       ],
       "sortKey": "pocet",
       "sortDir": "desc",
@@ -3613,15 +3685,16 @@
         "obdobie": "Obdobie",
         "stav_od": "Odkiaľ",
         "stav_do": "Kam",
-        "pocet": "Dávok",
-        "zdroj": "Zdroj"
+        "pocet": "Osôb",
+        "tok": "Tok"
       },
       "note": [
-        "Ako čítať — vľavo je stav na začiatku obdobia a noví poberatelia, vpravo stav na konci a odchody; šírka prúdu je počet dávok. Posuvníkom sa vyberá obdobie: 2024 (prílev február – december), 2025, 2026 (január – september).",
-        "Zostali — uzly vľavo a vpravo sú stavy dávok na začiatku a na konci obdobia (súčet stĺpca je viac než počet ľudí — vdovský a sirotský sa poberá popri inom dôchodku).",
-        "Bez dôchodku — „noví v systéme“: ľudia, ktorí predtým nepoberali žiadny z týchto dôchodkov.",
-        "Nový pozostalostný — nový vdovský alebo sirotský dôchodok. Poberá sa popri inom dôchodku, takže nový poberateľ môže mať aj vlastný dôchodok.",
-        "Odchody — zo starobného dôchodku je odchod takmer výlučne úmrtie. Pri ostatných druhoch sa úmrtie a zánik nároku (napr. sirotský po skončení štúdia, vdovský po roku) oddeliť nedajú."
+        "Ako čítať — vľavo je stav na začiatku obdobia a noví poberatelia, vpravo stav na konci a odchody; šírka prúdu je počet osôb. Posuvníkom sa vyberá obdobie: 2024 (zmeny február – december), 2025, 2026 (január – september).",
+        "Presne podľa osôb — porovnáva sa, čo každá osoba poberala v prvom a v poslednom mesiaci obdobia. Kto počas neho prešiel viacerými druhmi (bez dôchodku → predčasný → starobný), je v diagrame raz, podľa začiatku a konca.",
+        "Zostali — vdovský a sirotský sa poberá popri vlastnom dôchodku a sledujú sa zvlášť: kto má starobný aj vdovský, je v oboch, takže súčet stĺpca je viac než počet ľudí.",
+        "Bez dôchodku — ľudia, ktorí na začiatku obdobia nepoberali žiadny vlastný dôchodok (mohli poberať vdovský). Nový pozostalostný — nový vdovský alebo sirotský dôchodok; nový poberateľ môže mať aj vlastný dôchodok.",
+        "Odchody — osoba v poslednom mesiaci obdobia druh nepoberá. Dáta nemajú dátum úmrtia: zo starobného je to takmer výlučne úmrtie, pri ostatných druhoch úmrtie alebo zánik nároku (sirotský po skončení štúdia, vdovský po roku); za odchod sa ráta aj prerušenie výplaty práve v poslednom mesiaci.",
+        "Jednotky osôb za obdobie prešli zo starobného alebo predčasného na invalidný či predčasný dôchodok; podľa pravidiel by to nastať nemalo, v dátach sú ponechané."
       ],
       "transform": [
         {

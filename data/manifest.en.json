@@ -49,8 +49,6 @@
     "do 15": "under 15",
     "do 40": "under 40",
     "do 60": "under 60",
-    "dopočítané zo zmeny stavu": "derived from the change in stock",
-    "dopočítané: zostali v druhu": "derived: stayed in type",
     "Dávka určená pre nezaopatrené deti po zosnulom rodičovi, 40 % dôchodkových nárokov.": "Benefit for dependent children of a deceased parent; 40% of the parent's pension entitlement.",
     "dôchodkov": "pensions",
     "Dôchodkový príjem": "Pension income",
@@ -147,7 +145,6 @@
     "Priemerný starobný dôchodok": "Average old-age pension",
     "Priznáva sa po dovŕšení dôchodkového veku a získaní aspoň 15 rokov dôchodkového poistenia.": "Granted on reaching retirement age with at least 15 years of pension insurance.",
     "Príjmovo nadštandardný poistenec pred odchodom na penziu.": "An above-average earner shortly before retirement.",
-    "report": "report",
     "Reálne": "Real",
     "Reálny dôchodok": "Real pension",
     "rok 2025, všetky druhy dávok": "2025, all benefit types",
@@ -214,7 +211,11 @@
     "Široká definícia": "Broad definition",
     "Špecialisti, manažment (odvody z vyšších vymeriavacích základov).": "Specialists, management (contributions from higher assessment bases).",
     "Štátne dávky": "State benefits",
-    "Ženy": "Women"
+    "Ženy": "Women",
+    "Nový poberateľ": "New recipient",
+    "Prechod medzi druhmi": "Move between types",
+    "Zostali v druhu": "Stayed in type",
+    "Odchod": "Exit"
   },
   "pages": {
     "prehlad": {
@@ -513,20 +514,22 @@
     },
     "prechody_sankey": {
       "title": "Who moved where",
+      "subtitle": "In {r}, {ps} people moved from early old-age to old-age pension and {pp} stayed on early old-age pension. Another {pt} drew early old-age pension for only part of the year — neither at its start nor at its end — so they are not in the diagram.",
       "frameLabel": "Period",
       "note": [
-        "How to read — on the left are the stock at the start of the period and new recipients, on the right the stock at the end and exits; the width of each flow is the number of benefits. The slider selects the period: 2024 (inflow February – December), 2025, 2026 (January – September).",
-        "Stayed — the nodes on the left and right are the stocks of benefits at the start and end of the period (a column sums to more than the number of people — widow's and orphan's pensions are drawn alongside another pension).",
-        "No pension — “new to the system”: people who previously drew none of these pensions.",
-        "New survivor's — a new widow's or orphan's pension. It is drawn alongside another pension, so a new recipient may also have their own pension.",
-        "Exits — exit from the old-age pension is almost exclusively death. For other types, death and end of entitlement (e.g. orphan's pension after studies end, widow's pension after one year) cannot be separated."
+        "How to read — on the left are the stock at the start of the period and new recipients, on the right the stock at the end and exits; the width of each flow is the number of persons. The slider selects the period: 2024 (changes February – December), 2025, 2026 (January – September).",
+        "Exact, by person — what each person drew in the first and in the last month of the period is compared. Someone who passed through several types during it (no pension → early old-age → old-age) appears once, by start and end.",
+        "Stayed — widow's and orphan's pensions are drawn alongside one's own pension and are tracked separately: someone with an old-age and a widow's pension is in both, so a column sums to more than the number of people.",
+        "No pension — people who drew no pension of their own at the start of the period (they may have drawn a widow's pension). New survivor's — a new widow's or orphan's pension; a new recipient may also have their own pension.",
+        "Exits — the person does not draw that type in the last month of the period. The data have no date of death: exits from the old-age pension are almost exclusively deaths, for other types death or end of entitlement (orphan's pension after studies end, widow's pension after one year); a suspension of payment in exactly the last month also counts as an exit.",
+        "A handful of persons per period moved from old-age or early old-age pension to disability or early old-age pension; under the rules this should not happen, and they are kept in the data."
       ],
       "labels": {
         "obdobie": "Period",
         "stav_od": "From",
         "stav_do": "To",
-        "pocet": "Benefits",
-        "zdroj": "Source"
+        "pocet": "Persons",
+        "tok": "Flow"
       },
       "layerLabels": [
         "From",
@@ -1934,12 +1937,15 @@
       }
     },
     "rrz_prechody": {
-      "label": "Transitions between states by year",
+      "label": "Transitions of persons between pension types by year",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "note": "Inflow from inactivity and transitions between types are from the CBR management overview. Exits are derived: opening stock + inflow − transitions to other types − closing stock. Exits from the old-age pension are almost exclusively deaths (the derived figure matches the number of exits in the overview almost exactly); for other types, death and end of entitlement (e.g. orphan's pension after the end of studies) cannot be separated. Stayed in type = closing stock − inflow (a lower bound; where it comes out negative, the row is missing).",
+      "note": "The status of each person in the first and in the last month of the period, separately for their own pension (old-age, early old-age, disability), for widow's/widower's and for orphan's pension — someone drawing their own and a widow's pension is in both. An exit means that the person does not draw that type in the last month of the period: death, end of entitlement or suspension of payment (the data have no date of death; for the old-age pension it is almost exclusively death). Anyone who drew a type only between the first and the last month is not in the matrix (dataset “Type drawn only during the period”). For orphan's pensions persons are counted, whereas the figures on the Counts page are benefits: in January 2024 there are 2,431 fewer persons than benefits, in December 2024 41 fewer, and from December 2025 they match.",
       "columns": {
         "obdobie": {
           "label": "Period"
+        },
+        "rok": {
+          "label": "Full calendar year (December → December), otherwise empty"
         },
         "vrstva_od": {
           "label": "Source layer (0)"
@@ -1954,10 +1960,29 @@
           "label": "To"
         },
         "pocet": {
-          "label": "Number of benefits"
+          "label": "Number of persons"
         },
-        "zdroj": {
-          "label": "From report or derived"
+        "tok": {
+          "label": "Flow"
+        }
+      }
+    },
+    "rrz_prechodni": {
+      "label": "Type drawn only during the period",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "note": "Persons who drew a type in at least one month of the period, but neither in the first nor in the last month (e.g. early old-age pension from March, old-age pension from November). They are not in the flow diagram, which compares only the first and the last month.",
+      "columns": {
+        "obdobie": {
+          "label": "Period"
+        },
+        "rok": {
+          "label": "Full calendar year (December → December), otherwise empty"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pocet": {
+          "label": "Number of persons"
         }
       }
     },

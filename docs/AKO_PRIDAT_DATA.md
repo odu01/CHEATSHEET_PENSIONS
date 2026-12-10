@@ -187,7 +187,7 @@ v prehliadači nad tými istými riadkami ako graf a `npm run validate` každú
 |---|---|
 | `dataset` | iný dataset než view (inak dataset view) |
 | `transform` | transformácie ako vo view, pred filtrom |
-| `where` | filter; `"first"`, `"last"`, `"lastFull"` = prvá, posledná, posledná celá hodnota stĺpca (mesiac, rok) — veta drží krok s reportom |
+| `where` | filter; `"first"`, `"last"` = prvá a posledná hodnota stĺpca (mesiac, rok) — veta drží krok s reportom; `"lastFull"` = posledná číselná hodnota, teda posledný celý rok v stĺpci z transformácie `year` s `partial: true` (neúplný rok je tam text) |
 | `column`, `agg` | stĺpec a agregácia: `sum`, `mean`, `min`, `max`, `count`, `first`, `last`, `growth` (rast v %), `change`, `argmax`/`argmin` s `of` (ktorý riadok má najviac) |
 | `by` + `then` | najprv agregovať po skupinách, potom cez skupiny |
 | `expr` | výraz nad skôr spočítanými kľúčmi: `"(kon / zac - 1) * 100"` |
@@ -514,17 +514,19 @@ uzly, takže „zostal v tom istom stave" je viditeľný prúd a nie skrytý zvy
 Vrstvu určuje `layers` — dva stĺpce s časom. Reťazenie na tri a viac stĺpcov
 funguje samo: stačí do súboru pridať riadky za ďalší rok.
 
-Diagram na stránke *Pohyb v čase* obdobia prepína posuvníkom (`frame`); posledná
-snímka je súčet za celé obdobie, lebo text („Spolu …“) sa radí za roky. Odchody,
-ktoré report nemá, sú dopočítané zo zmeny stavu (`tools/import_rrz.py`, `prechody`)
-— stĺpec `zdroj` to v tabuľke priznáva.
+Diagram na stránke *Pohyb v čase* obdobia prepína posuvníkom (`frame`). Stojí na
+presnej matici osôb z exportu Staty (`Web_prechody`, zadanie
+`docs/STATA_EXPORT_PRECHODY.md`): čo každá osoba poberala v prvom a v poslednom
+mesiaci obdobia. Import (`tools/import_rrz.py`, `prechody`) ju overí proti stavom
+dávok a mesačnému prílevu z reportu. Kto druh poberal len medzi tými dvoma mesiacmi,
+v matici nie je — je v `data/rrz_prechodni.csv` a v podnadpise diagramu. Súčet za
+celé obdobie („Spolu …“) je v súbore, posuvník ho filtrom vynecháva.
 
-Kto v druhu **zostal**, je dopočítaný zvyšok (stav na konci − prílev, spodná hranica)
-a kreslí sa ako prúd z druhu do toho istého druhu. Je desaťkrát širší než všetok
-pohyb, preto je bledší (`"stayOpacity": 0.16`) a dá sa vypnúť prepínačom:
+Kto v druhu **zostal**, je prúd z druhu do toho istého druhu. Je desaťkrát širší
+než všetok pohyb, preto je bledší (`"stayOpacity": 0.16`) a dá sa vypnúť prepínačom:
 
 ```json
-"toggle": { "column": "zdroj", "value": "dopočítané: zostali v druhu",
+"toggle": { "column": "tok", "value": "Zostali v druhu",
             "label": "Ukázať aj tých, čo v druhu zostali", "default": true }
 ```
 

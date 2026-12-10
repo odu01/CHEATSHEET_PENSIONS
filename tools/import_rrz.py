@@ -906,37 +906,82 @@ def novopriznane(det) -> None:
     write_csv("rrz_novopriznane.csv", ["mesiac", "druh", "povod", "pocet"], rows)
 
 
-# Hodnota stĺpca `zdroj` pri prúde „zostali v druhu" — prepínač v manifeste ju
-# skrýva podľa tohto textu, takže zmena tu = zmena v `toggle` pri prechody_sankey.
-ZOSTALI = "dopočítané: zostali v druhu"
+# Hodnota stĺpca `tok` pri prúde „zostali v druhu" — prepínač v manifeste ju skrýva
+# podľa tohto textu, takže zmena tu = zmena v `toggle` pri prechody_sankey.
+ZOSTALI = "Zostali v druhu"
 # Zdroj prílevu do pozostalostných dôchodkov (namiesto „Bez dôchodku").
-POZOSTALOSTNE = ("Vdovský/vdovecký", "Sirotský")
 NOVY_NAROK = "Nový pozostalostný"
+# Kódy exportu Web_prechody → stavy na webe (rovnaké mená ako STAV_DRUH).
+STAV_WEB = {"sd": "Starobný", "psd": "Predčasný", "inv_do70": "Invalidný do 70 %",
+            "inv_nad70": "Invalidný nad 70 %", "vd": "Vdovský/vdovecký", "sir": "Sirotský"}
+SKUPINY_PRECHODOV = ["vlastny", "vd", "sir"]
+PORADIE_STAVOV = ["bez", "sd", "psd", "inv_do70", "inv_nad70", "vd", "sir", "odchod"]
+RIM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 
 
-def prechody(det) -> None:
-    """Prechody medzi stavmi po rokoch → rrz_prechody.csv (prúdový diagram).
+def nazov_obdobia(kod: str, od: int, do: int) -> str:
+    """Popis obdobia pre posuvník z mesiacov porovnania.
 
-    Prílev do každého druhu je z hárkov New_* (noví v systéme = z neaktivity, prechody
-    z predčasného a invalidných). Odchody zo stavu, ktoré hárky nemajú, sa dopočítajú
-    zo zmeny počtu dávok (Poc_davok_podla_druhu_doch_mes):
-        odchod = stav na začiatku + prílev − prechody do iných druhov − stav na konci.
-    Zo starobného je odchod takmer výlučne úmrtie („Zomretí"; za 2025 sa zhoduje
-    s počtom odchodov v reporte na 0,6 %), z ostatných druhov úmrtie alebo zánik nároku.
-    Kto v druhu zostal, je zvyšok tej istej rovnice:
-        zostali = stav na konci − prílev = stav na začiatku − prechody von − odchod.
-    Uzol vľavo je potom presne stav na začiatku, vpravo stav na konci. Kto do druhu
-    prišiel a v tom istom období z neho aj odišiel (predčasný → starobný v jednom roku),
-    je v prílevu aj v prechodoch von, takže „zostali" sú spodná hranica — nie počet
-    ľudí, ktorí v druhu boli celé obdobie. Čím dlhšie obdobie a kratší pobyt v druhu,
-    tým je hranica nižšia; keď vyjde záporne, prúd sa vynechá.
+    Zmeny sa udejú v mesiacoch od + 1 až do, preto popis začína mesiacom po `od`.
+    Vstup:  kod (str) — obdobie z exportu („2024“, „spolu“); od, do (int) — RRRRMM
+    Výstup: str
+    Príklad: nazov_obdobia("2024", 202401, 202412) → „2024 (II. – XII.)“;
+             ("2025", 202412, 202512) → „2025“; ("spolu", 202401, 202609) →
+             „Spolu II/2024 – IX/2026“
+    """
+    y0, m0 = divmod(od, 100)
+    y1, m1 = divmod(do, 100)
+    sy, sm = (y0 + 1, 1) if m0 == 12 else (y0, m0 + 1)
+    if kod == "spolu":
+        return f"Spolu {RIM[sm]}/{sy} – {RIM[m1]}/{y1}"
+    if sm == 1 and m1 == 12:
+        return str(y1)
+    return f"{y1} ({RIM[sm]}. – {RIM[m1]}.)"
 
-    Obdobia: 01/2024 → 12/2024 (prílev II. – XII.), 12/2024 → 12/2025, 12/2025 → posledný
-    mesiac a súčet za celé obdobie (počet prechodov, jeden človek ich môže mať viac).
 
-    Vstup:  det — výťah; New_*, Poc_davok_podla_druhu_doch_mes
-    Výstup: žiadny; CSV obdobie × odkiaľ × kam → počet osôb (+ či je to z reportu)
-    Príklad: 2025, Predčasný → Starobný: 19 433; Predčasný → Predčasný (zostali): 19 243
+def cely_rok(od: int, do: int) -> int | str:
+    """Rok, ak obdobie pokrýva celý kalendárny rok (december → december), inak prázdne.
+
+    Podnadpis diagramu hovorí o poslednom celom roku (`"rok": "last"`), takže neúplný
+    prvý rok (január → december) ani rozbehnutý posledný rok sa doň nedostanú.
+    Vstup:  od, do (int) — RRRRMM
+    Výstup: int alebo ""
+    Príklad: cely_rok(202412, 202512) → 2025; cely_rok(202512, 202609) → ""
+    """
+    return do // 100 if od % 100 == 12 and do == (od // 100 + 1) * 100 + 12 else ""
+
+
+def prechody(det, web) -> None:
+    """Presné prechody osôb medzi druhmi → rrz_prechody.csv a rrz_prechodni.csv.
+
+    Zdroj je matica z exportu Staty (Web_prechody, zadanie docs/STATA_EXPORT_PRECHODY.md):
+    stav každej osoby v prvom a v poslednom mesiaci obdobia, zvlášť vo vlastnom
+    dôchodku (starobný, predčasný, invalidné), vo vdovskom a v sirotskom. Jednotka je
+    osoba × skupina, takže kto poberá starobný aj vdovský, je v oboch.
+        bez → druh       nový poberateľ (pri vdovskom a sirotskom „Nový pozostalostný“)
+        druh → iný druh  prechod;  druh → ten istý  zostali;  druh → odchod  odchod
+    Odchod = v poslednom mesiaci obdobia osoba druh nepoberá: úmrtie, zánik nároku aj
+    prerušenie výplaty (dáta nemajú dátum úmrtia). Zo starobného je to takmer výlučne
+    úmrtie (2025: 42 155 oproti 41 970 odchádzajúcim v reporte).
+
+    Obmedzenie: porovnávajú sa dva mesiace. Kto druh poberal len medzi nimi, v matici
+    nie je (Web_prechodni → rrz_prechodni.csv); viac prechodov sa zlúči do jedného
+    (bez → predčasný → starobný v jednom roku je bez → starobný).
+
+    Kontroly proti reportu (keď report pokrýva oba mesiace obdobia):
+      1, 2  stav na začiatku a na konci = počet dávok v Poc_davok_podla_druhu_doch_mes
+            (pri sirotskom smie byť osôb menej než dávok — rozdiel sa vypíše);
+      3     prišli z iného stavu ≤ súčet mesačného prílevu z hárkov New_*;
+      4     stav na konci − prílev ≤ zostali ≤ min(stav na začiatku, stav na konci).
+    Pri 3 a dolnej hranici 4 je tolerancia 0,5 % prílevu (export a New_* sa o desiatky
+    osôb rozchádzajú); pri sirotskom sa len vypíšu — export počíta osoby, report dávky.
+
+    Vstup:  det — výťah reportu (Poc_davok_podla_druhu_doch_mes, New_*);
+            web — výťah exportu (Web_prechody, Web_prechodni)
+    Výstup: žiadny; CSV obdobie × odkiaľ × kam → počet osôb, a obdobie × druh → počet
+            osôb, ktoré druh poberali len počas obdobia
+    Príklad: 2025, Predčasný → Starobný: 15 879; Predčasný → Predčasný: 22 796;
+             len počas roka 2025 v predčasnom: 3 575
     """
     stav = {}
     for r_ in list(det["Poc_davok_podla_druhu_doch_mes"].iter_rows(values_only=True))[1:]:
@@ -945,59 +990,88 @@ def prechody(det) -> None:
     prilev = {}
     for harok, (ciel, povody) in PRILEV.items():
         for r_ in list(det[harok].iter_rows(values_only=True))[1:]:
-            if r_[0] is None:
-                continue
-            mes = r_[0].strftime("%Y-%m")
-            for povod, v in zip(povody, r_[1:5]):
-                if povod and num(v):
-                    key = (mes, povod, ciel)
-                    prilev[key] = prilev.get(key, 0) + int(num(v))
-    # Obdobia z dát: prvý rok od februára (prílev sa ráta voči predošlému mesiacu),
-    # celé roky december → december, posledný rok po posledný mesiac v dátach a súčet
-    # za celé obdobie — posuvník ho dá na koniec (písmeno sa radí za číslice).
-    rim = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
-    prvy, posledny = min(stav), max(stav)
-    r0, rn, mn = int(prvy[:4]), int(posledny[:4]), int(posledny[5:7])
-    obdobia = [(f"{r0} (II. – XII.)", prvy, f"{r0}-12")]
-    for rok in range(r0 + 1, rn + 1):
-        if rok < rn or mn == 12:
-            obdobia.append((str(rok), f"{rok - 1}-12", f"{rok}-12"))
-        else:
-            obdobia.append((f"{rok} (I. – {rim[mn]}.)", f"{rok - 1}-12", posledny))
-    obdobia.append((f"Spolu II/{r0} – {rim[mn]}/{rn}", prvy, posledny))
-    out = []
-    for nazov, od, do in obdobia:
-        if od not in stav or do not in stav:
+            if r_[0] is not None:
+                mes = r_[0].strftime("%Y-%m")
+                prilev[(mes, ciel)] = prilev.get((mes, ciel), 0) + sum(
+                    int(num(v) or 0) for povod, v in zip(povody, r_[1:5]) if povod)
+
+    riadky_ = web_riadky(web, "Web_prechody")
+    obdobia = {}
+    for x in riadky_:
+        obdobia.setdefault(x["obdobie"], (x["mesiac_od"], x["mesiac_do"]))
+    poradie_o = sorted(obdobia, key=lambda k: (k == "spolu", obdobia[k]))
+    mes_ = lambda m: f"{m // 100}-{m % 100:02d}"
+
+    for kod in poradie_o:
+        od, do = obdobia[kod]
+        m0, m1 = mes_(od), mes_(do)
+        if m0 not in stav or m1 not in stav:
+            print(f"  prechody {kod}: report nemá {m0} a {m1} — kontrola proti reportu vynechaná")
             continue
-        toky = {}
-        for (mes, povod, ciel), v in prilev.items():
-            if od < mes <= do:
-                toky[(povod, ciel)] = toky.get((povod, ciel), 0) + v
-        for (povod, ciel), v in sorted(toky.items()):
-            # Vdovský a sirotský sa poberá popri inom dôchodku: nový poberateľ
-            # často má vlastný dôchodok, takže „Bez dôchodku" by klamalo.
-            if povod == "Bez dôchodku" and ciel in POZOSTALOSTNE:
-                povod = NOVY_NAROK
-            out.append([nazov, 0, povod, 1, ciel, v, "report"])
-        for st, i in STAV_DRUH.items():
-            pri = sum(v for (p_, c_), v in toky.items() if c_ == st)
-            von = sum(v for (p_, c_), v in toky.items() if p_ == st)
-            odchod = stav[od][i] + pri - von - stav[do][i]
-            if odchod < 0:
-                sys.exit(f"prechody: {nazov} {st} — záporný odchod {odchod}, skontroluj hárky New_*.")
-            # Záporný zvyšok (predčasný 2024 a za celé obdobie — kto prišiel, do roka
-            # dvoch prejde na starobný; sirotský za celé obdobie) sa nekreslí:
-            # spodná hranica 0 nič nehovorí a nula by tvrdila, že nezostal nikto.
-            zostali = stav[do][i] - pri
-            assert zostali == stav[od][i] - von - odchod
-            if zostali > 0:
-                out.append([nazov, 0, st, 1, st, zostali, ZOSTALI])
+        P = [x for x in riadky_ if x["obdobie"] == kod]
+        for k, druh in STAV_WEB.items():
+            zac = sum(x["pocet"] for x in P if x["stav_od"] == k)
+            kon = sum(x["pocet"] for x in P if x["stav_do"] == k)
+            zostali = sum(x["pocet"] for x in P if x["stav_od"] == k and x["stav_do"] == k)
+            i = STAV_DRUH[druh]
+            for mes, osoby in ((m0, zac), (m1, kon)):
+                davky = stav[mes][i]
+                if druh == "Sirotský" and osoby < davky:
+                    print(f"  prechody {kod}: sirotský {mes} — {osoby} osôb, {davky} dávok "
+                          f"(rozdiel {davky - osoby})")
+                elif osoby != davky:
+                    sys.exit(f"prechody {kod}: {druh} {mes} — {osoby} osôb ≠ {davky} dávok v reporte.")
+            pri = sum(v for (mes, c_), v in prilev.items() if c_ == druh and m0 < mes <= m1)
+            # Kontrola 3 a dolná hranica 4 sú to isté tvrdenie: kto je v druhu na konci a
+            # nebol na začiatku, musel v niektorom mesiaci prísť. Pri rovnakej jednotke platí
+            # presne; export a hárky New_* sa ale o desiatky osôb rozchádzajú (starobný 2026:
+            # +62 pri zhodných stavoch), preto tolerancia 0,5 % prílevu s výpisom. Pri
+            # sirotskom export počíta osoby podľa identifikátora a report dávky (záznam
+            # môže kryť viac sirôt, zmena príjemcu je v exporte odchod + príchod) — len výpis.
+            if zostali > min(zac, kon):
+                sys.exit(f"prechody {kod}: {druh} — zostali {zostali} nad hornou hranicou {min(zac, kon)}.")
+            navyse = (kon - zostali) - pri
+            if navyse > 0:
+                sprava = (f"prišlo {kon - zostali} osôb, prílev v New_* {pri} (o {navyse} menej; "
+                          f"zostali {zostali} pod dolnou hranicou {kon - pri})")
+                if druh != "Sirotský" and navyse > 0.005 * pri:
+                    sys.exit(f"prechody {kod}: {druh} — {sprava}.")
+                print(f"  prechody {kod}: {druh} — {sprava}")
+
+    out = []
+    poradie_s = {s_: j for j, s_ in enumerate(PORADIE_STAVOV)}
+    for kod in poradie_o:
+        od, do = obdobia[kod]
+        nazov = nazov_obdobia(kod, od, do)
+        rok = cely_rok(od, do)
+        P = sorted((x for x in riadky_ if x["obdobie"] == kod),
+                   key=lambda x: (SKUPINY_PRECHODOV.index(x["skupina"]),
+                                  poradie_s[x["stav_od"]], poradie_s[x["stav_do"]]))
+        for x in P:
+            a, b = x["stav_od"], x["stav_do"]
+            if a == "bez":
+                odkial, tok = ("Bez dôchodku" if x["skupina"] == "vlastny" else NOVY_NAROK), "Nový poberateľ"
             else:
-                print(f"  prechody: {nazov} {st} — zostali by vyšlo {zostali}, prúd vynechaný")
-            ciel = "Zomretí" if st == "Starobný" else "Úmrtie alebo zánik nároku"
-            out.append([nazov, 0, st, 1, ciel, odchod, "dopočítané zo zmeny stavu"])
+                odkial = STAV_WEB[a]
+                tok = "Odchod" if b == "odchod" else ZOSTALI if a == b else "Prechod medzi druhmi"
+            if b == "odchod":
+                kam = "Zomretí" if a == "sd" else "Úmrtie alebo zánik nároku"
+            else:
+                kam = STAV_WEB[b]
+            out.append([nazov, rok, 0, odkial, 1, kam, x["pocet"], tok])
     write_csv("rrz_prechody.csv",
-              ["obdobie", "vrstva_od", "stav_od", "vrstva_do", "stav_do", "pocet", "zdroj"], out)
+              ["obdobie", "rok", "vrstva_od", "stav_od", "vrstva_do", "stav_do", "pocet", "tok"], out)
+
+    out = []
+    poradie_d = list(STAV_WEB)
+    for x in sorted(web_riadky(web, "Web_prechodni"),
+                    key=lambda x: (poradie_o.index(x["obdobie"]), poradie_d.index(x["druh"]))):
+        if x["obdobie"] not in obdobia:
+            sys.exit(f"Web_prechodni: obdobie {x['obdobie']} nie je vo Web_prechody.")
+        od, do = obdobia[x["obdobie"]]
+        out.append([nazov_obdobia(x["obdobie"], od, do), cely_rok(od, do),
+                    STAV_WEB[x["druh"]], x["pocet"]])
+    write_csv("rrz_prechodni.csv", ["obdobie", "rok", "druh", "pocet"], out)
 
 
 def doba_histogram(det) -> None:
@@ -1445,7 +1519,7 @@ def main() -> None:
                           if r_[0] is not None)
     web_rozdelenie(web, det, druhy_vyvoj, posledny_mesiac)
     davky_druh_pohlavie(det)
-    prechody(det)
+    prechody(det, web)
     novopriznane(det)
     web_novopriznani_priemer(web)
     sucasne_poberanie(det)

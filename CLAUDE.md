@@ -132,7 +132,7 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   krátení, s výsluhovým a s cudzinovým dôchodkom) spolu s rozkladom zmeny nákladov na starobné
   dôchodky, hárkami o pracujúcich dôchodcoch (`Prac_*`, bez vekovej skupiny
   55 – 59), mediánmi decilov, histogramom reálneho SD (na boxploty) a hárkami
-  `New_*` s prílevom do každého druhu podľa pôvodu (prúdový diagram prechodov;
+  `New_*` s prílevom do každého druhu podľa pôvodu (Novopriznané a kontrola prechodov;
   v `New_INVnad70` nesie čísla stĺpec „x", nadpis stĺpca C je chybný), dĺžkou
   poberania odchádzajúcich, ODP, krátením za II. pilier podľa roku priznania a
   poberateľmi podľa veku a druhu a priemerným POMB podľa roku priznania (priemery
@@ -141,8 +141,10 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   nezverejňujú.
 - Export Staty pre web (`03_Export_Web.do`, zadanie `docs/STATA_EXPORT_PRE_WEB.md`) je
   v `data/zdroj/RRZ_web_agregaty.xlsx`: percentily, pásma po 50 €, POMB, vek k stavu a
-  odchody, ODP novopriznaných a novopriznaní v reálnom vymedzení. Report aj export
-  sú k **septembru 2026**; import pri zhodnom mesiaci kontroluje, že sa zhodujú.
+  odchody, ODP novopriznaných, novopriznaní v reálnom vymedzení a presné prechody osôb
+  medzi druhmi (`Web_prechody`, `Web_prechodni`, zadanie `docs/STATA_EXPORT_PRECHODY.md`)
+  — z nich je prúdový diagram *Kto sa kam presunul*; jednotka sú osoby, nie dávky.
+  Report aj export sú k **septembru 2026**; import pri zhodnom mesiaci kontroluje, že sa zhodujú.
 - Report od 11/2026 má hárky `cheatsheet-statistiky` a `cheatsheet-parametre`;
   `extract_rrz_sheets.py` ich prijme pod oboma názvami. Obdobia posledného roka
   (prechody, rozklad, odchody) sa odvodzujú z dát, nie sú zapísané natvrdo — ale
