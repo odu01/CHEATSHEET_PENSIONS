@@ -1794,7 +1794,7 @@
       "label": "Working pensioner matrices: pension decile × earnings decile",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Share = percentage of all working pensioners in the given group (sex, age); the cells of one matrix sum to 100%. The matrices exclude pensioners who work only as self-employed (2026: 11,904) — they cover 114,592 of 126,496 working pensioners. Earnings deciles have fixed thresholds from the report (D1 up to €200) and are not equally sized.",
+      "note": "Share = percentage of all working pensioners in the given group (sex, age); the cells of one matrix sum to 100%. The matrices exclude pensioners who work only as self-employed (2026: 14,186) — they cover 111,474 of 125,660 working pensioners. Earnings deciles have fixed thresholds from the report (D1 up to €200) and are not equally sized.",
       "columns": {
         "rok": {
           "label": "Year"

@@ -1146,7 +1146,7 @@
       "unit": "%",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Podiel = percento všetkých pracujúcich dôchodcov danej skupiny (pohlavie, vek); bunky jednej matice dávajú spolu 100 %. Matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 11 904) — 114 592 z 126 496 pracujúcich. Decily pracovného príjmu majú pevné hranice z reportu (D1 do 200 €) a nie sú rovnako početné.",
+      "note": "Podiel = percento všetkých pracujúcich dôchodcov danej skupiny (pohlavie, vek); bunky jednej matice dávajú spolu 100 %. Matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 14 186) — 111 474 z 125 660 pracujúcich. Decily pracovného príjmu majú pevné hranice z reportu (D1 do 200 €) a nie sú rovnako početné.",
       "columns": {
         "rok": {
           "type": "year",
