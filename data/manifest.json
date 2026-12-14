@@ -6939,8 +6939,7 @@
         "pocet": "Noví poberatelia"
       },
       "note": [
-        "Výpočet — podľa reportu RRZ: nový poberateľ druhu je každý, kto ho v mesiaci poberá a v predošlom mesiaci nepoberal. Patria sem noví v systéme aj prechody z iného druhu — nový starobný dôchodca je aj ten, komu sa predčasný alebo invalidný dôchodok zmenil na starobný. Sociálna poisťovňa takýto prechod za nové priznanie nepočíta, preto vykazuje menej novopriznaných starobných dôchodkov.",
-        "Invalidné — prechod z druhého stupňa invalidity (do 70 % ↔ nad 70 %) je samostatná vrstva."
+        "Výpočet — nový poberateľ druhu je každý, kto ho v mesiaci poberá a v predošlom mesiaci nepoberal. Patria sem noví v systéme aj prechody z iného druhu — nový starobný dôchodca je aj ten, komu sa predčasný alebo invalidný dôchodok zmenil na starobný. Sociálna poisťovňa takýto prechod za nové priznanie nepočíta, preto vykazuje menej novopriznaných starobných dôchodkov."
       ]
     },
     "kat_mimo": {

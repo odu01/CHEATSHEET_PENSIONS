@@ -1034,8 +1034,7 @@
       "title": "Pensions granted per month",
       "yLabel": "new recipients per month",
       "note": [
-        "Calculation — following the CBR report: a new recipient of a pension type is anyone who receives it in a given month but did not in the previous month. This includes people new to the system as well as transitions from another type — a new old-age pensioner is also someone whose early old-age or disability pension was converted to an old-age pension. The Social Insurance Agency does not count such a transition as a new award, so it reports fewer newly granted old-age pensions.",
-        "Disability — a transition from the other degree of disability (up to 70% ↔ over 70%) is a separate layer."
+        "Calculation — a new recipient of a pension type is anyone who receives it in a given month but did not in the previous month. This includes people new to the system as well as transitions from another type — a new old-age pensioner is also someone whose early old-age or disability pension was converted to an old-age pension. The Social Insurance Agency does not count such a transition as a new award, so it reports fewer newly granted old-age pensions."
       ],
       "labels": {
         "mesiac": "Month",
