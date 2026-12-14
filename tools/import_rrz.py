@@ -185,7 +185,20 @@ def vstup_vystup(ws) -> None:
     write_csv("rrz_vstup_vystup.csv", ["rok", "smer", "pocet", "priemer_eur"], out)
 
 
-def kratenie(ws) -> None:
+def kratenie(ws, posledny_mesiac: str) -> None:
+    """Krátenie dôchodkov za II. pilier → rrz_kratenie.csv.
+
+    Vstup:  ws — hárok statistiky (blok „Krátenie dôchodkov za účasť v II. pilieri");
+            posledny_mesiac (str, "RRRR-MM") — posledný mesiac dát
+    Výstup: žiadny; CSV rok × druh → počet krátených, krátenie v % a €, úspora za
+            obdobie roka v dátach, počet mesiacov a úspora za celý rok
+    Príklad: 2026, Starobný dôchodok, 9 mesiacov → úspora 55,01 mil. €, celý rok
+             odhadom 55,01 · 12 / 9 = 73,35 mil. €
+    Obmedzenie: neúplný rok sa dopočíta trojčlenkou (× 12 / počet mesiacov). Počet
+    krátených počas roka rastie, takže chýbajúce mesiace by mali úsporu skôr vyššiu
+    než priemer doterajších — odhad je skôr dolná hranica.
+    """
+    rok_dat, mes_dat = int(posledny_mesiac[:4]), int(posledny_mesiac[5:7])
     top = find(ws, "Krátenie dôchodkov za účasť v II. pilieri")
     expect(ws, top + 2, 4, "Priemerné krátenie", "krátenie za II. pilier")
     out = []
@@ -193,13 +206,20 @@ def kratenie(ws) -> None:
         expect(ws, head, 1, druh, "krátenie za II. pilier")
         for i in range(3):
             row = head + 1 + i
-            out.append([int(ws.cell(row, 1).value), druh,
+            rok = int(ws.cell(row, 1).value)
+            if rok > rok_dat:
+                sys.exit(f"Krátenie za II. pilier: rok {rok} je po poslednom mesiaci dát {posledny_mesiac}.")
+            mesiacov = mes_dat if rok == rok_dat else 12
+            uspora = num(ws.cell(row, 6).value) / 1e6
+            obdobie = str(rok) if mesiacov == 12 else f"{rok} – odhad"
+            out.append([rok, obdobie, druh,
                         int(num(ws.cell(row, 2).value)),
                         r(num(ws.cell(row, 4).value)),
                         r(num(ws.cell(row, 5).value)),
-                        r(num(ws.cell(row, 6).value) / 1e6, 2)])
+                        r(uspora, 2), mesiacov, r(uspora * 12 / mesiacov, 2)])
     write_csv("rrz_kratenie.csv",
-              ["rok", "druh", "pocet", "kratenie_pct", "kratenie_eur", "uspora_mil_eur"], out)
+              ["rok", "obdobie", "druh", "pocet", "kratenie_pct", "kratenie_eur", "uspora_mil_eur",
+               "mesiacov", "uspora_rok_mil_eur"], out)
 
 
 def doba_poberania(ws) -> None:
@@ -555,6 +575,59 @@ def davky_mesacne(det, rocne: dict) -> None:
             sys.exit(f"Náklady {rok} {druh}: súčet mesiacov {za_rok.get((rok, druh), 0):.2f} "
                      f"≠ ročné {v:.2f} mil. € v hárku statistiky.")
     write_csv("rrz_davky_mesacne.csv", ["mesiac", "druh", "pocet", "priemer_eur", "naklady_mil_eur"], out)
+    return out
+
+
+# Druh v grafoch pohybu, krátko (rovnako ako filter druhu na stránke Novopriznané).
+KRATKY_DRUH = {"Starobný dôchodok": "Starobný", "Predčasný dôchodok": "Predčasný",
+               "Invalidný dôchodok do 70 %": "Invalidný do 70 %",
+               "Invalidný dôchodok nad 70 %": "Invalidný nad 70 %",
+               "Vdovský/vdovecký dôchodok": "Vdovský/vdovecký", "Sirotský dôchodok": "Sirotský"}
+
+
+def rast_nakladov(mesacne: list) -> None:
+    """Medziročná zmena počtu, priemeru a nákladov podľa druhu → rrz_rast_nakladov.csv.
+
+    Náklady druhu v mesiaci sú počet dávok krát priemerná dávka, takže
+    (1 + rast počtu) · (1 + rast priemeru) = 1 + rast nákladov. Graf tak ukáže, či
+    náklady rastú preto, že dôchodkov pribúda, alebo preto, že sú vyššie.
+
+    Vstup:  mesacne (list[n] riadkov [mesiac "RRRR-MM", druh, počet, priemer €,
+            náklady mil. €]) — výstup davky_mesacne()
+    Výstup: žiadny; CSV obdobie × druh → počet a priemer na začiatku a na konci,
+            zmena počtu, priemeru a nákladov v %
+    Obdobia: každý december oproti predošlému decembru a posledný mesiac dát oproti
+             tomu istému mesiacu pred rokom (ak posledný mesiac nie je december).
+    Príklad: 2026 (09/2025 → 09/2026), Starobný → počet +0,79 %, priemer +4,42 %,
+             náklady +5,24 %
+    Obmedzenie: priemer je za všetkých poberateľov druhu, nie reálne vymedzenie;
+    rast priemeru nie je len valorizácia (mení sa aj skladba poberateľov).
+    """
+    data = {(x[0], x[1]): (x[2], x[3], x[4]) for x in mesacne if x[1] in KRATKY_DRUH}
+    mesiace = sorted({m for m, _ in data})
+    posledny = mesiace[-1]
+    dvojice = [(f"{int(m[:4]) - 1}-12", m) for m in mesiace
+               if m.endswith("-12") and f"{int(m[:4]) - 1}-12" in mesiace]
+    if not posledny.endswith("-12") and f"{int(posledny[:4]) - 1}{posledny[4:]}" in mesiace:
+        dvojice.append((f"{int(posledny[:4]) - 1}{posledny[4:]}", posledny))
+    if not dvojice:
+        sys.exit("rrz_rast_nakladov: v dátach nie je ani jeden mesiac s porovnaním o rok skôr.")
+    kratko = lambda m: f"{m[5:7]}/{m[:4]}"
+    out = []
+    for od, do in dvojice:
+        obdobie = f"{do[:4]} ({kratko(od)} → {kratko(do)})"
+        for dlhy, druh in KRATKY_DRUH.items():
+            n0, p0, c0 = data[(od, dlhy)]
+            n1, p1, c1 = data[(do, dlhy)]
+            zn, zp, zc = 100 * (n1 / n0 - 1), 100 * (p1 / p0 - 1), 100 * (c1 / c0 - 1)
+            # Náklady z hárku nákladov musia sedieť na počet × priemer z ďalších dvoch hárkov.
+            if abs((1 + zn / 100) * (1 + zp / 100) - (1 + zc / 100)) > 0.002:
+                sys.exit(f"rrz_rast_nakladov: {obdobie} {druh} — rast nákladov {zc:.2f} % nesedí "
+                         f"na rast počtu {zn:.2f} % a priemeru {zp:.2f} %.")
+            out.append([obdobie, od, do, druh, n0, n1, p0, p1, r(zn, 2), r(zp, 2), r(zc, 2)])
+    write_csv("rrz_rast_nakladov.csv",
+              ["obdobie", "mesiac_od", "mesiac_do", "druh", "pocet_od", "pocet_do", "priemer_od",
+               "priemer_do", "pocet_zmena_pct", "priemer_zmena_pct", "naklady_zmena_pct"], out)
 
 
 # Faktory rozkladu v poradí stĺpcov hárku Rozklad_zmeny_SD; každý má dva stĺpce
@@ -773,13 +846,14 @@ def pracujuci(det) -> None:
 SKUPINY_DOCHODKOV = {1: "1 dôchodok", 2: "2 dôchodky", 3: "3 dôchodky", 4: "4 dôchodky"}
 
 
-def davky_druh_pohlavie(det) -> None:
+def davky_druh_pohlavie(det, mzda: dict) -> None:
     """Reálny priemer podľa druhu dôchodku a pohlavia → rrz_davky_druh_pohlavie.csv.
 
     Vstup:  det — výťah; Statistiky_doch_podla_pohlavia (bloky mužov a žien, nekrátené bez
             INÝCH dôchodkov) a Popisne_statistiky (rovnaký blok za všetkých — „Spolu")
-    Výstup: žiadny; CSV rok × druh × pohlavie (Spolu, Muži, Ženy) → počet, priemer
-    Príklad: 2026, Starobný dôchodok, Ženy → 601 381, 645,13 €
+    Výstup: žiadny; CSV rok × druh × pohlavie (Spolu, Muži, Ženy) → počet, priemer,
+            priemerná mzda roka (pre variant „% priemernej mzdy")
+    Príklad: 2026, Starobný dôchodok, Ženy → 601 381, 645,13 €, mzda 1 707 €
     Kontrola: muži + ženy = spolu (počet) v každom roku a druhu.
     """
     out, pohl, realne = [], None, False
@@ -811,7 +885,9 @@ def davky_druh_pohlavie(det) -> None:
     poradie_p = {"Spolu": 0, "Muži": 1, "Ženy": 2}
     poradie_d = {d: i for i, d in enumerate(DRUHY)}
     out.sort(key=lambda x: (x[0], poradie_d[x[1]], poradie_p[x[2]]))
-    write_csv("rrz_davky_druh_pohlavie.csv", ["rok", "druh", "pohlavie", "pocet", "priemer_eur"], out)
+    out = [x + [mzda_roka(mzda, x[0], "rrz_davky_druh_pohlavie")] for x in out]
+    write_csv("rrz_davky_druh_pohlavie.csv",
+              ["rok", "druh", "pohlavie", "pocet", "priemer_eur", "mzda_eur"], out)
 
 
 def sucasne_poberanie(det) -> None:
@@ -852,58 +928,6 @@ PRILEV = {
 # Stav na webe → stĺpec v hárku Poc_davok_podla_druhu_doch_mes (poradie DRUHY).
 STAV_DRUH = {"Starobný": 0, "Predčasný": 1, "Invalidný do 70 %": 2, "Invalidný nad 70 %": 3,
              "Vdovský/vdovecký": 4, "Sirotský": 5}
-
-
-# Hárok New_* → druh, ako ho pomenúva web (rovnako ako rrz_novopriznani_priemer.csv —
-# filter druhu na stránke Novopriznané musí sedieť na oba grafy).
-NOVO_DRUH = {"New_SD": "Starobný", "New_PSD": "Predčasný",
-             "New_INVdo70": "Invalidný do 70 %", "New_INVnad70": "Invalidný nad 70 %",
-             "New_VD": "Vdovský/vdovecký", "New_SIR": "Sirotský"}
-NOVO_POVOD = {"Bez dôchodku": "Noví v systéme", "Predčasný": "Z predčasného"}
-
-
-def novopriznane(det) -> None:
-    """Novopriznané dôchodky po mesiacoch podľa pôvodu → rrz_novopriznane.csv.
-
-    Výpočet reportu RRZ (hárky New_*): nový poberateľ druhu je každý, kto ho
-    v mesiaci poberá a v predošlom mesiaci nepoberal — noví v systéme aj prechody
-    z iného druhu. Nový starobný dôchodca je teda aj ten, komu sa predčasný alebo
-    invalidný dôchodok zmenil na starobný. Pri invalidných dôchodkoch je prechod
-    z druhého stupňa (do 70 % ↔ nad 70 %) samostatný pôvod „Zmena stupňa invalidity“.
-
-    Vstup:  det — výťah; New_SD, New_PSD, New_INVdo70, New_INVnad70, New_VD, New_SIR
-            (stĺpce podľa PRILEV — v New_INVnad70 nesie čísla stĺpec „x“)
-    Výstup: žiadny; CSV mesiac × druh × pôvod → počet osôb
-    Príklad: 2025-03, Starobný, Z predčasného → 2 000 a viac (vlna po 40 rokoch poistenia)
-    Kontrola: súčet pôvodov musí dať stĺpec „Súčet“ hárku v každom mesiaci.
-    """
-    out = {}
-    for harok, (ciel, povody) in PRILEV.items():
-        druh = NOVO_DRUH[harok]
-        for r_ in list(det[harok].iter_rows(values_only=True))[1:]:
-            if r_[0] is None:
-                continue
-            mes = r_[0].strftime("%Y-%m")
-            spolu = 0
-            for povod, v in zip(povody, r_[1:5]):
-                if not povod:
-                    continue
-                n = int(num(v) or 0)
-                spolu += n
-                if povod.startswith("Invalidný"):
-                    pov = "Zmena stupňa invalidity" if druh.startswith("Invalidný") else "Z invalidného"
-                else:
-                    pov = NOVO_POVOD[povod]
-                key = (mes, druh, pov)
-                out[key] = out.get(key, 0) + n
-            if spolu != int(num(r_[5])):
-                sys.exit(f"{harok} {mes}: súčet pôvodov {spolu} ≠ stĺpec Súčet {int(num(r_[5]))}.")
-    poradie_d = {d: i for i, d in enumerate(dict.fromkeys(NOVO_DRUH.values()))}
-    poradie_p = {p: i for i, p in enumerate(["Noví v systéme", "Z predčasného", "Z invalidného",
-                                             "Zmena stupňa invalidity"])}
-    rows = [[m, d, p, n] for (m, d, p), n in out.items()]
-    rows.sort(key=lambda x: (x[0], poradie_d[x[1]], poradie_p[x[2]]))
-    write_csv("rrz_novopriznane.csv", ["mesiac", "druh", "povod", "pocet"], rows)
 
 
 # Hodnota stĺpca `tok` pri prúde „zostali v druhu" — prepínač v manifeste ju skrýva
@@ -1218,11 +1242,45 @@ def kategorie(det) -> None:
               ["rok", "druh", "kategoria", "pocet", "podiel_pct", "priemer_eur", "median_eur"], out)
 
 
-def primeranost(det, velic: dict, druhy_vyvoj: list) -> None:
-    """Náhradový pomer a rast dôchodkov proti valorizácii a mzdám → dva CSV.
+def priemerna_mzda(det) -> dict:
+    """Priemerná mzda za rok, ktorú používa report.
 
-      rrz_nahradovy_pomer.csv  rok × druh → priemerný reálny dôchodok, priemerná mzda,
-                               pomer v % (priemer / mzda · 100)
+    Vstup:  det — výťah (Poc_SD_doch_prijem_nad_1000, stĺpce Rok a Priemerná mzda)
+    Výstup: dict {rok (int): mzda (float, € mesačne)}
+    Príklad: priemerna_mzda(det)[2024] -> 1524.0
+    Obmedzenie: jedna hodnota na rok; pri neukončenom roku je to číslo z reportu, nie
+    skutočnosť za celý rok.
+    """
+    mzda = {}
+    for r_ in list(det["Poc_SD_doch_prijem_nad_1000"].iter_rows(values_only=True))[1:]:
+        if isinstance(r_[8], (int, float)) and isinstance(r_[10], (int, float)):
+            rok, m = int(r_[8]), num(r_[10])
+            if rok in mzda and mzda[rok] != m:
+                sys.exit(f"Poc_SD_doch_prijem_nad_1000: {rok} má dve rôzne priemerné mzdy.")
+            mzda[rok] = m
+    if not mzda:
+        sys.exit("Poc_SD_doch_prijem_nad_1000: chýba priemerná mzda.")
+    return mzda
+
+
+def mzda_roka(mzda: dict, rok: int, kde: str) -> float:
+    """Priemerná mzda daného roka, alebo koniec importu, keď chýba.
+
+    Vstup:  mzda (dict) z priemerna_mzda(); rok (int); kde (str) — pre chybovú hlášku
+    Výstup: float — € mesačne, zaokrúhlené ako v CSV
+    Príklad: mzda_roka({2024: 1524.0}, 2024, "test") -> 1524.0
+    """
+    if rok not in mzda:
+        sys.exit(f"{kde}: chýba priemerná mzda za rok {rok} (Poc_SD_doch_prijem_nad_1000).")
+    return r(mzda[rok])
+
+
+def primeranost(det, velic: dict, druhy_vyvoj: list) -> None:
+    """Rast dôchodkov proti valorizácii a mzdám → rrz_rast_davok.csv.
+
+    Pomer dôchodku k priemernej mzde je od 12/2026 variant grafov priemerných dôchodkov
+    (stĺpec mzda_eur pri ich datasetoch), nie samostatný súbor.
+
       rrz_rast_davok.csv       rok × ukazovateľ → hodnota v predošlom a v danom roku
                                a medziročný rast v %: štandardná valorizácia, aktuálna
                                dôchodková hodnota, priemerná mzda, priemerný reálny SD
@@ -1234,27 +1292,14 @@ def primeranost(det, velic: dict, druhy_vyvoj: list) -> None:
             velic — {rok: {adh_eur, valorizacia_pct, …}} z veliciny();
             druhy_vyvoj — riadky rrz_davky_druh_vyvoj (rok, druh, definícia, počet,
             priemer, …) z davky_druh_vyvoj()
-    Výstup: žiadny; zapíše dve CSV
-    Príklad: 2026, Starobný dôchodok → 721,50 / 1 707 € = 42,27 %
+    Výstup: žiadny; zapíše CSV
+    Príklad: 2026, Priemerná mzda → 1 620 € → 1 707 €, rast 5,37 %
     Obmedzenie: priemer je stav ku koncu roka (posledný rok k poslednému mesiacu), mzda
     priemer za rok podľa reportu; rast priemerného dôchodku v poslednom roku je posledný
     mesiac oproti decembru predošlého roka.
     """
-    mzda = {}
-    for r_ in list(det["Poc_SD_doch_prijem_nad_1000"].iter_rows(values_only=True))[1:]:
-        if isinstance(r_[8], (int, float)) and isinstance(r_[10], (int, float)):
-            rok, m = int(r_[8]), num(r_[10])
-            if rok in mzda and mzda[rok] != m:
-                sys.exit(f"Poc_SD_doch_prijem_nad_1000: {rok} má dve rôzne priemerné mzdy.")
-            mzda[rok] = m
+    mzda = priemerna_mzda(det)
     realne = {(x[0], x[1]): x[4] for x in druhy_vyvoj if x[2] == "Nekrátené bez iného dôchodku"}
-    out = []
-    for (rok, druh), priem in sorted(realne.items(), key=lambda k: (k[0][0], DRUHY.index(k[0][1]))):
-        if rok not in mzda:
-            sys.exit(f"Poc_SD_doch_prijem_nad_1000: chýba priemerná mzda za rok {rok}.")
-        out.append([rok, druh, priem, r(mzda[rok]), r(100 * priem / mzda[rok], 2)])
-    write_csv("rrz_nahradovy_pomer.csv",
-              ["rok", "druh", "priemer_eur", "priemerna_mzda_eur", "pomer_pct"], out)
 
     roky = sorted(mzda)
     rast = []
@@ -1331,7 +1376,7 @@ def vek_label_web(v: str) -> str:
     return "Spolu" if v == "spolu" else v.replace("-", " – ")
 
 
-def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str) -> None:
+def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str, mzda_rok: dict) -> None:
     """Rozdelenie výšky dôchodku z exportu → päť CSV pre stránky Rozdelenie a Rozptyl.
 
       rrz_decily_mediany.csv     rok × dôchodok × decil → medián decilu (p05, p15, …, p95)
@@ -1376,15 +1421,19 @@ def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str) -> None:
                 decily.append([p["rok"], p["stav"], doch, f"D{i}", i, r(p[f"p{k:02d}"], 2)])
         elif p["pohlavie"] == "spolu":
             vek.append([p["rok"], p["stav"], doch, vek_label_web(p["vek_skupina"]), p["pocet"],
-                        *[r(p[f"p{k:02d}"], 2) for k in (5, 25, 50, 75, 95)]])
+                        *[r(p[f"p{k:02d}"], 2) for k in (5, 25, 50, 75, 95)],
+                        mzda_roka(mzda_rok, p["rok"], "rrz_percentily_vek")])
         elif p["vek_skupina"] == "spolu":
             pohl.append([p["rok"], p["stav"], doch, WEB_POHLAVIE[p["pohlavie"]], p["pocet"],
-                         *[r(p[f"p{k:02d}"], 2) for k in (5, 25, 50, 75, 95)]])
+                         *[r(p[f"p{k:02d}"], 2) for k in (5, 25, 50, 75, 95)],
+                         mzda_roka(mzda_rok, p["rok"], "rrz_percentily_pohlavie")])
     write_csv("rrz_decily_mediany.csv", ["rok", "stav", "dochodok", "decil", "poradie", "median_eur"], decily)
     write_csv("rrz_percentily_vek.csv",
-              ["rok", "stav", "dochodok", "vekova_skupina", "pocet", "p05", "p25", "p50", "p75", "p95"], vek)
+              ["rok", "stav", "dochodok", "vekova_skupina", "pocet", "p05", "p25", "p50", "p75", "p95",
+               "mzda_eur"], vek)
     write_csv("rrz_percentily_pohlavie.csv",
-              ["rok", "stav", "dochodok", "pohlavie", "pocet", "p05", "p25", "p50", "p75", "p95"], pohl)
+              ["rok", "stav", "dochodok", "pohlavie", "pocet", "p05", "p25", "p50", "p75", "p95",
+               "mzda_eur"], pohl)
 
     mzda = {}
     for r_ in list(det["Poc_SD_doch_prijem_nad_1000"].iter_rows(values_only=True))[1:]:
@@ -1400,7 +1449,8 @@ def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str) -> None:
         doch = WEB_DOCHODOK[kod]
         body, cum = [(0.0, 0.0)], 0
         for od, n in rs:
-            pasma.append([rok, stav, doch, od, n, r(100 * n / spolu, 3)])
+            pasma.append([rok, stav, doch, od, n, r(100 * n / spolu, 3),
+                          mzda_roka(mzda_rok, rok, "rrz_rozdelenie_pasma")])
             if od < 2000:                      # 2 000 € a viac je otvorené pásmo
                 cum += n
                 body.append((od + 50.0, 100 * cum / spolu))
@@ -1414,32 +1464,10 @@ def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str) -> None:
             if kod == "celkovy" and rovnaky({"rok": rok, "stav": stav}) and abs(y - podiel) > 0.5:
                 sys.exit(f"Web_pasma50: {rok} celkový príjem pod {pct} % mzdy {y:.2f} % vs. report {podiel} %.")
             kum.append([rok, stav, doch, f"{pct} % priemernej mzdy", r(x_eur, 2), r(y, 2)])
-    write_csv("rrz_rozdelenie_pasma.csv", ["rok", "stav", "dochodok", "od_eur", "pocet", "podiel_pct"], pasma)
+    write_csv("rrz_rozdelenie_pasma.csv",
+              ["rok", "stav", "dochodok", "od_eur", "pocet", "podiel_pct", "mzda_eur"], pasma)
     write_csv("rrz_kumulativ_prijem.csv",
               ["rok", "stav", "dochodok", "krivka", "prijem_eur", "kum_podiel_pct"], kum)
-
-
-def web_pomb(web) -> None:
-    """POMB súčasných poberateľov podľa roku priznania z exportu → rrz_pomb_percentily.csv.
-
-    Vstup:  web — výťah exportu (Web_POMB_percentily; populácia „počas roka“ ako
-            Priem_POMB_* reportu; pred solidarizáciou len starobný)
-    Výstup: žiadny; CSV rok × druh × rok priznania × miera → počet, priemer, p05 … p95
-    Príklad: 2026, Starobný, 2024, Po solidarizácii → priemerný POMB a percentily
-    """
-    druh = {"sd": "Starobný", "inv_do70": "Invalidný do 70 %", "inv_nad70": "Invalidný nad 70 %"}
-    miera = {"po": "Po solidarizácii", "pred": "Pred solidarizáciou"}
-    out = []
-    for m in web_riadky(web, "Web_POMB_percentily"):
-        if not m["pocet"]:
-            continue
-        out.append([m["rok"], druh[m["druh"]], m["rok_priznania"], miera[m["miera"]], m["pocet"],
-                    *[r(m[k], 3) if m[k] is not None else None
-                      for k in ("priemer", "p05", "p25", "p50", "p75", "p95")]])
-    poradie_d = {d: i for i, d in enumerate(druh.values())}
-    out.sort(key=lambda x: (x[0], poradie_d[x[1]], x[3] != "Pred solidarizáciou", x[2]))
-    write_csv("rrz_pomb_percentily.csv",
-              ["rok", "druh", "rok_priznania", "miera", "pocet", "priemer", "p05", "p25", "p50", "p75", "p95"], out)
 
 
 def web_vek(web) -> None:
@@ -1461,20 +1489,22 @@ def web_vek(web) -> None:
     write_csv("rrz_vek_druh.csv", ["rok", "vek", "druh", "pohlavie", "pocet", "odchody"], out)
 
 
-def web_novopriznani_priemer(web) -> None:
+def web_novopriznani_priemer(web, mzda: dict) -> None:
     """Priemer novopriznaných a vyplácaných dávok v reálnom vymedzení → rrz_novopriznani_priemer.csv.
 
     Vstup:  web — výťah exportu (Web_novopriznani_mesacne; noví podľa definície New_*)
     Výstup: žiadny; CSV mesiac × druh → počet nových, z toho v reálnom vymedzení, priemer
-            novopriznaných a priemer všetkých vyplácaných dávok druhu (oba reálne)
+            novopriznaných a priemer všetkých vyplácaných dávok druhu (oba reálne) a
+            priemerná mzda roka, do ktorého mesiac patrí
     Príklad: 2026-06, Starobný → 4 248 nových, priemer 719,09 €, vyplácané 721,50 €
     """
     out = [[n["mesiac"], WEB_DRUH[n["druh"]], n["pocet_novych"], n["pocet_realne"],
-            n["priemer_novych_realne"], n["priemer_vyplacanych_realne"]]
+            n["priemer_novych_realne"], n["priemer_vyplacanych_realne"],
+            mzda_roka(mzda, int(str(n["mesiac"])[:4]), "rrz_novopriznani_priemer")]
            for n in web_riadky(web, "Web_novopriznani_mesacne")]
     write_csv("rrz_novopriznani_priemer.csv",
               ["mesiac", "druh", "pocet_novych", "pocet_realne", "priemer_novych_eur",
-               "priemer_vyplacanych_eur"], out)
+               "priemer_vyplacanych_eur", "mzda_eur"], out)
 
 
 def main() -> None:
@@ -1488,7 +1518,6 @@ def main() -> None:
     davky_podla_druhu(st)
     sd_vyvoj(st)
     vstup_vystup(st)
-    kratenie(st)
     doba_poberania(st)
     rocne_naklady = naklady(st)
 
@@ -1511,17 +1540,18 @@ def main() -> None:
                  f"python3 tools/extract_rrz_web.py <export.xlsx>")
     web = openpyxl.load_workbook(SRC_WEB, data_only=True)
     druhy_vyvoj = davky_druh_vyvoj(det["Popisne_statistiky"])
-    davky_mesacne(det, rocne_naklady)
+    rast_nakladov(davky_mesacne(det, rocne_naklady))
     rozklad_sd(det["Rozklad_zmeny_SD"])
     pracujuci(det)
     posledny_mesiac = max(r_[0].strftime("%Y-%m") for r_ in
                           list(det["Poc_davok_podla_druhu_doch_mes"].iter_rows(values_only=True))[1:]
                           if r_[0] is not None)
-    web_rozdelenie(web, det, druhy_vyvoj, posledny_mesiac)
-    davky_druh_pohlavie(det)
+    mzda = priemerna_mzda(det)
+    kratenie(st, posledny_mesiac)
+    web_rozdelenie(web, det, druhy_vyvoj, posledny_mesiac, mzda)
+    davky_druh_pohlavie(det, mzda)
     prechody(det, web)
-    novopriznane(det)
-    web_novopriznani_priemer(web)
+    web_novopriznani_priemer(web, mzda)
     sucasne_poberanie(det)
     doba_histogram(det)
     odp(det, web)
@@ -1529,7 +1559,6 @@ def main() -> None:
     web_vek(web)
     vek_priemer(det)
     kategorie(det)
-    web_pomb(web)
     primeranost(det, velic, druhy_vyvoj)
 
     print(f"Z {SRC.name} a {SRC_DETAIL.name} vzniklo {len(written)} súborov:")

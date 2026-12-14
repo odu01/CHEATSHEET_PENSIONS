@@ -44,7 +44,7 @@ nad transformáciou `cumsum`. Zdroj dát zostáva tabuľka pásiem, akú zverej�
 
 Bez grafu: `tiles` (kľúčové čísla) · `table`
 
-Devätnásť stránok v ôsmich sekciách (sekcie v prvom riadku navigácie, stránky
+Dvadsať stránok v deviatich sekciách (sekcie v prvom riadku navigácie, stránky
 vybranej sekcie v druhom; na telefóne namiesto pruhov jedna rozbaľovacia ponuka
 s celou mapou) a žiadna prázdna karta. Všetky karty stoja na dátach Sociálnej
 poisťovne v spracovaní Kancelárie RRZ — manažérsky prehľad dôchodkového systému a
@@ -164,7 +164,7 @@ závislosť a tree-shaking by potreboval build step). Rozbor v
 - anglický preklad (`data/manifest.en.json`) je úplný: každý text a každá hodnota
   kategórie má preklad, slovník sa nezráža s menom stĺpca a dve hodnoty nesplynú
 
-Navyše `tools/screenshots.mjs --check` vykreslí všetkých 19 stránok v svetlom aj
+Navyše `tools/screenshots.mjs --check` vykreslí všetkých 20 stránok v svetlom aj
 tmavom režime, na mobile a po anglicky a spadne na chybe v konzole, na slovenskom
 texte v anglickej verzii, na neúspešnej požiadavke, na prázdnej
 ploche grafu, na pretekajúcej karte — a na varovaní Observable Plot. To posledné

@@ -140,7 +140,6 @@
     "Priemerná mzda": "Average wage",
     "priemerná mzda v hospodárstve": "average wage in the economy",
     "priemerný nekrátený SD mužov vs. žien": "average unreduced old-age pension, men vs. women",
-    "Priemerný POMB": "Average APWP",
     "Priemerný reálny starobný dôchodok": "Average real old-age pension",
     "Priemerný starobný dôchodok": "Average old-age pension",
     "Priznáva sa po dovŕšení dôchodkového veku a získaní aspoň 15 rokov dôchodkového poistenia.": "Granted on reaching retirement age with at least 15 years of pension insurance.",
@@ -215,7 +214,11 @@
     "Nový poberateľ": "New recipient",
     "Prechod medzi druhmi": "Move between types",
     "Zostali v druhu": "Stayed in type",
-    "Odchod": "Exit"
+    "Odchod": "Exit",
+    "2026 – odhad": "2026 – estimate",
+    "Počet dôchodkov": "Number of pensions",
+    "Priemerný dôchodok": "Average pension",
+    "Náklady": "Expenditure"
   },
   "pages": {
     "prehlad": {
@@ -226,17 +229,17 @@
     "vydavky": {
       "label": "Expenditure",
       "group": "Expenditure and counts",
-      "description": "Composition of pension expenditure, the share of each pension type in expenditure and a decomposition of the year-on-year change in old-age pension expenditure."
+      "description": "Monthly expenditure by pension type as time series in euros and as an index, the annual composition of expenditure, the share of each type and the decomposition of the year-on-year change in old-age pension expenditure."
     },
     "pocty": {
       "label": "Counts",
       "group": "Expenditure and counts",
-      "description": "Number of pensions in payment by type, combinations of several pensions drawn by one recipient, the share of recipients captured by each definition and the age structure of pensions in payment."
+      "description": "Number of pensions in payment by type, combinations of several pensions drawn by one recipient and the age structure of pensions in payment."
     },
     "priemerne": {
       "label": "Average pensions",
       "group": "Expenditure and counts",
-      "description": "Average benefit by pension type and sex, its ratio to the average wage, its growth compared with indexation and wages, and average income from the Social Insurance Agency by age; as of 12/2024, 12/2025 and 09/2026."
+      "description": "Average benefit by pension type and sex in euros or relative to the average wage (switch at the chart), its growth compared with indexation and wages, and average income from the Social Insurance Agency by age; as of 12/2024, 12/2025 and 09/2026."
     },
     "rozdelenie": {
       "label": "Pension distribution",
@@ -251,12 +254,23 @@
     "rozptyl": {
       "label": "Pension dispersion",
       "group": "Distribution",
-      "description": "Box plots: the box is the middle half of pensions (25th – 75th percentile), the line inside it is the median, the whiskers are the 5th and 95th percentiles. The filter selects the measure or pension type for both charts, the slider selects the year.",
+      "description": "Box plots: the box is the middle half of pensions (25th – 75th percentile), the line inside it is the median, the whiskers are the 5th and 95th percentiles. The filter selects the measure or pension type and the unit — euros or per cent of the average wage of the year — for both charts, the slider the year.",
       "filters": [
         {
           "label": "Pension"
         }
-      ]
+      ],
+      "variant": {
+        "label": "Unit",
+        "options": [
+          {
+            "label": "€ per month"
+          },
+          {
+            "label": "% of average wage"
+          }
+        ]
+      }
     },
     "pracujuci": {
       "label": "Working pensioners",
@@ -266,7 +280,7 @@
     "prac_matice": {
       "label": "Working pensioner matrices",
       "group": "Working",
-      "description": "How pension amounts and earnings combine among working pensioners. The sex and age group filter applies to the matrix; the tables below it show decile thresholds for all working pensioners. The year is changed with the slider.",
+      "description": "How pension amounts and earnings combine among working pensioners. Rows are earnings bands, columns pension deciles; the switch at the matrix chooses whether cells are divided by all working pensioners (whole matrix = 100%) or by working pensioners in the given pension decile (each column = 100%). The sex and age filters apply to the matrix; the tables below it are the decile bounds. The year is changed with the slider.",
       "filters": [
         {
           "label": "Sex"
@@ -279,7 +293,7 @@
     "novopriznane": {
       "label": "Newly granted",
       "group": "Expenditure and counts",
-      "description": "The amount of newly granted pensions compared with pensions in payment, both in the real definition, and the number of awards in each month. The pension type filter applies to both charts.",
+      "description": "The amount of newly granted pensions compared with pensions in payment, both in the real definition, in euros or relative to the average wage. The filter selects the pension type. How many people enter each type and from where is shown on the Movement over time page.",
       "filters": [
         {
           "label": "Pension type"
@@ -289,12 +303,12 @@
     "pohyb": {
       "label": "Movement over time",
       "group": "Dynamics",
-      "description": "How pensioners turn over time: who joins and from where, who leaves and with what pension, and how whole pension types shift."
+      "description": "How pensioners turn over time: who joins and from where, who leaves and with what pension, and whether expenditure on each type grows because there are more pensions or because they are higher."
     },
     "veky_pohlavie": {
-      "label": "By age, sex and category",
+      "label": "By age and sex",
       "group": "Distribution",
-      "description": "Recipients of each pension type by age and sex, and recipients outside the real definition — with a pension reduced when combined, with a service pension or with a pension from abroad — together with their pension from the Social Insurance Agency. The filter selects the pension type for all charts; the year is switched with the slider.",
+      "description": "Recipients of each pension type by single year of age and sex. The filter selects the pension type, the slider the year. Who falls outside the real definition is shown on the Pension definitions page.",
       "filters": [
         {
           "label": "Pension type"
@@ -304,17 +318,7 @@
     "doba_poberania": {
       "label": "Insurance and receipt periods",
       "group": "Dynamics",
-      "description": "Two lengths of one pension life: how many years contributions were paid (the pension insurance period), how many years the pension was drawn before it ended, and at what age recipients exit the old-age pension."
-    },
-    "pomb": {
-      "label": "Wage points (APWP)",
-      "group": "Dynamics",
-      "description": "Average personal wage point (APWP) of current recipients by year of award, and the effect of the solidarity adjustment on its level and range for the old-age pension. The filter selects the pension type for both charts; the latest data are shown.",
-      "filters": [
-        {
-          "label": "Pension type"
-        }
-      ]
+      "description": "Two lengths of one pension life: how many years contributions were paid (the pension insurance period) and how many years the pension was drawn before it ended — with the median and the mean for men and women."
     },
     "pilier2": {
       "label": "Second pillar",
@@ -345,6 +349,16 @@
       "label": "Pension calculation",
       "group": "Parameters",
       "description": "How wages and years worked become the amount on the pension award decision — and how the solidarity adjustment of the personal wage point affects it."
+    },
+    "definicie": {
+      "label": "Pension definitions",
+      "group": "Overview",
+      "description": "Why one pension has three averages. All recipients covers every pension of the type in payment. The real definition leaves out pensions reduced when combined with another pension and recipients who also have a service pension or a pension from abroad — their Social Insurance Agency benefit is not their whole pension. Sole recipients also leave out everyone who draws any other pension. The charts show how many recipients each definition captures, who falls outside the real definition and what pension they receive. The year is changed with the slider."
+    },
+    "demografia": {
+      "label": "Demography and pensions",
+      "group": "Demography",
+      "description": "How demography feeds into the pension system: at what age recipients leave the old-age pension and how this changes with age and sex. The page will be extended with further charts linking demography and pensions."
     }
   },
   "views": {
@@ -400,21 +414,6 @@
         }
       ]
     },
-    "vydavky_skladba_mesacne": {
-      "title": "Monthly pension expenditure by type",
-      "subtitle": "Excluding the 13th pension, monthly expenditure rose from {n0} in {m0} to {n1} in {m1}. In December the 13th pension almost doubles it — in {md} to {nd}.",
-      "yLabel": "EUR million per month",
-      "note": [
-        "Expenditure — pension amounts by type in the given month; disability pensions up to and over 70% are combined, as are widow's, widower's and orphan's pensions.",
-        "13th pension — paid in December, hence the December jump.",
-        "State benefits — a separate expenditure item of around €0.3 million a month; at this scale it is almost invisible in the chart, exact amounts are in the table."
-      ],
-      "labels": {
-        "mesiac": "Month",
-        "druh": "Pension type",
-        "naklady_mil_eur": "Expenditure (€ million)"
-      }
-    },
     "vydavky_skladba_rocne": {
       "title": "Expenditure by pension type, annual",
       "subtitle": "Pension expenditure rose from {a} in {ya} to {b} in {yb}. January – {m1} adds up to {c}, before the 13th pension is paid.",
@@ -458,7 +457,23 @@
         "kategoria": "Category",
         "priemer_eur": "Mean (€)",
         "pocet_realne": "Newly granted, real definition"
-      }
+      },
+      "variants": [
+        {
+          "label": "€ per month"
+        },
+        {
+          "label": "% of average wage",
+          "yLabel": "% of average wage",
+          "labels": {
+            "priemer_mzda_pct": "Mean (% of wage)",
+            "mzda_eur": "Average wage (€)"
+          },
+          "notePlus": [
+            "Jump in January — the monthly pension is divided by the average wage for the whole year, so at the turn of the year the ratio drops by the wage growth even though the pension has not changed. Average wage — the annual average used in the CBR report (2024: €1,524, 2025: €1,620, 2026: €1,707; 2026 has not ended yet); each month is divided by the average of its year."
+          ]
+        }
+      ]
     },
     "veky_pyramida": {
       "title": "Recipients by age and sex",
@@ -466,35 +481,14 @@
       "xLabel": "persons",
       "frameLabel": "Year",
       "note": [
-        "How to read — men on the left, women on the right; each bar is a five-year age band. Anyone drawing two pensions is counted under each. Stock as of the last month of the year (2026: September); those who exited during the year are not counted."
+        "How to read — men on the left, women on the right; each bar is one year of age, the youngest at the bottom. Anyone drawing two pensions is counted under each. Stock as of the last month of the year (2026: September); those who exited during the year are not counted."
       ],
       "labels": {
-        "vekova_skupina": "Age",
+        "vek": "Age",
         "pohlavie": "Sex",
         "pocet": "Number"
-      }
-    },
-    "bublina_druhy": {
-      "title": "How pension types have moved since January 2024",
-      "subtitle": "Between {m0} and {m1} the average pension rose by {lo}–{hi}; most of the increase came from the January indexations of 2025 and 2026. The number of old-age and early old-age pensions grew by {sp}, while disability, widow's/widower's and orphan's pensions are almost as many as at the start.",
-      "xLabel": "Average pension, index 01/2024 = 100",
-      "yLabel": "Number of pensions in payment, index 01/2024 = 100",
-      "radiusLabel": "monthly expenditure (€ million)",
-      "frameLabel": "Month",
-      "note": [
-        "How to read — each group starts in January 2024 at 100 / 100. The further right, the more the average pension has grown; the higher, the more pensions have been added (below 100, their number has fallen). Dots on the line are individual months; bubble size is monthly expenditure excluding the 13th pension.",
-        "Why an index — there are almost five times as many old-age and early old-age pensions as disability pensions and three times as many as widow's, widower's and orphan's pensions, and expenditure on them is almost tenfold. In absolute numbers the other groups would be squashed against the axis; the index shows each group's movement relative to its own starting point.",
-        "Group average — average for all recipients, weighted by the number of pensions of each type."
-      ],
-      "labels": {
-        "mesiac": "Month",
-        "druh": "Group",
-        "pocet": "Number of pensions",
-        "priemer_eur": "Average pension (€)",
-        "priemer_idx": "Average, index 01/2024 = 100",
-        "pocet_idx": "Number, index 01/2024 = 100",
-        "naklady_mil_eur": "Monthly expenditure (€ million)"
-      }
+      },
+      "yLabel": "Age"
     },
     "hora_dochodky": {
       "title": "How the pension distribution has shifted to the right",
@@ -510,7 +504,27 @@
         "dochodok": "Pension",
         "od_eur": "Band from (€)",
         "podiel_pct": "Share in band (%)"
-      }
+      },
+      "variants": [
+        {
+          "label": "€ per month"
+        },
+        {
+          "label": "% of average wage",
+          "xLabel": "Monthly pension (% of the year's average wage)",
+          "yLabel": "% of recipients per 1% of average wage",
+          "labels": {
+            "mzda_eur": "Average wage (€)",
+            "od_mzda_pct": "Band from (% of wage)",
+            "hustota_mzda": "Share per 1% of wage"
+          },
+          "note": [
+            "How to read — the horizontal axis is the pension as a percentage of the year's average wage. If the mountain does not move to the right in this view, pensions grew in line with wages; a shift to the left means they lagged behind wages. Pale outlines are previous years.",
+            "Vertical axis — the share of recipients per one per cent of the average wage. A €50 band is 3.3% of the wage in 2024 but only 2.9% in 2026; without the conversion to one per cent the mountain would sink in later years merely because the bands are narrower.",
+            "Average wage — the annual average used in the CBR report (2024: €1,524, 2025: €1,620, 2026: €1,707; 2026 has not ended yet). The pension is the position at the end of the year, the wage the average for the whole year."
+          ]
+        }
+      ]
     },
     "prechody_sankey": {
       "title": "Who moved where",
@@ -572,6 +586,9 @@
         "pocet": "Number of recipients",
         "priemer_eur": "Average pension",
         "median_eur": "Median pension"
+      },
+      "more": {
+        "label": "Definitions in depth →"
       }
     },
     "rrz_sd_definicie_pocet": {
@@ -580,7 +597,7 @@
       "yLabel": "% of all recipients of the type",
       "frameLabel": "Year",
       "note": [
-        "Share of all recipients of the given type; all recipients is the broadest definition, hence always 100%. The definitions are explained under the chart “Three definitions of one pension” on the Overview page. As of December 2024, December 2025 and September 2026."
+        "Share of all recipients of the given type; all recipients is the broadest definition, hence always 100%. What each definition leaves out is described in the page introduction. As of December 2024, December 2025 and September 2026."
       ],
       "labels": {
         "rok": "Year",
@@ -669,18 +686,34 @@
       "note": "The last value applies to 2016 and all later years."
     },
     "rrz_doba_median": {
-      "title": "Median duration of receipt"
+      "title": "Median and mean duration of receipt",
+      "variants": [
+        {
+          "label": "Median"
+        },
+        {
+          "label": "Mean"
+        }
+      ],
+      "labels": {
+        "rok": "Year",
+        "pohlavie": "Sex",
+        "median_rokov": "Median (years)",
+        "priemer_rokov": "Mean (years)"
+      }
     },
     "prac_matica": {
       "title": "Pension and earnings combined",
-      "subtitle": "All working pensioners, {m}: the strongest cell is D10 × D10 — {c} have both the highest pension and the highest earnings; a third ({d1}) earn up to €200 a month.",
+      "subtitle": "Each cell is the share of all working pensioners in the selected group who have a pension in the given decile and earnings in the given band; all cells together add up to 100%. For example, {c} of working pensioners in {m} had both a pension in the top decile (D10) and earnings in the top band; the bottom row (up to €200 a month) holds {d1}.",
       "xLabel": "Pension income decile →",
       "yLabel": "Earnings decile",
       "frameLabel": "Year",
       "note": [
-        "Share — percentage of all working pensioners in the selected group; the cells of one matrix add up to 100%.",
-        "Self-employed excluded — the matrices do not include pensioners who work only as self-employed (2026: 14,186 of 125,660).",
-        "Earnings deciles — have bounds taken from the report (D1 up to €200 a month) and are not equal in size; pension deciles are tenths of old-age pension recipients ranked by total pension income."
+        "Share of all — percentage of all working pensioners in the selected group (sex, age); the cells of one matrix add up to 100%. A column total is the share of working pensioners whose pension is in that decile.",
+        "Share within pension decile — each column adds up to 100%; it compares how working pensioners with pensions of different size earn, regardless of how many of them are in each decile.",
+        "Pension deciles — tenths of all old-age pension recipients ranked by total pension income (working and not working), each holding 10% of recipients. The number of working pensioners differs between them, so in the share of all the columns do not add up to 10% each.",
+        "Earnings deciles — bounds taken from the report (D1 up to €200 a month); not equal in size.",
+        "Self-employed excluded — the matrices do not include pensioners who work only as self-employed (2026: 14,186 of 125,660)."
       ],
       "labels": {
         "rok": "Year",
@@ -690,7 +723,19 @@
         "decil_prace": "Earnings decile",
         "pocet": "Number",
         "podiel_pct": "Share (%)"
-      }
+      },
+      "variants": [
+        {
+          "label": "Share of all"
+        },
+        {
+          "label": "Share within pension decile",
+          "subtitle": "Each column is one pension decile and adds up to 100%: a cell shows what share of working pensioners with such a pension earn in the given band. In the top pension decile {h10} of working pensioners earn more than €1,935 a month, in the bottom decile {h1}.",
+          "labels": {
+            "podiel_v_decile": "Share within pension decile (%)"
+          }
+        }
+      ]
     },
     "prac_decily_doch": {
       "title": "Pension income decile bounds",
@@ -725,7 +770,22 @@
         "p75": "75th percentile",
         "p95": "95th percentile",
         "pocet": "Number of recipients"
-      }
+      },
+      "variants": [
+        {
+          "label": "€ per month"
+        },
+        {
+          "label": "% of average wage",
+          "yLabel": "% of average wage",
+          "labels": {
+            "mzda_eur": "Average wage (€)"
+          },
+          "notePlus": [
+            "Average wage — the annual average used in the CBR report (2024: €1,524, 2025: €1,620, 2026: €1,707; 2026 has not ended yet). The pension is the position at the end of the year, the wage the average for the whole year."
+          ]
+        }
+      ]
     },
     "vydavky_podiel_druh": {
       "title": "What makes up each euro spent on pensions",
@@ -761,7 +821,22 @@
         "p75": "75th percentile",
         "p95": "95th percentile",
         "pocet": "Number of recipients"
-      }
+      },
+      "variants": [
+        {
+          "label": "€ per month"
+        },
+        {
+          "label": "% of average wage",
+          "yLabel": "% of average wage",
+          "labels": {
+            "mzda_eur": "Average wage (€)"
+          },
+          "notePlus": [
+            "Average wage — the annual average used in the CBR report (2024: €1,524, 2025: €1,620, 2026: €1,707; 2026 has not ended yet). The pension is the position at the end of the year, the wage the average for the whole year."
+          ]
+        }
+      ]
     },
     "rozd_kumulativ": {
       "title": "Cumulative distribution of pension amounts",
@@ -912,7 +987,7 @@
       }
     },
     "priemer_druh_pohlavie": {
-      "title": "Average benefit by type and sex",
+      "title": "Average pension by type and sex",
       "subtitle": "Men have a higher average for all types except widow's and orphan's: women's widow's pensions exceed men's widower's pensions, and for orphan's pensions the differences are negligible.",
       "yLabel": "EUR per month",
       "frameLabel": "Year",
@@ -926,7 +1001,26 @@
         "pohlavie": "Sex",
         "pocet": "Number of recipients",
         "priemer_eur": "Average benefit (€)"
-      }
+      },
+      "variants": [
+        {
+          "label": "€ per month"
+        },
+        {
+          "label": "% of average wage",
+          "yLabel": "% of average wage",
+          "subtitle": "In {r1} the average real old-age pension was {s1} of the average wage, in {r0} {s0}. The ratio to the wage is falling for all types — wages are growing faster than pensions.",
+          "labels": {
+            "mzda_eur": "Average wage (€)",
+            "priemer_mzda_pct": "Benefit as % of average wage"
+          },
+          "note": [
+            "Definition — the real pension for each type. As of December 2024, December 2025 and September 2026.",
+            "Ratio to the wage — the average pension divided by the average wage in the economy (benefit ratio); not the ratio of an individual's pension to their last wage.",
+            "Average wage — the annual average used in the CBR report (2024: €1,524, 2025: €1,620, 2026: €1,707; 2026 has not ended yet). The pension is the position at the end of the year, the wage the average for the whole year."
+          ]
+        }
+      ]
     },
     "doba_histogram": {
       "title": "After how many years of receipt old-age pensions ended",
@@ -935,7 +1029,8 @@
       "yLabel": "number of exiting recipients",
       "frameLabel": "Year of exit",
       "note": [
-        "How to read — the height is the number of recipients whose old-age pension ended in the given year (almost always through death) after that many years of receipt; the areas for men and women overlap."
+        "How to read — the height is the number of recipients whose old-age pension ended in the given year (almost always through death) after that many years of receipt; the areas for men and women overlap.",
+        "Lines — dashed is the median, dotted the mean duration of receipt for men and women in the selected year; they match the median and mean in the report."
       ],
       "labels": {
         "obdobie": "Year of exit",
@@ -983,7 +1078,7 @@
       "xLabel": "Year of pension award",
       "yLabel": "pension reduction (%)",
       "note": [
-        "How to read — by how many per cent the old-age pension is lower for those whose pension is reduced for the period of second-pillar participation, by the year in which it was awarded. The chart always shows the latest available position (2026). Years of award with fewer than 10 reduced pensions are not shown."
+        "How to read — by how many per cent the old-age pension is lower for those whose pension is reduced for the period of second-pillar participation, by the year in which it was awarded. The chart always shows the latest available position (2026) and years of award from 2005, when the second pillar was created. Years of award with fewer than 10 reduced pensions are not shown."
       ],
       "labels": {
         "rok": "As of year",
@@ -995,7 +1090,20 @@
     },
     "kratenie_uspora": {
       "title": "How much the second-pillar reduction saves",
-      "subtitle": "Reducing old-age and early old-age pensions for second-pillar participation lowers first-pillar expenditure."
+      "subtitle": "The reduction of old-age and early old-age pensions for second-pillar participation saved the first pillar {u1} in {r1}; for {r2} an estimated {u2} (January – {m}: {a2}).",
+      "labels": {
+        "rok": "Year",
+        "obdobie": "Period",
+        "druh": "Pension type",
+        "uspora_mil_eur": "Savings in the data (€ million)",
+        "mesiacov": "Months",
+        "uspora_rok_mil_eur": "Savings for the full year (€ million)",
+        "pocet": "Reduced"
+      },
+      "note": [
+        "Estimate for an incomplete year — savings for the months in the data multiplied by 12 / number of months (rule of three). The number of reduced pensions grows during the year, so the remaining months should bring rather more than the average so far; the estimate is therefore rather a lower bound.",
+        "Savings — by how much old-age and early old-age pensions in payment are lower thanks to the reduction for the period of second-pillar participation."
+      ]
     },
     "vek_druh_skladba": {
       "title": "Which pensions are paid at which age",
@@ -1021,7 +1129,8 @@
       "yLabel": "EUR per month",
       "frameLabel": "Year",
       "note": [
-        "Composition — up to age 26 these are orphan's pensions, between 30 and 60 mostly disability pensions. Ages with fewer than 10 recipients are not published."
+        "Composition — up to age 26 these are orphan's pensions, between 30 and 60 mostly disability pensions. Ages with fewer than 10 recipients are not published.",
+        "Age up to 100 — above 100 there are at most a little over a hundred recipients at each age, at the highest ages only dozens, and their mean fluctuates randomly."
       ],
       "labels": {
         "rok": "Year",
@@ -1030,27 +1139,14 @@
         "priemer_eur": "Mean (€)"
       }
     },
-    "novo_pocet_trend": {
-      "title": "Pensions granted per month",
-      "yLabel": "new recipients per month",
-      "note": [
-        "Calculation — a new recipient of a pension type is anyone who receives it in a given month but did not in the previous month. This includes people new to the system as well as transitions from another type — a new old-age pensioner is also someone whose early old-age or disability pension was converted to an old-age pension. The Social Insurance Agency does not count such a transition as a new award, so it reports fewer newly granted old-age pensions."
-      ],
-      "labels": {
-        "mesiac": "Month",
-        "druh": "Pension type",
-        "povod": "Origin",
-        "pocet": "New recipients"
-      }
-    },
     "kat_mimo": {
-      "title": "Recipients outside the real definition",
-      "subtitle": "Share of recipients of the selected type whose pension is not included in the real averages.",
+      "title": "Who falls within the real definition",
+      "subtitle": "{sd} of old-age pension recipients fall outside the real definition, but {vd} of widow's or widower's pension recipients — mainly because their pension is reduced when combined, mostly with an old-age pension ({vk} of all recipients).",
       "yLabel": "% of all recipients of the type",
       "frameLabel": "Year",
-      "emptyText": "The categories are reported for six types of Social Insurance Agency pension; a service pension or a pension from abroad is itself a category of recipients of these types.",
       "note": [
-        "Reduced when combined — a pension paid at a lower amount because the person also receives another Social Insurance Agency pension (most often an old-age pension alongside a widow's pension).",
+        "How to read — each bar is all recipients of the type (100%). The blue part is the real definition used for the averages across the site; the other parts are recipients whose pension is not included in the real averages.",
+        "Reduced when combined — a pension paid at a lower amount because the person also receives another Social Insurance Agency pension (most often a widow's pension alongside an old-age pension).",
         "With a service pension and with a pension from abroad — the unreduced pension of recipients who also have a service pension (armed forces) or a pension from abroad; part of their career was therefore not insured in the Slovak system.",
         "Other combinations — the remainder up to all recipients, for example a reduced pension with a service pension."
       ],
@@ -1064,12 +1160,13 @@
     },
     "kat_priemer": {
       "title": "Social Insurance Agency pension by category",
-      "subtitle": "Recipients with a service pension or a pension from abroad receive a lower pension from the Social Insurance Agency than recipients of the real pension; the pension reduced when combined is the lowest.",
+      "subtitle": "The reduced pension is the lowest for every type — for the old-age pension {ks} against {rs} in the real definition. Recipients with a service pension or a pension from abroad also receive less from the Social Insurance Agency, because part of their career was not insured in Slovakia.",
       "yLabel": "mean, EUR per month",
       "frameLabel": "Year",
-      "emptyText": "The categories are reported for six types of Social Insurance Agency pension; a service pension or a pension from abroad is itself a category of recipients of these types.",
       "note": [
-        "What the figure covers — only the Social Insurance Agency benefit of the selected type; it excludes the service pension and the pension from abroad, so these people's total pension income is higher. The mean is not published for fewer than 10 recipients."
+        "What the figure covers — only the Social Insurance Agency benefit of the given type; it excludes the service pension and the pension from abroad, so these people's total pension income is higher.",
+        "Why not a stacked chart — averages do not add up; the composition of recipients is shown in the chart above.",
+        "Missing bars — the mean is not published for fewer than 10 recipients (e.g. an orphan's pension with a service pension); for other combinations the report does not give a mean."
       ],
       "labels": {
         "rok": "Year",
@@ -1078,63 +1175,6 @@
         "pocet": "Number of recipients",
         "priemer_eur": "Mean (€)",
         "median_eur": "Median (€)"
-      }
-    },
-    "pomb_trend": {
-      "title": "Average APWP by year of award",
-      "subtitle": "For old-age pensions, the average APWP is lower in more recent years of award; for disability pensions it has risen slightly since 2010. The solidarity adjustment raises the average APWP of old-age pensioners.",
-      "xLabel": "Year of award",
-      "yLabel": "APWP (1 = average wage)",
-      "emptyText": "No data for this selection.",
-      "note": [
-        "APWP — average personal wage point: the ratio of the insured person's earnings to the average wage in the economy, averaged over the insurance period (1 = average wage). Together with the insurance period and the current pension value, it determines the amount of the pension.",
-        "Before solidarity adjustment — APWP without the adjustment that counts only part of an above-average wage point and raises a below-average one (parameters on the Pension calculation page); the data include it only for old-age pensions.",
-        "Recipients — average over those who received the pension during the year, including those who exited during the year; the latest year is shown, years of award from 2004 (Act No. 461/2003 Coll.), and the latest year of award is incomplete."
-      ],
-      "labels": {
-        "rok": "Year",
-        "druh": "Pension type",
-        "rok_priznania": "Year of award",
-        "miera": "Measure",
-        "pocet": "Number of recipients",
-        "priemer": "Average APWP"
-      }
-    },
-    "pomb_box": {
-      "title": "APWP spread before and after solidarity adjustment by year of award",
-      "subtitle": "The solidarity adjustment narrows the APWP spread of old-age pensioners: it raises the lower percentiles, lowers the upper ones and changes the median only slightly. For disability pensions, APWP before the solidarity adjustment is not available.",
-      "xLabel": "Year of award",
-      "yLabel": "APWP (1 = average wage)",
-      "note": [
-        "How to read — the box spans the 25th–75th percentile, the line inside it is the median, the whiskers are the 5th and 95th percentiles; for each year of award, APWP before the solidarity adjustment is on the left and after it on the right (old-age pension only)."
-      ],
-      "labels": {
-        "rok": "Year",
-        "druh": "Pension type",
-        "rok_priznania": "Year of award",
-        "miera": "Measure",
-        "pocet": "Number of recipients",
-        "p05": "5th percentile",
-        "p25": "25th percentile",
-        "p50": "Median",
-        "p75": "75th percentile",
-        "p95": "95th percentile"
-      }
-    },
-    "nahradovy_pomer": {
-      "title": "Benefit ratio: average pension relative to the average wage",
-      "subtitle": "Average pensions grow more slowly than the average wage, so their ratio to the wage is falling for all types.",
-      "yLabel": "% of average wage",
-      "note": [
-        "Benefit ratio — the average real pension of a given type divided by the average wage in the economy; not the ratio of an individual's pension to their last wage.",
-        "Reference period — pension in December 2024, December 2025 and September 2026; wage is the annual average according to the CBR report."
-      ],
-      "labels": {
-        "rok": "Year",
-        "druh": "Pension type",
-        "priemer_eur": "Average real pension (€)",
-        "priemerna_mzda_eur": "Average wage (€)",
-        "pomer_pct": "Benefit ratio (%)"
       }
     },
     "valorizacia_rast": {
@@ -1238,6 +1278,50 @@
         "typ_fondov": "Funds",
         "aktiva_mil_eur": "Assets (€ million)"
       }
+    },
+    "vydavky_rady": {
+      "title": "Monthly expenditure by pension type",
+      "subtitle": "Excluding the 13th pension, monthly expenditure on old-age pensions rose from {s0} in {m0} to {s1} in {m1}; on early old-age pensions it fell back to {p1} after a steep rise in 2024.",
+      "yLabel": "EUR million per month",
+      "variants": [
+        {
+          "label": "€ million"
+        },
+        {
+          "label": "Index (January 2024 = 100)",
+          "yLabel": "monthly expenditure, January 2024 = 100",
+          "subtitle": "Compared with January 2024, expenditure on early old-age pensions grew fastest — at its peak in {pm} to {px} — and then fell to {pl}; expenditure on old-age pensions rose to {si}, on disability pensions to {ii}.",
+          "labels": {
+            "index": "Index (01/2024 = 100)"
+          }
+        }
+      ],
+      "labels": {
+        "mesiac": "Month",
+        "druh": "Pension type",
+        "naklady_mil_eur": "Expenditure (€ million)"
+      },
+      "note": [
+        "Expenditure — pension amounts by type in the given month, excluding the 13th pension and state benefits; disability pensions up to and over 70% are combined, as are widow's, widower's and orphan's pensions. The composition of all expenditure including the 13th pension is shown in the annual chart below.",
+        "Index — each type's expenditure divided by its expenditure in January 2024; it shows the pace of change regardless of old-age pensions being ten times larger than the other items."
+      ]
+    },
+    "naklady_rast": {
+      "title": "Why expenditure grows: number of pensions and average pension",
+      "subtitle": "In the 12 months to {m}, expenditure on old-age pensions rose by {sn}: the number of pensions by {sp} and the average pension by {sa}. For early old-age pensions the number fell by {pp}.",
+      "yLabel": "year-on-year change (%)",
+      "frameLabel": "Period",
+      "labels": {
+        "obdobie": "Period",
+        "druh": "Pension type",
+        "zlozka": "Indicator",
+        "zmena_pct": "Change (%)"
+      },
+      "note": [
+        "How to read — three bars for each type: by how many per cent the number of pensions in payment, the average pension and monthly expenditure changed over 12 months. Expenditure is number times average, so (1 + growth in number) × (1 + growth in average) = 1 + growth in expenditure.",
+        "Periods — December 2025 against December 2024 and the latest month in the data against the same month a year earlier; expenditure is monthly, excluding the 13th pension.",
+        "Limitations — the average covers all recipients of the type (not the real definition) and grows not only through indexation: new recipients have higher pensions than those who leave. The chart does not show how much of the growth in the average is indexation — that is decomposed by the waterfall on the Expenditure page (old-age pension only)."
+      ]
     }
   },
   "datasets": {
@@ -1404,7 +1488,7 @@
     "rrz_kratenie": {
       "label": "Reduction of pensions for second-pillar participation",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year.",
+      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year. Savings for an incomplete year cover the months in the data; savings for the full year are an estimate by the rule of three (× 12 / number of months).",
       "columns": {
         "rok": {
           "label": "Year"
@@ -1423,6 +1507,15 @@
         },
         "uspora_mil_eur": {
           "label": "Savings from reduction"
+        },
+        "obdobie": {
+          "label": "Year (incomplete year with a full-year estimate)"
+        },
+        "mesiacov": {
+          "label": "Months of the year in the data"
+        },
+        "uspora_rok_mil_eur": {
+          "label": "Savings for the full year (€ million; incomplete year estimated × 12 / months)"
         }
       }
     },
@@ -1880,6 +1973,9 @@
         },
         "p95": {
           "label": "95th percentile"
+        },
+        "mzda_eur": {
+          "label": "Average wage for the year (€ per month)"
         }
       }
     },
@@ -2008,6 +2104,9 @@
         },
         "podiel_pct": {
           "label": "Share of recipients in band (%)"
+        },
+        "mzda_eur": {
+          "label": "Average wage for the year (€ per month)"
         }
       }
     },
@@ -2031,6 +2130,9 @@
         },
         "priemer_eur": {
           "label": "Average benefit (€)"
+        },
+        "mzda_eur": {
+          "label": "Average wage for the year (€ per month)"
         }
       }
     },
@@ -2135,26 +2237,9 @@
         },
         "p95": {
           "label": "95th percentile"
-        }
-      }
-    },
-    "rrz_novopriznane": {
-      "label": "Newly granted pensions by origin, monthly",
-      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "vintage": "February 2024 to September 2026",
-      "note": "A new recipient of a type is anyone who receives it in a given month and did not receive it in the previous month: both those new to the system and transitions from another type. Disability pensions up to and over 70% are combined; a transition between degrees is a separate origin.",
-      "columns": {
-        "mesiac": {
-          "label": "Month"
         },
-        "druh": {
-          "label": "Pension type"
-        },
-        "povod": {
-          "label": "Origin"
-        },
-        "pocet": {
-          "label": "Newly granted"
+        "mzda_eur": {
+          "label": "Average wage for the year (€ per month)"
         }
       }
     },
@@ -2184,29 +2269,6 @@
         },
         "median_eur": {
           "label": "Median Social Insurance Agency pension"
-        }
-      }
-    },
-    "rrz_nahradovy_pomer": {
-      "label": "Benefit ratio by pension type",
-      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "vintage": "December 2024, December 2025, September 2026",
-      "note": "Ratio of the average real pension to the average wage (benefit ratio), not the ratio of an individual's pension to their last wage. The average wage is the one the report uses for the thresholds of 50, 75 and 100% of the average wage.",
-      "columns": {
-        "rok": {
-          "label": "Year"
-        },
-        "druh": {
-          "label": "Pension type"
-        },
-        "priemer_eur": {
-          "label": "Average real pension"
-        },
-        "priemerna_mzda_eur": {
-          "label": "Average wage"
-        },
-        "pomer_pct": {
-          "label": "Benefit ratio"
         }
       }
     },
@@ -2255,47 +2317,9 @@
         },
         "priemer_vyplacanych_eur": {
           "label": "Mean benefit in payment"
-        }
-      }
-    },
-    "rrz_pomb_percentily": {
-      "label": "APWP of current recipients by year of award",
-      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "vintage": "2024, 2025, 2026 (to September)",
-      "note": "Recipients who received the benefit during the year, including those who left during the year. Before solidarity adjustment: old-age pension only. Mean for at least 10 persons, percentiles for at least 50.",
-      "columns": {
-        "rok": {
-          "label": "Year"
         },
-        "druh": {
-          "label": "Pension type"
-        },
-        "rok_priznania": {
-          "label": "Year of award"
-        },
-        "miera": {
-          "label": "Measure"
-        },
-        "pocet": {
-          "label": "Number of recipients"
-        },
-        "priemer": {
-          "label": "Average APWP"
-        },
-        "p05": {
-          "label": "5th percentile"
-        },
-        "p25": {
-          "label": "25th percentile"
-        },
-        "p50": {
-          "label": "Median"
-        },
-        "p75": {
-          "label": "75th percentile"
-        },
-        "p95": {
-          "label": "95th percentile"
+        "mzda_eur": {
+          "label": "Average wage for the year (€ per month)"
         }
       }
     },
@@ -2335,6 +2359,46 @@
         },
         "aktiva_mil_eur": {
           "label": "Assets"
+        }
+      }
+    },
+    "rrz_rast_nakladov": {
+      "label": "Year-on-year change in the number, average and expenditure by pension type",
+      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
+      "note": "Derived from monthly numbers, averages and expenditure by type (excluding the 13th pension and state benefits): December against December of the previous year and the latest month in the data against the same month a year earlier.",
+      "columns": {
+        "obdobie": {
+          "label": "Period (year and months compared)"
+        },
+        "mesiac_od": {
+          "label": "Start month (YYYY-MM)"
+        },
+        "mesiac_do": {
+          "label": "End month (YYYY-MM)"
+        },
+        "druh": {
+          "label": "Pension type"
+        },
+        "pocet_od": {
+          "label": "Number of pensions at the start"
+        },
+        "pocet_do": {
+          "label": "Number of pensions at the end"
+        },
+        "priemer_od": {
+          "label": "Average at the start (€)"
+        },
+        "priemer_do": {
+          "label": "Average at the end (€)"
+        },
+        "pocet_zmena_pct": {
+          "label": "Change in number (%)"
+        },
+        "priemer_zmena_pct": {
+          "label": "Change in average (%)"
+        },
+        "naklady_zmena_pct": {
+          "label": "Change in expenditure (%)"
         }
       }
     }

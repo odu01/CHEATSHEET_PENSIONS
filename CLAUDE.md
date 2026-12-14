@@ -20,7 +20,7 @@ Prečo sú dáta rozdelené tak, ako sú: **`docs/DATOVA_ARCHITEKTURA.md`**.
 npm run serve         # http://localhost:8080
 npm run validate      # manifest + vstupné súbory + paleta + odtlačky  ← pred každým commitom
 npm run stamp         # po zmene app.js, lib/*.js alebo style.css: odtlačky v index.html
-npm run shots         # vykreslí 19 stránok × 5 prostredí (SK svetlý/tmavý/mobil, EN, EN mobil)
+npm run shots         # vykreslí 20 stránok × 5 prostredí (SK svetlý/tmavý/mobil, EN, EN mobil)
 npm run shots -- --check   # to isté bez ukladania PNG (beží aj v CI)
 
 npm run data:rrz      # výťahy reportu a exportu RRZ -> data/rrz_*.csv, par_*.csv
@@ -135,12 +135,12 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   `New_*` s prílevom do každého druhu podľa pôvodu (Novopriznané a kontrola prechodov;
   v `New_INVnad70` nesie čísla stĺpec „x", nadpis stĺpca C je chybný), dĺžkou
   poberania odchádzajúcich, ODP, krátením za II. pilier podľa roku priznania a
-  poberateľmi podľa veku a druhu a priemerným POMB podľa roku priznania (priemery
+  poberateľmi podľa veku a druhu (priemery
   len z vekov, rokov či skupín s ≥ 10 osobami). Zvyšné
   hárky — aj boxploty zo Staty, ktoré sú v reporte len ako obrázky — sa zámerne
   nezverejňujú.
 - Export Staty pre web (`03_Export_Web.do`, zadanie `docs/STATA_EXPORT_PRE_WEB.md`) je
-  v `data/zdroj/RRZ_web_agregaty.xlsx`: percentily, pásma po 50 €, POMB, vek k stavu a
+  v `data/zdroj/RRZ_web_agregaty.xlsx`: percentily, pásma po 50 €, vek k stavu a
   odchody, ODP novopriznaných, novopriznaní v reálnom vymedzení a presné prechody osôb
   medzi druhmi (`Web_prechody`, `Web_prechodni`, zadanie `docs/STATA_EXPORT_PRECHODY.md`)
   — z nich je prúdový diagram *Kto sa kam presunul*; jednotka sú osoby, nie dávky.
@@ -154,5 +154,11 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   pre rozpočtovú zodpovednosť“ — bez názvov súborov a hárkov (želanie autorky).
   Karty II. piliera s klientmi a majetkom majú „Asociácia dôchodkových správcovských
   spoločností (ADSS); spracovanie: …“.
+- **POMB sa nezobrazuje** (zmazané 12/2026): priemerný POMB podľa roku priznania
+  v stave poberateľov skresľuje prežívanie (survivorship bias) — staré ročníky
+  tvoria len tí, čo dosiaľ žijú. Hárky ostávajú vo výťahu, import ich nečíta.
+- Percentá priemernej mzdy sa počítajú vo **variante** karty (`variants`, `pre`
+  s `derive` nad stĺpcom `mzda_eur`), nie v CSV; prepínač pre celú stránku je
+  `page.variant`. Postup: `docs/AKO_PRIDAT_DATA.md`, časť 3.
 - Poznámka pri view (`note`) je zoznam viet. Reťazec rozsypaný na písmená
   (`list("…")` v pomocnom skripte) natiahol kartu na 5 000 px — validácia ho odmietne.

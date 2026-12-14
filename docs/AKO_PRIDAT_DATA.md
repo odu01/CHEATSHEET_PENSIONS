@@ -201,6 +201,57 @@ v prehliadači nad tými istými riadkami ako graf a `npm run validate` každú
 ostávajú textom a po novom reporte ich treba prečítať. Zástupné znaky smú byť len
 v `subtitle`, nie v `title` ani `note`.
 
+### Prepínač zobrazenia na karte (`variants`)
+
+Jedna karta, dve zobrazenia tých istých dát — napr. eurá a percentá priemernej
+mzdy. Prvý variant je predvolený; ostatné prepíšu len to, čo uvedú:
+
+```json
+"variants": [
+  { "id": "eur",  "label": "€ mesačne" },
+  { "id": "mzda", "label": "% priemernej mzdy",
+    "pre": [{ "kind": "derive", "into": "priemer_mzda_pct", "expr": "p / w * 100",
+              "vars": { "p": "priemer_eur", "w": "mzda_eur" } }],
+    "y": "priemer_mzda_pct", "unit": "%", "decimals": 1, "yLabel": "% priemernej mzdy",
+    "labels": { "priemer_mzda_pct": "Dávka v % priemernej mzdy" },
+    "notePlus": ["Priemerná mzda — …"] }
+]
+```
+
+- `pre` sa vloží **pred** `transform` view (dopočíta stĺpec, ktorý potom transform
+  použije); celé nové `transform` prepíše pôvodný.
+- `labels`, `columnFormats` a `values` sa **zlúčia** so základom; `notePlus` vety
+  pridá za poznámku, `note` ju nahradí. Ostatné kľúče (`y`, `unit`, `subtitle` …)
+  nahradia základ.
+- `type`, `dataset`, `span`, `frame` a `variants` variant meniť nesmie — validácia
+  to odmietne. Každý variant sa validuje ako samostatná karta (šablóny, preklady).
+- Prepnutie zachová polohu posuvníka. Stĺpec mzdy (`mzda_eur`) dáva import do
+  každého datasetu, ktorý ho potrebuje — percentá sa nepočítajú v CSV, ale v `pre`.
+
+**Prepínač pre celú stránku** je `variant` pri stránke; pridá do riadku filtrov
+výber a zamkne ním všetky karty, ktoré majú variant s rovnakým `id`:
+
+```json
+"variant": { "label": "Jednotka", "default": "eur",
+             "options": [{ "id": "eur", "label": "€ mesačne" }, { "id": "mzda", "label": "% priemernej mzdy" }] }
+```
+
+Vzor: stránka *Rozptyl dôchodkov*. Anglický preklad variantov je pole rovnakej
+dĺžky s čiastočnými objektmi (`[{"label": "€ per month"}, {"label": "% of average wage", …}]`).
+
+### Odkaz na podstránku (`more`)
+
+`"more": { "page": "definicie", "label": "Definície do hĺbky →" }` pridá do hlavičky
+karty tlačidlo na inú stránku. Vzor: *Tri definície jedného dôchodku* na Prehľade.
+
+### Medián a priemer v horskom grafe (`markers`)
+
+`"markers": ["median", "mean"]` pri `mountain` nakreslí pri každej sérii zvislú
+čiaru mediánu (prerušovaná) a priemeru (bodkovaná) s popisom. Počítajú sa
+z vykreslených riadkov, vážené hodnotou y (počtom) — pri histograme po celých
+rokoch sú presné; pri pásmach by medián bol len hranica pásma. Vzor: *Po koľkých
+rokoch poberania starobný dôchodok zanikol*.
+
 ## 4. Typy grafov
 
 | `type` | Na čo | Povinné kľúče |
@@ -214,7 +265,7 @@ v `subtitle`, nie v `title` ani `note`.
 | `bar-grouped` | kategórie × séria vedľa seba | `x`, `y`, `series` |
 | `scatter` | vzťah dvoch veličín | `x`, `y` |
 | `heatmap` | matica dvoch dimenzií | `x`, `y`, `value` |
-| `pyramid` | veková štruktúra podľa pohlavia | `y`, `value`, `series` |
+| `pyramid` | veková štruktúra podľa pohlavia; číselný `y` (vek v rokoch) sa kreslí najmladší dole, pri > 30 pásmach popis každých 10 rokov | `y`, `value`, `series` |
 | `bubbles` | štyri veličiny naraz (x, y, veľkosť, farba) | `x`, `y` |
 | `barrank` | poradie, ktoré sa v čase mení | `x`, `y`, `frame` |
 | `mountain` | rozdelenie ako plocha nad spojitou osou | `x`, `y` |
@@ -414,8 +465,8 @@ percentily, ktoré dodá dataset, jeden riadok = jedna krabica:
 "low": "p05", "q1": "p25", "median": "p50", "q3": "p75", "high": "p95", "frame": "rok"
 ```
 
-Keď je `series` iná než `x`, krabice sérií stoja v pásme kategórie vedľa seba —
-vzor: POMB pred a po solidarizácii pri každom roku priznania (stránka *Mzdové body*).
+Keď je `series` iná než `x`, krabice sérií stoja v pásme kategórie vedľa seba
+(napr. dve miery pri každom roku priznania).
 Pri viac než 12 kategóriách sa štítok mediánu nekreslí a popisy osi sa riedia.
 
 Fúzy sú teda percentily, ktoré view pomenuje, nie Tukeyho 1,5 × IQR s odľahlými
@@ -427,8 +478,7 @@ Kde vziať percentily bez mikrodát: medián k-teho decilu je (10k − 5). perce
 celého rozdelenia, takže z tabuľky mediánov decilov sú 5., 25., 75. a 95. percentil
 presné; z histogramu sa dajú dopočítať lineárnou interpoláciou v pásme
 lineárnou interpoláciou. Dnes web berie percentily priamo z exportu Staty
-(`Web_percentily`, `Web_POMB_percentily` v `data/zdroj/RRZ_web_agregaty.xlsx`), takže
-nič nedopočítava.
+(`Web_percentily` v `data/zdroj/RRZ_web_agregaty.xlsx`), takže nič nedopočítava.
 
 Pri bublinách `"radiusNote": false` vypne automatickú vetu „Veľkosť bubliny: …“ —
 keď veľkosť vysvetľuje už poznámka „Ako čítať“.

@@ -1,55 +1,55 @@
-rok,druh,pohlavie,pocet,priemer_eur
-2024,Starobný dôchodok,Spolu,1009390,671.37
-2024,Starobný dôchodok,Muži,411768,775.87
-2024,Starobný dôchodok,Ženy,597622,599.37
-2024,Predčasný dôchodok,Spolu,38621,732.26
-2024,Predčasný dôchodok,Muži,23349,785.98
-2024,Predčasný dôchodok,Ženy,15272,650.13
-2024,Invalidný dôchodok do 70 %,Spolu,142280,310.17
-2024,Invalidný dôchodok do 70 %,Muži,69131,329.27
-2024,Invalidný dôchodok do 70 %,Ženy,73149,292.13
-2024,Invalidný dôchodok nad 70 %,Spolu,107250,552.31
-2024,Invalidný dôchodok nad 70 %,Muži,54910,576.72
-2024,Invalidný dôchodok nad 70 %,Ženy,52340,526.7
-2024,Vdovský/vdovecký dôchodok,Spolu,73021,430.02
-2024,Vdovský/vdovecký dôchodok,Muži,5425,331.03
-2024,Vdovský/vdovecký dôchodok,Ženy,67596,437.97
-2024,Sirotský dôchodok,Spolu,19496,209.13
-2024,Sirotský dôchodok,Muži,9461,209.03
-2024,Sirotský dôchodok,Ženy,10035,209.24
-2025,Starobný dôchodok,Spolu,1015508,692.17
-2025,Starobný dôchodok,Muži,414630,799.15
-2025,Starobný dôchodok,Ženy,600878,618.35
-2025,Predčasný dôchodok,Spolu,30190,723.79
-2025,Predčasný dôchodok,Muži,18704,772.2
-2025,Predčasný dôchodok,Ženy,11486,644.96
-2025,Invalidný dôchodok do 70 %,Spolu,143905,322.47
-2025,Invalidný dôchodok do 70 %,Muži,70068,341.07
-2025,Invalidný dôchodok do 70 %,Ženy,73837,304.81
-2025,Invalidný dôchodok nad 70 %,Spolu,106571,569.57
-2025,Invalidný dôchodok nad 70 %,Muži,54497,593.23
-2025,Invalidný dôchodok nad 70 %,Ženy,52074,544.8
-2025,Vdovský/vdovecký dôchodok,Spolu,72443,444.58
-2025,Vdovský/vdovecký dôchodok,Muži,5511,343.75
-2025,Vdovský/vdovecký dôchodok,Ženy,66932,452.89
-2025,Sirotský dôchodok,Spolu,19569,216.85
-2025,Sirotský dôchodok,Muži,9518,216.34
-2025,Sirotský dôchodok,Ženy,10051,217.33
-2026,Starobný dôchodok,Spolu,1015944,722.42
-2026,Starobný dôchodok,Muži,413644,833.26
-2026,Starobný dôchodok,Ženy,602300,646.3
-2026,Predčasný dôchodok,Spolu,24032,730.03
-2026,Predčasný dôchodok,Muži,15358,775.1
-2026,Predčasný dôchodok,Ženy,8674,650.22
-2026,Invalidný dôchodok do 70 %,Spolu,145590,335.49
-2026,Invalidný dôchodok do 70 %,Muži,71308,354.01
-2026,Invalidný dôchodok do 70 %,Ženy,74282,317.72
-2026,Invalidný dôchodok nad 70 %,Spolu,105399,593.73
-2026,Invalidný dôchodok nad 70 %,Muži,53916,617.54
-2026,Invalidný dôchodok nad 70 %,Ženy,51483,568.78
-2026,Vdovský/vdovecký dôchodok,Spolu,71695,465.69
-2026,Vdovský/vdovecký dôchodok,Muži,5567,359.41
-2026,Vdovský/vdovecký dôchodok,Ženy,66128,474.63
-2026,Sirotský dôchodok,Spolu,16919,223.41
-2026,Sirotský dôchodok,Muži,8302,221.98
-2026,Sirotský dôchodok,Ženy,8617,224.79
+rok,druh,pohlavie,pocet,priemer_eur,mzda_eur
+2024,Starobný dôchodok,Spolu,1009390,671.37,1524.0
+2024,Starobný dôchodok,Muži,411768,775.87,1524.0
+2024,Starobný dôchodok,Ženy,597622,599.37,1524.0
+2024,Predčasný dôchodok,Spolu,38621,732.26,1524.0
+2024,Predčasný dôchodok,Muži,23349,785.98,1524.0
+2024,Predčasný dôchodok,Ženy,15272,650.13,1524.0
+2024,Invalidný dôchodok do 70 %,Spolu,142280,310.17,1524.0
+2024,Invalidný dôchodok do 70 %,Muži,69131,329.27,1524.0
+2024,Invalidný dôchodok do 70 %,Ženy,73149,292.13,1524.0
+2024,Invalidný dôchodok nad 70 %,Spolu,107250,552.31,1524.0
+2024,Invalidný dôchodok nad 70 %,Muži,54910,576.72,1524.0
+2024,Invalidný dôchodok nad 70 %,Ženy,52340,526.7,1524.0
+2024,Vdovský/vdovecký dôchodok,Spolu,73021,430.02,1524.0
+2024,Vdovský/vdovecký dôchodok,Muži,5425,331.03,1524.0
+2024,Vdovský/vdovecký dôchodok,Ženy,67596,437.97,1524.0
+2024,Sirotský dôchodok,Spolu,19496,209.13,1524.0
+2024,Sirotský dôchodok,Muži,9461,209.03,1524.0
+2024,Sirotský dôchodok,Ženy,10035,209.24,1524.0
+2025,Starobný dôchodok,Spolu,1015508,692.17,1620.0
+2025,Starobný dôchodok,Muži,414630,799.15,1620.0
+2025,Starobný dôchodok,Ženy,600878,618.35,1620.0
+2025,Predčasný dôchodok,Spolu,30190,723.79,1620.0
+2025,Predčasný dôchodok,Muži,18704,772.2,1620.0
+2025,Predčasný dôchodok,Ženy,11486,644.96,1620.0
+2025,Invalidný dôchodok do 70 %,Spolu,143905,322.47,1620.0
+2025,Invalidný dôchodok do 70 %,Muži,70068,341.07,1620.0
+2025,Invalidný dôchodok do 70 %,Ženy,73837,304.81,1620.0
+2025,Invalidný dôchodok nad 70 %,Spolu,106571,569.57,1620.0
+2025,Invalidný dôchodok nad 70 %,Muži,54497,593.23,1620.0
+2025,Invalidný dôchodok nad 70 %,Ženy,52074,544.8,1620.0
+2025,Vdovský/vdovecký dôchodok,Spolu,72443,444.58,1620.0
+2025,Vdovský/vdovecký dôchodok,Muži,5511,343.75,1620.0
+2025,Vdovský/vdovecký dôchodok,Ženy,66932,452.89,1620.0
+2025,Sirotský dôchodok,Spolu,19569,216.85,1620.0
+2025,Sirotský dôchodok,Muži,9518,216.34,1620.0
+2025,Sirotský dôchodok,Ženy,10051,217.33,1620.0
+2026,Starobný dôchodok,Spolu,1015944,722.42,1707.0
+2026,Starobný dôchodok,Muži,413644,833.26,1707.0
+2026,Starobný dôchodok,Ženy,602300,646.3,1707.0
+2026,Predčasný dôchodok,Spolu,24032,730.03,1707.0
+2026,Predčasný dôchodok,Muži,15358,775.1,1707.0
+2026,Predčasný dôchodok,Ženy,8674,650.22,1707.0
+2026,Invalidný dôchodok do 70 %,Spolu,145590,335.49,1707.0
+2026,Invalidný dôchodok do 70 %,Muži,71308,354.01,1707.0
+2026,Invalidný dôchodok do 70 %,Ženy,74282,317.72,1707.0
+2026,Invalidný dôchodok nad 70 %,Spolu,105399,593.73,1707.0
+2026,Invalidný dôchodok nad 70 %,Muži,53916,617.54,1707.0
+2026,Invalidný dôchodok nad 70 %,Ženy,51483,568.78,1707.0
+2026,Vdovský/vdovecký dôchodok,Spolu,71695,465.69,1707.0
+2026,Vdovský/vdovecký dôchodok,Muži,5567,359.41,1707.0
+2026,Vdovský/vdovecký dôchodok,Ženy,66128,474.63,1707.0
+2026,Sirotský dôchodok,Spolu,16919,223.41,1707.0
+2026,Sirotský dôchodok,Muži,8302,221.98,1707.0
+2026,Sirotský dôchodok,Ženy,8617,224.79,1707.0

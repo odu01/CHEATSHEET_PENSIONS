@@ -621,6 +621,34 @@ body {
 .lang-btn { font-weight: 600; letter-spacing: 0.04em; min-width: 2.75rem; }
 .icon-btn .btn-icon { font-size: 0.9rem; line-height: 1; }
 
+/* ── variant karty: eurá / % mzdy …, segmentové tlačidlá pod podnadpisom ──── */
+.viz-variants {
+  display: inline-flex; margin-top: 8px;
+  border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden;
+}
+.viz-variant {
+  font: inherit; font-size: 0.78rem; font-weight: 600;
+  padding: 5px 12px; cursor: pointer; border: 0;
+  color: var(--ink-secondary); background: var(--surface);
+}
+.viz-variant + .viz-variant { border-left: 1px solid var(--border-strong); }
+.viz-variant:hover { background: color-mix(in oklab, var(--brand) 8%, var(--surface)); }
+.viz-variant[aria-pressed="true"] {
+  color: #fff; background: var(--accent); cursor: default;
+}
+.viz-variant:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+/* ── odkaz z karty na podstránku s výkladom do hĺbky ─────────────────────── */
+.viz-more {
+  display: inline-block; margin-top: 8px;
+  font-size: 0.8rem; font-weight: 600; text-decoration: none;
+  padding: 5px 12px; border-radius: 6px;
+  color: var(--accent); border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.viz-variants + .viz-more { margin-left: 8px; vertical-align: top; }
+.viz-more:hover { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
+.viz-more:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
 /* ── frame: time as a slider ─────────────────────────────────────────────── */
 /* Ovládanie času patrí ku karte, nie k stránke: je to os grafu, nie filtr. */
 

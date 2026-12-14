@@ -26,6 +26,7 @@ import { parseDatasetText, setValueTranslator } from '../lib/data.js';
 import { fillTemplate, placeholders } from '../lib/template.js';
 import { setLang, unitKind } from '../lib/format.js';
 import { localizeManifest, valueTranslator } from '../lib/i18n.js';
+import { expandVariants } from '../lib/variant.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -235,7 +236,23 @@ for (const [name, slot] of Object.entries(manifest.colors || {})) {
 
 // ── 3. views: required keys, real dataset, real columns ─────────────────────
 const views = manifest.views || {};
+// Variant karty (eurá / % mzdy …) je samostatná podoba view: každý sa kontroluje
+// ako celé view — stĺpce, transformácie, šablóna podnadpisu.
 for (const [id, v] of Object.entries(views)) {
+  if (v.variants == null) continue;
+  const vs = v.variants;
+  if (!Array.isArray(vs) || vs.length < 2) { err(`view "${id}": "variants" má byť zoznam aspoň dvoch variantov`); continue; }
+  const ids = vs.map(x => x?.id);
+  if (ids.some(x => typeof x !== 'string' || !x)) err(`view "${id}": každý variant potrebuje "id"`);
+  if (new Set(ids).size !== ids.length) err(`view "${id}": dva varianty s rovnakým "id"`);
+  for (const x of vs) {
+    if (!x?.label) err(`view "${id}": variant "${x?.id}" nemá "label" (text tlačidla)`);
+    for (const k of ['type', 'dataset', 'span', 'frame', 'variants'])
+      if (x && k in x) err(`view "${id}": variant "${x.id}" nesmie meniť "${k}" — karta by pri prepnutí skákala`);
+  }
+}
+const checkedViews = expandVariants(views);
+for (const [id, v] of Object.entries(checkedViews)) {
   if (!v.type) { err(`view "${id}": chýba "type"`); continue; }
   const req = REQUIRED[v.type];
   if (!req) { err(`view "${id}": neznámy typ "${v.type}" (známe: ${Object.keys(REQUIRED).join(', ')})`); continue; }
@@ -331,6 +348,14 @@ for (const page of manifest.pages || []) {
   if (!page.id) err('page bez "id"');
   if (!page.label) warn(`page "${page.id}": chýba "label"`);
   if (!page.views?.length) err(`page "${page.id}": žiadne views`);
+  // Variant celej stránky musí mať aspoň jednu kartu, ktorá ho pozná.
+  if (page.variant) {
+    const opts = page.variant.options || [];
+    if (opts.length < 2 || opts.some(o => !o.id || !o.label))
+      err(`page "${page.id}": "variant" potrebuje aspoň dve možnosti s "id" a "label"`);
+    const knows = (page.views || []).filter(vid => views[vid]?.variants?.some(x => opts.some(o => o.id === x.id)));
+    if (!knows.length) err(`page "${page.id}": "variant" nepozná žiadna karta stránky`);
+  }
   for (const vid of page.views || []) {
     if (!views[vid]) err(`page "${page.id}": view "${vid}" nie je v manifeste`);
     used.add(vid);
@@ -407,6 +432,13 @@ for (const page of manifest.pages || []) {
   }
 }
 for (const id of Object.keys(views)) if (!used.has(id)) warn(`view "${id}" nie je na žiadnej stránke`);
+// Odkaz z karty na podstránku (`more`) musí viesť na existujúcu stránku.
+for (const [id, v] of Object.entries(views)) {
+  if (v.more == null) continue;
+  if (!v.more.page || !v.more.label) err(`view "${id}": "more" potrebuje "page" a "label"`);
+  else if (!(manifest.pages || []).some(p => p.id === v.more.page))
+    err(`view "${id}": "more" vedie na stránku "${v.more.page}", ktorá nie je v manifeste`);
+}
 
 const ids = (manifest.pages || []).map(p => p.id);
 const dupes = ids.filter((v, i) => ids.indexOf(v) !== i);
@@ -493,7 +525,7 @@ function checkTemplates(lang, vs, bundles) {
   setLang('sk');
 }
 const SK_LETTERS = /[áäčďéíĺľňóôŕšťúýžÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]/;
-for (const [vid, v] of Object.entries(views)) {
+for (const [vid, v] of Object.entries(checkedViews)) {
   for (const [k, def] of Object.entries(v.values || {})) {
     for (const key of Object.keys(def)) {
       if (!VALUE_KEYS.has(key)) err(`view "${vid}": values.${k} má neznámy kľúč "${key}"`);
@@ -504,7 +536,7 @@ for (const [vid, v] of Object.entries(views)) {
   if (v.values && !placeholders(v.subtitle).length)
     warn(`view "${vid}": má "values", ale podnadpis nemá žiadne {…}`);
 }
-checkTemplates('sk', views, bundleProxy);
+checkTemplates('sk', checkedViews, bundleProxy);
 
 // ── 7. anglická verzia (data/manifest.en.json) ──────────────────────────────
 // Preklad má rovnaké kľúče ako manifest. Zlyhania, ktoré odtiaľto hrozia, sú
@@ -596,7 +628,7 @@ if (en) {
   scan({ title: lm.title, subtitle: lm.subtitle }, '', false);
 
   setValueTranslator(valueTranslator(dict));
-  checkTemplates('en', lm.views, makeBundles(lm));
+  checkTemplates('en', expandVariants(lm.views), makeBundles(lm));
   setValueTranslator(null);
 }
 

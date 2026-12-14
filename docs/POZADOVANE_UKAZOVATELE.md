@@ -413,7 +413,47 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 
 ---
 
+## Dávka 18 (zadané 2026-12, eurá a % mzdy, definície, prestavba sekcií)
+
+| Požiadavka | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Tlačidlo pri *Tri definície jedného dôchodku* na podstránku s grafmi o definíciách | hotové (`more`) | *Definície dôchodku* (nová, sekcia Prehľad) | — |
+| Presun: *Koľko poberateľov zachytí ktorá definícia*, *Poberatelia mimo reálneho vymedzenia*, *Dôchodok zo SP podľa kategórie* | hotové; mimo vymedzenia je 100 % stohovaný pruh podľa druhu, dôchodok podľa kategórie zoskupené stĺpce (priemery sa nesčítavajú) | *Definície dôchodku* | `data/rrz_kategorie.csv` |
+| Mesačné náklady podľa druhu → časové rady | hotové: čiary po mesiacoch, prepínač mil. € / index (01/2024 = 100) | *Výdavky* | `data/rrz_davky_mesacne.csv` |
+| Priemerná dávka podľa druhu a pohlavia + náhradový pomer v jednom grafe, prepínač € / % mzdy | hotové; samostatný náhradový pomer zmazaný | *Priemerné dôchodky* | `data/rrz_davky_druh_pohlavie.csv` (stĺpec `mzda_eur`) |
+| Príjem podľa veku len do 100 rokov | hotové | *Priemerné dôchodky* | — |
+| Novopriznaný vs vyplácaný: € / % mzdy | hotové | *Novopriznané* | `data/rrz_novopriznani_priemer.csv` |
+| Zmazať *Koľko dôchodkov sa mesačne priznalo* | hotové | — | `rrz_novopriznane.csv` zmazaný |
+| Hora rozdelenia v % mzdy | hotové; zvislá os je podiel na 1 % mzdy (pásmo 50 € je každý rok inak široké) | *Rozdelenie dôchodkov* | `data/rrz_rozdelenie_pasma.csv` |
+| Rozptyl: prepínač € / % mzdy pre celú stránku | hotové (`page.variant`) | *Rozptyl dôchodkov* | `data/rrz_percentily_*.csv` |
+| Boxploty po jednotlivých rokoch veku | **chýbajú dáta** — `Web_percentily` je len po vekových skupinách | *Rozptyl dôchodkov* | — |
+| Pyramída po jednotlivých rokoch veku, najmladší dole | hotové | *Podľa veku a pohlavia* | `data/rrz_vek_druh.csv` |
+| Mimo vymedzenia a dôchodok podľa kategórie ako stohovaný graf podľa veku | **chýbajú dáta** — kategórie sú len podľa druhu, nie podľa veku; zatiaľ stohované podľa druhu | *Definície dôchodku* | — |
+| Matice pracujúcich: vysvetliť percentá | hotové: podnadpis, päť poznámok, prepínač podiel zo všetkých / v rámci decilu dôchodku | *Matice pracujúcich* | — |
+| Náhrada bublín *Kam sa druhy dôchodku pohli* | hotové: medziročná zmena počtu, priemeru a nákladov podľa druhu | *Pohyb v čase* | `data/rrz_rast_nakladov.csv` |
+| Medián a priemer v grafe *Po koľkých rokoch poberania…* | hotové (čiary z histogramu, zhodné s reportom); stĺpce mediánu s prepínačom na priemer | *Doba poistenia a poberania* | — |
+| Matica dĺžka poberania × ODP | **chýbajú dáta** — dĺžka poberania je len pri odchádzajúcich, ODP len pri stave a novopriznaných | — | — |
+| Nová sekcia Demografia, presun *V akom veku poberatelia odchádzajú* | hotové | *Demografia a dôchodky* | `data/rrz_vek_druh.csv` |
+| POMB | zmazané (survivorship bias) | — | `rrz_pomb_percentily.csv` zmazaný |
+| Krátenie za II. pilier od roku priznania 2005 | hotové | *II. pilier* | — |
+| Úspora na krátení 2026 za celý rok | hotové: × 12 / počet mesiacov, poznámka „skôr dolná hranica“ | *II. pilier* | `data/rrz_kratenie.csv` |
+| Korporátna farebná škála | **treba dodať** presné farby (hex a poradie) | celý web | `data/manifest.json` → `palette` |
+
+---
+
 ## Čo treba dodať
+
+Na dokončenie dávky 18:
+
+- **Export zo Staty:** percentily (p05 – p95) po jednotlivých rokoch veku
+  (`Web_percentily` s `vek` namiesto `vekova_skupina`, len veky s ≥ 50 osobami);
+  kategórie poberateľov (reálny, krátený, s výsluhovým, s cudzinovým) podľa veku
+  a druhu — počet a priemer; matica dĺžka poberania × ODP pre odchádzajúcich zo
+  starobného dôchodku.
+- **Korporátna škála RRZ:** hex kódy a poradie (alebo šablóna grafu z Excelu).
+- **Demografia:** grafy z komentára RRZ *Mýty a fakty* (2018, s. 16, 19, 20) —
+  PDF alebo opis; rrz.sk je z prostredia nedostupný.
+- **II. pilier:** nový zdroj dát o sporiteľoch a majetku (čo presne a odkiaľ).
 
 Všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS
 (po novom prehľade prepísať riadky v `data/vstup/pilier2_*.csv`). Po novom reporte stačí
@@ -425,7 +465,7 @@ spustiť výťahy a import (`CLAUDE.md`, „Príkazy") a prepočítať podnadpis
 
 ## Ako to na webe vyzerá dnes
 
-Devätnásť stránok bez prázdnej karty, všetky s dátami RRZ okrem klientov a majetku
+Dvadsať stránok bez prázdnej karty, všetky s dátami RRZ okrem klientov a majetku
 II. piliera (ADSS). Syntetické dáta ani
 odznak „Syntetické dáta" na webe nie sú.
 

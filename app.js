@@ -24,6 +24,8 @@ const state = {
   pageId: null,
   filters: {},          // shared filter row: scopes every view on the page
   cards: [],
+  pageVariant: null,    // variant zvolený filtrom stránky (`page.variant`)
+  cardVariants: {},     // variant zvolený tlačidlom pri karte: { viewId: id }
 };
 
 const $ = id => document.getElementById(id);
@@ -320,7 +322,7 @@ async function openPage(pageId, resetFilters = true) {
   if (!page) { fatal(t('noPage', { x: pageId })); return; }
 
   state.pageId = pageId;
-  if (resetFilters) state.filters = {};
+  if (resetFilters) { state.filters = {}; state.cardVariants = {}; state.pageVariant = null; }
   markNav();
 
   const content = $('content');
@@ -428,12 +430,47 @@ async function drawViews(grid, specs, bundles) {
     // except for a filter over a column that a transform produces, which lands
     // at the view's own `pageFilter` marker instead.
     const scoped = scopeRows(bundle, spec);
-    const card = await renderView(withPageFilter(spec, bundle), scoped,
-      { bundles, shownNotes, extraMetas });
+    // Variant karty (eurá / % mzdy …): ak ho volí filter stránky, karta ho len
+    // preberá; inak má vlastné tlačidlá a výber si pamätá do zmeny stránky.
+    const locked = variantFromPage(spec);
+    let card;
+    const draw = (variant, initialFrame) => renderView(withPageFilter(spec, bundle), scoped, {
+      bundles, shownNotes, extraMetas, initialFrame,
+      variant: locked ? state.pageVariant : variant,
+      variantLocked: locked,
+      onVariant: async (id, frameValue) => {
+        state.cardVariants[spec.id] = id;
+        const fresh = await draw(id, frameValue);
+        const at = state.cards.indexOf(card);
+        card._dispose?.();
+        card.replaceWith(fresh);
+        if (at >= 0) state.cards[at] = fresh;
+        card = fresh;
+        fresh.querySelector('.viz-variant[aria-pressed="true"]')?.focus();
+      },
+    });
+    card = await draw(state.cardVariants[spec.id]);
     cards.push(card);
   }
   grid.replaceChildren(...cards);
   state.cards = cards;
+}
+
+/**
+ * Volí variant karty filter stránky? Áno, keď stránka má `variant` a view pozná
+ * aspoň jednu z jeho možností.
+ *
+ * Vstup:  spec (object) — view
+ * Výstup: boolean
+ */
+function variantFromPage(spec) {
+  const pv = currentPage()?.variant;
+  if (!pv || !Array.isArray(spec.variants)) return false;
+  return spec.variants.some(v => pv.options?.some(o => o.id === v.id));
+}
+
+function currentPage() {
+  return (state.manifest.pages || []).find(p => p.id === state.pageId);
 }
 
 /** Page filters that are set and not "all". */
@@ -477,9 +514,41 @@ function withPageFilter(spec, bundle) {
 
 function buildFilterRow(host, page, specs, bundles) {
   const defs = page.filters || [];
-  if (!defs.length) { host.hidden = true; return; }
+  if (!defs.length && !page.variant) { host.hidden = true; return; }
   host.hidden = false;
   host.replaceChildren();
+
+  // Variant celej stránky (napr. eurá / % priemernej mzdy): jedna voľba pre
+  // všetky karty, ktoré ho poznajú. Sedí v tom istom riadku ako filtre.
+  if (page.variant?.options?.length) {
+    const pv = page.variant;
+    const wrap = document.createElement('label');
+    wrap.className = 'filter filter-variant';
+    const span = document.createElement('span');
+    span.className = 'filter-label';
+    span.textContent = pv.label || t('variantLabel');
+    const sel = document.createElement('select');
+    sel.className = 'filter-select';
+    for (const o of pv.options) {
+      const opt = document.createElement('option');
+      opt.value = o.id;
+      opt.textContent = o.label || o.id;
+      sel.appendChild(opt);
+    }
+    const ids = pv.options.map(o => o.id);
+    sel.value = ids.includes(state.pageVariant) ? state.pageVariant
+      : (ids.includes(pv.default) ? pv.default : ids[0]);
+    state.pageVariant = sel.value;
+    sel.addEventListener('change', async () => {
+      state.pageVariant = sel.value;
+      const grid = document.querySelector('.viz-grid');
+      grid.classList.add('is-refetching');
+      await drawViews(grid, specs, bundles);
+      grid.classList.remove('is-refetching');
+    });
+    wrap.append(span, sel);
+    host.appendChild(wrap);
+  }
 
   for (const def of defs) {
     const bundle = bundles[def.dataset] || Object.values(bundles).find(b => b?.columns?.[def.column]);
