@@ -748,7 +748,7 @@
       "yLabel": "EUR per month",
       "frameLabel": "Year",
       "note": [
-        "How to read — the box is the middle half of pensions (25th – 75th percentile), the white line the median, the whiskers the 5th and 95th percentiles.",
+        "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles.",
         "Whiskers — percentiles, not Tukey's 1.5 × IQR: the report does not provide individual-level data."
       ],
       "labels": {

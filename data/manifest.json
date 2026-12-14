@@ -4930,7 +4930,7 @@
         "pocet": "Počet poberateľov"
       },
       "note": [
-        "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), biela čiara medián, fúzy 5. a 95. percentil.",
+        "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: report nedáva údaje jednotlivcov."
       ]
     },
