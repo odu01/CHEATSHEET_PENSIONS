@@ -67,7 +67,7 @@ HARKY_DOPLNOK = {
                             "pocet_stav", "priemer_eur"],
     "Web_novi_odstup_dv": ["rok", "pohlavie", "druh", "odstup_mesiace", "pocet"],
     "Web_odchod_rocnik": ["rocnik", "pohlavie", "kompletny", "pocet", "pocet_psd", "pocet_v_dv",
-                          "pocet_odklad", "priemer_dv_mesiace", "priemer_vek_mesiace",
+                          "pocet_odklad", "pocet_z_inv", "priemer_dv_mesiace", "priemer_vek_mesiace",
                           "p10_odstup", "p25_odstup", "p50_odstup", "p75_odstup", "p90_odstup"],
     "Web_percentily_vek1": ["rok", "stav", "dochodok", "pohlavie", "vek", "pocet", "priemer", *PCT7],
     "Web_vdovstvo": ["rok", "pohlavie", "vek_skupina", "pocet", "priemer_eur", "pocet_s_vlastnym"],
@@ -236,6 +236,10 @@ def skontroluj_doplnok(wb) -> None:
                         chyba(harok, r, "percentily nie sú vzostupne")
                 if r["pocet_psd"] + r["pocet_v_dv"] + r["pocet_odklad"] != r["pocet"]:
                     chyba(harok, r, "PSD + v dôchodkovom veku + odklad ≠ počet")
+                # Prechod z invalidného dôchodku je mimo počtu: v dôchodkovom veku
+                # nastane mechanicky a nadhodnotil by odchody „presne v dôchodkovom veku“.
+                if (r["pocet_z_inv"] or 0) < 0:
+                    chyba(harok, r, "záporný počet prechodov z invalidného dôchodku")
         if harok in ("Web_dozitie", "Web_dozitie_kvintil"):
             pasmo = "odp_pasmo" if harok == "Web_dozitie" else "kvintil"
             povolene = ODP_PASMA if harok == "Web_dozitie" else KVINTILY

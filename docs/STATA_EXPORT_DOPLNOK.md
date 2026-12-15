@@ -230,16 +230,24 @@ Populácia sú novopriznaní ako v hárkoch `New_SD` a `New_PSD` (Novopriznané)
 | `rocnik` | int | rok narodenia, 1950 – 1966 |
 | `pohlavie` | str | `muzi`, `zeny` |
 | `kompletny` | int | 1, ak celý ročník dosiahol dôchodkový vek aspoň 36 mesiacov pred posledným mesiacom dát; inak 0 |
-| `pocet` | int | osoby ročníka, ktoré v poslednom mesiaci dát poberajú SD alebo PSD |
+| `pocet` | int | osoby ročníka, ktoré v poslednom mesiaci dát poberajú SD alebo PSD, **bez** tých, ktorých prvý SD vznikol prechodom z invalidného dôchodku |
 | `pocet_psd` | int | z nich prvý dôchodok predčasný |
-| `pocet_v_dv` | int | prvý dôchodok v odstupe 0 – 2 mesiace od dôchodkového veku |
-| `pocet_odklad` | int | prvý dôchodok 3 a viac mesiacov po dôchodkovom veku |
+| `pocet_v_dv` | int | prvý dôchodok starobný v odstupe najviac 2 mesiace po dôchodkovom veku, **vrátane záporného odstupu** (pozri nižšie) |
+| `pocet_odklad` | int | prvý dôchodok starobný 3 a viac mesiacov po dôchodkovom veku |
+| `pocet_z_inv` | int | osoby ročníka, ktorých prvý SD vznikol prechodom z invalidného dôchodku; nie sú v `pocet` ani v priemeroch a percentiloch |
 | `priemer_dv_mesiace` | float | priemerný zákonný dôchodkový vek osôb, v mesiacoch |
 | `priemer_vek_mesiace` | float | priemerný vek pri prvom priznaní SD alebo PSD, v mesiacoch |
 | `p10_odstup` … `p90_odstup` | float | percentily odstupu v mesiacoch (p10, p25, p50, p75, p90; prázdne pri `pocet` < 50) |
 
 „Prvý dôchodok“ je prvé priznanie zo starobných dôchodkov, teda PSD, ak ho osoba
 mala, inak SD.
+
+- **Prechod z invalidného dôchodku** sa nepočíta: invalidný dôchodok sa v dôchodkovom
+  veku mení na starobný automaticky, takže by mechanicky nafúkol skupinu „presne
+  v dôchodkovom veku“. Tieto osoby sú len v `pocet_z_inv`.
+- **SD so záporným odstupom** patrí do `pocet_v_dv`. Vzniká, keď je dôchodkový vek
+  odhadnutý vyššie, než naozaj bol (chýbajúci počet detí). Ich počet zapíš do
+  `Web_popis`; ak je ich veľa, graf by bez počtu detí klamal a treba ich doplniť.
 
 **Čo urobí web.** Grafy v sekcii **Demografia**:
 
@@ -255,6 +263,8 @@ Obmedzenia:
   ak predčasní dôchodcovia zomierajú skôr, podiel PSD sa podhodnotí.
 - Mladšie ročníky ešte neodišli celé — kto odkladá, v dátach ešte nie je.
 - Bez počtu detí je dôchodkový vek rodičov nadhodnotený (pozri vyššie).
+- Bez prechodov z invalidného dôchodku ukazuje graf len tých, ktorí o odchode
+  rozhodovali sami; podiel invalidných k ročníku ukáže `pocet_z_inv`.
 
 ---
 
@@ -330,7 +340,7 @@ dôchodok hneď kráti. Graf vysvetlí, prečo je 74 % vdovských dôchodkov kr�
    - Súčet cez odstup sa rovná `New_SD` a `New_PSD` (Novopriznané) za rok.
    - `psd` má odstup < 0.
 5. **`Web_odchod_rocnik`**
-   - `pocet_psd` + `pocet_v_dv` + `pocet_odklad` = `pocet`.
+   - `pocet_psd` + `pocet_v_dv` + `pocet_odklad` = `pocet` (prechody z INV sú mimo).
    - Percentily sú neklesajúce.
 6. **`Web_percentily_vek1`**
    - Percentily sú neklesajúce.
