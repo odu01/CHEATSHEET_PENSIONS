@@ -145,7 +145,6 @@
     "Priznáva sa po dovŕšení dôchodkového veku a získaní aspoň 15 rokov dôchodkového poistenia.": "Granted on reaching retirement age with at least 15 years of pension insurance.",
     "Príjmovo nadštandardný poistenec pred odchodom na penziu.": "An above-average earner shortly before retirement.",
     "Reálne": "Real",
-    "Reálny dôchodok": "Real pension",
     "rok 2025, všetky druhy dávok": "2025, all benefit types",
     "S dôchodkom z cudziny": "With a pension from abroad",
     "S výsluhovým dôchodkom": "With a service pension",
@@ -218,7 +217,11 @@
     "2026 – odhad": "2026 – estimate",
     "Počet dôchodkov": "Number of pensions",
     "Priemerný dôchodok": "Average pension",
-    "Náklady": "Expenditure"
+    "Náklady": "Expenditure",
+    "Reálny, s ďalším dôchodkom": "Real, with another pension",
+    "výdavky": "spending",
+    "počet": "recipients",
+    "Mimo reálneho vymedzenia": "Outside the real definition"
   },
   "pages": {
     "prehlad": {
@@ -353,7 +356,7 @@
     "definicie": {
       "label": "Pension definitions",
       "group": "Overview",
-      "description": "Why one pension has three averages. All recipients covers every pension of the type in payment. The real definition leaves out pensions reduced when combined with another pension and recipients who also have a service pension or a pension from abroad — their Social Insurance Agency benefit is not their whole pension. Sole recipients also leave out everyone who draws any other pension. The charts show how many recipients each definition captures, who falls outside the real definition and what pension they receive. The year is changed with the slider."
+      "description": "Why one pension has three averages. All recipients covers every pension of the type in payment. The real definition leaves out pensions reduced when combined with another pension and recipients who also have a service pension or a pension from abroad — their Social Insurance Agency benefit is not their whole pension. Sole recipients also leave out everyone who draws any other pension. The charts show what share of recipients and of spending each group makes up and what pension it receives. The year is changed with the slider."
     },
     "demografia": {
       "label": "Demography and pensions",
@@ -589,23 +592,6 @@
       },
       "more": {
         "label": "Definitions in depth →"
-      }
-    },
-    "rrz_sd_definicie_pocet": {
-      "title": "How many recipients each definition captures",
-      "subtitle": "The real definition captures almost all recipients of early old-age, disability and orphan's pensions and most old-age pension recipients. For the widow's/widower's pension it captures only a minority, because most have it reduced when combined with an old-age pension.",
-      "yLabel": "% of all recipients of the type",
-      "frameLabel": "Year",
-      "note": [
-        "Share of all recipients of the given type; all recipients is the broadest definition, hence always 100%. What each definition leaves out is described in the page introduction. As of December 2024, December 2025 and September 2026."
-      ],
-      "labels": {
-        "rok": "Year",
-        "druh": "Pension type",
-        "pohlad": "Definition",
-        "pocet": "Number of recipients in the definition",
-        "Všetci poberatelia": "All recipients of the type",
-        "podiel_pct": "Share of all recipients (%)"
       }
     },
     "rrz_vstup_vystup_priemer": {
@@ -1101,7 +1087,7 @@
         "pocet": "Reduced"
       },
       "note": [
-        "Estimate for an incomplete year — savings for the months in the data multiplied by 12 / number of months (rule of three). The number of reduced pensions grows during the year, so the remaining months should bring rather more than the average so far; the estimate is therefore rather a lower bound.",
+        "Estimate for an incomplete year — savings for January – September 2026 multiplied by the ratio of full-year 2025 savings to January – September 2025 savings (1.377, calculated by the CBR Office from monthly data). Cumulative savings grew almost identically between the second and third quarters in 2025 and 2026, so the 2025 profile is carried over to the last quarter of 2026. A simple rule of three (× 12 / 9) would understate the savings, because the number of reduced pensions grows during the year.",
         "Savings — by how much old-age and early old-age pensions in payment are lower thanks to the reduction for the period of second-pillar participation."
       ]
     },
@@ -1140,32 +1126,38 @@
       }
     },
     "kat_mimo": {
-      "title": "Who falls within the real definition",
-      "subtitle": "{sd} of old-age pension recipients fall outside the real definition, but {vd} of widow's or widower's pension recipients — mainly because their pension is reduced when combined, mostly with an old-age pension ({vk} of all recipients).",
-      "yLabel": "% of all recipients of the type",
+      "title": "Who falls within the real definition: recipients and spending",
+      "subtitle": "{sd} of old-age pension recipients fall outside the real definition, but {vd} of widow's or widower's pension recipients, mostly because of the reduction when combined. Where a segment is shorter in the spending bar than in the recipients bar, the group's pension is below the type's average — reduced widows and widowers make up {vk} of recipients but receive {vkv} of spending.",
+      "yLabel": "% of recipients or of spending",
       "frameLabel": "Year",
       "note": [
-        "How to read — each bar is all recipients of the type (100%). The blue part is the real definition used for the averages across the site; the other parts are recipients whose pension is not included in the real averages.",
+        "How to read — each type has two bars: all its recipients (100%) and all monthly spending on it (100%). The real definition used for the averages across the site is the first two segments: sole recipients and real recipients with another pension.",
+        "Ratio of the two bars — a group's share of spending divided by its share of recipients is its mean pension relative to the mean of all recipients of the type. Amounts in euros are in the chart below.",
+        "Sole recipients — have no other pension. Real, with another pension — an unreduced pension alongside which the person also receives another Social Insurance Agency pension (e.g. an old-age pension alongside a widow's pension).",
         "Reduced when combined — a pension paid at a lower amount because the person also receives another Social Insurance Agency pension (most often a widow's pension alongside an old-age pension).",
         "With a service pension and with a pension from abroad — the unreduced pension of recipients who also have a service pension (armed forces) or a pension from abroad; part of their career was therefore not insured in the Slovak system.",
-        "Other combinations — the remainder up to all recipients, for example a reduced pension with a service pension."
+        "Other combinations — the remainder up to all recipients, for example a reduced pension with a service pension.",
+        "Spending — number of recipients × mean benefit of the type in the reference month (December, in the latest year September), excluding the 13th pension. Spending of a group under 10 persons is not published, so the spending bar may end just short of 100%."
       ],
       "labels": {
         "rok": "Year",
         "druh": "Pension type",
+        "miera": "Bar",
         "kategoria": "Category",
+        "podiel": "Share (%)",
         "pocet": "Number of recipients",
-        "podiel_pct": "Share of all (%)"
+        "vydavky_mil_eur": "Monthly spending (€ million)"
       }
     },
     "kat_priemer": {
       "title": "Social Insurance Agency pension by category",
-      "subtitle": "The reduced pension is the lowest for every type — for the old-age pension {ks} against {rs} in the real definition. Recipients with a service pension or a pension from abroad also receive less from the Social Insurance Agency, because part of their career was not insured in Slovakia.",
+      "subtitle": "The reduced pension is the lowest for every type where it occurs — for the old-age pension {ks} against {ss} for sole recipients. For the widow's and the disability pension up to 70%, real recipients with another pension receive more than sole recipients ({vr} against {vs} for the widow's pension): when pensions are combined, the higher one is paid in full.",
       "yLabel": "mean, EUR per month",
       "frameLabel": "Year",
       "note": [
         "What the figure covers — only the Social Insurance Agency benefit of the given type; it excludes the service pension and the pension from abroad, so these people's total pension income is higher.",
-        "Why not a stacked chart — averages do not add up; the composition of recipients is shown in the chart above.",
+        "Real, with another pension — the mean is derived from the real definition and sole recipients (number × mean); the median cannot be derived.",
+        "Why not a stacked chart — averages do not add up; the stacked view of money is the spending bar in the chart above.",
         "Missing bars — the mean is not published for fewer than 10 recipients (e.g. an orphan's pension with a service pension); for other combinations the report does not give a mean."
       ],
       "labels": {
@@ -1321,6 +1313,25 @@
         "How to read — three bars for each type: by how many per cent the number of pensions in payment, the average pension and monthly expenditure changed over 12 months. Expenditure is number times average, so (1 + growth in number) × (1 + growth in average) = 1 + growth in expenditure.",
         "Periods — December 2025 against December 2024 and the latest month in the data against the same month a year earlier; expenditure is monthly, excluding the 13th pension.",
         "Limitations — the average covers all recipients of the type (not the real definition) and grows not only through indexation: new recipients have higher pensions than those who leave. The chart does not show how much of the growth in the average is indexation — that is decomposed by the waterfall on the Expenditure page (old-age pension only)."
+      ]
+    },
+    "kat_vek": {
+      "title": "Sole recipients become fewer with age",
+      "subtitle": "Among old-age pensioners aged 63–64, {s63} are sole recipients, at 80+ only {s80}; the others in the real definition draw another pension alongside the old-age pension, most often a widow's pension. {mlo}–{mhi} of recipients in each age group fall outside the real definition.",
+      "yLabel": "% of old-age pension recipients in the age group",
+      "frameLabel": "Year",
+      "labels": {
+        "rok": "Year",
+        "vekova_skupina": "Age group",
+        "kategoria": "Group",
+        "pocet": "Number of recipients",
+        "podiel_pct": "Share (%)",
+        "Starobný — všetci poberatelia": "All recipients in the age group"
+      },
+      "note": [
+        "How to read — each bar is all old-age pension recipients of the given age (100%). Sole recipients have no other pension; real recipients with another pension have an unreduced old-age pension and another Social Insurance Agency pension alongside it; outside the real definition are reduced pensions and recipients with a service pension or a pension from abroad.",
+        "Why it matters — at older ages sole recipients are an ever smaller and selected group: their median at 63–64 is almost the same as in the real definition, at 80+ it is higher by tens of euros (percentiles by age are on the Pension dispersion page).",
+        "Age — in completed years at the reference date (December, in the latest year September); recipients younger than 60 are not shown."
       ]
     }
   },
@@ -1488,7 +1499,7 @@
     "rrz_kratenie": {
       "label": "Reduction of pensions for second-pillar participation",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year. Savings for an incomplete year cover the months in the data; savings for the full year are an estimate by the rule of three (× 12 / number of months).",
+      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year. Savings for an incomplete year cover the months in the data; savings for the full year are an estimate: January – September savings × the ratio of full-year 2025 savings to January – September 2025 savings (1.377).",
       "columns": {
         "rok": {
           "label": "Year"
@@ -1515,7 +1526,7 @@
           "label": "Months of the year in the data"
         },
         "uspora_rok_mil_eur": {
-          "label": "Savings for the full year (€ million; incomplete year estimated × 12 / months)"
+          "label": "Savings for the full year (€ million; incomplete year estimated from the 2025 profile)"
         }
       }
     },
@@ -2244,10 +2255,10 @@
       }
     },
     "rrz_kategorie": {
-      "label": "Recipients by category and their Social Insurance Agency pension",
+      "label": "Recipients by category, their Social Insurance Agency pension and spending on it",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "The categories make up all recipients of a type; “other combinations” are the remainder (e.g. reduced with a service pension). The mean and median refer to the type's benefits from the Social Insurance Agency — service pensions and pensions from abroad are not included. The mean is not published for fewer than 10 persons.",
+      "note": "The categories make up all recipients of a type without overlap; the real definition is sole recipients plus real recipients with another pension, “other combinations” are the remainder (e.g. reduced with a service pension). The mean and median refer to the type's benefits from the Social Insurance Agency — service pensions and pensions from abroad are not included. The mean for real recipients with another pension is derived (real − sole); the median cannot be derived. Spending is number × mean benefit in the reference month; spending on other combinations is the remainder up to all. For fewer than 10 persons neither the mean nor the spending of a group is published.",
       "columns": {
         "rok": {
           "label": "Year"
@@ -2269,6 +2280,12 @@
         },
         "median_eur": {
           "label": "Median Social Insurance Agency pension"
+        },
+        "vydavky_mil_eur": {
+          "label": "Monthly spending (€ million)"
+        },
+        "podiel_vydavkov_pct": {
+          "label": "Share of monthly spending on the type"
         }
       }
     },

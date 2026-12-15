@@ -23,18 +23,19 @@
   --border:       rgba(15, 26, 51, 0.10);
   --border-strong:rgba(15, 26, 51, 0.16);
 
-  --series-1: #079fcf;
-  --series-2: #d62928;
-  --series-3: #31a861;
-  --series-4: #3657aa;
-  --series-5: #bb8b41;
-  --series-6: #9d469c;
-  --other:    #82868e;
+  --series-1: #2C8DB7;
+  --series-2: #AD2124;
+  --series-3: #2C8E53;
+  --series-4: #3657A7;
+  --series-5: #86714F;
+  --series-6: #9C479B;
+  --other:    #7A7A7C;
 
   --brand:      #13B5EA;
-  --accent:     #3657aa;
-  --delta-good: #006300;
-  --delta-bad:  #b3231f;
+  --accent:     #3657A7;
+  --on-accent:  #ffffff;
+  --delta-good: #216B3E;
+  --delta-bad:  #AD2124;
 
   --status-warning: #fab219;
 
@@ -56,17 +57,18 @@
     --border:       rgba(242, 245, 250, 0.12);
     --border-strong:rgba(242, 245, 250, 0.20);
 
-    --series-1: #079fcf;
-    --series-2: #da2d2b;
-    --series-3: #35ab64;
-    --series-4: #4e70bf;
-    --series-5: #b7883e;
-    --series-6: #a755a5;
-    --other:    #7d8088;
+    --series-1: #13B5EA;
+    --series-2: #E05252;
+    --series-3: #5FC186;
+    --series-4: #5F79B9;
+    --series-5: #DCB47B;
+    --series-6: #B06CAF;
+    --other:    #9B9B9D;
 
-    --accent:     #4e70bf;
-    --delta-good: #0ca30c;
-    --delta-bad:  #e66767;
+    --accent:     #869AC9;
+  --on-accent:  #0f1a33;
+    --delta-good: #5FC186;
+    --delta-bad:  #E87D7D;
 
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px rgba(0, 0, 0, 0.25);
   }
@@ -84,17 +86,18 @@
   --border:       rgba(242, 245, 250, 0.12);
   --border-strong:rgba(242, 245, 250, 0.20);
 
-  --series-1: #079fcf;
-  --series-2: #da2d2b;
-  --series-3: #35ab64;
-  --series-4: #4e70bf;
-  --series-5: #b7883e;
-  --series-6: #a755a5;
-  --other:    #7d8088;
+  --series-1: #13B5EA;
+  --series-2: #E05252;
+  --series-3: #5FC186;
+  --series-4: #5F79B9;
+  --series-5: #DCB47B;
+  --series-6: #B06CAF;
+  --other:    #9B9B9D;
 
-  --accent:     #4e70bf;
-  --delta-good: #0ca30c;
-  --delta-bad:  #e66767;
+  --accent:     #869AC9;
+  --on-accent:  #0f1a33;
+  --delta-good: #5FC186;
+  --delta-bad:  #E87D7D;
 
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px rgba(0, 0, 0, 0.25);
 }
@@ -634,7 +637,7 @@ body {
 .viz-variant + .viz-variant { border-left: 1px solid var(--border-strong); }
 .viz-variant:hover { background: color-mix(in oklab, var(--brand) 8%, var(--surface)); }
 .viz-variant[aria-pressed="true"] {
-  color: #fff; background: var(--accent); cursor: default;
+  color: var(--on-accent); background: var(--accent); cursor: default;
 }
 .viz-variant:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 

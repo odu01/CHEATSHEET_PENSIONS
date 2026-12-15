@@ -310,6 +310,7 @@ strane view, takže jedno CSV môže živiť viacero grafov.
 | `pivot` | dlhý → široký | `{"kind":"pivot","key":"druh","value":"hodnota","by":["rok"]}` |
 | `rename` | premenuje HODNOTY v stĺpci | `{"kind":"rename","column":"druh","map":{"Vdovský":"Vdovský, vdovecký a sirotský"}}` |
 | `latest` | ponechá len riadky s najvyššou hodnotou stĺpca (graf „vždy k poslednému roku“ bez posuvníka; funguje aj s mesiacom — dlaždica „k poslednému mesiacu“) | `{"kind":"latest","column":"rok"}` |
+| `concat` | spojí hodnoty stĺpcov do jedného popisu (dva pruhy jedného druhu pod sebou) | `{"kind":"concat","into":"riadok","columns":["druh","miera"],"sep":" · "}` |
 | `expand` | jeden riadok → riadok za každú vlastnosť | `{"kind":"expand","column":"kategoria","into":"znak","map":{"SP + II. pilier + cudzina":["Sporiteľ","Cudzina"]}}` |
 | `pageFilter` | miesto, kde zaberie filter stránky | `{"kind":"pageFilter"}` |
 | `derive` | vypočíta nový stĺpec | `{"kind":"derive","into":"pomer","expr":"a / b * 100","vars":{"a":"dochodok","b":"mzda"}}` |

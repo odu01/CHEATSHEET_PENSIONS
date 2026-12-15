@@ -428,32 +428,52 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 | Rozptyl: prepínač € / % mzdy pre celú stránku | hotové (`page.variant`) | *Rozptyl dôchodkov* | `data/rrz_percentily_*.csv` |
 | Boxploty po jednotlivých rokoch veku | **chýbajú dáta** — `Web_percentily` je len po vekových skupinách | *Rozptyl dôchodkov* | — |
 | Pyramída po jednotlivých rokoch veku, najmladší dole | hotové | *Podľa veku a pohlavia* | `data/rrz_vek_druh.csv` |
-| Mimo vymedzenia a dôchodok podľa kategórie ako stohovaný graf podľa veku | **chýbajú dáta** — kategórie sú len podľa druhu, nie podľa veku; zatiaľ stohované podľa druhu | *Definície dôchodku* | — |
+| Mimo vymedzenia a dôchodok podľa kategórie ako stohovaný graf podľa veku | prehodnotené v dávke 19 — vekový rozklad starobného z dnešných dát, nový export netreba | *Definície dôchodku* | — |
 | Matice pracujúcich: vysvetliť percentá | hotové: podnadpis, päť poznámok, prepínač podiel zo všetkých / v rámci decilu dôchodku | *Matice pracujúcich* | — |
 | Náhrada bublín *Kam sa druhy dôchodku pohli* | hotové: medziročná zmena počtu, priemeru a nákladov podľa druhu | *Pohyb v čase* | `data/rrz_rast_nakladov.csv` |
 | Medián a priemer v grafe *Po koľkých rokoch poberania…* | hotové (čiary z histogramu, zhodné s reportom); stĺpce mediánu s prepínačom na priemer | *Doba poistenia a poberania* | — |
-| Matica dĺžka poberania × ODP | **chýbajú dáta** — dĺžka poberania je len pri odchádzajúcich, ODP len pri stave a novopriznaných | — | — |
+| Matica dĺžka poberania × ODP | nahradené v dávke 19 úmrtnostnou tabuľkou podľa ODP (`Web_dozitie`) | — | — |
 | Nová sekcia Demografia, presun *V akom veku poberatelia odchádzajú* | hotové | *Demografia a dôchodky* | `data/rrz_vek_druh.csv` |
 | POMB | zmazané (survivorship bias) | — | `rrz_pomb_percentily.csv` zmazaný |
 | Krátenie za II. pilier od roku priznania 2005 | hotové | *II. pilier* | — |
-| Úspora na krátení 2026 za celý rok | hotové: × 12 / počet mesiacov, poznámka „skôr dolná hranica“ | *II. pilier* | `data/rrz_kratenie.csv` |
-| Korporátna farebná škála | **treba dodať** presné farby (hex a poradie) | celý web | `data/manifest.json` → `palette` |
+| Úspora na krátení 2026 za celý rok | hotové; v dávke 19 nahradené profilom roka 2025 | *II. pilier* | `data/rrz_kratenie.csv` |
+| Korporátna farebná škála | hotové v dávke 19 | celý web | `lib/theme.js` |
+
+---
+
+## Dávka 19 (zadané 2026-12, korporátne farby, úspora 2026, sólo poberatelia)
+
+| Požiadavka | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Korporátna farebná škála (manuál RRZ, *Rozšírené farebné prostredie pre potreby grafov*) | hotové: všetky farby grafov sú kroky z manuálu (`MANUAL` v `lib/theme.js`), validácia odmietne inú; svetlý režim má tmavšie kroky kvôli kontrastu 3 : 1 | celý web | `lib/theme.js`, `style.css` |
+| Úspora za II. pilier 2026 = I. – IX. × rast medzi IX. a XII. 2025 (1,377) | hotové; koeficient 1,377 je od autorky (z mesačných údajov), v reporte je úspora len ročne | *II. pilier* | `tools/import_rrz.py` (`KRATENIE_FAKTOR_CELY_ROK`), `data/rrz_kratenie.csv` |
+| *Dôchodok zo SP podľa kategórie* ako *Kto patrí do reálneho vymedzenia* | hotové: priemery sa stohovať nedajú, stohovaná obdoba sú výdavky — každý druh má pruh poberateľov a pruh výdavkov; zoskupené priemery ostávajú pod ním | *Definície dôchodku* | `data/rrz_kategorie.csv` (stĺpce `vydavky_mil_eur`, `podiel_vydavkov_pct`) |
+| Sólo poberatelia v týchto grafoch | hotové: reálne vymedzenie rozdelené na sólo a reálnych s ďalším dôchodkom (priemer dopočítaný); graf *Koľko poberateľov zachytí ktorá definícia* zmazaný, je teraz v pruhoch | *Definície dôchodku* | — |
+| Kategórie podľa veku (stohovaný graf) | prehodnotené: nový graf *Sólo poberatelia ubúdajú s vekom* z dnešných dát (počty troch definícií podľa vekovej skupiny); jednotlivé veky a pohlavie z `Web_percentily_vek1` | *Definície dôchodku* | `data/rrz_percentily_vek.csv` |
+| Doba poberania × ODP v jednom grafe | návrh: obdobová úmrtnostná tabuľka podľa pásma ODP → očakávaná doba poberania vs. roky ODP na jednej osi; **chýbajú dáta** (`Web_dozitie`) | *Demografia* | — |
+| Nápady na grafy Demografia × dôchodky | návrhy v zadaní exportu: doba poberania podľa ODP, úmrtnosť podľa výšky dôchodku, odchod do dôchodku voči dôchodkovému veku, vek pri ovdovení | *Demografia* | — |
 
 ---
 
 ## Čo treba dodať
 
-Na dokončenie dávky 18:
+**Export zo Staty** podľa [STATA_EXPORT_DOPLNOK.md](STATA_EXPORT_DOPLNOK.md), v poradí priority:
 
-- **Export zo Staty:** percentily (p05 – p95) po jednotlivých rokoch veku
-  (`Web_percentily` s `vek` namiesto `vekova_skupina`, len veky s ≥ 50 osobami);
-  kategórie poberateľov (reálny, krátený, s výsluhovým, s cudzinovým) podľa veku
-  a druhu — počet a priemer; matica dĺžka poberania × ODP pre odchádzajúcich zo
-  starobného dôchodku.
-- **Korporátna škála RRZ:** hex kódy a poradie (alebo šablóna grafu z Excelu).
-- **Demografia:** grafy z komentára RRZ *Mýty a fakty* (2018, s. 16, 19, 20) —
-  PDF alebo opis; rrz.sk je z prostredia nedostupný.
-- **II. pilier:** nový zdroj dát o sporiteľoch a majetku (čo presne a odkiaľ).
+1. `Web_uspora_pilier2_mesacne` — mesačná úspora na znížení za II. pilier (SD, PSD);
+   nahradí koeficient 1,377 výpočtom z dát.
+2. `Web_dozitie` — osobomesiace a odchody poberateľov SD podľa veku, pohlavia a pásma
+   ODP; doba poberania × ODP a presná miera odchodu.
+3. `Web_dozitie_kvintil` — to isté podľa kvintilu dôchodku (žijú bohatší dlhšie?).
+4. `Web_percentily_vek1` — percentily, počet a priemer po jednotlivých rokoch veku
+   a pohlaví v troch definíciách SD a pre celkový príjem.
+5. `Web_novi_odstup_dv` — novopriznaní SD a PSD podľa odstupu od dôchodkového veku.
+6. `Web_vdovstvo` — novopriznané vdovské a vdovecké dôchodky podľa veku.
+
+Voliteľne: popisná matica doba × ODP pre odchádzajúcich, mesačné starnutie stavu,
+poistenci podľa veku (ak ich RRZ od SP má).
+
+**Ďalej:** grafy z komentára RRZ *Mýty a fakty* (2018, s. 16, 19, 20) — PDF alebo opis;
+rrz.sk je z prostredia nedostupný.
 
 Všetky karty stoja na reporte a exporte zo Staty, II. pilier na prehľadoch ADSS
 (po novom prehľade prepísať riadky v `data/vstup/pilier2_*.csv`). Po novom reporte stačí

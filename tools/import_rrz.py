@@ -185,6 +185,16 @@ def vstup_vystup(ws) -> None:
     write_csv("rrz_vstup_vystup.csv", ["rok", "smer", "pocet", "priemer_eur"], out)
 
 
+# Odhad úspory z krátenia za II. pilier za celý rok, keď je rok v dátach neúplný:
+# úspora za január – posledný mesiac × pomer celoročnej úspory predošlého roka
+# k jeho úspore za rovnaké mesiace. Kľúč = počet mesiacov v dátach. Pomer počíta
+# Kancelária RRZ z mesačných úspor (v reporte sú len ročné súčty). Pre 9 mesiacov:
+# U(2025) / U(2025, I.–IX.) = 1,377; kumulatívny rast medzi 2. a 3. štvrťrokom
+# bol v rokoch 2025 a 2026 takmer rovnaký, preto sa profil roka 2025 prenáša na 2026.
+# Pri novom reporte s iným posledným mesiacom treba doplniť pomer pre ten mesiac.
+KRATENIE_FAKTOR_CELY_ROK = {9: 1.377}
+
+
 def kratenie(ws, posledny_mesiac: str) -> None:
     """Krátenie dôchodkov za II. pilier → rrz_kratenie.csv.
 
@@ -193,10 +203,12 @@ def kratenie(ws, posledny_mesiac: str) -> None:
     Výstup: žiadny; CSV rok × druh → počet krátených, krátenie v % a €, úspora za
             obdobie roka v dátach, počet mesiacov a úspora za celý rok
     Príklad: 2026, Starobný dôchodok, 9 mesiacov → úspora 55,01 mil. €, celý rok
-             odhadom 55,01 · 12 / 9 = 73,35 mil. €
-    Obmedzenie: neúplný rok sa dopočíta trojčlenkou (× 12 / počet mesiacov). Počet
-    krátených počas roka rastie, takže chýbajúce mesiace by mali úsporu skôr vyššiu
-    než priemer doterajších — odhad je skôr dolná hranica.
+             odhadom 55,01 · 1,377 = 75,75 mil. €
+    Metóda: $\hat U_t = U_t^{I-m} \cdot U_{t-1} / U_{t-1}^{I-m}$ s pomerom
+            z KRATENIE_FAKTOR_CELY_ROK (pre m = 9 je 1,377).
+    Obmedzenie: predpokladá, že posledné mesiace prinesú rovnaký podiel úspory ako
+    v predošlom roku; pomer je spoločný pre starobný aj predčasný dôchodok, hoci
+    krátených predčasných ubúda — súčet sedí, rozdelenie medzi druhy je približné.
     """
     rok_dat, mes_dat = int(posledny_mesiac[:4]), int(posledny_mesiac[5:7])
     top = find(ws, "Krátenie dôchodkov za účasť v II. pilieri")
@@ -210,13 +222,17 @@ def kratenie(ws, posledny_mesiac: str) -> None:
             if rok > rok_dat:
                 sys.exit(f"Krátenie za II. pilier: rok {rok} je po poslednom mesiaci dát {posledny_mesiac}.")
             mesiacov = mes_dat if rok == rok_dat else 12
+            if mesiacov < 12 and mesiacov not in KRATENIE_FAKTOR_CELY_ROK:
+                sys.exit(f"Krátenie za II. pilier: chýba pomer celoročnej úspory pre {mesiacov} "
+                         "mesiacov (KRATENIE_FAKTOR_CELY_ROK v import_rrz.py).")
+            faktor = 1.0 if mesiacov == 12 else KRATENIE_FAKTOR_CELY_ROK[mesiacov]
             uspora = num(ws.cell(row, 6).value) / 1e6
             obdobie = str(rok) if mesiacov == 12 else f"{rok} – odhad"
             out.append([rok, obdobie, druh,
                         int(num(ws.cell(row, 2).value)),
                         r(num(ws.cell(row, 4).value)),
                         r(num(ws.cell(row, 5).value)),
-                        r(uspora, 2), mesiacov, r(uspora * 12 / mesiacov, 2)])
+                        r(uspora, 2), mesiacov, r(uspora * faktor, 2)])
     write_csv("rrz_kratenie.csv",
               ["rok", "obdobie", "druh", "pocet", "kratenie_pct", "kratenie_eur", "uspora_mil_eur",
                "mesiacov", "uspora_rok_mil_eur"], out)
@@ -1191,34 +1207,58 @@ KATEGORIE_DRUH = {"Starobný dôchodok": "Starobný", "Predčasný dôchodok": "
                   "Invalidný dôchodok nad 70": "Invalidný nad 70 %",
                   "Vdovský/Vdovecký dôchodok": "Vdovský/vdovecký",
                   "Sirotský dôchodok": "Sirotský"}
-KATEGORIE = ["Reálny dôchodok", "Krátený pri súbehu", "S výsluhovým dôchodkom",
-             "S dôchodkom z cudziny", "Ostatné kombinácie"]
+# Kategórie skladajú všetkých poberateľov druhu bez prekryvu. Reálne vymedzenie =
+# sólo poberatelia + reálni s ďalším dôchodkom (sólo je jeho podmnožina).
+KATEGORIE = ["Sólo poberatelia", "Reálny, s ďalším dôchodkom", "Krátený pri súbehu",
+             "S výsluhovým dôchodkom", "S dôchodkom z cudziny", "Ostatné kombinácie"]
+# Bloky z hárku, z ktorých sa kategórie skladajú (kód bloku → kľúč v kategorie()).
+KATEGORIE_ZDROJ = {"vsetci poberatelia": "Všetci",
+                   "poberatelia nekratenych dochodkov bez INYCH dochodkov": "Reálni",
+                   "solo poberatelia": "Sólo"}
+# Najväčšia povolená chyba dopočítaného priemeru (€) — priemery sú v hárku vo float32.
+KATEGORIE_MAX_CHYBA_EUR = 0.01
+
+
+def _ulp32(x: float) -> float:
+    """Vzdialenosť susedných čísel float32 pri hodnote x (presnosť priemeru v hárku).
+
+    Vstup:  x (float, skalár) — hodnota uložená vo float32
+    Výstup: float — veľkosť kroku float32 pri x
+    Príklad: _ulp32(722.42) → 6.1e-05
+    """
+    import math
+    return 2.0 ** (math.frexp(abs(x) or 1.0)[1] - 24)
 
 
 def kategorie(det) -> None:
-    """Poberatelia každého druhu podľa kategórie a ich dôchodok zo SP → rrz_kategorie.csv.
+    """Poberatelia každého druhu podľa kategórie, ich dôchodok a výdavky → rrz_kategorie.csv.
 
-    Kategórie skladajú všetkých poberateľov druhu: reálny dôchodok (nekrátený, bez
-    iného dôchodku), krátený pri súbehu (bez výsluhového a cudzinového), nekrátený
-    s výsluhovým dôchodkom, nekrátený s dôchodkom z cudziny a zvyšok („ostatné
-    kombinácie“ = všetci − súčet; napr. krátený s výsluhovým). Priemer a medián sú
-    dávky druhu zo Sociálnej poisťovne, nie výsluhový ani cudzinový dôchodok.
+    Kategórie skladajú všetkých poberateľov druhu bez prekryvu: sólo poberatelia
+    (nekrátený dôchodok, žiadny ďalší), reálni s ďalším dôchodkom (nekrátený, bez
+    výsluhového a cudzinového, ale s iným dôchodkom SP — napr. starobný popri
+    krátenom vdovskom), krátený pri súbehu, nekrátený s výsluhovým, nekrátený
+    s dôchodkom z cudziny a zvyšok („ostatné kombinácie“ = všetci − súčet).
+    Priemer a medián sú dávky druhu zo Sociálnej poisťovne.
 
     Vstup:  det — výťah; hárok Popisne_statistiky (bloky všetci, nekrátené bez INÝCH,
-            krátené bez INÝCH, s výsluhovým, s cudzinovým)
+            sólo, krátené bez INÝCH, s výsluhovým, s cudzinovým)
     Výstup: žiadny; CSV rok × druh × kategória → počet, podiel na všetkých (%), priemer,
-            medián (prázdne pri menej než 10 osobách a pri zvyšku)
-    Príklad: 2026, Starobný, S dôchodkom z cudziny → 46 584 osôb, priemer 536,94 €
-    Kontrola: zvyšok nesmie byť záporný.
+            medián, mesačné výdavky (mil. €) a podiel na výdavkoch druhu (%)
+    Metóda: priemer reálnych s ďalším dôchodkom je dopočítaný
+            $\bar d = (n_R \bar d_R - n_S \bar d_S) / (n_R - n_S)$; zverejní sa, len keď
+            je skupina aspoň 10 osôb a chyba z presnosti hárku ≤ 0,01 €. Medián sa
+            dopočítať nedá. Výdavky = počet × priemer; zvyšok výdavkov druhu
+            (všetci × priemer − známe skupiny) patrí „ostatným kombináciám“ spolu so
+            skupinami pod 10 osôb, ktorých priemer sa nezverejňuje.
+    Príklad: 2026, Starobný, Sólo poberatelia → 770 195 osôb, priemer 749,16 €
+    Kontrola: zvyšok počtu ani výdavkov nesmie byť záporný; sólo ≤ reálni.
     """
     data, blok = {}, None
     for row in det["Popisne_statistiky"].iter_rows(values_only=True):
         if row[0] == "Rok":
             m = re.match(r"Pocet \((.+)\)$", clean(row[2]))
             kod = m.group(1) if m else None
-            blok = ("Všetci" if kod == "vsetci poberatelia"
-                    else "Reálny dôchodok" if kod == "poberatelia nekratenych dochodkov bez INYCH dochodkov"
-                    else KATEGORIE_BLOKY.get(kod))
+            blok = KATEGORIE_ZDROJ.get(kod) or KATEGORIE_BLOKY.get(kod)
             continue
         if blok and isinstance(row[0], (int, float)):
             data[(int(row[0]), KATEGORIE_DRUH[clean(row[1])], blok)] = (
@@ -1226,20 +1266,49 @@ def kategorie(det) -> None:
     out = []
     for rok in sorted({k[0] for k in data}):
         for druh in KATEGORIE_DRUH.values():
-            vsetci = data[(rok, druh, "Všetci")][0]
-            spolu = 0
+            n_all, m_all, _ = data[(rok, druh, "Všetci")]
+            n_r, m_r, _ = data[(rok, druh, "Reálni")]
+            n_s, m_s, med_s = data[(rok, druh, "Sólo")]
+            if n_s > n_r:
+                sys.exit(f"kategorie: {rok} {druh} — sólo ({n_s}) je viac než reálnych ({n_r}).")
+            n_d = n_r - n_s
+            chyba = ((n_r * _ulp32(m_r) + n_s * _ulp32(m_s)) / (2 * n_d)) if n_d else None
+            m_d = (n_r * m_r - n_s * m_s) / n_d if n_d else None
+            skupiny = {"Sólo poberatelia": (n_s, m_s, med_s),
+                       "Reálny, s ďalším dôchodkom": (
+                           n_d, m_d if chyba is not None and chyba <= KATEGORIE_MAX_CHYBA_EUR else None, None)}
+            for kat in KATEGORIE[2:-1]:
+                skupiny[kat] = data[(rok, druh, kat)]
+            vydavky_druh = n_all * m_all
+            spolu_n, spolu_v = 0, 0.0
+            riadky = []
             for kat in KATEGORIE[:-1]:
-                n, priem, med = data[(rok, druh, kat)]
-                spolu += n
+                n, priem, med = skupiny[kat]
+                spolu_n += n
                 ok = n >= 10 and priem is not None
-                out.append([rok, druh, kat, n, r(100 * n / vsetci, 2),
-                            r(priem) if ok else None, r(med) if ok else None])
-            zvysok = vsetci - spolu
-            if zvysok < 0:
-                sys.exit(f"kategorie: {rok} {druh} — kategórie ({spolu}) sú väčšie než všetci ({vsetci}).")
-            out.append([rok, druh, KATEGORIE[-1], zvysok, r(100 * zvysok / vsetci, 2), None, None])
+                v = n * priem if ok else (0.0 if n == 0 else None)
+                if v is not None:
+                    spolu_v += v
+                riadky.append([rok, druh, kat, n, r(100 * n / n_all, 2),
+                               r(priem) if ok else None, r(med) if ok and med is not None else None, v])
+            zvysok_n = n_all - spolu_n
+            zvysok_v = vydavky_druh - spolu_v
+            if zvysok_n < 0:
+                sys.exit(f"kategorie: {rok} {druh} — kategórie ({spolu_n}) sú väčšie než všetci ({n_all}).")
+            if zvysok_v < -1.0:
+                sys.exit(f"kategorie: {rok} {druh} — výdavky kategórií prevyšujú výdavky druhu o {-zvysok_v:.0f} €.")
+            # zvyšok výdavkov nesie aj skupiny pod 10 osôb; zverejní sa, len keď je za ním ≥ 10 osôb
+            n_bez_priemeru = zvysok_n + sum(x[3] for x in riadky if x[7] is None)
+            riadky.append([rok, druh, KATEGORIE[-1], zvysok_n, r(100 * zvysok_n / n_all, 2), None, None,
+                           max(zvysok_v, 0.0) if n_bez_priemeru >= 10 else (0.0 if n_bez_priemeru == 0 else None)])
+            for x in riadky:
+                v = x[7]
+                x[7] = r(v / 1e6, 3) if v is not None else None
+                x.append(r(100 * v / vydavky_druh, 2) if v is not None else None)
+            out.extend(riadky)
     write_csv("rrz_kategorie.csv",
-              ["rok", "druh", "kategoria", "pocet", "podiel_pct", "priemer_eur", "median_eur"], out)
+              ["rok", "druh", "kategoria", "pocet", "podiel_pct", "priemer_eur", "median_eur",
+               "vydavky_mil_eur", "podiel_vydavkov_pct"], out)
 
 
 def priemerna_mzda(det) -> dict:

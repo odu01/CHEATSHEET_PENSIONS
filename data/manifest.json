@@ -73,11 +73,12 @@
     "Počet dôchodkov": "navy",
     "Priemerný dôchodok": "blue",
     "Náklady": "gold",
-    "Reálny dôchodok": "blue",
     "Krátený pri súbehu": "red",
     "S výsluhovým dôchodkom": "gold",
     "S dôchodkom z cudziny": "navy",
-    "Ostatné kombinácie": "other"
+    "Ostatné kombinácie": "other",
+    "Reálny, s ďalším dôchodkom": "blue",
+    "Mimo reálneho vymedzenia": "other"
   },
   "datasets": {
     "rozklad_naklady_sd": {
@@ -445,7 +446,7 @@
       "unit": "%",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
-      "note": "Rok 2026 je stav k septembru 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – september, nie celý rok. Úspora za neúplný rok je za mesiace v dátach; úspora za celý rok je pri ňom odhad trojčlenkou (× 12 / počet mesiacov).",
+      "note": "Rok 2026 je stav k septembru 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – september, nie celý rok. Úspora za neúplný rok je za mesiace v dátach; úspora za celý rok je pri ňom odhad: úspora za január – september × pomer celoročnej úspory 2025 k úspore za január – september 2025 (1,377).",
       "columns": {
         "rok": {
           "type": "year",
@@ -495,7 +496,7 @@
           "measure": true,
           "unit": "mil. €",
           "decimals": 1,
-          "label": "Úspora za celý rok (mil. €; neúplný rok odhadom × 12 / mesiacov)"
+          "label": "Úspora za celý rok (mil. €; neúplný rok odhadom podľa profilu roka 2025)"
         }
       }
     },
@@ -1840,11 +1841,11 @@
     },
     "rrz_kategorie": {
       "file": "data/rrz_kategorie.csv",
-      "label": "Poberatelia podľa kategórie a ich dôchodok zo SP",
+      "label": "Poberatelia podľa kategórie, ich dôchodok zo SP a výdavky naň",
       "unit": "osôb",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Kategórie skladajú všetkých poberateľov druhu; „ostatné kombinácie“ sú zvyšok do všetkých (napr. krátený s výsluhovým). Priemer a medián sú dávky druhu zo Sociálnej poisťovne — výsluhový dôchodok ani dôchodok z cudziny v nich nie sú. Pri menej než 10 osobách sa priemer nezverejňuje.",
+      "note": "Kategórie skladajú všetkých poberateľov druhu bez prekryvu; reálne vymedzenie sú sólo poberatelia a reálni poberatelia s ďalším dôchodkom, „ostatné kombinácie“ sú zvyšok do všetkých (napr. krátený s výsluhovým). Priemer a medián sú dávky druhu zo Sociálnej poisťovne — výsluhový dôchodok ani dôchodok z cudziny v nich nie sú. Priemer reálnych s ďalším dôchodkom je dopočítaný (reálni − sólo), medián sa dopočítať nedá. Výdavky sú počet × priemerná dávka v mesiaci stavu; výdavky ostatných kombinácií sú rozdiel do všetkých. Pri menej než 10 osobách sa priemer ani výdavky skupiny nezverejňujú.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1884,6 +1885,20 @@
           "unit": "EUR",
           "decimals": 2,
           "label": "Medián dôchodku zo SP"
+        },
+        "vydavky_mil_eur": {
+          "type": "number",
+          "measure": true,
+          "unit": "mil. EUR",
+          "decimals": 2,
+          "label": "Mesačné výdavky (mil. €)"
+        },
+        "podiel_vydavkov_pct": {
+          "type": "number",
+          "measure": true,
+          "unit": "%",
+          "decimals": 2,
+          "label": "Podiel na mesačných výdavkoch druhu"
         }
       }
     },
@@ -2148,10 +2163,10 @@
     {
       "id": "definicie",
       "label": "Definície dôchodku",
-      "description": "Prečo má jeden dôchodok tri priemery. Všetci poberatelia zahŕňajú každý vyplácaný dôchodok daného druhu. Reálne vymedzenie vynecháva dôchodky krátené pri súbehu s iným dôchodkom a poberateľov, ktorí majú aj výsluhový dôchodok alebo dôchodok z cudziny — ich dávka zo Sociálnej poisťovne nie je celý ich dôchodok. Sólo poberatelia vynechávajú aj každého, kto poberá akýkoľvek ďalší dôchodok. Grafy ukazujú, koľko poberateľov ktorá definícia zachytí, kto do reálneho vymedzenia nepatrí a aký má dôchodok. Rok sa mení posuvníkom.",
+      "description": "Prečo má jeden dôchodok tri priemery. Všetci poberatelia zahŕňajú každý vyplácaný dôchodok daného druhu. Reálne vymedzenie vynecháva dôchodky krátené pri súbehu s iným dôchodkom a poberateľov, ktorí majú aj výsluhový dôchodok alebo dôchodok z cudziny — ich dávka zo Sociálnej poisťovne nie je celý ich dôchodok. Sólo poberatelia vynechávajú aj každého, kto poberá akýkoľvek ďalší dôchodok. Grafy ukazujú, akú časť poberateľov a výdavkov tvorí každá skupina a aký má dôchodok. Rok sa mení posuvníkom.",
       "views": [
-        "rrz_sd_definicie_pocet",
         "kat_mimo",
+        "kat_vek",
         "kat_priemer"
       ],
       "group": "Prehľad"
@@ -3501,134 +3516,6 @@
         "page": "definicie",
         "label": "Definície do hĺbky →"
       }
-    },
-    "rrz_sd_definicie_pocet": {
-      "type": "bar-grouped",
-      "title": "Koľko poberateľov zachytí ktorá definícia",
-      "subtitle": "Reálne vymedzenie zachytí takmer všetkých poberateľov predčasného, invalidných a sirotského dôchodku a väčšinu poberateľov starobného. Pri vdovskom/vdoveckom dôchodku zachytí len menšinu, lebo väčšine sa pri súbehu so starobným kráti.",
-      "dataset": "rrz_davky_druh_vyvoj",
-      "x": "druh",
-      "y": "podiel_pct",
-      "series": "pohlad",
-      "unit": "%",
-      "decimals": 1,
-      "yLabel": "% všetkých poberateľov druhu",
-      "size": "l",
-      "span": 12,
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "frameMark": false,
-      "transform": [
-        {
-          "kind": "rename",
-          "column": "druh",
-          "map": {
-            "Starobný dôchodok": "Starobný",
-            "Predčasný dôchodok": "Predčasný",
-            "Invalidný dôchodok do 70 %": "Invalidný do 70 %",
-            "Invalidný dôchodok nad 70 %": "Invalidný nad 70 %",
-            "Vdovský/vdovecký dôchodok": "Vdovský/vdovecký",
-            "Sirotský dôchodok": "Sirotský"
-          }
-        },
-        {
-          "kind": "pivot",
-          "key": "pohlad",
-          "value": "pocet",
-          "by": [
-            "rok",
-            "druh"
-          ]
-        },
-        {
-          "kind": "derive",
-          "into": "vsetci",
-          "expr": "v / v * 100",
-          "vars": {
-            "v": "Všetci poberatelia"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "realne",
-          "expr": "r / v * 100",
-          "vars": {
-            "r": "Reálne",
-            "v": "Všetci poberatelia"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "solo",
-          "expr": "s / v * 100",
-          "vars": {
-            "s": "Sólo poberatelia",
-            "v": "Všetci poberatelia"
-          }
-        },
-        {
-          "kind": "unpivot",
-          "keep": [
-            "rok",
-            "druh",
-            "Všetci poberatelia"
-          ],
-          "only": [
-            "vsetci",
-            "realne",
-            "solo"
-          ],
-          "into": "pohlad",
-          "value": "podiel_pct"
-        },
-        {
-          "kind": "rename",
-          "column": "pohlad",
-          "map": {
-            "vsetci": "Všetci poberatelia",
-            "realne": "Reálne",
-            "solo": "Sólo poberatelia"
-          }
-        },
-        {
-          "kind": "derive",
-          "into": "pocet",
-          "expr": "p * v / 100",
-          "vars": {
-            "p": "podiel_pct",
-            "v": "Všetci poberatelia"
-          }
-        }
-      ],
-      "tableColumns": [
-        "rok",
-        "druh",
-        "pohlad",
-        "pocet",
-        "Všetci poberatelia",
-        "podiel_pct"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "druh": "Druh dôchodku",
-        "pohlad": "Definícia",
-        "pocet": "Počet poberateľov v definícii",
-        "Všetci poberatelia": "Všetci poberatelia druhu",
-        "podiel_pct": "Podiel na všetkých poberateľoch (%)"
-      },
-      "columnFormats": {
-        "pocet": {
-          "unit": "osôb",
-          "decimals": 0
-        },
-        "Všetci poberatelia": {
-          "unit": "osôb",
-          "decimals": 0
-        }
-      },
-      "note": [
-        "Podiel na všetkých poberateľoch daného druhu; všetci poberatelia sú najširšie vymedzenie, preto vždy 100 %. Čo ktorá definícia vynecháva, opisuje úvod stránky. Stav v decembri 2024, decembri 2025 a septembri 2026."
-      ]
     },
     "rrz_vstup_vystup_priemer": {
       "type": "bar-grouped",
@@ -7014,7 +6901,7 @@
         "pocet": "Krátených"
       },
       "note": [
-        "Odhad za neúplný rok — úspora za mesiace v dátach vynásobená 12 / počet mesiacov (trojčlenka). Počet krátených dôchodkov počas roka rastie, takže zvyšné mesiace by mali priniesť skôr viac než priemer doterajších; odhad je preto skôr dolná hranica.",
+        "Odhad za neúplný rok — úspora za január – september 2026 vynásobená pomerom celoročnej úspory roka 2025 k jeho úspore za január – september (1,377, výpočet Kancelárie RRZ z mesačných údajov). Kumulatívny rast úspory medzi 2. a 3. štvrťrokom bol v rokoch 2025 a 2026 takmer rovnaký, preto sa profil roka 2025 prenáša aj na posledný štvrťrok 2026. Prostá trojčlenka (× 12 / 9) by úsporu podhodnotila, lebo krátených dôchodkov počas roka pribúda.",
         "Úspora — o koľko sú vyplácané starobné a predčasné dôchodky nižšie vďaka kráteniu za obdobie účasti v II. pilieri."
       ]
     },
@@ -7120,15 +7007,15 @@
     },
     "kat_mimo": {
       "type": "bar-stacked-h",
-      "title": "Kto patrí do reálneho vymedzenia",
-      "subtitle": "Mimo reálneho vymedzenia je {sd} poberateľov starobného dôchodku, no {vd} poberateľov vdovského alebo vdoveckého — najmä preto, že ho majú krátený pri súbehu, väčšinou so starobným ({vk} všetkých poberateľov).",
+      "title": "Kto patrí do reálneho vymedzenia: poberatelia a výdavky",
+      "subtitle": "Mimo reálneho vymedzenia je {sd} poberateľov starobného dôchodku, no {vd} poberateľov vdovského alebo vdoveckého, väčšinou pre krátenie pri súbehu. Kde je časť v pruhu výdavkov kratšia než v pruhu poberateľov, má skupina nižší dôchodok než priemer druhu — krátení vdovci a vdovy sú {vk} poberateľov, no dostávajú {vkv} výdavkov.",
       "dataset": "rrz_kategorie",
-      "x": "druh",
-      "y": "podiel_pct",
+      "x": "riadok",
+      "y": "podiel",
       "unit": "%",
       "decimals": 1,
-      "yLabel": "% všetkých poberateľov druhu",
-      "size": "l",
+      "yLabel": "% poberateľov, resp. výdavkov druhu",
+      "size": "xl",
       "span": 12,
       "frame": "rok",
       "frameLabel": "Rok",
@@ -7136,22 +7023,29 @@
       "tableColumns": [
         "rok",
         "druh",
+        "miera",
         "kategoria",
+        "podiel",
         "pocet",
-        "podiel_pct"
+        "vydavky_mil_eur"
       ],
       "labels": {
         "rok": "Rok",
         "druh": "Druh dôchodku",
+        "miera": "Pruh",
         "kategoria": "Kategória",
+        "podiel": "Podiel (%)",
         "pocet": "Počet poberateľov",
-        "podiel_pct": "Podiel na všetkých (%)"
+        "vydavky_mil_eur": "Mesačné výdavky (mil. €)"
       },
       "note": [
-        "Ako čítať — každý pruh sú všetci poberatelia daného druhu (100 %). Modrá časť je reálne vymedzenie, z ktorého sú priemery na celom webe; ostatné časti sú poberatelia, ktorých dôchodok sa do reálnych priemerov nezapočítava.",
+        "Ako čítať — každý druh má dva pruhy: všetci jeho poberatelia (100 %) a všetky mesačné výdavky naň (100 %). Reálne vymedzenie, z ktorého sú priemery na celom webe, tvoria prvé dve časti: sólo poberatelia a reálni poberatelia s ďalším dôchodkom.",
+        "Pomer oboch pruhov — podiel skupiny na výdavkoch delený jej podielom na poberateľoch je jej priemerný dôchodok voči priemeru všetkých poberateľov druhu. Sumy v eurách ukazuje graf nižšie.",
+        "Sólo poberatelia — nemajú žiadny ďalší dôchodok. Reálny, s ďalším dôchodkom — nekrátený dôchodok, popri ktorom človek poberá aj iný dôchodok Sociálnej poisťovne (napr. starobný popri vdovskom).",
         "Krátený pri súbehu — dôchodok vyplácaný v nižšej sume, lebo človek poberá aj iný dôchodok Sociálnej poisťovne (najčastejšie vdovský popri starobnom).",
         "S výsluhovým dôchodkom a s dôchodkom z cudziny — nekrátený dôchodok poberateľov, ktorí majú aj výsluhový dôchodok (ozbrojené zložky) alebo dôchodok z cudziny; časť kariéry teda nepoistili v slovenskom systéme.",
-        "Ostatné kombinácie — zvyšok do všetkých poberateľov, napríklad krátený dôchodok s výsluhovým dôchodkom."
+        "Ostatné kombinácie — zvyšok do všetkých poberateľov, napríklad krátený dôchodok s výsluhovým dôchodkom.",
+        "Výdavky — počet poberateľov × priemerná dávka druhu v mesiaci stavu (december, v poslednom roku september), bez 13. dôchodku. Výdavky skupiny pod 10 osôb sa nezverejňujú, preto pruh výdavkov môže končiť tesne pod 100 %."
       ],
       "values": {
         "sd": {
@@ -7160,7 +7054,8 @@
             "druh": "Starobný",
             "kategoria": {
               "notIn": [
-                "Reálny dôchodok"
+                "Sólo poberatelia",
+                "Reálny, s ďalším dôchodkom"
               ]
             }
           },
@@ -7175,7 +7070,8 @@
             "druh": "Vdovský/vdovecký",
             "kategoria": {
               "notIn": [
-                "Reálny dôchodok"
+                "Sólo poberatelia",
+                "Reálny, s ďalším dôchodkom"
               ]
             }
           },
@@ -7194,14 +7090,69 @@
           "agg": "sum",
           "fmt": "pct",
           "decimals": 1
+        },
+        "vkv": {
+          "where": {
+            "rok": "last",
+            "druh": "Vdovský/vdovecký",
+            "kategoria": "Krátený pri súbehu"
+          },
+          "column": "podiel_vydavkov_pct",
+          "agg": "sum",
+          "fmt": "pct",
+          "decimals": 1
         }
       },
-      "series": "kategoria"
+      "series": "kategoria",
+      "transform": [
+        {
+          "kind": "unpivot",
+          "keep": [
+            "rok",
+            "druh",
+            "kategoria",
+            "pocet",
+            "vydavky_mil_eur"
+          ],
+          "only": [
+            "podiel_pct",
+            "podiel_vydavkov_pct"
+          ],
+          "into": "miera",
+          "value": "podiel"
+        },
+        {
+          "kind": "rename",
+          "column": "miera",
+          "map": {
+            "podiel_pct": "počet",
+            "podiel_vydavkov_pct": "výdavky"
+          }
+        },
+        {
+          "kind": "concat",
+          "into": "riadok",
+          "columns": [
+            "druh",
+            "miera"
+          ]
+        }
+      ],
+      "columnFormats": {
+        "pocet": {
+          "unit": "osôb",
+          "decimals": 0
+        },
+        "vydavky_mil_eur": {
+          "unit": "mil. EUR",
+          "decimals": 2
+        }
+      }
     },
     "kat_priemer": {
       "type": "bar-grouped",
       "title": "Dôchodok zo Sociálnej poisťovne podľa kategórie",
-      "subtitle": "Krátený dôchodok je pri každom druhu najnižší — pri starobnom {ks} oproti {rs} v reálnom vymedzení. Poberatelia s výsluhovým dôchodkom alebo dôchodkom z cudziny majú zo Sociálnej poisťovne tiež menej, lebo časť kariéry nepoistili na Slovensku.",
+      "subtitle": "Krátený dôchodok je najnižší pri každom druhu, kde sa vyskytuje — pri starobnom {ks} oproti {ss} u sólo poberateľov. Pri vdovskom a invalidnom do 70 % majú reálni poberatelia s ďalším dôchodkom viac než sólo ({vr} oproti {vs} pri vdovskom): v súbehu sa celý vypláca vyšší z dôchodkov.",
       "dataset": "rrz_kategorie",
       "x": "druh",
       "y": "priemer_eur",
@@ -7218,7 +7169,8 @@
           "kind": "filter",
           "where": {
             "kategoria": [
-              "Reálny dôchodok",
+              "Sólo poberatelia",
+              "Reálny, s ďalším dôchodkom",
               "Krátený pri súbehu",
               "S výsluhovým dôchodkom",
               "S dôchodkom z cudziny"
@@ -7244,7 +7196,8 @@
       },
       "note": [
         "Čo je v čísle — len dávka daného druhu zo Sociálnej poisťovne; výsluhový dôchodok ani dôchodok z cudziny v nej nie sú, celkový dôchodkový príjem týchto ľudí je preto vyšší.",
-        "Prečo nie stohovaný graf — priemery sa nesčítavajú; skladbu poberateľov ukazuje graf vyššie.",
+        "Reálny, s ďalším dôchodkom — priemer je dopočítaný z reálneho vymedzenia a sólo poberateľov (počet × priemer); medián sa dopočítať nedá.",
+        "Prečo nie stohovaný graf — priemery sa nesčítavajú; stohovaný pohľad na peniaze je pruh výdavkov v grafe vyššie.",
         "Chýbajúce stĺpce — pri menej než 10 poberateľoch sa priemer nezverejňuje (napr. sirotský dôchodok s výsluhovým); pri ostatných kombináciách report priemer nevykazuje."
       ],
       "values": {
@@ -7258,11 +7211,31 @@
           "fmt": "eur",
           "decimals": 0
         },
-        "rs": {
+        "ss": {
           "where": {
             "rok": "last",
             "druh": "Starobný",
-            "kategoria": "Reálny dôchodok"
+            "kategoria": "Sólo poberatelia"
+          },
+          "column": "priemer_eur",
+          "fmt": "eur",
+          "decimals": 0
+        },
+        "vr": {
+          "where": {
+            "rok": "last",
+            "druh": "Vdovský/vdovecký",
+            "kategoria": "Reálny, s ďalším dôchodkom"
+          },
+          "column": "priemer_eur",
+          "fmt": "eur",
+          "decimals": 0
+        },
+        "vs": {
+          "where": {
+            "rok": "last",
+            "druh": "Vdovský/vdovecký",
+            "kategoria": "Sólo poberatelia"
           },
           "column": "priemer_eur",
           "fmt": "eur",
@@ -8553,6 +8526,508 @@
         "Obdobia — december 2025 oproti decembru 2024 a posledný mesiac dát oproti tomu istému mesiacu pred rokom; náklady sú mesačné, bez 13. dôchodku.",
         "Obmedzenia — priemer je za všetkých poberateľov druhu (nie reálne vymedzenie) a rastie nielen valorizáciou: noví poberatelia majú vyššie dôchodky než tí, ktorí odchádzajú. Graf neukazuje, koľko z rastu priemeru je valorizácia — to rozkladá vodopád na stránke Výdavky (len starobný dôchodok)."
       ]
+    },
+    "kat_vek": {
+      "type": "bar-stacked-h",
+      "title": "Sólo poberatelia ubúdajú s vekom",
+      "subtitle": "Medzi starobnými dôchodcami vo veku 63 – 64 rokov je sólo poberateľov {s63}, vo veku 80+ už len {s80}; ostatní v reálnom vymedzení k starobnému poberajú ďalší dôchodok, najčastejšie vdovský. Mimo reálneho vymedzenia je v každej vekovej skupine {mlo} – {mhi} poberateľov.",
+      "dataset": "rrz_percentily_vek",
+      "x": "vekova_skupina",
+      "y": "podiel_pct",
+      "series": "kategoria",
+      "unit": "%",
+      "decimals": 1,
+      "yLabel": "% poberateľov starobného dôchodku vo vekovej skupine",
+      "size": "m",
+      "span": 12,
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameMark": false,
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "dochodok": [
+              "Starobný — všetci poberatelia",
+              "Starobný — reálny",
+              "Starobný — sólo"
+            ]
+          }
+        },
+        {
+          "kind": "pivot",
+          "key": "dochodok",
+          "value": "pocet",
+          "by": [
+            "rok",
+            "vekova_skupina"
+          ]
+        },
+        {
+          "kind": "derive",
+          "into": "solo",
+          "expr": "s / v * 100",
+          "vars": {
+            "s": "Starobný — sólo",
+            "v": "Starobný — všetci poberatelia"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "real2",
+          "expr": "(r - s) / v * 100",
+          "vars": {
+            "r": "Starobný — reálny",
+            "s": "Starobný — sólo",
+            "v": "Starobný — všetci poberatelia"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "mimo",
+          "expr": "(v - r) / v * 100",
+          "vars": {
+            "r": "Starobný — reálny",
+            "v": "Starobný — všetci poberatelia"
+          }
+        },
+        {
+          "kind": "unpivot",
+          "keep": [
+            "rok",
+            "vekova_skupina",
+            "Starobný — všetci poberatelia"
+          ],
+          "only": [
+            "solo",
+            "real2",
+            "mimo"
+          ],
+          "into": "kategoria",
+          "value": "podiel_pct"
+        },
+        {
+          "kind": "rename",
+          "column": "kategoria",
+          "map": {
+            "solo": "Sólo poberatelia",
+            "real2": "Reálny, s ďalším dôchodkom",
+            "mimo": "Mimo reálneho vymedzenia"
+          }
+        },
+        {
+          "kind": "derive",
+          "into": "pocet",
+          "expr": "p * v / 100",
+          "vars": {
+            "p": "podiel_pct",
+            "v": "Starobný — všetci poberatelia"
+          }
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "vekova_skupina",
+        "kategoria",
+        "pocet",
+        "podiel_pct",
+        "Starobný — všetci poberatelia"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "vekova_skupina": "Veková skupina",
+        "kategoria": "Skupina",
+        "pocet": "Počet poberateľov",
+        "podiel_pct": "Podiel (%)",
+        "Starobný — všetci poberatelia": "Všetci poberatelia vo vekovej skupine"
+      },
+      "columnFormats": {
+        "pocet": {
+          "unit": "osôb",
+          "decimals": 0
+        },
+        "Starobný — všetci poberatelia": {
+          "unit": "osôb",
+          "decimals": 0
+        }
+      },
+      "note": [
+        "Ako čítať — každý pruh sú všetci poberatelia starobného dôchodku v danom veku (100 %). Sólo poberatelia nemajú žiadny ďalší dôchodok; reálni s ďalším dôchodkom majú nekrátený starobný a popri ňom iný dôchodok Sociálnej poisťovne; mimo reálneho vymedzenia sú krátení a poberatelia s výsluhovým dôchodkom alebo dôchodkom z cudziny.",
+        "Prečo to záleží — sólo poberatelia sú vo vyššom veku čoraz menšia a vybraná skupina: ich medián je v 63 – 64 rokoch takmer rovnaký ako v reálnom vymedzení, vo veku 80+ vyšší o desiatky eur (percentily podľa veku sú na stránke Rozptyl dôchodkov).",
+        "Vek — v celých rokoch k stavu (december, v poslednom roku september); poberatelia mladší než 60 rokov v grafe nie sú."
+      ],
+      "values": {
+        "s63": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": [
+                  "Starobný — všetci poberatelia",
+                  "Starobný — reálny",
+                  "Starobný — sólo"
+                ]
+              }
+            },
+            {
+              "kind": "pivot",
+              "key": "dochodok",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "vekova_skupina"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "solo",
+              "expr": "s / v * 100",
+              "vars": {
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "real2",
+              "expr": "(r - s) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "mimo",
+              "expr": "(v - r) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "unpivot",
+              "keep": [
+                "rok",
+                "vekova_skupina",
+                "Starobný — všetci poberatelia"
+              ],
+              "only": [
+                "solo",
+                "real2",
+                "mimo"
+              ],
+              "into": "kategoria",
+              "value": "podiel_pct"
+            },
+            {
+              "kind": "rename",
+              "column": "kategoria",
+              "map": {
+                "solo": "Sólo poberatelia",
+                "real2": "Reálny, s ďalším dôchodkom",
+                "mimo": "Mimo reálneho vymedzenia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "pocet",
+              "expr": "p * v / 100",
+              "vars": {
+                "p": "podiel_pct",
+                "v": "Starobný — všetci poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "63 – 64",
+            "kategoria": "Sólo poberatelia"
+          },
+          "column": "podiel_pct",
+          "agg": "last",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "s80": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": [
+                  "Starobný — všetci poberatelia",
+                  "Starobný — reálny",
+                  "Starobný — sólo"
+                ]
+              }
+            },
+            {
+              "kind": "pivot",
+              "key": "dochodok",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "vekova_skupina"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "solo",
+              "expr": "s / v * 100",
+              "vars": {
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "real2",
+              "expr": "(r - s) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "mimo",
+              "expr": "(v - r) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "unpivot",
+              "keep": [
+                "rok",
+                "vekova_skupina",
+                "Starobný — všetci poberatelia"
+              ],
+              "only": [
+                "solo",
+                "real2",
+                "mimo"
+              ],
+              "into": "kategoria",
+              "value": "podiel_pct"
+            },
+            {
+              "kind": "rename",
+              "column": "kategoria",
+              "map": {
+                "solo": "Sólo poberatelia",
+                "real2": "Reálny, s ďalším dôchodkom",
+                "mimo": "Mimo reálneho vymedzenia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "pocet",
+              "expr": "p * v / 100",
+              "vars": {
+                "p": "podiel_pct",
+                "v": "Starobný — všetci poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "vekova_skupina": "80+",
+            "kategoria": "Sólo poberatelia"
+          },
+          "column": "podiel_pct",
+          "agg": "last",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "mlo": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": [
+                  "Starobný — všetci poberatelia",
+                  "Starobný — reálny",
+                  "Starobný — sólo"
+                ]
+              }
+            },
+            {
+              "kind": "pivot",
+              "key": "dochodok",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "vekova_skupina"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "solo",
+              "expr": "s / v * 100",
+              "vars": {
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "real2",
+              "expr": "(r - s) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "mimo",
+              "expr": "(v - r) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "unpivot",
+              "keep": [
+                "rok",
+                "vekova_skupina",
+                "Starobný — všetci poberatelia"
+              ],
+              "only": [
+                "solo",
+                "real2",
+                "mimo"
+              ],
+              "into": "kategoria",
+              "value": "podiel_pct"
+            },
+            {
+              "kind": "rename",
+              "column": "kategoria",
+              "map": {
+                "solo": "Sólo poberatelia",
+                "real2": "Reálny, s ďalším dôchodkom",
+                "mimo": "Mimo reálneho vymedzenia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "pocet",
+              "expr": "p * v / 100",
+              "vars": {
+                "p": "podiel_pct",
+                "v": "Starobný — všetci poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "kategoria": "Mimo reálneho vymedzenia"
+          },
+          "column": "podiel_pct",
+          "agg": "min",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "mhi": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": [
+                  "Starobný — všetci poberatelia",
+                  "Starobný — reálny",
+                  "Starobný — sólo"
+                ]
+              }
+            },
+            {
+              "kind": "pivot",
+              "key": "dochodok",
+              "value": "pocet",
+              "by": [
+                "rok",
+                "vekova_skupina"
+              ]
+            },
+            {
+              "kind": "derive",
+              "into": "solo",
+              "expr": "s / v * 100",
+              "vars": {
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "real2",
+              "expr": "(r - s) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "s": "Starobný — sólo",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "mimo",
+              "expr": "(v - r) / v * 100",
+              "vars": {
+                "r": "Starobný — reálny",
+                "v": "Starobný — všetci poberatelia"
+              }
+            },
+            {
+              "kind": "unpivot",
+              "keep": [
+                "rok",
+                "vekova_skupina",
+                "Starobný — všetci poberatelia"
+              ],
+              "only": [
+                "solo",
+                "real2",
+                "mimo"
+              ],
+              "into": "kategoria",
+              "value": "podiel_pct"
+            },
+            {
+              "kind": "rename",
+              "column": "kategoria",
+              "map": {
+                "solo": "Sólo poberatelia",
+                "real2": "Reálny, s ďalším dôchodkom",
+                "mimo": "Mimo reálneho vymedzenia"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "pocet",
+              "expr": "p * v / 100",
+              "vars": {
+                "p": "podiel_pct",
+                "v": "Starobný — všetci poberatelia"
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "kategoria": "Mimo reálneho vymedzenia"
+          },
+          "column": "podiel_pct",
+          "agg": "max",
+          "fmt": "pct",
+          "decimals": 0
+        }
+      }
     }
   }
 }

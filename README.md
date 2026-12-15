@@ -180,14 +180,16 @@ nekontrolovalo, že súbory existujú. Detaily v
 
 ## Prístupnosť
 
-Farby nie sú vybrané od oka. Korporátne odtiene RRZ sú *snapnuté* na najbližšie
-kroky OKLCH, ktoré prechádzajú limitmi (držaný hue, hýbe sa len svetlosť a chroma):
-susedné páry CVD ΔE ≥ 8 pod protanopiou a deuteranopiou, normálne videnie ΔE ≥ 15,
-kontrast ≥ 3:1 proti vlastnému podkladu režimu. Pôvodná osmica tieto limity
-neprechádza — sivá sa číta ako sivá, hnedá splýva s červenou a štyri farby majú
-proti tmavému podkladu kontrast pod 3:1. Zmerané hodnoty a zdôvodnenie sú v
-`lib/theme.js` a v `docs/ZHODNOTENIE_PRISTUPU.md` §5; `npm run validate:palette`
-to premeria kedykoľvek.
+Farby nie sú vybrané od oka. Každá farba grafu je odtieň z korporátneho manuálu RRZ
+(*Rozšírené farebné prostredie pre potreby grafov*: osem rodín, základ a tri tmavšie
+a tri svetlejšie kroky — tabuľka `MANUAL` v `lib/theme.js`); `npm run validate:palette`
+odmietne farbu, ktorá v manuáli nie je. Zo škály sa berú kroky, ktoré prechádzajú
+limitmi: susedné páry CVD ΔE ≥ 8 pod protanopiou a deuteranopiou, normálne videnie
+ΔE ≥ 15, kontrast ≥ 3:1 proti vlastnému podkladu režimu. Preto má svetlý režim
+tmavšie kroky (korporátna modrá `#13B5EA` má na bielej kontrast 2,4 : 1) a tmavý
+režim základné a svetlejšie. Pásmo svetlosti a minimálna sýtosť sú pri odtieňoch
+z manuálu len upozornenie (zlatá je menej sýta, než by limit chcel); kontrast a
+rozlíšiteľnosť ostávajú tvrdé. Zmerané hodnoty sú v hlavičke `lib/theme.js`.
 
 Ďalej: každá hodnota je dostupná aj bez farby (tabuľka pod grafom), legenda je pri
 dvoch a viac sériách vždy prítomná, hit targety majú ≥ 24 px, grafy sa dajú
@@ -210,6 +212,10 @@ na GitHub Pages. Žiadny build.
 - **[docs/STATA_EXPORT_PRE_WEB.md](docs/STATA_EXPORT_PRE_WEB.md)** — zadanie pre
   Stata do-file (aj na vloženie do AI): ktoré agregáty z mikrodát nahradia všetky
   syntetické a odhadnuté dáta a ktoré hárky reportu sa nesmú zmeniť
+- **[docs/STATA_EXPORT_DOPLNOK.md](docs/STATA_EXPORT_DOPLNOK.md)** — doplnkový export
+  (zadaný 12/2026, nedodaný): mesačná úspora za II. pilier, úmrtnostné tabuľky
+  poberateľov podľa ODP a výšky dôchodku, percentily po rokoch veku, odchod do
+  dôchodku voči dôchodkovému veku, vek pri ovdovení
 - **[docs/ZDROJOVE_DATA.md](docs/ZDROJOVE_DATA.md)** — história: verejné zošity SP,
   na ktorých web stál do decembra 2026, a pasce v nich (dnes sa nepoužívajú)
 - **[docs/ZHODNOTENIE_PRISTUPU.md](docs/ZHODNOTENIE_PRISTUPU.md)** — zhodnotenie

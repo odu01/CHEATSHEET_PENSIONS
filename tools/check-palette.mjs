@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // check-palette.mjs — re-run the accessibility gates on the palette in lib/theme.js.
 //
-// The point of running this in CI is that the palette is a *derived* artefact: the
-// hexes in theme.js are RRZ brand hues snapped to passing OKLCH steps. Anyone can
-// "fix" a colour by eye and silently break colourblind separation or contrast, and
-// nothing on screen would look obviously wrong. This turns that into a red build.
+// Farby grafov sú výlučne z korporátneho manuálu RRZ (tabuľka MANUAL v theme.js).
+// Kontrola v CI drží dve veci naraz: (1) žiadny hex mimo manuálu, (2) vybrané
+// odtiene sú čitateľné — kontrast, farboslepí, odlíšenie bežným zrakom. Farbu
+// „opravenú od oka“ by na obrazovke nebolo vidno; tu z nej je červený build.
 //
 // Gates (OKLab ΔE ×100; Machado-Oliveira-Fernandes 2009 CVD sim at severity 1.0):
-//   lightness band · chroma floor · adjacent CVD ΔE >= 8 · normal-vision ΔE >= 15
+//   farba z manuálu · adjacent CVD ΔE >= 8 · normal-vision ΔE >= 15
 //   · contrast >= 3:1 vs the mode's own surface
+//   (lightness band a chroma floor sú pri odtieňoch z manuálu len WARN)
 // Plus: the ordinal ramp is checked as a ramp, and the all-pairs cap is asserted,
 // because a scatter/bubble form can put any two slots side by side.
 //
@@ -47,23 +48,57 @@ const capCouldRise = [];
 // view). Here it is a hard failure, because this palette was snapped so that every
 // slot clears 3:1 against its own surface — so a slot dropping below it can only
 // mean someone re-picked a colour by eye. Without this, pasting the raw brand blue
-// #13B5EA back into the light series (2.1:1 on white) passes silently.
+// #13B5EA into the light series (2.4:1 on white) would pass silently.
 const STRICT_CONTRAST = true;
+
+// Korporátna výnimka: svetlosť a chroma sú vlastnosti odtieňa z manuálu RRZ,
+// ktorý sa nesmie posunúť. Pri farbách z manuálu sú preto WARN (identitu nesie
+// aj štítok a tabuľka); kontrast, CVD a odlíšenie bežným zrakom ostávajú tvrdé.
+const BRAND_EXEMPT = ['Lightness band', 'Chroma floor'];
 
 const report = (label, r) => {
   console.log(`\n${label}`);
   let bad = 0;
   for (const [check, st, detail] of r.report) {
-    const isFail = st === false || st === 'fail'
-      || (STRICT_CONTRAST && st === 'relief' && String(check).startsWith('Contrast'));
+    const exempt = BRAND_EXEMPT.includes(check) && (st === false || st === 'fail');
+    const isFail = !exempt && (st === false || st === 'fail'
+      || (STRICT_CONTRAST && st === 'relief' && String(check).startsWith('Contrast')));
     const tag = isFail ? 'FAIL'
       : (st === true || st === 'pass') ? 'PASS' : 'WARN';
     console.log(`  [${tag}] ${String(check).padEnd(22)} ${detail}` +
-      (isFail && st === 'relief' ? '  ← domáce pravidlo: v tomto projekte je < 3:1 chyba' : ''));
+      (isFail && st === 'relief' ? '  ← domáce pravidlo: v tomto projekte je < 3:1 chyba' : '') +
+      (exempt ? '  ← korporátny odtieň z manuálu, povolené' : ''));
     if (isFail) bad++;
   }
   if (bad) failed = true;
 };
+
+// ── Brána: každá farba grafu je z korporátneho manuálu ────────────────────────
+// Tabuľka MANUAL v theme.js je prepis manuálu jednotného vizuálneho štýlu RRZ.
+// Hex mimo nej je chyba — aj keby prešiel všetkými kontrolami čitateľnosti.
+{
+  const manualBlock = src.split('export const MANUAL = {')[1].split('};')[0];
+  const manual = new Set((manualBlock.match(/#[0-9a-fA-F]{6}/g) || []).map(h => h.toUpperCase()));
+  const paletteBlock = src.split('export const PALETTE = {')[1].split('\n};')[0];
+  // UI neutrály (podklad, písmo, mriežka) nie sú farby dát — kontrolujú sa len dátové kľúče.
+  const DATA_KEYS = /^\s*(series|other|sequential|ordinal|diverging|periodPoles|deltaGood|deltaBad):/;
+  const off = [];
+  for (const line of paletteBlock.split('\n')) {
+    if (!DATA_KEYS.test(line) && !/^\s*'#/.test(line)) continue;
+    for (const h of line.match(/#[0-9a-fA-F]{6}/g) || []) {
+      // stred divergentnej škály je neutrálny podklad, nie farba entity
+      if (/mid:\s*'/.test(line) && line.includes(`mid: '${h}'`)) continue;
+      if (!manual.has(h.toUpperCase())) off.push(h);
+    }
+  }
+  console.log(`\nkorporátny manuál (${manual.size} farieb)`);
+  if (off.length) {
+    console.log(`  [FAIL] Farba z manuálu        mimo manuálu: ${[...new Set(off)].join(', ')}`);
+    failed = true;
+  } else {
+    console.log('  [PASS] Farba z manuálu        všetky dátové farby sú z manuálu RRZ');
+  }
+}
 
 for (const mode of ['light', 'dark']) {
   const surface = grabScalar(mode, 'surface');
@@ -110,7 +145,7 @@ for (const mode of ['light', 'dark']) {
 console.log(`\n${'='.repeat(70)}`);
 if (failed) {
   console.error('PALETA NEPREŠLA — oprav označené kontroly v lib/theme.js.');
-  console.error('Postup: drž značkový hue, hýb len OKLCH svetlosťou/chromou (snap-to-passing).');
+  console.error('Postup: vyber iný odtieň tej istej rodiny z MANUAL v lib/theme.js (nevymýšľaj nový hex).');
   process.exit(1);
 }
 console.log('Paleta prešla všetkými kontrolami v oboch režimoch.');

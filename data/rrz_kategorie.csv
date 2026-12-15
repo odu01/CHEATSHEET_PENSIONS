@@ -1,91 +1,109 @@
-rok,druh,kategoria,pocet,podiel_pct,priemer_eur,median_eur
-2024,Starobný,Reálny dôchodok,1009390,90.63,671.37,613.8
-2024,Starobný,Krátený pri súbehu,40418,3.63,199.19,199.35
-2024,Starobný,S výsluhovým dôchodkom,19825,1.78,416.1,395.2
-2024,Starobný,S dôchodkom z cudziny,40688,3.65,496.47,477.3
-2024,Starobný,Ostatné kombinácie,3393,0.3,,
-2024,Predčasný,Reálny dôchodok,38621,98.89,732.26,688.9
-2024,Predčasný,Krátený pri súbehu,118,0.3,264.42,250.3
-2024,Predčasný,S výsluhovým dôchodkom,19,0.05,629.06,629.7
-2024,Predčasný,S dôchodkom z cudziny,285,0.73,549.32,530.4
-2024,Predčasný,Ostatné kombinácie,12,0.03,,
-2024,Invalidný do 70 %,Reálny dôchodok,142280,94.62,310.17,280.6
-2024,Invalidný do 70 %,Krátený pri súbehu,3274,2.18,125.8,120.3
-2024,Invalidný do 70 %,S výsluhovým dôchodkom,204,0.14,257.82,242.5
-2024,Invalidný do 70 %,S dôchodkom z cudziny,4432,2.95,255.43,238.2
-2024,Invalidný do 70 %,Ostatné kombinácie,176,0.12,,
-2024,Invalidný nad 70 %,Reálny dôchodok,107250,95.83,552.31,499.2
-2024,Invalidný nad 70 %,Krátený pri súbehu,1180,1.05,209.68,213.85
-2024,Invalidný nad 70 %,S výsluhovým dôchodkom,153,0.14,474.03,456.6
-2024,Invalidný nad 70 %,S dôchodkom z cudziny,3259,2.91,461.42,444.9
-2024,Invalidný nad 70 %,Ostatné kombinácie,72,0.06,,
-2024,Vdovský/vdovecký,Reálny dôchodok,73021,21.27,430.02,399.7
-2024,Vdovský/vdovecký,Krátený pri súbehu,255258,74.34,180.12,176.6
-2024,Vdovský/vdovecký,S výsluhovým dôchodkom,1096,0.32,351.73,339.3
-2024,Vdovský/vdovecký,S dôchodkom z cudziny,3929,1.14,372.5,362.4
-2024,Vdovský/vdovecký,Ostatné kombinácie,10048,2.93,,
-2024,Sirotský,Reálny dôchodok,19496,97.6,209.13,185.5
-2024,Sirotský,Krátený pri súbehu,0,0.0,,
-2024,Sirotský,S výsluhovým dôchodkom,12,0.06,207.19,188.0
-2024,Sirotský,S dôchodkom z cudziny,468,2.34,154.47,141.55
-2024,Sirotský,Ostatné kombinácie,0,0.0,,
-2025,Starobný,Reálny dôchodok,1015508,90.33,692.17,632.9
-2025,Starobný,Krátený pri súbehu,40519,3.6,205.42,205.9
-2025,Starobný,S výsluhovým dôchodkom,19764,1.76,426.37,404.7
-2025,Starobný,S dôchodkom z cudziny,44638,3.97,515.08,492.2
-2025,Starobný,Ostatné kombinácie,3741,0.33,,
-2025,Predčasný,Reálny dôchodok,30190,98.6,723.79,679.5
-2025,Predčasný,Krátený pri súbehu,130,0.42,270.76,252.9
-2025,Predčasný,S výsluhovým dôchodkom,12,0.04,633.17,630.3
-2025,Predčasný,S dôchodkom z cudziny,282,0.92,556.67,529.6
-2025,Predčasný,Ostatné kombinácie,5,0.02,,
-2025,Invalidný do 70 %,Reálny dôchodok,143905,94.49,322.47,290.3
-2025,Invalidný do 70 %,Krátený pri súbehu,3176,2.09,130.17,123.9
-2025,Invalidný do 70 %,S výsluhovým dôchodkom,196,0.13,269.06,252.65
-2025,Invalidný do 70 %,S dôchodkom z cudziny,4812,3.16,265.75,248.2
-2025,Invalidný do 70 %,Ostatné kombinácie,207,0.14,,
-2025,Invalidný nad 70 %,Reálny dôchodok,106571,95.63,569.57,513.7
-2025,Invalidný nad 70 %,Krátený pri súbehu,1183,1.06,214.87,219.1
-2025,Invalidný nad 70 %,S výsluhovým dôchodkom,150,0.13,500.38,483.85
-2025,Invalidný nad 70 %,S dôchodkom z cudziny,3466,3.11,478.12,458.2
-2025,Invalidný nad 70 %,Ostatné kombinácie,71,0.06,,
-2025,Vdovský/vdovecký,Reálny dôchodok,72443,21.09,444.58,414.3
-2025,Vdovský/vdovecký,Krátený pri súbehu,254514,74.09,185.25,181.3
-2025,Vdovský/vdovecký,S výsluhovým dôchodkom,1098,0.32,368.99,351.7
-2025,Vdovský/vdovecký,S dôchodkom z cudziny,4338,1.26,385.26,374.2
-2025,Vdovský/vdovecký,Ostatné kombinácie,11119,3.24,,
-2025,Sirotský,Reálny dôchodok,19569,96.66,216.85,191.6
-2025,Sirotský,Krátený pri súbehu,0,0.0,,
-2025,Sirotský,S výsluhovým dôchodkom,10,0.05,217.68,202.75
-2025,Sirotský,S dôchodkom z cudziny,667,3.29,164.91,148.9
-2025,Sirotský,Ostatné kombinácie,0,0.0,,
-2026,Starobný,Reálny dôchodok,1015944,90.1,722.42,660.8
-2026,Starobný,Krátený pri súbehu,40612,3.6,214.97,215.4
-2026,Starobný,S výsluhovým dôchodkom,19472,1.73,443.64,420.3
-2026,Starobný,S dôchodkom z cudziny,47569,4.22,537.55,511.8
-2026,Starobný,Ostatné kombinácie,3943,0.35,,
-2026,Predčasný,Reálny dôchodok,24032,98.43,730.03,684.4
-2026,Predčasný,Krátený pri súbehu,132,0.54,274.52,259.25
-2026,Predčasný,S výsluhovým dôchodkom,11,0.05,609.33,604.3
-2026,Predčasný,S dôchodkom z cudziny,237,0.97,559.84,526.1
-2026,Predčasný,Ostatné kombinácie,3,0.01,,
-2026,Invalidný do 70 %,Reálny dôchodok,145590,94.47,335.49,302.2
-2026,Invalidný do 70 %,Krátený pri súbehu,3127,2.03,136.64,129.6
-2026,Invalidný do 70 %,S výsluhovým dôchodkom,196,0.13,280.91,259.5
-2026,Invalidný do 70 %,S dôchodkom z cudziny,4999,3.24,277.21,259.8
-2026,Invalidný do 70 %,Ostatné kombinácie,195,0.13,,
-2026,Invalidný nad 70 %,Reálny dôchodok,105399,95.51,593.73,535.3
-2026,Invalidný nad 70 %,Krátený pri súbehu,1182,1.07,223.63,227.6
-2026,Invalidný nad 70 %,S výsluhovým dôchodkom,142,0.13,508.63,503.55
-2026,Invalidný nad 70 %,S dôchodkom z cudziny,3564,3.23,502.28,477.8
-2026,Invalidný nad 70 %,Ostatné kombinácie,71,0.06,,
-2026,Vdovský/vdovecký,Reálny dôchodok,71695,20.98,465.69,435.4
-2026,Vdovský/vdovecký,Krátený pri súbehu,252716,73.96,193.32,188.8
-2026,Vdovský/vdovecký,S výsluhovým dôchodkom,1082,0.32,389.32,370.35
-2026,Vdovský/vdovecký,S dôchodkom z cudziny,4479,1.31,401.8,390.7
-2026,Vdovský/vdovecký,Ostatné kombinácie,11731,3.43,,
-2026,Sirotský,Reálny dôchodok,16919,96.23,223.41,196.6
-2026,Sirotský,Krátený pri súbehu,0,0.0,,
-2026,Sirotský,S výsluhovým dôchodkom,8,0.05,,
-2026,Sirotský,S dôchodkom z cudziny,654,3.72,172.24,154.6
-2026,Sirotský,Ostatné kombinácie,0,0.0,,
+rok,druh,kategoria,pocet,podiel_pct,priemer_eur,median_eur,vydavky_mil_eur,podiel_vydavkov_pct
+2024,Starobný,Sólo poberatelia,761893,68.41,697.06,645.6,531.083,74.31
+2024,Starobný,"Reálny, s ďalším dôchodkom",247497,22.22,592.3,,146.592,20.51
+2024,Starobný,Krátený pri súbehu,40418,3.63,199.19,199.35,8.051,1.13
+2024,Starobný,S výsluhovým dôchodkom,19825,1.78,416.1,395.2,8.249,1.15
+2024,Starobný,S dôchodkom z cudziny,40688,3.65,496.47,477.3,20.2,2.83
+2024,Starobný,Ostatné kombinácie,3393,0.3,,,0.509,0.07
+2024,Predčasný,Sólo poberatelia,37122,95.05,734.47,691.3,27.265,95.72
+2024,Predčasný,"Reálny, s ďalším dôchodkom",1499,3.84,677.66,,1.016,3.57
+2024,Predčasný,Krátený pri súbehu,118,0.3,264.42,250.3,0.031,0.11
+2024,Predčasný,S výsluhovým dôchodkom,19,0.05,629.06,629.7,0.012,0.04
+2024,Predčasný,S dôchodkom z cudziny,285,0.73,549.32,530.4,0.157,0.55
+2024,Predčasný,Ostatné kombinácie,12,0.03,,,0.002,0.01
+2024,Invalidný do 70 %,Sólo poberatelia,141010,93.78,309.54,280.2,43.649,95.41
+2024,Invalidný do 70 %,"Reálny, s ďalším dôchodkom",1270,0.84,380.35,,0.483,1.06
+2024,Invalidný do 70 %,Krátený pri súbehu,3274,2.18,125.8,120.3,0.412,0.9
+2024,Invalidný do 70 %,S výsluhovým dôchodkom,204,0.14,257.82,242.5,0.053,0.11
+2024,Invalidný do 70 %,S dôchodkom z cudziny,4432,2.95,255.43,238.2,1.132,2.47
+2024,Invalidný do 70 %,Ostatné kombinácie,176,0.12,,,0.019,0.04
+2024,Invalidný nad 70 %,Sólo poberatelia,102180,91.3,553.17,498.8,56.523,92.55
+2024,Invalidný nad 70 %,"Reálny, s ďalším dôchodkom",5070,4.53,534.97,,2.712,4.44
+2024,Invalidný nad 70 %,Krátený pri súbehu,1180,1.05,209.68,213.85,0.247,0.41
+2024,Invalidný nad 70 %,S výsluhovým dôchodkom,153,0.14,474.03,456.6,0.073,0.12
+2024,Invalidný nad 70 %,S dôchodkom z cudziny,3259,2.91,461.42,444.9,1.504,2.46
+2024,Invalidný nad 70 %,Ostatné kombinácie,72,0.06,,,0.011,0.02
+2024,Vdovský/vdovecký,Sólo poberatelia,27988,8.15,368.34,348.0,10.309,12.79
+2024,Vdovský/vdovecký,"Reálny, s ďalším dôchodkom",45033,13.12,468.36,,21.092,26.16
+2024,Vdovský/vdovecký,Krátený pri súbehu,255258,74.34,180.12,176.6,45.977,57.03
+2024,Vdovský/vdovecký,S výsluhovým dôchodkom,1096,0.32,351.73,339.3,0.385,0.48
+2024,Vdovský/vdovecký,S dôchodkom z cudziny,3929,1.14,372.5,362.4,1.464,1.82
+2024,Vdovský/vdovecký,Ostatné kombinácie,10048,2.93,,,1.386,1.72
+2024,Sirotský,Sólo poberatelia,19371,96.97,209.46,185.7,4.058,97.72
+2024,Sirotský,"Reálny, s ďalším dôchodkom",125,0.63,157.99,,0.02,0.48
+2024,Sirotský,Krátený pri súbehu,0,0.0,,,0.0,0.0
+2024,Sirotský,S výsluhovým dôchodkom,12,0.06,207.19,188.0,0.002,0.06
+2024,Sirotský,S dôchodkom z cudziny,468,2.34,154.47,141.55,0.072,1.74
+2024,Sirotský,Ostatné kombinácie,0,0.0,,,0.0,0.0
+2025,Starobný,Sólo poberatelia,768399,68.35,718.34,665.7,551.969,74.27
+2025,Starobný,"Reálny, s ďalším dôchodkom",247109,21.98,610.82,,150.94,20.31
+2025,Starobný,Krátený pri súbehu,40519,3.6,205.42,205.9,8.323,1.12
+2025,Starobný,S výsluhovým dôchodkom,19764,1.76,426.37,404.7,8.427,1.13
+2025,Starobný,S dôchodkom z cudziny,44638,3.97,515.08,492.2,22.992,3.09
+2025,Starobný,Ostatné kombinácie,3741,0.33,,,0.584,0.08
+2025,Predčasný,Sólo poberatelia,29060,94.91,725.67,682.0,21.088,95.63
+2025,Predčasný,"Reálny, s ďalším dôchodkom",1130,3.69,675.54,,0.763,3.46
+2025,Predčasný,Krátený pri súbehu,130,0.42,270.76,252.9,0.035,0.16
+2025,Predčasný,S výsluhovým dôchodkom,12,0.04,633.17,630.3,0.008,0.03
+2025,Predčasný,S dôchodkom z cudziny,282,0.92,556.67,529.6,0.157,0.71
+2025,Predčasný,Ostatné kombinácie,5,0.02,,,,
+2025,Invalidný do 70 %,Sólo poberatelia,142570,93.61,321.83,290.0,45.883,95.25
+2025,Invalidný do 70 %,"Reálny, s ďalším dôchodkom",1335,0.88,390.45,,0.521,1.08
+2025,Invalidný do 70 %,Krátený pri súbehu,3176,2.09,130.17,123.9,0.413,0.86
+2025,Invalidný do 70 %,S výsluhovým dôchodkom,196,0.13,269.06,252.65,0.053,0.11
+2025,Invalidný do 70 %,S dôchodkom z cudziny,4812,3.16,265.75,248.2,1.279,2.65
+2025,Invalidný do 70 %,Ostatné kombinácie,207,0.14,,,0.023,0.05
+2025,Invalidný nad 70 %,Sólo poberatelia,101551,91.13,570.57,513.6,57.942,92.41
+2025,Invalidný nad 70 %,"Reálny, s ďalším dôchodkom",5020,4.5,549.3,,2.757,4.4
+2025,Invalidný nad 70 %,Krátený pri súbehu,1183,1.06,214.87,219.1,0.254,0.41
+2025,Invalidný nad 70 %,S výsluhovým dôchodkom,150,0.13,500.38,483.85,0.075,0.12
+2025,Invalidný nad 70 %,S dôchodkom z cudziny,3466,3.11,478.12,458.2,1.657,2.64
+2025,Invalidný nad 70 %,Ostatné kombinácie,71,0.06,,,0.012,0.02
+2025,Vdovský/vdovecký,Sólo poberatelia,27434,7.99,378.38,355.55,10.38,12.5
+2025,Vdovský/vdovecký,"Reálny, s ďalším dôchodkom",45009,13.1,484.94,,21.827,26.29
+2025,Vdovský/vdovecký,Krátený pri súbehu,254514,74.09,185.25,181.3,47.149,56.79
+2025,Vdovský/vdovecký,S výsluhovým dôchodkom,1098,0.32,368.99,351.7,0.405,0.49
+2025,Vdovský/vdovecký,S dôchodkom z cudziny,4338,1.26,385.26,374.2,1.671,2.01
+2025,Vdovský/vdovecký,Ostatné kombinácie,11119,3.24,,,1.591,1.92
+2025,Sirotský,Sólo poberatelia,19493,96.28,217.18,191.8,4.233,97.19
+2025,Sirotský,"Reálny, s ďalším dôchodkom",76,0.38,132.92,,0.01,0.23
+2025,Sirotský,Krátený pri súbehu,0,0.0,,,0.0,0.0
+2025,Sirotský,S výsluhovým dôchodkom,10,0.05,217.68,202.75,0.002,0.05
+2025,Sirotský,S dôchodkom z cudziny,667,3.29,164.91,148.9,0.11,2.53
+2025,Sirotský,Ostatné kombinácie,0,0.0,,,0.0,0.0
+2026,Starobný,Sólo poberatelia,770195,68.31,749.16,694.3,577.0,74.21
+2026,Starobný,"Reálny, s ďalším dôchodkom",245749,21.8,638.62,,156.94,20.18
+2026,Starobný,Krátený pri súbehu,40612,3.6,214.97,215.4,8.73,1.12
+2026,Starobný,S výsluhovým dôchodkom,19472,1.73,443.64,420.3,8.639,1.11
+2026,Starobný,S dôchodkom z cudziny,47569,4.22,537.55,511.8,25.571,3.29
+2026,Starobný,Ostatné kombinácie,3943,0.35,,,0.648,0.08
+2026,Predčasný,Sólo poberatelia,23186,94.97,731.5,686.0,16.961,95.71
+2026,Predčasný,"Reálny, s ďalším dôchodkom",846,3.47,689.6,,0.583,3.29
+2026,Predčasný,Krátený pri súbehu,132,0.54,274.52,259.25,0.036,0.2
+2026,Predčasný,S výsluhovým dôchodkom,11,0.05,609.33,604.3,0.007,0.04
+2026,Predčasný,S dôchodkom z cudziny,237,0.97,559.84,526.1,0.133,0.75
+2026,Predčasný,Ostatné kombinácie,3,0.01,,,,
+2026,Invalidný do 70 %,Sólo poberatelia,144308,93.64,334.85,301.6,48.322,95.24
+2026,Invalidný do 70 %,"Reálny, s ďalším dôchodkom",1282,0.83,407.63,,0.523,1.03
+2026,Invalidný do 70 %,Krátený pri súbehu,3127,2.03,136.64,129.6,0.427,0.84
+2026,Invalidný do 70 %,S výsluhovým dôchodkom,196,0.13,280.91,259.5,0.055,0.11
+2026,Invalidný do 70 %,S dôchodkom z cudziny,4999,3.24,277.21,259.8,1.386,2.73
+2026,Invalidný do 70 %,Ostatné kombinácie,195,0.13,,,0.023,0.05
+2026,Invalidný nad 70 %,Sólo poberatelia,100512,91.08,594.77,535.3,59.782,92.37
+2026,Invalidný nad 70 %,"Reálny, s ďalším dôchodkom",4887,4.43,572.19,,2.796,4.32
+2026,Invalidný nad 70 %,Krátený pri súbehu,1182,1.07,223.63,227.6,0.264,0.41
+2026,Invalidný nad 70 %,S výsluhovým dôchodkom,142,0.13,508.63,503.55,0.072,0.11
+2026,Invalidný nad 70 %,S dôchodkom z cudziny,3564,3.23,502.28,477.8,1.79,2.77
+2026,Invalidný nad 70 %,Ostatné kombinácie,71,0.06,,,0.013,0.02
+2026,Vdovský/vdovecký,Sólo poberatelia,26642,7.8,392.76,368.3,10.464,12.14
+2026,Vdovský/vdovecký,"Reálny, s ďalším dôchodkom",45053,13.18,508.81,,22.924,26.59
+2026,Vdovský/vdovecký,Krátený pri súbehu,252716,73.96,193.32,188.8,48.854,56.66
+2026,Vdovský/vdovecký,S výsluhovým dôchodkom,1082,0.32,389.32,370.35,0.421,0.49
+2026,Vdovský/vdovecký,S dôchodkom z cudziny,4479,1.31,401.8,390.7,1.8,2.09
+2026,Vdovský/vdovecký,Ostatné kombinácie,11731,3.43,,,1.755,2.04
+2026,Sirotský,Sólo poberatelia,16875,95.98,223.59,196.8,3.773,96.9
+2026,Sirotský,"Reálny, s ďalším dôchodkom",44,0.25,155.44,,0.007,0.18
+2026,Sirotský,Krátený pri súbehu,0,0.0,,,0.0,0.0
+2026,Sirotský,S výsluhovým dôchodkom,8,0.05,,,,
+2026,Sirotský,S dôchodkom z cudziny,654,3.72,172.24,154.6,0.113,2.89
+2026,Sirotský,Ostatné kombinácie,0,0.0,,,,
