@@ -2378,34 +2378,6 @@
       "group": "Dynamika"
     },
     {
-      "id": "veky_pohlavie",
-      "label": "Podľa veku a pohlavia",
-      "description": "Poberatelia každého druhu dôchodku podľa veku v celých rokoch a pohlavia. Filter vyberá druh dôchodku, rok sa prepína posuvníkom. Kto nepatrí do reálneho vymedzenia, ukazuje stránka Definície dôchodku.",
-      "filters": [
-        {
-          "dataset": "rrz_vek_druh",
-          "column": "druh",
-          "label": "Druh dôchodku",
-          "default": "Starobný",
-          "required": true,
-          "values": [
-            "Starobný",
-            "Predčasný",
-            "Invalidný do 70 %",
-            "Invalidný nad 70 %",
-            "Vdovský/vdovecký",
-            "Sirotský",
-            "Výsluhový",
-            "Z cudziny"
-          ]
-        }
-      ],
-      "views": [
-        "veky_pyramida"
-      ],
-      "group": "Rozdelenie"
-    },
-    {
       "id": "doba_poberania",
       "label": "Doba poistenia a poberania",
       "description": "Dve dĺžky jedného dôchodkového života: koľko rokov sa platilo poistné (obdobie dôchodkového poistenia, ODP) a koľko rokov sa dôchodok poberal, kým zanikol — s mediánom a priemerom pre mužov a ženy.",
@@ -2420,8 +2392,9 @@
     {
       "id": "demografia",
       "label": "Demografia a dôchodky",
-      "description": "Ako sa demografia premieta do dôchodkového systému: v akom veku poberatelia zo starobného dôchodku odchádzajú a ako sa to mení s vekom a pohlavím. Pripravujú sa grafy o tom, koľko rokov poberajú dôchodok ľudia s rôzne dlhou dobou poistenia, či ľudia s vyšším dôchodkom žijú dlhšie a kedy ľudia odchádzajú do dôchodku v porovnaní so svojím dôchodkovým vekom.",
+      "description": "Ako sa demografia premieta do dôchodkového systému: veková a pohlavná štruktúra poberateľov každého druhu dôchodku a v akom veku poberatelia zo starobného dôchodku odchádzajú. Pripravujú sa grafy o tom, koľko rokov poberajú dôchodok ľudia s rôzne dlhou dobou poistenia, či ľudia s vyšším dôchodkom žijú dlhšie a kedy ľudia odchádzajú do dôchodku v porovnaní so svojím dôchodkovým vekom.",
       "views": [
+        "veky_pyramida",
         "odchody_vek"
       ],
       "group": "Demografia"
@@ -3110,7 +3083,60 @@
     "veky_pyramida": {
       "type": "pyramid",
       "title": "Poberatelia podľa veku a pohlavia",
-      "subtitle": "Veková a pohlavná štruktúra poberateľov dôchodku zvoleného vo filtri.",
+      "subtitle": "Pri starobnom dôchodku je vo veku 80 a viac rokov {pomer}-krát viac žien ako mužov: v roku {r} {z80} žien a {m80} mužov.",
+      "values": {
+        "r": {
+          "column": "rok",
+          "agg": "max",
+          "fmt": "year"
+        },
+        "z80": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "vek": {
+                  "gte": 80
+                }
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "pohlavie": "Ženy"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "m80": {
+          "transform": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný",
+                "vek": {
+                  "gte": 80
+                }
+              }
+            }
+          ],
+          "where": {
+            "rok": "last",
+            "pohlavie": "Muži"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "fmt": "int"
+        },
+        "pomer": {
+          "expr": "z80 / m80",
+          "fmt": "num",
+          "decimals": 1
+        }
+      },
+      "variantLabel": "Druh dôchodku",
       "dataset": "rrz_vek_druh",
       "y": "vek",
       "value": "pocet",
@@ -3120,9 +3146,6 @@
       "size": "xl",
       "span": 12,
       "transform": [
-        {
-          "kind": "pageFilter"
-        },
         {
           "kind": "aggregate",
           "by": [
@@ -3148,7 +3171,105 @@
       "note": [
         "Ako čítať — vľavo muži, vpravo ženy; každý pruh je jeden rok veku, najmladší dole. Kto poberá dva dôchodky, je pri každom z nich. Stav k poslednému mesiacu roka (2026: september); kto počas roka odišiel, sa nepočíta."
       ],
-      "yLabel": "Vek"
+      "yLabel": "Vek",
+      "variants": [
+        {
+          "id": "sd",
+          "label": "Starobný",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Starobný"
+              }
+            }
+          ]
+        },
+        {
+          "id": "psd",
+          "label": "Predčasný",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Predčasný"
+              }
+            }
+          ]
+        },
+        {
+          "id": "inv_do70",
+          "label": "Invalidný do 70 %",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Invalidný do 70 %"
+              }
+            }
+          ]
+        },
+        {
+          "id": "inv_nad70",
+          "label": "Invalidný nad 70 %",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Invalidný nad 70 %"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vd",
+          "label": "Vdovský/vdovecký",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Vdovský/vdovecký"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sir",
+          "label": "Sirotský",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Sirotský"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vysl",
+          "label": "Výsluhový",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Výsluhový"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cudz",
+          "label": "Z cudziny",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "druh": "Z cudziny"
+              }
+            }
+          ]
+        }
+      ]
     },
     "hora_dochodky": {
       "type": "mountain",

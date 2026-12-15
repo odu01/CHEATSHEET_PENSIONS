@@ -446,7 +446,7 @@ async function drawViews(grid, specs, bundles) {
         card.replaceWith(fresh);
         if (at >= 0) state.cards[at] = fresh;
         card = fresh;
-        fresh.querySelector('.viz-variant[aria-pressed="true"]')?.focus();
+        fresh.querySelector('.viz-variant[aria-pressed="true"], .viz-variant-select')?.focus();
       },
     });
     card = await draw(state.cardVariants[spec.id]);

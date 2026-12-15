@@ -640,6 +640,9 @@ body {
   color: var(--on-accent); background: var(--accent); cursor: default;
 }
 .viz-variant:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+/* viac ako tri varianty: rozbaľovací výber s popisom, ako filter stránky */
+.viz-variant-pick { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.viz-variant-pick + .viz-more { margin-left: 8px; vertical-align: bottom; }
 
 /* ── odkaz z karty na podstránku s výkladom do hĺbky ─────────────────────── */
 .viz-more {

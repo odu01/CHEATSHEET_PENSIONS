@@ -225,6 +225,11 @@ mzdy. Prvý variant je predvolený; ostatné prepíšu len to, čo uvedú:
   nahradia základ.
 - `type`, `dataset`, `span`, `frame` a `variants` variant meniť nesmie — validácia
   to odmietne. Každý variant sa validuje ako samostatná karta (šablóny, preklady).
+- Pri **viac ako troch** variantoch je prepínač rozbaľovací výber namiesto tlačidiel
+  (rad tlačidiel by sa na mobile zalomil); jeho popis je `variantLabel` (preklad
+  v `manifest.en.json`). Tak sa robí aj filter, ktorý má platiť **len pre jednu kartu**:
+  variant s `pre: [{"kind": "filter", "where": {"druh": "…"}}]`. Filter stránky by
+  zasiahol každú kartu nad tým istým datasetom. Vzor: pyramída na stránke *Demografia*.
 - Prepnutie zachová polohu posuvníka. Stĺpec mzdy (`mzda_eur`) dáva import do
   každého datasetu, ktorý ho potrebuje — percentá sa nepočítajú v CSV, ale v `pre`.
 

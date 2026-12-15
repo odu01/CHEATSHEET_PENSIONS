@@ -239,7 +239,7 @@ druh (dnes je v reporte len pre reálny SD, `Distribucia_SD_50`).
 | Starobní a novopriznaní dôchodcovia podľa dĺžky ODP | hotové, hárok `Pocet_poberatelov_SD_podla_ODP` | *Doba poistenia a poberania* | `data/rrz_odp.csv` |
 | Krátenie SD za II. pilier podľa roku priznania (priemer, medián), vždy posledný stav | hotové, hárok `Znizenie_sd_percent_II_pilier` (roky s ≥ 10 krátenými) | *II. pilier* | `data/rrz_znizenie_pilier2.csv` |
 | Úspora z krátenia za II. pilier | hotové, z hlavného výťahu | *II. pilier* | `data/rrz_kratenie.csv` |
-| Pyramída a podiel žien podľa veku s filtrom druhu dôchodku | hotové, hárok `Pocet_pober_podla_veku_druhu` — **nahradilo syntetické** `starobni_podla_veku.csv` | *Podľa veku a pohlavia* | `data/rrz_vek_druh.csv` |
+| Pyramída a podiel žien podľa veku s filtrom druhu dôchodku | hotové, hárok `Pocet_pober_podla_veku_druhu` — **nahradilo syntetické** `starobni_podla_veku.csv` | *Demografia* (do 12/2026 *Podľa veku a pohlavia*) | `data/rrz_vek_druh.csv` |
 | Ktoré dôchodky sa vyplácajú v akom veku | hotové, ten istý hárok | *Počty* | `data/rrz_vek_druh.csv` |
 | Priemerný príjem zo SP podľa veku | hotové, hárok `Pocet_poberatelov_podla_veku` (veky s ≥ 10 poberateľmi) | *Priemerné dôchodky* | `data/rrz_vek_priemer.csv` |
 | Koľko dôchodkov sa mesačne priznalo, s filtrom druhu | hotové; od dávky 9 podľa reportu RRZ (hárky `New_*`) | *Novopriznané* | `data/rrz_novopriznane.csv` |
@@ -427,7 +427,7 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 | Hora rozdelenia v % mzdy | hotové; zvislá os je podiel na 1 % mzdy (pásmo 50 € je každý rok inak široké) | *Rozdelenie dôchodkov* | `data/rrz_rozdelenie_pasma.csv` |
 | Rozptyl: prepínač € / % mzdy pre celú stránku | hotové (`page.variant`) | *Rozptyl dôchodkov* | `data/rrz_percentily_*.csv` |
 | Boxploty po jednotlivých rokoch veku | **chýbajú dáta** — `Web_percentily` je len po vekových skupinách | *Rozptyl dôchodkov* | — |
-| Pyramída po jednotlivých rokoch veku, najmladší dole | hotové | *Podľa veku a pohlavia* | `data/rrz_vek_druh.csv` |
+| Pyramída po jednotlivých rokoch veku, najmladší dole | hotové | *Demografia* (do 12/2026 *Podľa veku a pohlavia*) | `data/rrz_vek_druh.csv` |
 | Mimo vymedzenia a dôchodok podľa kategórie ako stohovaný graf podľa veku | prehodnotené v dávke 19 — vekový rozklad starobného z dnešných dát, nový export netreba | *Definície dôchodku* | — |
 | Matice pracujúcich: vysvetliť percentá | hotové: podnadpis, päť poznámok, prepínač podiel zo všetkých / v rámci decilu dôchodku | *Matice pracujúcich* | — |
 | Náhrada bublín *Kam sa druhy dôchodku pohli* | hotové: medziročná zmena počtu, priemeru a nákladov podľa druhu | *Pohyb v čase* | `data/rrz_rast_nakladov.csv` |

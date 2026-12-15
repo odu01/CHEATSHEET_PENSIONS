@@ -308,16 +308,6 @@
       "group": "Dynamics",
       "description": "How pensioners turn over time: who joins and from where, who leaves and with what pension, and whether expenditure on each type grows because there are more pensions or because they are higher."
     },
-    "veky_pohlavie": {
-      "label": "By age and sex",
-      "group": "Distribution",
-      "description": "Recipients of each pension type by single year of age and sex. The filter selects the pension type, the slider the year. Who falls outside the real definition is shown on the Pension definitions page.",
-      "filters": [
-        {
-          "label": "Pension type"
-        }
-      ]
-    },
     "doba_poberania": {
       "label": "Insurance and receipt periods",
       "group": "Dynamics",
@@ -361,7 +351,7 @@
     "demografia": {
       "label": "Demography and pensions",
       "group": "Demography",
-      "description": "How demography feeds into the pension system: at what age recipients leave the old-age pension and how this changes with age and sex. Charts in preparation will show how many years people with insurance periods of different length draw a pension, whether people with higher pensions live longer, and when people retire compared with their statutory retirement age."
+      "description": "How demography feeds into the pension system: the age and sex structure of recipients of each pension type and at what age recipients leave the old-age pension. Charts in preparation will show how many years people with insurance periods of different length draw a pension, whether people with higher pensions live longer, and when people retire compared with their statutory retirement age."
     }
   },
   "views": {
@@ -480,7 +470,7 @@
     },
     "veky_pyramida": {
       "title": "Recipients by age and sex",
-      "subtitle": "Age and sex structure of recipients of the pension selected in the filter.",
+      "subtitle": "Among old-age pensioners aged 80 and over there are {pomer} times as many women as men: {z80} women and {m80} men in {r}.",
       "xLabel": "persons",
       "frameLabel": "Year",
       "note": [
@@ -491,7 +481,34 @@
         "pohlavie": "Sex",
         "pocet": "Number"
       },
-      "yLabel": "Age"
+      "yLabel": "Age",
+      "variantLabel": "Pension type",
+      "variants": [
+        {
+          "label": "Old-age"
+        },
+        {
+          "label": "Early old-age"
+        },
+        {
+          "label": "Disability up to 70%"
+        },
+        {
+          "label": "Disability over 70%"
+        },
+        {
+          "label": "Widow's/widower's"
+        },
+        {
+          "label": "Orphan's"
+        },
+        {
+          "label": "Service pension"
+        },
+        {
+          "label": "From abroad"
+        }
+      ]
     },
     "hora_dochodky": {
       "title": "How the pension distribution has shifted to the right",

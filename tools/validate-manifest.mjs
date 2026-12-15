@@ -607,7 +607,7 @@ if (en) {
   const lm = localizeManifest(manifest, en);
   const TEXT = new Set(['title', 'subtitle', 'note', 'notes', 'intro', 'source', 'xLabel', 'yLabel',
     'radiusLabel', 'frameLabel', 'emptyText', 'sizeLabel', 'legendTitle', 'layerLabels', 'deltaNote',
-    'label', 'labels', 'unit', 'xUnit', 'yUnit', 'deltaUnit', 'badge', 'description']);
+    'label', 'labels', 'unit', 'xUnit', 'yUnit', 'deltaUnit', 'badge', 'description', 'variantLabel']);
   const scan = (o, path, inText) => {
     if (typeof o === 'string') {
       if (inText && SK_LETTERS.test(o)) err(`manifest.en.json: "${path}" chýba preklad — „${o.slice(0, 90)}"`);
