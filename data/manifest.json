@@ -446,7 +446,7 @@
       "unit": "%",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "2024–2026",
-      "note": "Rok 2026 je stav k septembru 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – september, nie celý rok. Úspora za neúplný rok je za mesiace v dátach; úspora za celý rok je pri ňom odhad: úspora za január – september × pomer celoročnej úspory 2025 k úspore za január – september 2025 (1,377).",
+      "note": "Rok 2026 je stav k septembru 2026; pri tokových veličinách (náklady, počty novopriznaných a odchádzajúcich, úspora z krátenia) je to súčet za január – september, nie celý rok. Úspora za neúplný rok je za mesiace v dátach; úspora za celý rok je pri ňom odhad: úspora za mesiace v dátach × pomer celoročnej úspory predošlého roka k jej časti za tie isté mesiace (stĺpec „Pomer na celý rok“).",
       "columns": {
         "rok": {
           "type": "year",
@@ -490,6 +490,11 @@
         "mesiacov": {
           "type": "int",
           "label": "Mesiacov roka v dátach"
+        },
+        "pomer_cely_rok": {
+          "type": "number",
+          "decimals": 3,
+          "label": "Pomer na celý rok (úspora predošlého roka / jej časť za mesiace v dátach)"
         },
         "uspora_rok_mil_eur": {
           "type": "number",
@@ -1169,7 +1174,7 @@
       "unit": "%",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Podiel = percento všetkých pracujúcich dôchodcov danej skupiny (pohlavie, vek); bunky jednej matice dávajú spolu 100 %. Matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 14 186) — 111 474 z 125 660 pracujúcich. Decily pracovného príjmu majú pevné hranice z reportu (D1 do 200 €) a nie sú rovnako početné.",
+      "note": "Podiel = percento všetkých pracujúcich dôchodcov danej skupiny (pohlavie, vek); bunky jednej matice dávajú spolu 100 %. Matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 14 186) — 111 474 z 125 660 pracujúcich. Decily pracovného príjmu majú pevné hranice z reportu (P1 do 200 €) a nie sú rovnako početné.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1236,7 +1241,7 @@
       "unit": "EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Dôchodkový príjem = celkový dôchodkový príjem poberateľa SD. Prázdna hranica = otvorené pásmo (D1 pracovného príjmu „do“, D10 „nad“).",
+      "note": "Dôchodkový príjem = celkový dôchodkový príjem poberateľa SD. Prázdna hranica = otvorené pásmo (P1 pracovného príjmu „do“, P10 „nad“). Decily pracovného príjmu sú označené P1 – P10, decily dôchodku D1 – D10..",
       "columns": {
         "rok": {
           "type": "year",
@@ -2415,7 +2420,7 @@
     {
       "id": "demografia",
       "label": "Demografia a dôchodky",
-      "description": "Ako sa demografia premieta do dôchodkového systému: v akom veku poberatelia zo starobného dôchodku odchádzajú a ako sa to mení s vekom a pohlavím. Stránka sa bude dopĺňať o ďalšie grafy, ktoré spájajú demografiu a dôchodky.",
+      "description": "Ako sa demografia premieta do dôchodkového systému: v akom veku poberatelia zo starobného dôchodku odchádzajú a ako sa to mení s vekom a pohlavím. Pripravujú sa grafy o tom, koľko rokov poberajú dôchodok ľudia s rôzne dlhou dobou poistenia, či ľudia s vyšším dôchodkom žijú dlhšie a kedy ľudia odchádzajú do dôchodku v porovnaní so svojím dôchodkovým vekom.",
       "views": [
         "odchody_vek"
       ],
@@ -4027,7 +4032,7 @@
             "pohlavie": "Spolu",
             "vekova_skupina": "Všetky",
             "decil_dochodku": "D10",
-            "decil_prace": "D10"
+            "decil_prace": "P10"
           },
           "column": "podiel_pct",
           "fmt": "pct",
@@ -4038,7 +4043,7 @@
             "rok": "last",
             "pohlavie": "Spolu",
             "vekova_skupina": "Všetky",
-            "decil_prace": "D1"
+            "decil_prace": "P1"
           },
           "column": "podiel_pct",
           "agg": "sum",
@@ -4085,7 +4090,7 @@
         "Podiel zo všetkých — percento všetkých pracujúcich dôchodcov zvolenej skupiny (pohlavie, vek); bunky jednej matice dávajú spolu 100 %. Súčet stĺpca je podiel pracujúcich, ktorí majú dôchodok v danom decile.",
         "Podiel v rámci decilu dôchodku — každý stĺpec dáva 100 %; porovnáva, ako zarábajú pracujúci s rôzne vysokým dôchodkom, bez ohľadu na to, koľko ich v ktorom decile je.",
         "Decily dôchodku — desatiny všetkých poberateľov starobného dôchodku podľa celkového dôchodkového príjmu (pracujúcich aj nepracujúcich), každá s 10 % poberateľov. Pracujúcich je v nich rôzne veľa, preto stĺpce v podiele zo všetkých nedávajú po 10 %.",
-        "Decily pracovného príjmu — hranice z reportu (D1 do 200 € mesačne); nie sú rovnako početné.",
+        "Decily pracovného príjmu — hranice z reportu (P1 do 200 € mesačne); nie sú rovnako početné. Označenie P1 – P10 odlišuje decily pracovného príjmu od decilov dôchodku D1 – D10.",
         "Bez SZČO — matice nezahŕňajú dôchodcov, ktorí pracujú len ako SZČO (2026: 14 186 z 125 660)."
       ],
       "frameCorner": "left",
@@ -4134,9 +4139,9 @@
                 "vekova_skupina": "Všetky",
                 "decil_dochodku": "D10",
                 "decil_prace": [
-                  "D8",
-                  "D9",
-                  "D10"
+                  "P8",
+                  "P9",
+                  "P10"
                 ]
               },
               "column": "s",
@@ -4164,9 +4169,9 @@
                 "vekova_skupina": "Všetky",
                 "decil_dochodku": "D1",
                 "decil_prace": [
-                  "D8",
-                  "D9",
-                  "D10"
+                  "P8",
+                  "P9",
+                  "P10"
                 ]
               },
               "column": "s",
@@ -5595,9 +5600,9 @@
             "vekova_skupina": "Všetky",
             "decil_dochodku": "D10",
             "decil_prace": [
-              "D8",
-              "D9",
-              "D10"
+              "P8",
+              "P9",
+              "P10"
             ]
           },
           "column": "pocet",
@@ -5615,9 +5620,9 @@
               ]
             },
             "decil_prace": [
-              "D8",
-              "D9",
-              "D10"
+              "P8",
+              "P9",
+              "P10"
             ]
           },
           "column": "pocet",
@@ -5648,16 +5653,16 @@
           "kind": "rename",
           "column": "decil_prace",
           "map": {
-            "D1": "P1: do 200 €",
-            "D2": "P2: 200 – 605 €",
-            "D3": "P3 – P4: 605 – 1 238 €",
-            "D4": "P3 – P4: 605 – 1 238 €",
-            "D5": "P5 – P7: 1 238 – 1 935 €",
-            "D6": "P5 – P7: 1 238 – 1 935 €",
-            "D7": "P5 – P7: 1 238 – 1 935 €",
-            "D8": "P8 – P10: nad 1 935 €",
-            "D9": "P8 – P10: nad 1 935 €",
-            "D10": "P8 – P10: nad 1 935 €"
+            "P1": "P1: do 200 €",
+            "P2": "P2: 200 – 605 €",
+            "P3": "P3 – P4: 605 – 1 238 €",
+            "P4": "P3 – P4: 605 – 1 238 €",
+            "P5": "P5 – P7: 1 238 – 1 935 €",
+            "P6": "P5 – P7: 1 238 – 1 935 €",
+            "P7": "P5 – P7: 1 238 – 1 935 €",
+            "P8": "P8 – P10: nad 1 935 €",
+            "P9": "P8 – P10: nad 1 935 €",
+            "P10": "P8 – P10: nad 1 935 €"
           }
         },
         {
@@ -5686,7 +5691,7 @@
       },
       "note": [
         "Bez SZČO — dôchodcovia, ktorí pracujú len ako SZČO (2026: 14 186), v maticiach nie sú, lebo ich príjem sa v nich nesleduje.",
-        "Pásma — decily pracovného príjmu z reportu (P1 = D1 …); hranice platia pre september 2026, v rokoch 2024 a 2025 sa líšia o niekoľko eur."
+        "Pásma — decily pracovného príjmu P1 – P10 z reportu; hranice platia pre september 2026, v rokoch 2024 a 2025 sa líšia o niekoľko eur."
       ]
     },
     "prac_b_podiel": {
@@ -6836,6 +6841,7 @@
         "druh",
         "uspora_mil_eur",
         "mesiacov",
+        "pomer_cely_rok",
         "uspora_rok_mil_eur",
         "pocet"
       ],
@@ -6898,12 +6904,18 @@
         "uspora_mil_eur": "Úspora v dátach (mil. €)",
         "mesiacov": "Mesiacov",
         "uspora_rok_mil_eur": "Úspora za celý rok (mil. €)",
-        "pocet": "Krátených"
+        "pocet": "Krátených",
+        "pomer_cely_rok": "Pomer na celý rok"
       },
       "note": [
-        "Odhad za neúplný rok — úspora za január – september 2026 vynásobená pomerom celoročnej úspory roka 2025 k jeho úspore za január – september (1,377, výpočet Kancelárie RRZ z mesačných údajov). Kumulatívny rast úspory medzi 2. a 3. štvrťrokom bol v rokoch 2025 a 2026 takmer rovnaký, preto sa profil roka 2025 prenáša aj na posledný štvrťrok 2026. Prostá trojčlenka (× 12 / 9) by úsporu podhodnotila, lebo krátených dôchodkov počas roka pribúda.",
+        "Odhad za neúplný rok — úspora za mesiace v dátach vynásobená pomerom celoročnej úspory predošlého roka k jej časti za tie isté mesiace (v tabuľke stĺpec Pomer na celý rok, vypočítaný z mesačných údajov o úspore). Prenáša sa tak profil predošlého roka vrátane toho, že krátených dôchodkov počas roka pribúda; prostá trojčlenka (× 12 / počet mesiacov) by úsporu podhodnotila. Predpoklad: zvyšok roka prinesie rovnaký podiel úspory ako v predošlom roku.",
         "Úspora — o koľko sú vyplácané starobné a predčasné dôchodky nižšie vďaka kráteniu za obdobie účasti v II. pilieri."
-      ]
+      ],
+      "columnFormats": {
+        "pomer_cely_rok": {
+          "decimals": 3
+        }
+      }
     },
     "vek_druh_skladba": {
       "type": "area-stacked",

@@ -1,7 +1,7 @@
-rok,obdobie,druh,pocet,kratenie_pct,kratenie_eur,uspora_mil_eur,mesiacov,uspora_rok_mil_eur
-2024,2024,Starobný dôchodok,51423,8.85,77.95,40.2,12,40.2
-2025,2025,Starobný dôchodok,65329,9.12,81.94,56.98,12,56.98
-2026,2026 – odhad,Starobný dôchodok,76293,9.35,86.74,55.01,9,75.75
-2024,2024,Predčasný dôchodok,12887,10.99,90.86,12.35,12,12.35
-2025,2025,Predčasný dôchodok,10879,11.18,92.18,14.11,12,14.11
-2026,2026 – odhad,Predčasný dôchodok,9143,11.36,95.48,8.36,9,11.51
+rok,obdobie,druh,pocet,kratenie_pct,kratenie_eur,uspora_mil_eur,mesiacov,pomer_cely_rok,uspora_rok_mil_eur
+2024,2024,Starobný dôchodok,51423,8.85,77.95,40.2,12,1.0,40.2
+2025,2025,Starobný dôchodok,65329,9.12,81.94,56.98,12,1.0,56.98
+2026,2026 – odhad,Starobný dôchodok,76293,9.35,86.74,55.01,9,1.377,75.75
+2024,2024,Predčasný dôchodok,12887,10.99,90.86,12.35,12,1.0,12.35
+2025,2025,Predčasný dôchodok,10879,11.18,92.18,14.11,12,1.0,14.11
+2026,2026 – odhad,Predčasný dôchodok,9143,11.36,95.48,8.36,9,1.377,11.51

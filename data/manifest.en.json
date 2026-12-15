@@ -361,7 +361,7 @@
     "demografia": {
       "label": "Demography and pensions",
       "group": "Demography",
-      "description": "How demography feeds into the pension system: at what age recipients leave the old-age pension and how this changes with age and sex. The page will be extended with further charts linking demography and pensions."
+      "description": "How demography feeds into the pension system: at what age recipients leave the old-age pension and how this changes with age and sex. Charts in preparation will show how many years people with insurance periods of different length draw a pension, whether people with higher pensions live longer, and when people retire compared with their statutory retirement age."
     }
   },
   "views": {
@@ -698,7 +698,7 @@
         "Share of all — percentage of all working pensioners in the selected group (sex, age); the cells of one matrix add up to 100%. A column total is the share of working pensioners whose pension is in that decile.",
         "Share within pension decile — each column adds up to 100%; it compares how working pensioners with pensions of different size earn, regardless of how many of them are in each decile.",
         "Pension deciles — tenths of all old-age pension recipients ranked by total pension income (working and not working), each holding 10% of recipients. The number of working pensioners differs between them, so in the share of all the columns do not add up to 10% each.",
-        "Earnings deciles — bounds taken from the report (D1 up to €200 a month); not equal in size.",
+        "Earnings deciles — bounds taken from the report (P1 up to €200 a month); not equal in size. The labels P1–P10 distinguish earnings deciles from pension deciles D1–D10.",
         "Self-employed excluded — the matrices do not include pensioners who work only as self-employed (2026: 14,186 of 125,660)."
       ],
       "labels": {
@@ -904,7 +904,7 @@
       "frameLabel": "Year",
       "note": [
         "Self-employed excluded — pensioners who work only as self-employed (2026: 14,186) are not in the matrices, because their income is not tracked there.",
-        "Bands — earnings deciles from the report (P1 = D1 …); the bounds apply to September 2026 and differ by a few euros in 2024 and 2025."
+        "Bands — earnings deciles P1–P10 from the report; the bounds apply to September 2026 and differ by a few euros in 2024 and 2025."
       ],
       "labels": {
         "rok": "Year",
@@ -1084,10 +1084,11 @@
         "uspora_mil_eur": "Savings in the data (€ million)",
         "mesiacov": "Months",
         "uspora_rok_mil_eur": "Savings for the full year (€ million)",
-        "pocet": "Reduced"
+        "pocet": "Reduced",
+        "pomer_cely_rok": "Ratio to full year"
       },
       "note": [
-        "Estimate for an incomplete year — savings for January – September 2026 multiplied by the ratio of full-year 2025 savings to January – September 2025 savings (1.377, calculated by the CBR Office from monthly data). Cumulative savings grew almost identically between the second and third quarters in 2025 and 2026, so the 2025 profile is carried over to the last quarter of 2026. A simple rule of three (× 12 / 9) would understate the savings, because the number of reduced pensions grows during the year.",
+        "Estimate for an incomplete year — savings for the months in the data multiplied by the ratio of the previous year's full-year savings to its savings over the same months (column Ratio to full year in the table, calculated from monthly savings data). This carries over the previous year's profile, including the growing number of reduced pensions during the year; a simple rule of three (× 12 / number of months) would understate the savings. Assumption: the rest of the year brings the same share of savings as in the previous year.",
         "Savings — by how much old-age and early old-age pensions in payment are lower thanks to the reduction for the period of second-pillar participation."
       ]
     },
@@ -1499,7 +1500,7 @@
     "rrz_kratenie": {
       "label": "Reduction of pensions for second-pillar participation",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year. Savings for an incomplete year cover the months in the data; savings for the full year are an estimate: January – September savings × the ratio of full-year 2025 savings to January – September 2025 savings (1.377).",
+      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year. Savings for an incomplete year cover the months in the data; savings for the full year are an estimate: savings for the months in the data × the ratio of the previous year's full-year savings to its savings over the same months (column “Ratio to full year”).",
       "columns": {
         "rok": {
           "label": "Year"
@@ -1527,6 +1528,9 @@
         },
         "uspora_rok_mil_eur": {
           "label": "Savings for the full year (€ million; incomplete year estimated from the 2025 profile)"
+        },
+        "pomer_cely_rok": {
+          "label": "Ratio to full year (previous year's savings / its part over the months in the data)"
         }
       }
     },
@@ -1898,7 +1902,7 @@
       "label": "Working pensioner matrices: pension decile × earnings decile",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Share = percentage of all working pensioners in the given group (sex, age); the cells of one matrix sum to 100%. The matrices exclude pensioners who work only as self-employed (2026: 14,186) — they cover 111,474 of 125,660 working pensioners. Earnings deciles have fixed thresholds from the report (D1 up to €200) and are not equally sized.",
+      "note": "Share = percentage of all working pensioners in the given group (sex, age); the cells of one matrix sum to 100%. The matrices exclude pensioners who work only as self-employed (2026: 14,186) — they cover 111,474 of 125,660 working pensioners. Earnings deciles have fixed thresholds from the report (P1 up to €200) and are not equally sized.",
       "columns": {
         "rok": {
           "label": "Year"
@@ -1927,7 +1931,7 @@
       "label": "Decile thresholds for working pensioners",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Pension income = total pension income of the old-age pension recipient. An empty threshold = open-ended band (earnings D1 “up to”, D10 “over”).",
+      "note": "Pension income = total pension income of the old-age pension recipient. An empty threshold = open-ended band (earnings P1 “up to”, P10 “over”). Earnings deciles are labelled P1–P10, pension deciles D1–D10.",
       "columns": {
         "rok": {
           "label": "Year"

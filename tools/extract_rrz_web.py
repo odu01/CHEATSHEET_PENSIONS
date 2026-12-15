@@ -22,6 +22,10 @@ Kontroly (pri zlyhaní skript skončí chybou s menom hárku a riadku):
     „spolu“ začína a končí na tých istých stavoch ako prvé a posledné obdobie;
   • vo Web_prechodni tie isté obdobia a druhy zo zadania.
 
+Doplnkové hárky (docs/STATA_EXPORT_DOPLNOK.md, HARKY_DOPLNOK) sú nepovinné: keď v exporte
+sú, skontroluje sa hlavička, dôvernosť a súčty (pásma ODP a kvintily = spolu, mesiace
+úspory 01 – 12) a skopírujú sa do výťahu; keď chýbajú, skript to len vypíše.
+
 Obmedzenie: zhodu s hárkami manažérskeho reportu (Popisne_statistiky, decily) overuje
 až import, lebo report môže byť z iného mesiaca než export.
 """
@@ -53,6 +57,23 @@ HARKY = {
     "Web_prechody": ["obdobie", "mesiac_od", "mesiac_do", "skupina", "stav_od", "stav_do", "pocet"],
     "Web_prechodni": ["obdobie", "mesiac_od", "mesiac_do", "druh", "pocet"],
 }
+# Doplnkový export (docs/STATA_EXPORT_DOPLNOK.md) — nepovinné, kým nie je dodaný.
+PCT7 = ["p05", "p10", "p25", "p50", "p75", "p90", "p95"]
+HARKY_DOPLNOK = {
+    "Web_uspora_pilier2_mesacne": ["mesiac", "druh", "pocet_znizenych", "uspora_eur"],
+    "Web_dozitie": ["rok", "pohlavie", "vek", "odp_pasmo", "expozicia_mesiace", "odchody",
+                    "pocet_stav", "priemer_eur"],
+    "Web_dozitie_kvintil": ["rok", "pohlavie", "vek", "kvintil", "expozicia_mesiace", "odchody",
+                            "pocet_stav", "priemer_eur"],
+    "Web_novi_odstup_dv": ["rok", "pohlavie", "druh", "odstup_mesiace", "pocet"],
+    "Web_odchod_rocnik": ["rocnik", "pohlavie", "kompletny", "pocet", "pocet_psd", "pocet_v_dv",
+                          "pocet_odklad", "priemer_dv_mesiace", "priemer_vek_mesiace",
+                          "p10_odstup", "p25_odstup", "p50_odstup", "p75_odstup", "p90_odstup"],
+    "Web_percentily_vek1": ["rok", "stav", "dochodok", "pohlavie", "vek", "pocet", "priemer", *PCT7],
+    "Web_vdovstvo": ["rok", "pohlavie", "vek_skupina", "pocet", "priemer_eur", "pocet_s_vlastnym"],
+}
+ODP_PASMA = {"spolu", "do 30", "30-34", "35-39", "40-44", "45+"}
+KVINTILY = {"spolu", "1", "2", "3", "4", "5"}
 DOCHODKY = {"celkovy", "sd_vsetci", "sd_realny", "sd_solo", "psd", "inv_do70", "inv_nad70", "vd", "sir"}
 VEKY = {
     "celkovy": ["60-62", "63-64", "65-69", "70-74", "75-79", "80+"],
@@ -91,8 +112,9 @@ def riadky(wb, harok: str) -> list[dict]:
     head = [str(v).strip() if v is not None else "" for v in rows[0]]
     while head and head[-1] == "":
         head.pop()
-    if head != HARKY[harok]:
-        sys.exit(f"{harok}: hlavička {head} nesedí na zadanie {HARKY[harok]}.")
+    zadanie = HARKY.get(harok) or HARKY_DOPLNOK[harok]
+    if head != zadanie:
+        sys.exit(f"{harok}: hlavička {head} nesedí na zadanie {zadanie}.")
     return [dict(zip(head, r)) for r in rows[1:] if any(v is not None for v in r)]
 
 
@@ -167,6 +189,69 @@ def skontroluj(wb) -> None:
             chyba("Web_novopriznani_mesacne", r, "priemer pri menej než 10 osobách")
 
     skontroluj_prechody(wb)
+    skontroluj_doplnok(wb)
+
+
+def skontroluj_doplnok(wb) -> None:
+    """Kontroly doplnkových hárkov, ktoré export obsahuje (chýbajúce sa preskočia).
+
+    Vstup:  wb — zošit exportu
+    Výstup: žiadny; pri chybe sys.exit, chýbajúce hárky vypíše
+    Kontroly: dôvernosť (priemer pri ≥ 10, percentily pri ≥ 50 osobách), percentily
+    vzostupne, súčet pásiem ODP a kvintilov = riadok spolu, mesiace úspory 01 – 12
+    v každom celom roku, odchody ≤ expozícia.
+    """
+    for harok in HARKY_DOPLNOK:
+        if harok not in wb.sheetnames:
+            print(f"  (doplnkový hárok {harok} v exporte nie je — preskočený)")
+            continue
+        R = riadky(wb, harok)
+        for r in R:
+            n = r.get("pocet") if "pocet" in r else r.get("pocet_stav")
+            if r.get("priemer", r.get("priemer_eur")) is not None and (n or 0) < 10:
+                chyba(harok, r, "priemer pri menej než 10 osobách")
+            pct = [r[k] for k in PCT7 if k in r]
+            if any(v is not None for v in pct):
+                if (n or 0) < 50:
+                    chyba(harok, r, "percentily pri menej než 50 osobách")
+                if any(a > b + 1e-9 for a, b in zip(pct, pct[1:])):
+                    chyba(harok, r, "percentily nie sú vzostupne")
+        if harok == "Web_uspora_pilier2_mesacne":
+            roky = {}
+            for r in R:
+                if r["druh"] not in ("sd", "psd") or len(str(r["mesiac"])) != 7:
+                    chyba(harok, r, "neznámy druh alebo mesiac (RRRR-MM)")
+                roky.setdefault((r["druh"], str(r["mesiac"])[:4]), set()).add(int(str(r["mesiac"])[5:]))
+            posledny = max(rok for _, rok in roky)
+            for (druh, rok), mes in roky.items():
+                if rok != posledny and mes != set(range(1, 13)):
+                    sys.exit(f"{harok}: {druh} {rok} nemá všetkých 12 mesiacov.")
+        if harok == "Web_odchod_rocnik":
+            for r in R:
+                ods = [r[f"p{k}_odstup"] for k in (10, 25, 50, 75, 90)]
+                if any(v is not None for v in ods):
+                    if (r["pocet"] or 0) < 50:
+                        chyba(harok, r, "percentily pri menej než 50 osobách")
+                    if any(a > b + 1e-9 for a, b in zip(ods, ods[1:])):
+                        chyba(harok, r, "percentily nie sú vzostupne")
+                if r["pocet_psd"] + r["pocet_v_dv"] + r["pocet_odklad"] != r["pocet"]:
+                    chyba(harok, r, "PSD + v dôchodkovom veku + odklad ≠ počet")
+        if harok in ("Web_dozitie", "Web_dozitie_kvintil"):
+            pasmo = "odp_pasmo" if harok == "Web_dozitie" else "kvintil"
+            povolene = ODP_PASMA if harok == "Web_dozitie" else KVINTILY
+            suma, spolu = {}, {}
+            for r in R:
+                if str(r[pasmo]) not in povolene or r["pohlavie"] not in ("muzi", "zeny"):
+                    chyba(harok, r, f"neznáme pohlavie alebo {pasmo}")
+                if r["odchody"] > r["expozicia_mesiace"]:
+                    chyba(harok, r, "odchodov je viac než osobomesiacov")
+                k = (r["rok"], r["pohlavie"], r["vek"])
+                cil = spolu if str(r[pasmo]) == "spolu" else suma
+                a = cil.setdefault(k, [0, 0])
+                a[0] += r["expozicia_mesiace"]; a[1] += r["odchody"]
+            for k, v in spolu.items():
+                if suma.get(k, [0, 0]) != v:
+                    sys.exit(f"{harok}: {k} — súčet cez {pasmo} {suma.get(k)} ≠ spolu {v}.")
 
 
 def skontroluj_prechody(wb) -> None:
@@ -235,11 +320,13 @@ def main(src: Path) -> None:
     skontroluj(wb)
     out = openpyxl.Workbook()
     out.remove(out.active)
-    for harok in HARKY:
+    for harok, stlpce in {**HARKY, **HARKY_DOPLNOK}.items():
+        if harok not in wb.sheetnames:
+            continue
         ws = out.create_sheet(harok)
         for r in wb[harok].iter_rows(values_only=True):
             if any(v is not None for v in r):
-                ws.append(list(r[:len(HARKY[harok])]))
+                ws.append(list(r[:len(stlpce)]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out.save(OUT)
     print(f"{OUT.relative_to(ROOT)} — {OUT.stat().st_size // 1024} KB")

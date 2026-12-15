@@ -150,10 +150,13 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   — z nich je prúdový diagram *Kto sa kam presunul*; jednotka sú osoby, nie dávky.
   Report aj export sú k **septembru 2026**; import pri zhodnom mesiaci kontroluje, že sa zhodujú.
   Doplnkový export (zadaný, nedodaný) je v `docs/STATA_EXPORT_DOPLNOK.md`.
-- Úspora za II. pilier za neúplný rok = úspora I. – m × pomer celého roka 2025
-  k jeho I. – m (`KRATENIE_FAKTOR_CELY_ROK` v `tools/import_rrz.py`, pre september
-  1,377 od autorky). Pri reporte s iným posledným mesiacom import skončí, kým sa
-  pomer nedoplní — kým nepríde mesačná úspora z exportu.
+- Úspora za II. pilier za neúplný rok = úspora I. – m × pomer celoročnej úspory
+  predošlého roka k jej časti I. – m. Pomer import počíta z hárku exportu
+  `Web_uspora_pilier2_mesacne` (zvlášť SD a PSD, súčet mesiacov musí sedieť na ročnú
+  úsporu reportu); kým hárok chýba, berie `KRATENIE_FAKTOR_CELY_ROK` (pre september
+  1,377 od autorky) a pri inom mesiaci skončí.
+- Decily pracovného príjmu sú **P1 – P10**, decily dôchodku **D1 – D10** (premenúva
+  import v `pracujuci()`); v šablónach a filtroch nad `decil_prace` treba písať P.
 - Report od 11/2026 má hárky `cheatsheet-statistiky` a `cheatsheet-parametre`;
   `extract_rrz_sheets.py` ich prijme pod oboma názvami. Obdobia posledného roka
   (prechody, rozklad, odchody) sa odvodzujú z dát, nie sú zapísané natvrdo — ale

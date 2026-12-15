@@ -446,7 +446,7 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 | Požiadavka | Stav | Stránka | Súbor |
 |---|---|---|---|
 | Korporátna farebná škála (manuál RRZ, *Rozšírené farebné prostredie pre potreby grafov*) | hotové: všetky farby grafov sú kroky z manuálu (`MANUAL` v `lib/theme.js`), validácia odmietne inú; svetlý režim má tmavšie kroky kvôli kontrastu 3 : 1 | celý web | `lib/theme.js`, `style.css` |
-| Úspora za II. pilier 2026 = I. – IX. × rast medzi IX. a XII. 2025 (1,377) | hotové; koeficient 1,377 je od autorky (z mesačných údajov), v reporte je úspora len ročne | *II. pilier* | `tools/import_rrz.py` (`KRATENIE_FAKTOR_CELY_ROK`), `data/rrz_kratenie.csv` |
+| Úspora za II. pilier 2026 = I. – IX. × rast medzi IX. a XII. 2025 (1,377) | hotové; koeficient 1,377 je od autorky (z mesačných údajov), v reporte je úspora len ročne; v dávke 20 sa pomer počíta z mesačnej úspory v exporte | *II. pilier* | `tools/import_rrz.py` (`KRATENIE_FAKTOR_CELY_ROK`), `data/rrz_kratenie.csv` |
 | *Dôchodok zo SP podľa kategórie* ako *Kto patrí do reálneho vymedzenia* | hotové: priemery sa stohovať nedajú, stohovaná obdoba sú výdavky — každý druh má pruh poberateľov a pruh výdavkov; zoskupené priemery ostávajú pod ním | *Definície dôchodku* | `data/rrz_kategorie.csv` (stĺpce `vydavky_mil_eur`, `podiel_vydavkov_pct`) |
 | Sólo poberatelia v týchto grafoch | hotové: reálne vymedzenie rozdelené na sólo a reálnych s ďalším dôchodkom (priemer dopočítaný); graf *Koľko poberateľov zachytí ktorá definícia* zmazaný, je teraz v pruhoch | *Definície dôchodku* | — |
 | Kategórie podľa veku (stohovaný graf) | prehodnotené: nový graf *Sólo poberatelia ubúdajú s vekom* z dnešných dát (počty troch definícií podľa vekovej skupiny); jednotlivé veky a pohlavie z `Web_percentily_vek1` | *Definície dôchodku* | `data/rrz_percentily_vek.csv` |
@@ -455,22 +455,31 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 
 ---
 
+## Dávka 20 (zadané 2026-12, Demografia, decily práce, automatický odhad úspory)
+
+| Požiadavka | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Decily pracovného príjmu označiť inak než decily dôchodku | hotové: P1 – P10 (decily dôchodku ostávajú D1 – D10) na celom webe; premenúva import | *Pracujúci*, *Matice pracujúcich* | `data/rrz_prac_matice.csv`, `data/rrz_prac_decily.csv` |
+| Odhad úspory za neúplný rok automaticky, nie pevným 1,377 | hotové v importe: pomer $U_{t-1}/U_{t-1}^{I.-m}$ z hárku `Web_uspora_pilier2_mesacne`, zvlášť SD a PSD, so zhodou na ročnú úsporu reportu; kým hárok chýba, platí 1,377; tabuľka ukazuje stĺpec *Pomer na celý rok* | *II. pilier* | `tools/import_rrz.py`, `data/rrz_kratenie.csv` |
+| Demografia: *Žijú ľudia s vyšším dôchodkom dlhšie?* | **chýbajú dáta** — `Web_dozitie_kvintil` (úmrtnostná tabuľka podľa kvintilu dôchodku, $e_{65}$ a krivka prežívania) | *Demografia* | — |
+| Demografia: *Kedy ľudia odchádzajú do dôchodku voči svojmu dôchodkovému veku* | **chýbajú dáta** — `Web_novi_odstup_dv` (rozdelenie odstupu od zákonného veku u novopriznaných) a `Web_odchod_rocnik` (zákonný vs. skutočný vek podľa ročníka) | *Demografia* | — |
+| Doba poberania podľa ODP z úmrtnostnej tabuľky (odchody / osobomesiace) | **chýbajú dáta** — `Web_dozitie` | *Demografia* | — |
+
+---
+
 ## Čo treba dodať
 
 **Export zo Staty** podľa [STATA_EXPORT_DOPLNOK.md](STATA_EXPORT_DOPLNOK.md), v poradí priority:
 
-1. `Web_uspora_pilier2_mesacne` — mesačná úspora na znížení za II. pilier (SD, PSD);
-   nahradí koeficient 1,377 výpočtom z dát.
-2. `Web_dozitie` — osobomesiace a odchody poberateľov SD podľa veku, pohlavia a pásma
-   ODP; doba poberania × ODP a presná miera odchodu.
-3. `Web_dozitie_kvintil` — to isté podľa kvintilu dôchodku (žijú bohatší dlhšie?).
-4. `Web_percentily_vek1` — percentily, počet a priemer po jednotlivých rokoch veku
-   a pohlaví v troch definíciách SD a pre celkový príjem.
-5. `Web_novi_odstup_dv` — novopriznaní SD a PSD podľa odstupu od dôchodkového veku.
+1. `Web_uspora_pilier2_mesacne` — mesačná úspora za II. pilier (SD, PSD); import je pripravený.
+2. `Web_dozitie` — osobomesiace a odchody poberateľov SD podľa veku, pohlavia a pásma ODP.
+3. `Web_dozitie_kvintil` — to isté podľa kvintilu vlastného dôchodku.
+4. `Web_novi_odstup_dv` a `Web_odchod_rocnik` — odchod do dôchodku voči zákonnému veku.
+5. `Web_percentily_vek1` — percentily, počet a priemer po rokoch veku a pohlaví.
 6. `Web_vdovstvo` — novopriznané vdovské a vdovecké dôchodky podľa veku.
 
-Voliteľne: popisná matica doba × ODP pre odchádzajúcich, mesačné starnutie stavu,
-poistenci podľa veku (ak ich RRZ od SP má).
+Voliteľne: matica doba × ODP pre odchádzajúcich, mesačné starnutie stavu, poistenci
+podľa veku (ak ich RRZ od SP má).
 
 **Ďalej:** grafy z komentára RRZ *Mýty a fakty* (2018, s. 16, 19, 20) — PDF alebo opis;
 rrz.sk je z prostredia nedostupný.

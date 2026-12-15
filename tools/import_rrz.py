@@ -185,32 +185,78 @@ def vstup_vystup(ws) -> None:
     write_csv("rrz_vstup_vystup.csv", ["rok", "smer", "pocet", "priemer_eur"], out)
 
 
-# Odhad úspory z krátenia za II. pilier za celý rok, keď je rok v dátach neúplný:
-# úspora za január – posledný mesiac × pomer celoročnej úspory predošlého roka
-# k jeho úspore za rovnaké mesiace. Kľúč = počet mesiacov v dátach. Pomer počíta
-# Kancelária RRZ z mesačných úspor (v reporte sú len ročné súčty). Pre 9 mesiacov:
-# U(2025) / U(2025, I.–IX.) = 1,377; kumulatívny rast medzi 2. a 3. štvrťrokom
-# bol v rokoch 2025 a 2026 takmer rovnaký, preto sa profil roka 2025 prenáša na 2026.
-# Pri novom reporte s iným posledným mesiacom treba doplniť pomer pre ten mesiac.
+# Pomer celoročnej úspory predošlého roka k jej časti za mesiace I. – m (kľúč m), keď
+# export nemá mesačnú úsporu (hárok Web_uspora_pilier2_mesacne). Pre m = 9 ho Kancelária
+# RRZ vypočítala z mesačných údajov roka 2025 (1,377). Keď hárok v exporte je, pomer sa
+# počíta z neho — zvlášť pre starobný a predčasný dôchodok — a táto tabuľka sa nepoužije.
 KRATENIE_FAKTOR_CELY_ROK = {9: 1.377}
+USPORA_HAROK = "Web_uspora_pilier2_mesacne"
+USPORA_DRUH = {"sd": "Starobný dôchodok", "psd": "Predčasný dôchodok"}
 
 
-def kratenie(ws, posledny_mesiac: str) -> None:
-    """Krátenie dôchodkov za II. pilier → rrz_kratenie.csv.
+def kratenie_mesacne(web) -> dict | None:
+    """Mesačná úspora na znížení za II. pilier z exportu, ak ju export má.
+
+    Vstup:  web — výťah RRZ_web_agregaty.xlsx (openpyxl)
+    Výstup: {(druh, rok): {mesiac (int 1–12): úspora €}} alebo None, keď hárok chýba
+    Príklad: kratenie_mesacne(web)[("Starobný dôchodok", 2025)][12] → 5 123 456.78
+    """
+    if USPORA_HAROK not in web.sheetnames:
+        return None
+    out: dict = {}
+    for r_ in web_riadky(web, USPORA_HAROK):
+        druh = USPORA_DRUH.get(r_["druh"])
+        if druh is None:
+            sys.exit(f"{USPORA_HAROK}: neznámy druh „{r_['druh']}“.")
+        rok, mes = int(str(r_["mesiac"])[:4]), int(str(r_["mesiac"])[5:7])
+        out.setdefault((druh, rok), {})[mes] = num(r_["uspora_eur"])
+    return out
+
+
+def kratenie_pomer(mesacne: dict | None, druh: str, rok: int, mesiacov: int) -> tuple[float, str]:
+    """Pomer, ktorým sa úspora za mesiace I. – m roka `rok` prepočíta na celý rok.
+
+    Vstup:  mesacne — výstup kratenie_mesacne() alebo None; druh (str); rok (int);
+            mesiacov (int, 1 – 12) — počet mesiacov roka v dátach
+    Výstup: (pomer, zdroj) — zdroj je „export“ (z mesačných dát predošlého roka) alebo
+            „zadaný“ (KRATENIE_FAKTOR_CELY_ROK)
+    Metóda: $f = U_{t-1} / U_{t-1}^{I-m}$, kde $U$ je súčet mesačnej úspory.
+    Príklad: kratenie_pomer(None, "Starobný dôchodok", 2026, 9) → (1.377, "zadaný")
+    Obmedzenie: predpokladá, že posledné mesiace roka t prinesú rovnaký podiel úspory
+    ako v roku t − 1 (rovnaký sezónny profil a tempo prírastku krátených).
+    """
+    if mesiacov == 12:
+        return 1.0, "celý rok"
+    predosly = (mesacne or {}).get((druh, rok - 1))
+    if predosly is not None:
+        if sorted(predosly) != list(range(1, 13)):
+            sys.exit(f"{USPORA_HAROK}: rok {rok - 1} ({druh}) nemá všetkých 12 mesiacov.")
+        cast = sum(predosly[k] for k in range(1, mesiacov + 1))
+        return sum(predosly.values()) / cast, "export"
+    if mesiacov not in KRATENIE_FAKTOR_CELY_ROK:
+        sys.exit(f"Krátenie za II. pilier: chýba pomer celoročnej úspory pre {mesiacov} mesiacov — "
+                 f"dodaj hárok {USPORA_HAROK} v exporte alebo doplň KRATENIE_FAKTOR_CELY_ROK.")
+    return KRATENIE_FAKTOR_CELY_ROK[mesiacov], "zadaný"
+
+
+def kratenie(ws, posledny_mesiac: str, web) -> None:
+    r"""Krátenie dôchodkov za II. pilier → rrz_kratenie.csv.
 
     Vstup:  ws — hárok statistiky (blok „Krátenie dôchodkov za účasť v II. pilieri");
-            posledny_mesiac (str, "RRRR-MM") — posledný mesiac dát
+            posledny_mesiac (str, "RRRR-MM") — posledný mesiac dát;
+            web — výťah exportu (mesačná úspora, ak ju export má)
     Výstup: žiadny; CSV rok × druh → počet krátených, krátenie v % a €, úspora za
-            obdobie roka v dátach, počet mesiacov a úspora za celý rok
+            obdobie roka v dátach, počet mesiacov, pomer na celý rok a úspora za celý rok
     Príklad: 2026, Starobný dôchodok, 9 mesiacov → úspora 55,01 mil. €, celý rok
              odhadom 55,01 · 1,377 = 75,75 mil. €
-    Metóda: $\hat U_t = U_t^{I-m} \cdot U_{t-1} / U_{t-1}^{I-m}$ s pomerom
-            z KRATENIE_FAKTOR_CELY_ROK (pre m = 9 je 1,377).
-    Obmedzenie: predpokladá, že posledné mesiace prinesú rovnaký podiel úspory ako
-    v predošlom roku; pomer je spoločný pre starobný aj predčasný dôchodok, hoci
-    krátených predčasných ubúda — súčet sedí, rozdelenie medzi druhy je približné.
+    Metóda: $\hat U_t = U_t^{I-m} \cdot U_{t-1} / U_{t-1}^{I-m}$ (kratenie_pomer).
+    Kontrola: keď export má mesačnú úsporu, jej súčet za každý rok v dátach sa musí
+    zhodovať s ročnou úsporou v reporte (± 0,1 %).
+    Obmedzenie: pri pevnom pomere (bez mesačných dát) je pomer spoločný pre starobný
+    aj predčasný dôchodok, hoci krátených predčasných ubúda — rozdelenie je približné.
     """
     rok_dat, mes_dat = int(posledny_mesiac[:4]), int(posledny_mesiac[5:7])
+    mesacne = kratenie_mesacne(web)
     top = find(ws, "Krátenie dôchodkov za účasť v II. pilieri")
     expect(ws, top + 2, 4, "Priemerné krátenie", "krátenie za II. pilier")
     out = []
@@ -222,20 +268,24 @@ def kratenie(ws, posledny_mesiac: str) -> None:
             if rok > rok_dat:
                 sys.exit(f"Krátenie za II. pilier: rok {rok} je po poslednom mesiaci dát {posledny_mesiac}.")
             mesiacov = mes_dat if rok == rok_dat else 12
-            if mesiacov < 12 and mesiacov not in KRATENIE_FAKTOR_CELY_ROK:
-                sys.exit(f"Krátenie za II. pilier: chýba pomer celoročnej úspory pre {mesiacov} "
-                         "mesiacov (KRATENIE_FAKTOR_CELY_ROK v import_rrz.py).")
-            faktor = 1.0 if mesiacov == 12 else KRATENIE_FAKTOR_CELY_ROK[mesiacov]
-            uspora = num(ws.cell(row, 6).value) / 1e6
+            uspora_eur = num(ws.cell(row, 6).value)
+            if mesacne is not None:
+                mes = mesacne.get((druh, rok), {})
+                suma = sum(v for k, v in mes.items() if k <= mesiacov)
+                if abs(suma - uspora_eur) > 0.001 * uspora_eur:
+                    sys.exit(f"{USPORA_HAROK}: {druh} {rok} — súčet mesiacov {suma:,.0f} € "
+                             f"nesedí na ročnú úsporu v reporte {uspora_eur:,.0f} €.")
+            faktor, _zdroj = kratenie_pomer(mesacne, druh, rok, mesiacov)
+            uspora = uspora_eur / 1e6
             obdobie = str(rok) if mesiacov == 12 else f"{rok} – odhad"
             out.append([rok, obdobie, druh,
                         int(num(ws.cell(row, 2).value)),
                         r(num(ws.cell(row, 4).value)),
                         r(num(ws.cell(row, 5).value)),
-                        r(uspora, 2), mesiacov, r(uspora * faktor, 2)])
+                        r(uspora, 2), mesiacov, r(faktor, 3), r(uspora * faktor, 2)])
     write_csv("rrz_kratenie.csv",
               ["rok", "obdobie", "druh", "pocet", "kratenie_pct", "kratenie_eur", "uspora_mil_eur",
-               "mesiacov", "uspora_rok_mil_eur"], out)
+               "mesiacov", "pomer_cely_rok", "uspora_rok_mil_eur"], out)
 
 
 def doba_poberania(ws) -> None:
@@ -738,7 +788,8 @@ def decil(text: str) -> tuple[str, float | None, float | None]:
 
     Vstup:  text — „Doch. D1 (11.00-448.00 €)", „Prac. D1 (do 199.50 €)" alebo
             „Prac. D10 (nad 3155.61 €)"
-    Výstup: (kód „D1"…„D10", dolná hranica €, horná hranica €); otvorená strana je None
+    Výstup: (kód „D1"…„D10", dolná hranica €, horná hranica €); otvorená strana je None.
+            Decily pracovného príjmu premenuje na P1 – P10 až pracujuci().
     Príklad: decil("Prac. D10 (nad 3155.61 €)") → ("D10", 3155.61, None)
     """
     m = re.match(r"(?:Doch|Prac)\. (D\d+) \((.+?) ?€\)$", clean(text))
@@ -776,6 +827,10 @@ def pracujuci(det) -> None:
 
     def zapis_decil(rok, druh, text):
         kod, od, do = decil(text)
+        # Decily pracovného príjmu sú P1 – P10, aby sa na webe nepliedli s decilmi
+        # dôchodku D1 – D10 (v matici sú oba naraz).
+        if druh == "Pracovný príjem":
+            kod = "P" + kod[1:]
         key = (rok, druh, kod)
         if key in hranice and hranice[key] != (od, do):
             sys.exit(f"Decil {kod} ({druh}, {rok}) má v hárkoch rôzne hranice: "
@@ -1616,7 +1671,7 @@ def main() -> None:
                           list(det["Poc_davok_podla_druhu_doch_mes"].iter_rows(values_only=True))[1:]
                           if r_[0] is not None)
     mzda = priemerna_mzda(det)
-    kratenie(st, posledny_mesiac)
+    kratenie(st, posledny_mesiac, web)
     web_rozdelenie(web, det, druhy_vyvoj, posledny_mesiac, mzda)
     davky_druh_pohlavie(det, mzda)
     prechody(det, web)
