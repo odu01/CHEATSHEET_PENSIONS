@@ -744,6 +744,19 @@ body {
   text-transform: uppercase; letter-spacing: 0.04em;
 }
 
+/* Nápis z manifestu (`watermark`): v strede plochy, pod grafom — krivky idú cezeň. */
+.viz-watermark {
+  position: absolute; top: 45%; left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 80%; text-align: center; text-wrap: balance;
+  font-size: clamp(1.6rem, 5vw, 3.2rem); font-weight: 800; line-height: 1;
+  color: color-mix(in oklab, var(--status-warning) 60%, var(--ink-primary));
+  opacity: 0.5;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  pointer-events: none; user-select: none;
+}
+.viz-stage:has(> .viz-watermark) > svg { position: relative; }
+
 /* Zdôraznenie série z legendy: podržanie alebo fokus vytiahne jednu sériu
    dopredu a ostatné potlačí. Nič sa neskrýva — len sa ustúpi. */
 .viz-legend-item.is-emph { background: color-mix(in oklab, var(--brand) 10%, var(--surface)); }

@@ -8072,6 +8072,7 @@
     "vydavky_rady": {
       "type": "line",
       "title": "Mesačné náklady podľa druhu dôchodku",
+      "watermark": "Doplnenie dát",
       "subtitle": "Bez 13. dôchodku stúpli mesačné náklady na starobné dôchodky {m0} {s0} na {s1} {m1}; na predčasné sa po prudkom raste v roku 2024 vrátili na {p1}.",
       "values": {
         "m0": {

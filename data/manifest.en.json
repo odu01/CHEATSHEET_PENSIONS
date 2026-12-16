@@ -1291,6 +1291,7 @@
     },
     "vydavky_rady": {
       "title": "Monthly expenditure by pension type",
+      "watermark": "Data to be completed",
       "subtitle": "Excluding the 13th pension, monthly expenditure on old-age pensions rose from {s0} in {m0} to {s1} in {m1}; on early old-age pensions it fell back to {p1} after a steep rise in 2024.",
       "yLabel": "EUR million per month",
       "variants": [

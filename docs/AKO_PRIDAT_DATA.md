@@ -201,6 +201,13 @@ v prehliadači nad tými istými riadkami ako graf a `npm run validate` každú
 ostávajú textom a po novom reporte ich treba prečítať. Zástupné znaky smú byť len
 v `subtitle`, nie v `title` ani `note`.
 
+### Nápis v pozadí grafu (`watermark`)
+
+`"watermark": "Doplnenie dát"` napíše text veľkým priesvitným písmom do stredu plochy
+grafu, pod krivky (rovnakou farbou ako nápis pri syntetických dátach). Hodí sa na
+kartu, ktorej dáta sa ešte dopĺňajú. Preklad patrí do `manifest.en.json` ako každý
+text karty; keď dáta prídu, kľúč sa zmaže. Vzor: *Mesačné náklady podľa druhu dôchodku*.
+
 ### Prepínač zobrazenia na karte (`variants`)
 
 Jedna karta, dve zobrazenia tých istých dát — napr. eurá a percentá priemernej
