@@ -7229,8 +7229,8 @@
     },
     "kat_priemer": {
       "type": "bar-grouped",
-      "title": "Dôchodok zo Sociálnej poisťovne podľa kategórie",
-      "subtitle": "Krátený dôchodok je najnižší pri každom druhu, kde sa vyskytuje — pri starobnom {ks} oproti {ss} u sólo poberateľov. Pri vdovskom a invalidnom do 70 % majú reálni poberatelia s ďalším dôchodkom viac než sólo ({vr} oproti {vs} pri vdovskom): v súbehu sa celý vypláca vyšší z dôchodkov.",
+      "title": "Dôchodok zo Sociálnej poisťovne mimo reálneho vymedzenia",
+      "subtitle": "Krátený dôchodok je pri každom druhu najnižší — pri starobnom {ks}, pri vdovskom {kv} —, lebo sa pri súbehu vypláca v polovičnej sume. Starobný dôchodok zo Sociálnej poisťovne majú poberatelia s výsluhovým dôchodkom v priemere {sv}, s dôchodkom z cudziny {sc}; druhý dôchodok v týchto číslach nie je.",
       "dataset": "rrz_kategorie",
       "x": "druh",
       "y": "priemer_eur",
@@ -7247,8 +7247,6 @@
           "kind": "filter",
           "where": {
             "kategoria": [
-              "Sólo poberatelia",
-              "Reálny, s ďalším dôchodkom",
               "Krátený pri súbehu",
               "S výsluhovým dôchodkom",
               "S dôchodkom z cudziny"
@@ -7274,9 +7272,8 @@
       },
       "note": [
         "Čo je v čísle — len dávka daného druhu zo Sociálnej poisťovne; výsluhový dôchodok ani dôchodok z cudziny v nej nie sú, celkový dôchodkový príjem týchto ľudí je preto vyšší.",
-        "Reálny, s ďalším dôchodkom — priemer je dopočítaný z reálneho vymedzenia a sólo poberateľov (počet × priemer); medián sa dopočítať nedá.",
-        "Prečo nie stohovaný graf — priemery sa nesčítavajú.",
-        "Chýbajúce stĺpce — pri menej než 10 poberateľoch sa priemer nezverejňuje (napr. sirotský dôchodok s výsluhovým); pri ostatných kombináciách report priemer nevykazuje."
+        "Porovnanie — priemer všetkých poberateľov, reálneho vymedzenia a sólo poberateľov každého druhu ukazuje graf Tri definície jedného dôchodku v Prehľade.",
+        "Chýbajúce stĺpce — sirotský dôchodok sa pri súbehu nekráti; pri menej než 10 poberateľoch sa priemer nezverejňuje (napr. sirotský dôchodok s výsluhovým). Ostatné kombinácie v grafe nie sú, report pre ne priemer nevykazuje."
       ],
       "values": {
         "ks": {
@@ -7289,31 +7286,31 @@
           "fmt": "eur",
           "decimals": 0
         },
-        "ss": {
+        "kv": {
+          "where": {
+            "rok": "last",
+            "druh": "Vdovský/vdovecký",
+            "kategoria": "Krátený pri súbehu"
+          },
+          "column": "priemer_eur",
+          "fmt": "eur",
+          "decimals": 0
+        },
+        "sv": {
           "where": {
             "rok": "last",
             "druh": "Starobný",
-            "kategoria": "Sólo poberatelia"
+            "kategoria": "S výsluhovým dôchodkom"
           },
           "column": "priemer_eur",
           "fmt": "eur",
           "decimals": 0
         },
-        "vr": {
+        "sc": {
           "where": {
             "rok": "last",
-            "druh": "Vdovský/vdovecký",
-            "kategoria": "Reálny, s ďalším dôchodkom"
-          },
-          "column": "priemer_eur",
-          "fmt": "eur",
-          "decimals": 0
-        },
-        "vs": {
-          "where": {
-            "rok": "last",
-            "druh": "Vdovský/vdovecký",
-            "kategoria": "Sólo poberatelia"
+            "druh": "Starobný",
+            "kategoria": "S dôchodkom z cudziny"
           },
           "column": "priemer_eur",
           "fmt": "eur",

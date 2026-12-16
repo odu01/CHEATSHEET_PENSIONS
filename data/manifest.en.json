@@ -1164,15 +1164,14 @@
       }
     },
     "kat_priemer": {
-      "title": "Social Insurance Agency pension by category",
-      "subtitle": "The reduced pension is the lowest for every type where it occurs — for the old-age pension {ks} against {ss} for sole recipients. For the widow's and the disability pension up to 70%, real recipients with another pension receive more than sole recipients ({vr} against {vs} for the widow's pension): when pensions are combined, the higher one is paid in full.",
+      "title": "Social Insurance Agency pension outside the real definition",
+      "subtitle": "The reduced pension is the lowest for every type — {ks} for the old-age and {kv} for the widow's pension — because when pensions are combined it is paid at half the amount. Recipients with a service pension draw an average old-age pension of {sv} from the Social Insurance Agency, those with a pension from abroad {sc}; the second pension is not included in these figures.",
       "yLabel": "mean, EUR per month",
       "frameLabel": "Year",
       "note": [
         "What the figure covers — only the Social Insurance Agency benefit of the given type; it excludes the service pension and the pension from abroad, so these people's total pension income is higher.",
-        "Real, with another pension — the mean is derived from the real definition and sole recipients (number × mean); the median cannot be derived.",
-        "Why not a stacked chart — means do not add up.",
-        "Missing bars — the mean is not published for fewer than 10 recipients (e.g. an orphan's pension with a service pension); for other combinations the report does not give a mean."
+        "Comparison — the mean for all recipients, for the real definition and for sole recipients of each type is shown in the chart Three definitions of one pension in the Overview.",
+        "Missing bars — the orphan's pension is not reduced when combined; the mean is not published for fewer than 10 recipients (e.g. an orphan's pension with a service pension). Other combinations are not shown; the report gives no mean for them."
       ],
       "labels": {
         "rok": "Year",
