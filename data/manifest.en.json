@@ -1150,8 +1150,9 @@
       "frameLabel": "Year",
       "note": [
         "How to read — each bar is all recipients of the type (100%). The real definition used for the averages across the site is the first two segments: sole recipients and real recipients with another pension.",
-        "Sole recipients — have no other pension. Real, with another pension — an unreduced pension alongside which the person also receives another Social Insurance Agency pension (e.g. an old-age pension alongside a widow's pension).",
-        "Reduced when combined — a pension paid at a lower amount because the person also receives another Social Insurance Agency pension (most often a widow's pension alongside an old-age pension).",
+        "Sole recipients — have only this one pension and receive it in full; they have no other pension, neither a service pension nor one from abroad.",
+        "Real, with another pension — this pension is paid in full because it is the higher of two; alongside it the person also receives another Social Insurance Agency pension at half the amount (e.g. a full old-age and a halved widow's pension).",
+        "Reduced when combined — this pension is the lower of two, so it is paid at half the amount; another, higher Social Insurance Agency pension is paid in full (most often a halved widow's pension alongside a full old-age pension).",
         "With a service pension and with a pension from abroad — the unreduced pension of recipients who also have a service pension (armed forces) or a pension from abroad; part of their career was therefore not insured in the Slovak system.",
         "Other combinations — the remainder up to all recipients, for example a reduced pension with a service pension."
       ],

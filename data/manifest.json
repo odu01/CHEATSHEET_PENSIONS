@@ -7169,8 +7169,9 @@
       },
       "note": [
         "Ako čítať — každý pruh sú všetci poberatelia daného druhu (100 %). Reálne vymedzenie, z ktorého sú priemery na celom webe, tvoria prvé dve časti: sólo poberatelia a reálni poberatelia s ďalším dôchodkom.",
-        "Sólo poberatelia — nemajú žiadny ďalší dôchodok. Reálny, s ďalším dôchodkom — nekrátený dôchodok, popri ktorom človek poberá aj iný dôchodok Sociálnej poisťovne (napr. starobný popri vdovskom).",
-        "Krátený pri súbehu — dôchodok vyplácaný v nižšej sume, lebo človek poberá aj iný dôchodok Sociálnej poisťovne (najčastejšie vdovský popri starobnom).",
+        "Sólo poberatelia — majú len tento jeden dôchodok a dostávajú ho celý; žiadny ďalší dôchodok nemajú, ani výsluhový, ani z cudziny.",
+        "Reálny, s ďalším dôchodkom — tento dôchodok sa vypláca celý, lebo je vyšší z dvoch; popri ňom človek poberá aj iný dôchodok Sociálnej poisťovne v polovičnej sume (napr. celý starobný a polovičný vdovský).",
+        "Krátený pri súbehu — tento dôchodok je nižší z dvoch, preto sa vypláca v polovičnej sume; celý sa vypláca iný, vyšší dôchodok Sociálnej poisťovne (najčastejšie polovičný vdovský popri celom starobnom).",
         "S výsluhovým dôchodkom a s dôchodkom z cudziny — nekrátený dôchodok poberateľov, ktorí majú aj výsluhový dôchodok (ozbrojené zložky) alebo dôchodok z cudziny; časť kariéry teda nepoistili v slovenskom systéme.",
         "Ostatné kombinácie — zvyšok do všetkých poberateľov, napríklad krátený dôchodok s výsluhovým dôchodkom."
       ],
