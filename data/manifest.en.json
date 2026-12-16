@@ -346,7 +346,7 @@
     "definicie": {
       "label": "Pension definitions",
       "group": "Overview",
-      "description": "Why one pension has three averages. All recipients covers every pension of the type in payment. The real definition leaves out pensions reduced when combined with another pension and recipients who also have a service pension or a pension from abroad — their Social Insurance Agency benefit is not their whole pension. Sole recipients also leave out everyone who draws any other pension. The charts show what share of recipients and of spending each group makes up and what pension it receives. The year is changed with the slider."
+      "description": "Why one pension has three averages. All recipients covers every pension of the type in payment. The real definition leaves out pensions reduced when combined with another pension and recipients who also have a service pension or a pension from abroad — their Social Insurance Agency benefit is not their whole pension. Sole recipients also leave out everyone who draws any other pension. The charts show what share of recipients each group makes up and what pension it receives. The year is changed with the slider."
     },
     "demografia": {
       "label": "Demography and pensions",
@@ -1144,27 +1144,23 @@
       }
     },
     "kat_mimo": {
-      "title": "Who falls within the real definition: recipients and spending",
-      "subtitle": "{sd} of old-age pension recipients fall outside the real definition, but {vd} of widow's or widower's pension recipients, mostly because of the reduction when combined. Where a segment is shorter in the spending bar than in the recipients bar, the group's pension is below the type's average — reduced widows and widowers make up {vk} of recipients but receive {vkv} of spending.",
-      "yLabel": "% of recipients or of spending",
+      "title": "Who falls within the real definition",
+      "subtitle": "{sd} of old-age pension recipients fall outside the real definition, but {vd} of widow's or widower's pension recipients, mostly because of the reduction when combined: reduced widows and widowers make up {vk}.",
+      "yLabel": "% of recipients of the type",
       "frameLabel": "Year",
       "note": [
-        "How to read — each type has two bars: all its recipients (100%) and all monthly spending on it (100%). The real definition used for the averages across the site is the first two segments: sole recipients and real recipients with another pension.",
-        "Ratio of the two bars — a group's share of spending divided by its share of recipients is its mean pension relative to the mean of all recipients of the type. Amounts in euros are in the chart below.",
+        "How to read — each bar is all recipients of the type (100%). The real definition used for the averages across the site is the first two segments: sole recipients and real recipients with another pension.",
         "Sole recipients — have no other pension. Real, with another pension — an unreduced pension alongside which the person also receives another Social Insurance Agency pension (e.g. an old-age pension alongside a widow's pension).",
         "Reduced when combined — a pension paid at a lower amount because the person also receives another Social Insurance Agency pension (most often a widow's pension alongside an old-age pension).",
         "With a service pension and with a pension from abroad — the unreduced pension of recipients who also have a service pension (armed forces) or a pension from abroad; part of their career was therefore not insured in the Slovak system.",
-        "Other combinations — the remainder up to all recipients, for example a reduced pension with a service pension.",
-        "Spending — number of recipients × mean benefit of the type in the reference month (December, in the latest year September), excluding the 13th pension. Spending of a group under 10 persons is not published, so the spending bar may end just short of 100%."
+        "Other combinations — the remainder up to all recipients, for example a reduced pension with a service pension."
       ],
       "labels": {
         "rok": "Year",
         "druh": "Pension type",
-        "miera": "Bar",
         "kategoria": "Category",
-        "podiel": "Share (%)",
-        "pocet": "Number of recipients",
-        "vydavky_mil_eur": "Monthly spending (€ million)"
+        "podiel_pct": "Share (%)",
+        "pocet": "Number of recipients"
       }
     },
     "kat_priemer": {
@@ -1175,7 +1171,7 @@
       "note": [
         "What the figure covers — only the Social Insurance Agency benefit of the given type; it excludes the service pension and the pension from abroad, so these people's total pension income is higher.",
         "Real, with another pension — the mean is derived from the real definition and sole recipients (number × mean); the median cannot be derived.",
-        "Why not a stacked chart — averages do not add up; the stacked view of money is the spending bar in the chart above.",
+        "Why not a stacked chart — means do not add up.",
         "Missing bars — the mean is not published for fewer than 10 recipients (e.g. an orphan's pension with a service pension); for other combinations the report does not give a mean."
       ],
       "labels": {

@@ -2168,7 +2168,7 @@
     {
       "id": "definicie",
       "label": "Definície dôchodku",
-      "description": "Prečo má jeden dôchodok tri priemery. Všetci poberatelia zahŕňajú každý vyplácaný dôchodok daného druhu. Reálne vymedzenie vynecháva dôchodky krátené pri súbehu s iným dôchodkom a poberateľov, ktorí majú aj výsluhový dôchodok alebo dôchodok z cudziny — ich dávka zo Sociálnej poisťovne nie je celý ich dôchodok. Sólo poberatelia vynechávajú aj každého, kto poberá akýkoľvek ďalší dôchodok. Grafy ukazujú, akú časť poberateľov a výdavkov tvorí každá skupina a aký má dôchodok. Rok sa mení posuvníkom.",
+      "description": "Prečo má jeden dôchodok tri priemery. Všetci poberatelia zahŕňajú každý vyplácaný dôchodok daného druhu. Reálne vymedzenie vynecháva dôchodky krátené pri súbehu s iným dôchodkom a poberateľov, ktorí majú aj výsluhový dôchodok alebo dôchodok z cudziny — ich dávka zo Sociálnej poisťovne nie je celý ich dôchodok. Sólo poberatelia vynechávajú aj každého, kto poberá akýkoľvek ďalší dôchodok. Grafy ukazujú, akú časť poberateľov tvorí každá skupina a aký má dôchodok. Rok sa mení posuvníkom.",
       "views": [
         "kat_mimo",
         "kat_vek",
@@ -7140,15 +7140,15 @@
     },
     "kat_mimo": {
       "type": "bar-stacked-h",
-      "title": "Kto patrí do reálneho vymedzenia: poberatelia a výdavky",
-      "subtitle": "Mimo reálneho vymedzenia je {sd} poberateľov starobného dôchodku, no {vd} poberateľov vdovského alebo vdoveckého, väčšinou pre krátenie pri súbehu. Kde je časť v pruhu výdavkov kratšia než v pruhu poberateľov, má skupina nižší dôchodok než priemer druhu — krátení vdovci a vdovy sú {vk} poberateľov, no dostávajú {vkv} výdavkov.",
+      "title": "Kto patrí do reálneho vymedzenia",
+      "subtitle": "Mimo reálneho vymedzenia je {sd} poberateľov starobného dôchodku, no {vd} poberateľov vdovského alebo vdoveckého, väčšinou pre krátenie pri súbehu: krátených vdovcov a vdov je {vk}.",
       "dataset": "rrz_kategorie",
-      "x": "riadok",
-      "y": "podiel",
+      "x": "druh",
+      "y": "podiel_pct",
       "unit": "%",
       "decimals": 1,
-      "yLabel": "% poberateľov, resp. výdavkov druhu",
-      "size": "xl",
+      "yLabel": "% poberateľov druhu",
+      "size": "l",
       "span": 12,
       "frame": "rok",
       "frameLabel": "Rok",
@@ -7156,29 +7156,23 @@
       "tableColumns": [
         "rok",
         "druh",
-        "miera",
         "kategoria",
-        "podiel",
-        "pocet",
-        "vydavky_mil_eur"
+        "podiel_pct",
+        "pocet"
       ],
       "labels": {
         "rok": "Rok",
         "druh": "Druh dôchodku",
-        "miera": "Pruh",
         "kategoria": "Kategória",
-        "podiel": "Podiel (%)",
-        "pocet": "Počet poberateľov",
-        "vydavky_mil_eur": "Mesačné výdavky (mil. €)"
+        "podiel_pct": "Podiel (%)",
+        "pocet": "Počet poberateľov"
       },
       "note": [
-        "Ako čítať — každý druh má dva pruhy: všetci jeho poberatelia (100 %) a všetky mesačné výdavky naň (100 %). Reálne vymedzenie, z ktorého sú priemery na celom webe, tvoria prvé dve časti: sólo poberatelia a reálni poberatelia s ďalším dôchodkom.",
-        "Pomer oboch pruhov — podiel skupiny na výdavkoch delený jej podielom na poberateľoch je jej priemerný dôchodok voči priemeru všetkých poberateľov druhu. Sumy v eurách ukazuje graf nižšie.",
+        "Ako čítať — každý pruh sú všetci poberatelia daného druhu (100 %). Reálne vymedzenie, z ktorého sú priemery na celom webe, tvoria prvé dve časti: sólo poberatelia a reálni poberatelia s ďalším dôchodkom.",
         "Sólo poberatelia — nemajú žiadny ďalší dôchodok. Reálny, s ďalším dôchodkom — nekrátený dôchodok, popri ktorom človek poberá aj iný dôchodok Sociálnej poisťovne (napr. starobný popri vdovskom).",
         "Krátený pri súbehu — dôchodok vyplácaný v nižšej sume, lebo človek poberá aj iný dôchodok Sociálnej poisťovne (najčastejšie vdovský popri starobnom).",
         "S výsluhovým dôchodkom a s dôchodkom z cudziny — nekrátený dôchodok poberateľov, ktorí majú aj výsluhový dôchodok (ozbrojené zložky) alebo dôchodok z cudziny; časť kariéry teda nepoistili v slovenskom systéme.",
-        "Ostatné kombinácie — zvyšok do všetkých poberateľov, napríklad krátený dôchodok s výsluhovým dôchodkom.",
-        "Výdavky — počet poberateľov × priemerná dávka druhu v mesiaci stavu (december, v poslednom roku september), bez 13. dôchodku. Výdavky skupiny pod 10 osôb sa nezverejňujú, preto pruh výdavkov môže končiť tesne pod 100 %."
+        "Ostatné kombinácie — zvyšok do všetkých poberateľov, napríklad krátený dôchodok s výsluhovým dôchodkom."
       ],
       "values": {
         "sd": {
@@ -7223,62 +7217,13 @@
           "agg": "sum",
           "fmt": "pct",
           "decimals": 1
-        },
-        "vkv": {
-          "where": {
-            "rok": "last",
-            "druh": "Vdovský/vdovecký",
-            "kategoria": "Krátený pri súbehu"
-          },
-          "column": "podiel_vydavkov_pct",
-          "agg": "sum",
-          "fmt": "pct",
-          "decimals": 1
         }
       },
       "series": "kategoria",
-      "transform": [
-        {
-          "kind": "unpivot",
-          "keep": [
-            "rok",
-            "druh",
-            "kategoria",
-            "pocet",
-            "vydavky_mil_eur"
-          ],
-          "only": [
-            "podiel_pct",
-            "podiel_vydavkov_pct"
-          ],
-          "into": "miera",
-          "value": "podiel"
-        },
-        {
-          "kind": "rename",
-          "column": "miera",
-          "map": {
-            "podiel_pct": "počet",
-            "podiel_vydavkov_pct": "výdavky"
-          }
-        },
-        {
-          "kind": "concat",
-          "into": "riadok",
-          "columns": [
-            "druh",
-            "miera"
-          ]
-        }
-      ],
       "columnFormats": {
         "pocet": {
           "unit": "osôb",
           "decimals": 0
-        },
-        "vydavky_mil_eur": {
-          "unit": "mil. EUR",
-          "decimals": 2
         }
       }
     },
@@ -7330,7 +7275,7 @@
       "note": [
         "Čo je v čísle — len dávka daného druhu zo Sociálnej poisťovne; výsluhový dôchodok ani dôchodok z cudziny v nej nie sú, celkový dôchodkový príjem týchto ľudí je preto vyšší.",
         "Reálny, s ďalším dôchodkom — priemer je dopočítaný z reálneho vymedzenia a sólo poberateľov (počet × priemer); medián sa dopočítať nedá.",
-        "Prečo nie stohovaný graf — priemery sa nesčítavajú; stohovaný pohľad na peniaze je pruh výdavkov v grafe vyššie.",
+        "Prečo nie stohovaný graf — priemery sa nesčítavajú.",
         "Chýbajúce stĺpce — pri menej než 10 poberateľoch sa priemer nezverejňuje (napr. sirotský dôchodok s výsluhovým); pri ostatných kombináciách report priemer nevykazuje."
       ],
       "values": {
