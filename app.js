@@ -354,13 +354,16 @@ async function openPage(pageId, resetFilters = true) {
   const specs = viewIds.map(id => {
     const v = state.manifest.views?.[id];
     if (!v) return { id, type: 'missing', title: t('missingView', { x: id }) };
-    return { ...v, id };
+    // Náhradná karta (`fallback`) sa kreslí namiesto tejto, keď filter stránky
+    // nenechá v jej datasete žiadny riadok (drawViews); jej dáta sa načítajú vopred.
+    const fb = v.fallback && state.manifest.views?.[v.fallback];
+    return fb ? { ...v, id, __fallback: { ...fb, id: v.fallback } } : { ...v, id };
   });
 
   // Load every dataset this page needs, once, in parallel. Tiles may name their
   // own dataset, so a KPI row can pull from several files — those count too.
   // Podnadpis môže brať čísla aj z iného datasetu (mesiac stavu z mesačného radu).
-  const needed = [...new Set(specs.flatMap(s =>
+  const needed = [...new Set(specs.flatMap(s => [s, s.__fallback].filter(Boolean)).flatMap(s =>
     [s.dataset, ...(s.append || []), ...(s.tiles || []).map(t => t.dataset),
      ...valueDatasets(s.values)]).filter(Boolean))];
   const bundles = {};
@@ -386,7 +389,11 @@ async function drawViews(grid, specs, bundles) {
   const cards = [];
   // One long "waiting for data" note per dataset per page, not per card.
   const shownNotes = new Set();
-  for (const spec of specs) {
+  for (let spec of specs) {
+    // Karta bez riadkov po filtri stránky ustúpi náhradnej (`fallback`): napr.
+    // percentily po rokoch veku sú len pre niektoré dôchodky, pre ostatné sa
+    // ukážu tie isté percentily po vekových skupinách — nie prázdna karta.
+    if (spec.__fallback && !hasScopedRows(spec, bundles)) spec = spec.__fallback;
     if (spec.type === 'missing') {
       const card = document.createElement('section');
       card.className = 'viz-card';
@@ -476,6 +483,19 @@ function currentPage() {
 /** Page filters that are set and not "all". */
 function activeFilters() {
   return Object.entries(state.filters).filter(([, v]) => v != null && v !== '');
+}
+
+/**
+ * Nechá filter stránky karte aspoň jeden riadok?
+ *
+ * Vstup:  spec (object) — view; bundles (object) — načítané datasety podľa id
+ * Výstup: boolean — false aj pri chýbajúcom alebo chybnom datasete
+ * Príklad: hasScopedRows(views.box_vek1, bundles) → false pri filtri „Sirotský“
+ */
+function hasScopedRows(spec, bundles) {
+  const bundle = bundles[spec.dataset];
+  if (!bundle || bundle.error) return false;
+  return scopeRows(bundle, spec).rows.length > 0;
 }
 
 /** Apply the page-level filters to a dataset bundle for one view. */

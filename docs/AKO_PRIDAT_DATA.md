@@ -730,6 +730,15 @@ Dve veci, na ktoré si dať pozor:
 - **Karta, na ktorú sa filter zámerne nevzťahuje**, ho uvedie v `"ignoreFilters":
   ["znak"]` — validácia potom neupozorňuje a poznámka pod kartou má čitateľovi
   povedať prečo. Vzor: kategórie na stránke *Podľa veku, pohlavia a kategórie*.
+- **Náhradná karta (`"fallback": "<id view>"`)**, keď dáta karty pokrývajú len
+  časť hodnôt filtra. Ak filter stránky nenechá karte žiadny riadok, nakreslí sa
+  namiesto nej iná karta z manifestu (s vlastným datasetom, textami aj variantmi).
+  Vzor: *Výška dôchodku v každom roku veku* (`box_vek1`) na stránke *Rozptyl
+  dôchodkov* — po rokoch veku sú len tri miery starobného dôchodku; pri sólo,
+  predčasnom, invalidných, vdovskom a sirotskom sa ukáže `box_vek` po vekových
+  skupinách. Náhradná karta musí mať rovnaký `span`, nesmie byť zároveň na stránke
+  a nemá vlastný `fallback` — `npm run validate` to stráži. Poznámka oboch kariet má
+  čitateľovi povedať, prečo sa graf pri prepnutí zmení.
 - **Filter platí pre celú stránku.** Graf, ktorý má zmysel len bez filtra (napr.
   „podľa druhu" so všetkými sériami), preto nedávaj na tú istú stránku — filter ho
   zredukuje na jednu sériu. Rozdeľ stránky; presne preto sú „Priemerné dôchodky"

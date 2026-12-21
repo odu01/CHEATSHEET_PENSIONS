@@ -262,7 +262,7 @@
     "rozptyl": {
       "label": "Pension dispersion",
       "group": "Distribution",
-      "description": "Box plots: the box is the middle half of pensions (25th – 75th percentile), the line inside it is the median, the whiskers are the 5th and 95th percentiles. The filter selects the measure or pension type and the unit — euros or per cent of the average wage of the year — for both charts, the slider the year.",
+      "description": "Box plots: the box is the middle half of pensions (25th – 75th percentile), the line inside it is the median, the whiskers are the 5th and 95th percentiles. The filter selects the measure or pension type and the unit — euros or per cent of the average wage of the year — for both charts, the slider the year. By age in single years where the data allow it, otherwise by age group.",
       "filters": [
         {
           "label": "Pension"
@@ -356,7 +356,7 @@
     "demografia": {
       "label": "Demography and pensions",
       "group": "Demography",
-      "description": "How demography feeds into the pension system: the age and sex structure of recipients of each pension type, at what age recipients leave the old-age pension, whether people with higher pensions live longer and how the pension amount changes with age."
+      "description": "How demography feeds into the pension system: the age and sex structure of recipients of each pension type, at what age recipients leave the old-age pension and whether people with higher pensions live longer."
     }
   },
   "views": {
@@ -816,6 +816,7 @@
       "yLabel": "EUR per month",
       "frameLabel": "Year",
       "note": [
+        "By age group — percentiles by single year of age are so far available only for total pension income and the old-age pension (all recipients, real).",
         "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles.",
         "Whiskers — percentiles, not Tukey's 1.5 × IQR: the report does not provide individual-level data."
       ],
@@ -1446,32 +1447,23 @@
     },
     "box_vek1": {
       "title": "Pension amount at each year of age",
-      "subtitle": "Older recipients have lower pensions: the median real old-age pension in {y} was {m67} at age 67, {m80} at 80 and {m90} at 90. Age here also carries the cohort — an older pension has only been indexed since it was awarded, while a new one is calculated from current wages — and women with lower pensions predominate among the oldest.",
+      "subtitle": "The median total pension income in {y} was {c70} at age 70 and {c90} at age 90, although the old-age pension of the same people falls with age ({s70} and {s90}): older people increasingly receive a widow's or widower's pension on top.",
       "frameLabel": "Year",
       "xLabel": "Age",
       "yLabel": "EUR per month",
-      "variantLabel": "Pension",
       "variants": [
         {
-          "label": "Old-age — real"
+          "label": "€ per month"
         },
         {
-          "label": "Old-age — all recipients"
-        },
-        {
-          "label": "Total pension income"
-        },
-        {
-          "label": "Early old-age"
-        },
-        {
-          "label": "Disability up to 70%"
-        },
-        {
-          "label": "Disability over 70%"
-        },
-        {
-          "label": "Widow's/widower's"
+          "label": "% of average wage",
+          "yLabel": "% of average wage",
+          "labels": {
+            "mzda_eur": "Average wage (€)"
+          },
+          "notePlus": [
+            "Average wage — the annual average used in the CBR report (2024: €1,524, 2025: €1,620, 2026: €1,707; 2026 has not ended yet). The pension is the position at the end of the year, the wage the average for the whole year."
+          ]
         }
       ],
       "labels": {
@@ -1490,7 +1482,8 @@
       },
       "note": [
         "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles; the 10th and 90th percentiles are in the table.",
-        "Definitions — the old-age pension in three measures as on the Dispersion page; early old-age, disability and widow's pensions for all recipients including those reduced for concurrence. The widow's pension therefore drops to roughly half from the age at which the widow starts drawing her own old-age pension.",
+        "Whiskers — percentiles, not Tukey's 1.5 × IQR: individual-level data are not published.",
+        "By single year of age — so far only for total pension income and the old-age pension (all recipients, real). For other pensions the filter shows percentiles by age group.",
         "Missing ages — percentiles are shown only for at least 50 recipients; few people draw an old-age pension before the statutory retirement age."
       ]
     },
@@ -2763,7 +2756,7 @@
       "label": "Pension amount by single year of age — percentiles",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Percentiles of the monthly pension after the reduction for concurrent pensions at each year of age in the reference month. Early old-age, disability and widow's pensions for all recipients (including those reduced for concurrence). Mean only for at least 10, percentiles for at least 50 persons.",
+      "note": "Percentiles of the monthly pension after the reduction for concurrent pensions at each year of age in the reference month. Old-age pension (all recipients and real definition) and total pension income; early old-age, disability and widow's pensions only for all recipients (including those reduced for concurrence), which is why the chart on the Dispersion page does not use them. Mean only for at least 10, percentiles for at least 50 persons.",
       "columns": {
         "rok": {
           "label": "Year (stock 12/2024, 12/2025, 09/2026)"
@@ -2800,6 +2793,9 @@
         },
         "p95": {
           "label": "95th percentile"
+        },
+        "mzda_eur": {
+          "label": "Average wage for the year (€ per month)"
         }
       }
     }

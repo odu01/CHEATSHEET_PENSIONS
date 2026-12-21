@@ -474,7 +474,7 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 | Automatický odhad úspory za II. pilier | hotové: pomer z mesačnej úspory 2025, zvlášť SD (1,378) a PSD (1,28 — krátených predčasných počas roka ubúda); 1,377 už neplatí | *II. pilier* | `data/rrz_kratenie.csv` |
 | *Žijú ľudia s vyšším dôchodkom dlhšie?* | hotové z decilov (nie kvintilov): roky poberania od 65, krivka prežívania D1/D5/D10, miera odchodu vek × decil; spolu, muži, ženy | *Demografia* | `data/rrz_dozitie_decil.csv`, `rrz_prezitie_decil.csv`, `rrz_riziko_decil.csv` |
 | Doba poberania × ODP | hotové priamo z odchádzajúcich (medián, priemer, matica), s upozornením na efekt ročníka; úmrtnostná tabuľka podľa ODP **chýba** (`Web_dozitie`) | *Doba poistenia a poberania* | `data/rrz_doba_odp.csv`, `rrz_doba_odp_matica.csv` |
-| Percentily po rokoch veku | hotové bez pohlavia (7 mier a druhov); podľa pohlavia **chýba** | *Demografia* | `data/rrz_box_vek.csv` |
+| Percentily po rokoch veku | hotové bez pohlavia; na stránke *Rozptyl dôchodkov* namiesto vekových skupín pre celkový príjem a starobný dôchodok (všetci, reálny). Pri ostatných dôchodkoch ostávajú vekové skupiny (`fallback`) — predčasný, invalidné a vdovský sú v dodanom hárku len za všetkých poberateľov, sólo a sirotský chýbajú; podľa pohlavia **chýba** | *Rozptyl dôchodkov* | `data/rrz_box_vek.csv` |
 | Odchod do dôchodku voči dôchodkovému veku | **chýbajú dáta** (`Web_novi_odstup_dv`, `Web_odchod_rocnik`) | *Demografia* | — |
 | Vek pri ovdovení | **chýbajú dáta** (`Web_vdovstvo`) | *Demografia* | — |
 
@@ -486,7 +486,7 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 
 1. `Web_novi_odstup_dv` a `Web_odchod_rocnik` — odchod do dôchodku voči zákonnému veku.
 2. `Web_dozitie` — osobomesiace a odchody poberateľov SD podľa veku, pohlavia a pásma ODP.
-3. `Web_percentily_vek1` — percentily po rokoch veku podľa pohlavia.
+3. `Web_percentily_vek1` — percentily po rokoch veku v definíciách stránky *Rozptyl* (aj sólo, predčasný, invalidné, vdovský a sirotský v reálnom vymedzení) a podľa pohlavia.
 4. `Web_vdovstvo` — novopriznané vdovské a vdovecké dôchodky podľa veku.
 5. Do `Web_popis`: definícia decilov (suma, spoločné pre pohlavia?), spojené roky
    v krivke prežívania, definícia odchodu, prečo pásma ODP pokrývajú ~95 % odchádzajúcich.

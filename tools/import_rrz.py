@@ -1736,12 +1736,13 @@ BOX_DOCHODOK = {"celkovy": "Celkový dôchodkový príjem", "sd_vsetci": "Starob
 PCT7 = ["p05", "p10", "p25", "p50", "p75", "p90", "p95"]
 
 
-def web_box_vek(web, druhy_vyvoj: list) -> None:
+def web_box_vek(web, druhy_vyvoj: list, mzda: dict) -> None:
     """Percentily dôchodku po rokoch veku → rrz_box_vek.csv.
 
-    Vstup:  web — výťah exportu (Web_box_vek); druhy_vyvoj — riadky rrz_davky_druh_vyvoj
+    Vstup:  web — výťah exportu (Web_box_vek); druhy_vyvoj — riadky rrz_davky_druh_vyvoj;
+            mzda — priemerná mzda podľa roka (priemerna_mzda) na prepínač % mzdy
     Výstup: žiadny; CSV rok × dôchodok × vek → počet, priemer, p05 … p95 (prázdne pri
-            menej než 10 resp. 50 osobách — urobil výťah)
+            menej než 10 resp. 50 osobách — urobil výťah) a priemerná mzda roka
     Kontrola: súčet počtov cez vek sa rovná počtu poberateľov druhu v reporte (predčasný,
             invalidné a vdovský v definícii „Všetci poberatelia“) až na osoby mimo vekov
             hárku (nad 100 rokov, pri invalidných mimo 18 – 80) — najviac 0,1 %.
@@ -1765,9 +1766,9 @@ def web_box_vek(web, druhy_vyvoj: list) -> None:
         ref = report.get((rok, *kontrola[doch]))
         if ref is not None and not 0 <= ref - n <= 0.001 * ref:
             sys.exit(f"Web_box_vek: {rok} {doch} — súčet cez vek {n} nesedí na počet v reporte {ref}.")
-    write_csv("rrz_box_vek.csv", ["rok", "dochodok", "vek", "pocet", "priemer_eur", *PCT7],
+    write_csv("rrz_box_vek.csv", ["rok", "dochodok", "vek", "pocet", "priemer_eur", *PCT7, "mzda_eur"],
               [[v["rok"], BOX_DOCHODOK[v["dochodok"]], v["vek"], v["pocet"], r(v["priemer"], 2),
-                *[r(v[k], 2) for k in PCT7]] for v in rows])
+                *[r(v[k], 2) for k in PCT7], mzda_roka(mzda, v["rok"], "rrz_box_vek")] for v in rows])
 
 
 def main() -> None:
@@ -1822,7 +1823,7 @@ def main() -> None:
     web_vek(web)
     web_dozitie(web)
     web_doba_odp(web, det)
-    web_box_vek(web, druhy_vyvoj)
+    web_box_vek(web, druhy_vyvoj, mzda)
     vek_priemer(det)
     kategorie(det)
     primeranost(det, velic, druhy_vyvoj)

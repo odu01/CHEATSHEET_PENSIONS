@@ -359,6 +359,19 @@ for (const page of manifest.pages || []) {
   for (const vid of page.views || []) {
     if (!views[vid]) err(`page "${page.id}": view "${vid}" nie je v manifeste`);
     used.add(vid);
+    // Náhradná karta stojí na tom istom mieste mriežky a pod tým istým filtrom.
+    const fb = views[vid]?.fallback;
+    if (fb != null) {
+      if (!views[fb]) err(`view "${vid}": "fallback" odkazuje na neexistujúci view "${fb}"`);
+      else {
+        used.add(fb);
+        if (views[fb].fallback) err(`view "${vid}": náhradná karta "${fb}" nesmie mať vlastný "fallback"`);
+        if ((views[fb].span ?? 12) !== (views[vid].span ?? 12))
+          err(`view "${vid}": náhradná karta "${fb}" má iný "span" — mriežka by sa pri prepnutí rozsypala`);
+        if ((page.views || []).includes(fb))
+          err(`page "${page.id}": "${fb}" je náhradná karta pre "${vid}" aj samostatná karta stránky`);
+      }
+    }
   }
   // A filter may also target a column that a transform on this page produces
   // (`expand` inventing a property column, say). That only works where the view

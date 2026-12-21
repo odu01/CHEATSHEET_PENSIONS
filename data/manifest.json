@@ -2331,7 +2331,7 @@
       "unit": "EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Percentily mesačnej sumy dôchodku po krátení pri súbehu v každom roku veku k mesiacu stavu. Predčasný, invalidné a vdovský dôchodok za všetkých poberateľov (aj krátených pri súbehu). Priemer len pri aspoň 10, percentily pri aspoň 50 osobách.",
+      "note": "Percentily mesačnej sumy dôchodku po krátení pri súbehu v každom roku veku k mesiacu stavu. Starobný dôchodok (všetci poberatelia a reálne vymedzenie) a celkový dôchodkový príjem; predčasný, invalidné a vdovský dôchodok len za všetkých poberateľov (aj krátených pri súbehu), preto ich graf na stránke Rozptyl nepoužíva. Priemer len pri aspoň 10, percentily pri aspoň 50 osobách.",
       "columns": {
         "rok": {
           "type": "year",
@@ -2406,6 +2406,13 @@
           "unit": "EUR",
           "label": "95. percentil",
           "decimals": 2
+        },
+        "mzda_eur": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "decimals": 0,
+          "label": "Priemerná mzda za rok (€ mesačne)"
         }
       }
     }
@@ -2501,14 +2508,14 @@
       "id": "rozptyl",
       "label": "Rozptyl dôchodkov",
       "group": "Rozdelenie",
-      "description": "Krabicové grafy (boxploty): krabica je stredná polovica dôchodkov (25. – 75. percentil), čiara v nej medián, fúzy 5. a 95. percentil. Filter vyberá mieru alebo druh dôchodku a jednotku — eurá alebo percentá priemernej mzdy daného roka — pre oba grafy, posuvník rok.",
+      "description": "Krabicové grafy (boxploty): krabica je stredná polovica dôchodkov (25. – 75. percentil), čiara v nej medián, fúzy 5. a 95. percentil. Filter vyberá mieru alebo druh dôchodku a jednotku — eurá alebo percentá priemernej mzdy daného roka — pre oba grafy, posuvník rok. Podľa veku po jednotlivých rokoch, kde sú na to dáta, inak po vekových skupinách.",
       "views": [
-        "box_vek",
+        "box_vek1",
         "box_pohlavie"
       ],
       "filters": [
         {
-          "dataset": "rrz_percentily_vek",
+          "dataset": "rrz_percentily_pohlavie",
           "column": "dochodok",
           "label": "Dôchodok",
           "default": "Celkový dôchodkový príjem",
@@ -2650,14 +2657,13 @@
     {
       "id": "demografia",
       "label": "Demografia a dôchodky",
-      "description": "Ako sa demografia premieta do dôchodkového systému: veková a pohlavná štruktúra poberateľov každého druhu dôchodku, v akom veku poberatelia zo starobného dôchodku odchádzajú, či ľudia s vyšším dôchodkom žijú dlhšie a ako sa výška dôchodku mení s vekom.",
+      "description": "Ako sa demografia premieta do dôchodkového systému: veková a pohlavná štruktúra poberateľov každého druhu dôchodku, v akom veku poberatelia zo starobného dôchodku odchádzajú a či ľudia s vyšším dôchodkom žijú dlhšie.",
       "views": [
         "veky_pyramida",
         "odchody_vek",
         "dozitie_decil",
         "prezitie_decil",
-        "riziko_decil",
-        "box_vek1"
+        "riziko_decil"
       ],
       "group": "Demografia"
     },
@@ -5115,6 +5121,7 @@
         "pocet": "Počet poberateľov"
       },
       "note": [
+        "Po vekových skupinách — percentily po jednotlivých rokoch veku sú zatiaľ len pre celkový dôchodkový príjem a starobný dôchodok (všetci poberatelia, reálny).",
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: report nedáva údaje jednotlivcov."
       ],
@@ -9774,37 +9781,47 @@
     "box_vek1": {
       "type": "boxplot",
       "title": "Výška dôchodku v každom roku veku",
-      "subtitle": "Starší poberatelia majú nižší dôchodok: medián reálneho starobného dôchodku bol v roku {y} {m67} pri 67-ročných, {m80} pri 80-ročných a {m90} pri 90-ročných. Vek tu nesie aj ročník — starší dôchodok sa od priznania len valorizuje, nový sa počíta z aktuálnych miezd — a medzi najstaršími prevládajú ženy s nižšími dôchodkami.",
+      "subtitle": "Medián celkového dôchodkového príjmu bol v roku {y} pri 70-ročných {c70} a pri 90-ročných {c90}, hoci samotný starobný dôchodok tých istých ľudí s vekom klesá ({s70} a {s90}): starším ho čoraz častejšie dopĺňa vdovský alebo vdovecký dôchodok.",
       "values": {
         "y": {
           "column": "rok",
           "agg": "last",
           "fmt": "year"
         },
-        "m67": {
+        "c70": {
           "where": {
             "rok": "last",
-            "dochodok": "Starobný — reálny",
-            "vek": 67
+            "dochodok": "Celkový dôchodkový príjem",
+            "vek": 70
           },
           "column": "p50",
           "fmt": "eur",
           "decimals": 0
         },
-        "m80": {
+        "c90": {
           "where": {
             "rok": "last",
-            "dochodok": "Starobný — reálny",
-            "vek": 80
+            "dochodok": "Celkový dôchodkový príjem",
+            "vek": 90
           },
           "column": "p50",
           "fmt": "eur",
           "decimals": 0
         },
-        "m90": {
+        "s70": {
           "where": {
             "rok": "last",
-            "dochodok": "Starobný — reálny",
+            "dochodok": "Starobný — všetci poberatelia",
+            "vek": 70
+          },
+          "column": "p50",
+          "fmt": "eur",
+          "decimals": 0
+        },
+        "s90": {
+          "where": {
+            "rok": "last",
+            "dochodok": "Starobný — všetci poberatelia",
             "vek": 90
           },
           "column": "p50",
@@ -9826,92 +9843,147 @@
       "decimals": 0,
       "xLabel": "Vek",
       "yLabel": "EUR mesačne",
-      "size": "xl",
-      "span": 12,
-      "variantLabel": "Dôchodok",
+      "size": "l",
+      "span": 8,
       "variants": [
         {
-          "id": "sd_realny",
-          "label": "Starobný — reálny",
-          "pre": [
-            {
-              "kind": "filter",
-              "where": {
-                "dochodok": "Starobný — reálny"
-              }
-            }
-          ]
+          "id": "eur",
+          "label": "€ mesačne"
         },
         {
-          "id": "sd_vsetci",
-          "label": "Starobný — všetci poberatelia",
+          "id": "mzda",
+          "label": "% priemernej mzdy",
           "pre": [
             {
-              "kind": "filter",
-              "where": {
-                "dochodok": "Starobný — všetci poberatelia"
+              "kind": "derive",
+              "into": "priemer_eur",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "priemer_eur",
+                "w": "mzda_eur"
               }
-            }
-          ]
-        },
-        {
-          "id": "celkovy",
-          "label": "Celkový dôchodkový príjem",
-          "pre": [
+            },
             {
-              "kind": "filter",
-              "where": {
-                "dochodok": "Celkový dôchodkový príjem"
+              "kind": "derive",
+              "into": "p05",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "p05",
+                "w": "mzda_eur"
               }
-            }
-          ]
-        },
-        {
-          "id": "psd",
-          "label": "Predčasný",
-          "pre": [
+            },
             {
-              "kind": "filter",
-              "where": {
-                "dochodok": "Predčasný — všetci poberatelia"
+              "kind": "derive",
+              "into": "p10",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "p10",
+                "w": "mzda_eur"
               }
-            }
-          ]
-        },
-        {
-          "id": "inv_do70",
-          "label": "Invalidný do 70 %",
-          "pre": [
+            },
             {
-              "kind": "filter",
-              "where": {
-                "dochodok": "Invalidný do 70 % — všetci poberatelia"
+              "kind": "derive",
+              "into": "p25",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "p25",
+                "w": "mzda_eur"
               }
-            }
-          ]
-        },
-        {
-          "id": "inv_nad70",
-          "label": "Invalidný nad 70 %",
-          "pre": [
+            },
             {
-              "kind": "filter",
-              "where": {
-                "dochodok": "Invalidný nad 70 % — všetci poberatelia"
+              "kind": "derive",
+              "into": "p50",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "p50",
+                "w": "mzda_eur"
               }
-            }
-          ]
-        },
-        {
-          "id": "vd",
-          "label": "Vdovský/vdovecký",
-          "pre": [
+            },
             {
-              "kind": "filter",
-              "where": {
-                "dochodok": "Vdovský/vdovecký — všetci poberatelia"
+              "kind": "derive",
+              "into": "p75",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "p75",
+                "w": "mzda_eur"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "p90",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "p90",
+                "w": "mzda_eur"
+              }
+            },
+            {
+              "kind": "derive",
+              "into": "p95",
+              "expr": "v / w * 100",
+              "vars": {
+                "v": "p95",
+                "w": "mzda_eur"
               }
             }
+          ],
+          "unit": "%",
+          "decimals": 1,
+          "yLabel": "% priemernej mzdy",
+          "tableColumns": [
+            "rok",
+            "dochodok",
+            "vek",
+            "pocet",
+            "priemer_eur",
+            "p05",
+            "p10",
+            "p25",
+            "p50",
+            "p75",
+            "p90",
+            "p95",
+            "mzda_eur"
+          ],
+          "labels": {
+            "mzda_eur": "Priemerná mzda (€)"
+          },
+          "columnFormats": {
+            "priemer_eur": {
+              "unit": "%",
+              "decimals": 1
+            },
+            "p05": {
+              "unit": "%",
+              "decimals": 1
+            },
+            "p10": {
+              "unit": "%",
+              "decimals": 1
+            },
+            "p25": {
+              "unit": "%",
+              "decimals": 1
+            },
+            "p50": {
+              "unit": "%",
+              "decimals": 1
+            },
+            "p75": {
+              "unit": "%",
+              "decimals": 1
+            },
+            "p90": {
+              "unit": "%",
+              "decimals": 1
+            },
+            "p95": {
+              "unit": "%",
+              "decimals": 1
+            }
+          },
+          "notePlus": [
+            "Priemerná mzda — priemer za rok, ktorý používa report RRZ (2024: 1 524 €, 2025: 1 620 €, 2026: 1 707 €; rok 2026 ešte neskončil). Dôchodok je stav ku koncu roka, mzda priemer za celý rok."
           ]
         }
       ],
@@ -9945,9 +10017,11 @@
       },
       "note": [
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil; 10. a 90. percentil sú v tabuľke.",
-        "Definície — starobný dôchodok v troch mierach ako na stránke Rozptyl; predčasný, invalidné a vdovský dôchodok za všetkých poberateľov vrátane krátených pri súbehu. Vdovský dôchodok preto od veku, keď vdova začne poberať vlastný starobný dôchodok, spadne zhruba na polovicu.",
+        "Fúzy — percentily, nie Tukeyho 1,5 × IQR: dáta jednotlivcov sa nezverejňujú.",
+        "Po rokoch veku — zatiaľ len celkový dôchodkový príjem a starobný dôchodok (všetci poberatelia, reálny). Pri ostatných dôchodkoch ukáže filter percentily po vekových skupinách.",
         "Chýbajúce roky veku — percentily sa ukazujú len pri aspoň 50 poberateľoch; pred dôchodkovým vekom poberá starobný dôchodok len málo ľudí."
       ],
+      "fallback": "box_vek",
       "frameMark": false
     },
     "doba_odp": {
