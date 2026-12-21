@@ -248,7 +248,7 @@ def kratenie(ws, posledny_mesiac: str, web) -> None:
     Výstup: žiadny; CSV rok × druh → počet krátených, krátenie v % a €, úspora za
             obdobie roka v dátach, počet mesiacov, pomer na celý rok a úspora za celý rok
     Príklad: 2026, Starobný dôchodok, 9 mesiacov → úspora 55,01 mil. €, celý rok
-             odhadom 55,01 · 1,377 = 75,75 mil. €
+             odhadom 55,01 · 1,378 = 75,78 mil. € (pomer z mesačnej úspory 2025)
     Metóda: $\hat U_t = U_t^{I-m} \cdot U_{t-1} / U_{t-1}^{I-m}$ (kratenie_pomer).
     Kontrola: keď export má mesačnú úsporu, jej súčet za každý rok v dátach sa musí
     zhodovať s ročnou úsporou v reporte (± 0,1 %).
@@ -1169,6 +1169,20 @@ def prechody(det, web) -> None:
     write_csv("rrz_prechodni.csv", ["obdobie", "rok", "druh", "pocet"], out)
 
 
+def obdobie_odchodov(det) -> dict:
+    """Popis roka odchodov zo SD: celý rok „2025“, neúplný „2026 (I. – VIII.)“.
+
+    Vstup:  det — výťah; hárok Pocet_exitov_SD_mesacne (mesiace so známymi odchodmi)
+    Výstup: {rok (int): popis (str)} pre roky v hárku
+    Príklad: obdobie_odchodov(det)[2026] → "2026 (I. – VIII.)"
+    """
+    mes = {}
+    for r_ in det["Pocet_exitov_SD_mesacne"].iter_rows(values_only=True):
+        if isinstance(r_[0], datetime):
+            mes[r_[0].year] = max(mes.get(r_[0].year, 0), r_[0].month)
+    return {rok: str(rok) if m == 12 else f"{rok} (I. – {RIMSKE[m]}.)" for rok, m in mes.items()}
+
+
 def doba_histogram(det) -> None:
     """Odchádzajúci poberatelia SD podľa dĺžky poberania → rrz_doba_histogram.csv.
 
@@ -1181,17 +1195,13 @@ def doba_histogram(det) -> None:
     rows = list(det["Poc_pober_podla_dlzky_poberania"].iter_rows(values_only=True))
     if not clean(rows[0][1]).startswith("Dĺžka poberania"):
         sys.exit("Poc_pober_podla_dlzky_poberania: hlavička nesedí — vyrob výťah znova.")
-    mes = {}
-    for r_ in det["Pocet_exitov_SD_mesacne"].iter_rows(values_only=True):
-        if isinstance(r_[0], datetime):
-            mes[r_[0].year] = max(mes.get(r_[0].year, 0), r_[0].month)
+    obdobia = obdobie_odchodov(det)
     out, spolu = [], {}
     for r_ in rows[1:]:
         if r_[0] is None:
             continue
         rok = int(r_[0])
-        m = mes.get(rok, 12)
-        obdobie = str(rok) if m == 12 else f"{rok} (I. – {RIMSKE[m]}.)"
+        obdobie = obdobia.get(rok, str(rok))
         for pohl, v in (("Muži", r_[2]), ("Ženy", r_[3])):
             out.append([rok, obdobie, pohl, int(r_[1]), int(num(v))])
             spolu[rok] = spolu.get(rok, 0) + int(num(v))
@@ -1631,6 +1641,135 @@ def web_novopriznani_priemer(web, mzda: dict) -> None:
                "priemer_vyplacanych_eur", "mzda_eur"], out)
 
 
+def web_harok(web, harok: str) -> list[dict]:
+    """Riadky hárku výťahu; chýbajúci hárok ukončí import s návodom.
+
+    Vstup:  web — výťah exportu; harok (str)
+    Výstup: list[dict]
+    Príklad: web_harok(web, "Web_box_vek")[0]["dochodok"] → "sd_vsetci"
+    """
+    if harok not in web.sheetnames:
+        sys.exit(f"Vo výťahu {SRC_WEB.name} chýba hárok {harok} — vyrob ho: "
+                 f"python3 tools/extract_rrz_web.py <export.xlsx>")
+    return web_riadky(web, harok)
+
+
+def web_dozitie(web) -> None:
+    r"""Dožitie, prežívanie a riziko odchodu poberateľov SD podľa decilu dôchodku → tri CSV.
+
+      rrz_dozitie_decil.csv   pohlavie × decil → očakávané roky poberania od 65 rokov
+      rrz_prezitie_decil.csv  pohlavie × decil × vek 65 – 100 → % dožívajúcich sa veku
+      rrz_riziko_decil.csv    pohlavie × veková skupina × decil → % odchodov za rok
+
+    Vstup:  web — výťah exportu (Web_dozitie_decil, Web_prezitie_decil, Web_riziko_decil)
+    Výstup: žiadny; zapíše CSV
+    Metóda (autorka): krivka prežívania $l_x$ z ročných mier odchodu zo SD podľa veku,
+            $l_{65} = 100$; dožitie $e_{65} = \sum_{x=66}^{100} l_x / 100 + 0{,}5$,
+            useknuté na 100 rokoch. Chýba, keď krivka v najvyšších vekoch nie je.
+    Obmedzenie: odchod nie je len úmrtie (aj zánik nároku, prerušenie výplaty);
+            decil je podľa dôchodku z I. piliera, takže ľudia s krátením za II. pilier,
+            s výsluhovým alebo cudzinovým dôchodkom sú v nižších deciloch, než zodpovedá
+            ich príjmu. Súvislosť nie je príčinná.
+    Príklad: Spolu, D1 → 16,3 roka; D10 → 20,0 roka
+    """
+    poradie = {p: i for i, p in enumerate(WEB_POHLAVIE)}
+    doz = sorted(web_harok(web, "Web_dozitie_decil"),
+                 key=lambda v: (poradie[v["pohlavie"]], int(v["decil"][1:])))
+    write_csv("rrz_dozitie_decil.csv", ["pohlavie", "decil", "e65_rokov"],
+              [[WEB_POHLAVIE[v["pohlavie"]], v["decil"], r(v["e65"], 1)] for v in doz])
+    pre = sorted(web_harok(web, "Web_prezitie_decil"),
+                 key=lambda v: (poradie[v["pohlavie"]], int(v["decil"][1:]), v["vek"]))
+    write_csv("rrz_prezitie_decil.csv", ["pohlavie", "decil", "vek", "prezitie_pct"],
+              [[WEB_POHLAVIE[v["pohlavie"]], v["decil"], v["vek"], r(v["prezitie_pct"], 1)] for v in pre])
+    veky = ["55-59", "60-62", "63-64", "65-69", "70-74", "75-79", "80+"]
+    riz = sorted(web_harok(web, "Web_riziko_decil"),
+                 key=lambda v: (poradie[v["pohlavie"]], veky.index(v["vek_skupina"]), int(v["decil"][1:])))
+    write_csv("rrz_riziko_decil.csv", ["pohlavie", "vekova_skupina", "decil", "riziko_pct"],
+              [[WEB_POHLAVIE[v["pohlavie"]], vek_label_web(v["vek_skupina"]), v["decil"],
+                r(v["riziko_pct"], 2)] for v in riz])
+
+
+ODP_PASMO_DOBA = {"<20": "do 19", "20-24": "20 – 24", "25-29": "25 – 29", "30-34": "30 – 34",
+                  "35-39": "35 – 39", "40-44": "40 – 44", "45-49": "45 – 49", "50+": "50+"}
+DLZKA_DOBA = {"0-4": "0 – 4", "5-14": "5 – 14", "15-19": "15 – 19", "20-24": "20 – 24",
+              "25-29": "25 – 29", "30-34": "30 – 34", "35-39": "35 – 39", "40+": "40+"}
+
+
+def web_doba_odp(web, det) -> None:
+    """Dĺžka poberania SD odchádzajúcich podľa pásma ODP → rrz_doba_odp.csv a rrz_doba_odp_matica.csv.
+
+    Vstup:  web — výťah exportu (Web_doba_odp, Web_doba_odp_matica); det — výťah reportu
+            (mesiace so známymi odchodmi → popis neúplného roka)
+    Výstup: žiadny; CSV rok odchodu × pohlavie × pásmo ODP → počet, priemer a medián
+            rokov poberania; matica rok × pohlavie × pásmo ODP × pásmo dĺžky poberania →
+            počet a podiel v riadku (pásme ODP) v %
+    Obmedzenie: pásma dĺžky poberania nie sú rovnako široké (0 – 4 a 5 – 14 rokov);
+            ODP a dĺžka poberania sú spojené ročníkom a vekom odchodu do dôchodku,
+            nie priamo — staršie ročníky žien mali kratšie ODP a skorší dôchodkový vek.
+    Príklad: 2024, Ženy, 25 – 29 → medián 33 rokov poberania
+    """
+    obdobia = obdobie_odchodov(det)
+    suhrn = web_harok(web, "Web_doba_odp")
+    write_csv("rrz_doba_odp.csv",
+              ["rok", "obdobie", "pohlavie", "odp_pasmo", "pocet", "priemer_rokov", "median_rokov"],
+              [[v["rok"], obdobia.get(v["rok"], str(v["rok"])), WEB_POHLAVIE[v["pohlavie"]], ODP_PASMO_DOBA[v["odp_pasmo"]], v["pocet"],
+                r(v["priemer_rokov"], 1), r(v["median_rokov"], 1)] for v in suhrn])
+    matica = web_harok(web, "Web_doba_odp_matica")
+    riadok: dict = {}
+    for v in matica:
+        k = (v["rok"], v["pohlavie"], v["odp_pasmo"])
+        riadok[k] = riadok.get(k, 0) + v["pocet"]
+    write_csv("rrz_doba_odp_matica.csv",
+              ["rok", "obdobie", "pohlavie", "odp_pasmo", "dlzka_poberania", "pocet", "podiel_pct"],
+              [[v["rok"], obdobia.get(v["rok"], str(v["rok"])), WEB_POHLAVIE[v["pohlavie"]], ODP_PASMO_DOBA[v["odp_pasmo"]],
+                DLZKA_DOBA[v["dlzka"]], v["pocet"],
+                r(100 * v["pocet"] / riadok[(v["rok"], v["pohlavie"], v["odp_pasmo"])], 1)
+                if riadok[(v["rok"], v["pohlavie"], v["odp_pasmo"])] else ""]
+               for v in matica])
+
+
+BOX_DOCHODOK = {"celkovy": "Celkový dôchodkový príjem", "sd_vsetci": "Starobný — všetci poberatelia",
+                "sd_realny": "Starobný — reálny", "psd_vsetci": "Predčasný — všetci poberatelia",
+                "inv_do70_vsetci": "Invalidný do 70 % — všetci poberatelia",
+                "inv_nad70_vsetci": "Invalidný nad 70 % — všetci poberatelia",
+                "vd_vsetci": "Vdovský/vdovecký — všetci poberatelia"}
+PCT7 = ["p05", "p10", "p25", "p50", "p75", "p90", "p95"]
+
+
+def web_box_vek(web, druhy_vyvoj: list) -> None:
+    """Percentily dôchodku po rokoch veku → rrz_box_vek.csv.
+
+    Vstup:  web — výťah exportu (Web_box_vek); druhy_vyvoj — riadky rrz_davky_druh_vyvoj
+    Výstup: žiadny; CSV rok × dôchodok × vek → počet, priemer, p05 … p95 (prázdne pri
+            menej než 10 resp. 50 osobách — urobil výťah)
+    Kontrola: súčet počtov cez vek sa rovná počtu poberateľov druhu v reporte (predčasný,
+            invalidné a vdovský v definícii „Všetci poberatelia“) až na osoby mimo vekov
+            hárku (nad 100 rokov, pri invalidných mimo 18 – 80) — najviac 0,1 %.
+    Príklad: 2026, Starobný — reálny, 70 rokov → p05 … p95
+    """
+    rows = web_harok(web, "Web_box_vek")
+    kontrola = {"celkovy": ("Starobný dôchodok", "Všetci poberatelia"),
+                "sd_vsetci": ("Starobný dôchodok", "Všetci poberatelia"),
+                "sd_realny": ("Starobný dôchodok", "Nekrátené bez iného dôchodku"),
+                "psd_vsetci": ("Predčasný dôchodok", "Všetci poberatelia"),
+                "inv_do70_vsetci": ("Invalidný dôchodok do 70 %", "Všetci poberatelia"),
+                "inv_nad70_vsetci": ("Invalidný dôchodok nad 70 %", "Všetci poberatelia"),
+                "vd_vsetci": ("Vdovský/vdovecký dôchodok", "Všetci poberatelia")}
+    report = {(int(d[0]), d[1], d[2]): d[3] for d in druhy_vyvoj}
+    sucty: dict = {}
+    for v in rows:
+        if v["dochodok"] not in BOX_DOCHODOK:
+            sys.exit(f"Web_box_vek: neznámy dôchodok {v['dochodok']}.")
+        sucty[(v["rok"], v["dochodok"])] = sucty.get((v["rok"], v["dochodok"]), 0) + v["pocet"]
+    for (rok, doch), n in sucty.items():
+        ref = report.get((rok, *kontrola[doch]))
+        if ref is not None and not 0 <= ref - n <= 0.001 * ref:
+            sys.exit(f"Web_box_vek: {rok} {doch} — súčet cez vek {n} nesedí na počet v reporte {ref}.")
+    write_csv("rrz_box_vek.csv", ["rok", "dochodok", "vek", "pocet", "priemer_eur", *PCT7],
+              [[v["rok"], BOX_DOCHODOK[v["dochodok"]], v["vek"], v["pocet"], r(v["priemer"], 2),
+                *[r(v[k], 2) for k in PCT7]] for v in rows])
+
+
 def main() -> None:
     if not SRC.exists():
         sys.exit(f"Chýba {SRC.relative_to(ROOT)} — vyrob ho: "
@@ -1681,6 +1820,9 @@ def main() -> None:
     odp(det, web)
     znizenie_pilier2(det)
     web_vek(web)
+    web_dozitie(web)
+    web_doba_odp(web, det)
+    web_box_vek(web, druhy_vyvoj)
     vek_priemer(det)
     kategorie(det)
     primeranost(det, velic, druhy_vyvoj)

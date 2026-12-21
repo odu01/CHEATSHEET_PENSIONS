@@ -467,18 +467,31 @@ v matici o 62 starobných a 51 vdovských príchodov viac než v `New_*`).
 
 ---
 
+## Dávka 21 (dodané 2026-12-21: časť doplnkového exportu)
+
+| Požiadavka | Stav | Stránka | Súbor |
+|---|---|---|---|
+| Automatický odhad úspory za II. pilier | hotové: pomer z mesačnej úspory 2025, zvlášť SD (1,378) a PSD (1,28 — krátených predčasných počas roka ubúda); 1,377 už neplatí | *II. pilier* | `data/rrz_kratenie.csv` |
+| *Žijú ľudia s vyšším dôchodkom dlhšie?* | hotové z decilov (nie kvintilov): roky poberania od 65, krivka prežívania D1/D5/D10, miera odchodu vek × decil; spolu, muži, ženy | *Demografia* | `data/rrz_dozitie_decil.csv`, `rrz_prezitie_decil.csv`, `rrz_riziko_decil.csv` |
+| Doba poberania × ODP | hotové priamo z odchádzajúcich (medián, priemer, matica), s upozornením na efekt ročníka; úmrtnostná tabuľka podľa ODP **chýba** (`Web_dozitie`) | *Doba poistenia a poberania* | `data/rrz_doba_odp.csv`, `rrz_doba_odp_matica.csv` |
+| Percentily po rokoch veku | hotové bez pohlavia (7 mier a druhov); podľa pohlavia **chýba** | *Demografia* | `data/rrz_box_vek.csv` |
+| Odchod do dôchodku voči dôchodkovému veku | **chýbajú dáta** (`Web_novi_odstup_dv`, `Web_odchod_rocnik`) | *Demografia* | — |
+| Vek pri ovdovení | **chýbajú dáta** (`Web_vdovstvo`) | *Demografia* | — |
+
+---
+
 ## Čo treba dodať
 
 **Export zo Staty** podľa [STATA_EXPORT_DOPLNOK.md](STATA_EXPORT_DOPLNOK.md), v poradí priority:
 
-1. `Web_uspora_pilier2_mesacne` — mesačná úspora za II. pilier (SD, PSD); import je pripravený.
+1. `Web_novi_odstup_dv` a `Web_odchod_rocnik` — odchod do dôchodku voči zákonnému veku.
 2. `Web_dozitie` — osobomesiace a odchody poberateľov SD podľa veku, pohlavia a pásma ODP.
-3. `Web_dozitie_kvintil` — to isté podľa kvintilu vlastného dôchodku.
-4. `Web_novi_odstup_dv` a `Web_odchod_rocnik` — odchod do dôchodku voči zákonnému veku.
-5. `Web_percentily_vek1` — percentily, počet a priemer po rokoch veku a pohlaví.
-6. `Web_vdovstvo` — novopriznané vdovské a vdovecké dôchodky podľa veku.
+3. `Web_percentily_vek1` — percentily po rokoch veku podľa pohlavia.
+4. `Web_vdovstvo` — novopriznané vdovské a vdovecké dôchodky podľa veku.
+5. Do `Web_popis`: definícia decilov (suma, spoločné pre pohlavia?), spojené roky
+   v krivke prežívania, definícia odchodu, prečo pásma ODP pokrývajú ~95 % odchádzajúcich.
 
-Voliteľne: matica doba × ODP pre odchádzajúcich, mesačné starnutie stavu, poistenci
+Voliteľne: mesačné starnutie stavu, poistenci
 podľa veku (ak ich RRZ od SP má).
 
 **Ďalej:** grafy z komentára RRZ *Mýty a fakty* (2018, s. 16, 19, 20) — PDF alebo opis;
@@ -494,7 +507,7 @@ spustiť výťahy a import (`CLAUDE.md`, „Príkazy") a prepočítať podnadpis
 
 ## Ako to na webe vyzerá dnes
 
-Dvadsať stránok bez prázdnej karty, všetky s dátami RRZ okrem klientov a majetku
+Devätnásť stránok bez prázdnej karty, všetky s dátami RRZ okrem klientov a majetku
 II. piliera (ADSS). Syntetické dáta ani
 odznak „Syntetické dáta" na webe nie sú.
 

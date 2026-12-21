@@ -2152,6 +2152,262 @@
           "label": "Zmena nákladov (%)"
         }
       }
+    },
+    "rrz_dozitie_decil": {
+      "file": "data/rrz_dozitie_decil.csv",
+      "label": "Očakávaná doba poberania starobného dôchodku od 65 rokov podľa decilu dôchodku",
+      "unit": "rokov",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "január 2024 – september 2026",
+      "note": "Odhad Kancelárie RRZ z mier odchodu poberateľov starobného dôchodku podľa veku: krivka prežívania od 65 rokov, dožitie = súčet prežívania 66 – 100 rokov / 100 + 0,5. Useknuté na 100 rokoch. Chýba, keď krivka v najvyšších vekoch nie je (málo ľudí).",
+      "columns": {
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "decil": {
+          "type": "string",
+          "label": "Decil dôchodku"
+        },
+        "e65_rokov": {
+          "type": "number",
+          "measure": true,
+          "unit": "rokov",
+          "label": "Očakávané roky poberania od 65 rokov",
+          "decimals": 1
+        }
+      }
+    },
+    "rrz_prezitie_decil": {
+      "file": "data/rrz_prezitie_decil.csv",
+      "label": "Prežívanie poberateľov starobného dôchodku od 65 rokov podľa decilu dôchodku",
+      "unit": "%",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "január 2024 – september 2026",
+      "note": "Koľko percent 65-ročných poberateľov by sa pri dnešných mierach odchodu dožilo daného veku v starobnom dôchodku (65 rokov = 100 %). Vynechané veky, kde je v decile málo ľudí.",
+      "columns": {
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "decil": {
+          "type": "string",
+          "label": "Decil dôchodku"
+        },
+        "vek": {
+          "type": "int",
+          "label": "Vek (celé roky)"
+        },
+        "prezitie_pct": {
+          "type": "number",
+          "measure": true,
+          "unit": "%",
+          "label": "Dožíva sa veku (%)",
+          "decimals": 1
+        }
+      }
+    },
+    "rrz_riziko_decil": {
+      "file": "data/rrz_riziko_decil.csv",
+      "label": "Ročná miera odchodu zo starobného dôchodku podľa veku a decilu dôchodku",
+      "unit": "%",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "január 2024 – september 2026",
+      "note": "Podiel poberateľov, ktorým starobný dôchodok za rok zanikne (takmer vždy úmrtím). Skupiny, v ktorých na decil pripadá menej než 10 odchodov, sa nezverejňujú (55 – 59 rokov, muži 60 – 62 rokov).",
+      "columns": {
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "vekova_skupina": {
+          "type": "string",
+          "label": "Veková skupina"
+        },
+        "decil": {
+          "type": "string",
+          "label": "Decil dôchodku"
+        },
+        "riziko_pct": {
+          "type": "number",
+          "measure": true,
+          "unit": "%",
+          "label": "Odchody za rok (%)",
+          "decimals": 2
+        }
+      }
+    },
+    "rrz_doba_odp": {
+      "file": "data/rrz_doba_odp.csv",
+      "label": "Dĺžka poberania starobného dôchodku podľa obdobia dôchodkového poistenia",
+      "unit": "rokov",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "2024–2026",
+      "note": "Poberatelia, ktorým starobný dôchodok v danom roku zanikol, podľa pásma obdobia dôchodkového poistenia (ODP). Rok 2026 je január – august. Priemer len pri aspoň 10, medián pri aspoň 50 osobách.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok odchodu"
+        },
+        "obdobie": {
+          "type": "string",
+          "label": "Rok odchodu (neúplný rok s mesiacmi)"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "odp_pasmo": {
+          "type": "string",
+          "label": "Obdobie poistenia (roky)"
+        },
+        "pocet": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Odchádzajúci"
+        },
+        "priemer_rokov": {
+          "type": "number",
+          "measure": true,
+          "unit": "rokov",
+          "label": "Priemer rokov poberania",
+          "decimals": 1
+        },
+        "median_rokov": {
+          "type": "number",
+          "measure": true,
+          "unit": "rokov",
+          "label": "Medián rokov poberania",
+          "decimals": 0
+        }
+      }
+    },
+    "rrz_doba_odp_matica": {
+      "file": "data/rrz_doba_odp_matica.csv",
+      "label": "Odchádzajúci zo starobného dôchodku podľa obdobia poistenia a dĺžky poberania",
+      "unit": "osôb",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "2024–2026",
+      "note": "Počet poberateľov, ktorým starobný dôchodok v danom roku zanikol, podľa pásma ODP a pásma rokov poberania; podiel je v rámci pásma ODP. Rok 2026 je január – august.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok odchodu"
+        },
+        "obdobie": {
+          "type": "string",
+          "label": "Rok odchodu (neúplný rok s mesiacmi)"
+        },
+        "pohlavie": {
+          "type": "string",
+          "label": "Pohlavie"
+        },
+        "odp_pasmo": {
+          "type": "string",
+          "label": "Obdobie poistenia (roky)"
+        },
+        "dlzka_poberania": {
+          "type": "string",
+          "label": "Dĺžka poberania (roky)"
+        },
+        "pocet": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Odchádzajúci"
+        },
+        "podiel_pct": {
+          "type": "number",
+          "measure": true,
+          "unit": "%",
+          "label": "Podiel v pásme ODP",
+          "decimals": 1
+        }
+      }
+    },
+    "rrz_box_vek": {
+      "file": "data/rrz_box_vek.csv",
+      "label": "Výška dôchodku podľa veku po rokoch — percentily",
+      "unit": "EUR",
+      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
+      "vintage": "december 2024, december 2025, september 2026",
+      "note": "Percentily mesačnej sumy dôchodku po krátení pri súbehu v každom roku veku k mesiacu stavu. Predčasný, invalidné a vdovský dôchodok za všetkých poberateľov (aj krátených pri súbehu). Priemer len pri aspoň 10, percentily pri aspoň 50 osobách.",
+      "columns": {
+        "rok": {
+          "type": "year",
+          "label": "Rok (stav 12/2024, 12/2025, 09/2026)"
+        },
+        "dochodok": {
+          "type": "string",
+          "label": "Miera alebo druh dôchodku"
+        },
+        "vek": {
+          "type": "int",
+          "label": "Vek (celé roky)"
+        },
+        "pocet": {
+          "type": "int",
+          "measure": true,
+          "unit": "osôb",
+          "label": "Počet poberateľov"
+        },
+        "priemer_eur": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "Priemer",
+          "decimals": 2
+        },
+        "p05": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "5. percentil",
+          "decimals": 2
+        },
+        "p10": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "10. percentil",
+          "decimals": 2
+        },
+        "p25": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "25. percentil",
+          "decimals": 2
+        },
+        "p50": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "Medián",
+          "decimals": 2
+        },
+        "p75": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "75. percentil",
+          "decimals": 2
+        },
+        "p90": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "90. percentil",
+          "decimals": 2
+        },
+        "p95": {
+          "type": "number",
+          "measure": true,
+          "unit": "EUR",
+          "label": "95. percentil",
+          "decimals": 2
+        }
+      }
     }
   },
   "pages": [
@@ -2380,22 +2636,28 @@
     {
       "id": "doba_poberania",
       "label": "Doba poistenia a poberania",
-      "description": "Dve dĺžky jedného dôchodkového života: koľko rokov sa platilo poistné (obdobie dôchodkového poistenia, ODP) a koľko rokov sa dôchodok poberal, kým zanikol — s mediánom a priemerom pre mužov a ženy.",
+      "description": "Dve dĺžky jedného dôchodkového života: koľko rokov sa platilo poistné (obdobie dôchodkového poistenia, ODP) a koľko rokov sa dôchodok poberal, kým zanikol — s mediánom a priemerom pre mužov a ženy a s porovnaním oboch dĺžok.",
       "views": [
         "doba_histogram",
         "rrz_doba_median",
         "odp_starobni",
-        "odp_novopriznani"
+        "odp_novopriznani",
+        "doba_odp",
+        "doba_odp_matica"
       ],
       "group": "Dynamika"
     },
     {
       "id": "demografia",
       "label": "Demografia a dôchodky",
-      "description": "Ako sa demografia premieta do dôchodkového systému: veková a pohlavná štruktúra poberateľov každého druhu dôchodku a v akom veku poberatelia zo starobného dôchodku odchádzajú. Pripravujú sa grafy o tom, koľko rokov poberajú dôchodok ľudia s rôzne dlhou dobou poistenia, či ľudia s vyšším dôchodkom žijú dlhšie a kedy ľudia odchádzajú do dôchodku v porovnaní so svojím dôchodkovým vekom.",
+      "description": "Ako sa demografia premieta do dôchodkového systému: veková a pohlavná štruktúra poberateľov každého druhu dôchodku, v akom veku poberatelia zo starobného dôchodku odchádzajú, či ľudia s vyšším dôchodkom žijú dlhšie a ako sa výška dôchodku mení s vekom.",
       "views": [
         "veky_pyramida",
-        "odchody_vek"
+        "odchody_vek",
+        "dozitie_decil",
+        "prezitie_decil",
+        "riziko_decil",
+        "box_vek1"
       ],
       "group": "Demografia"
     },
@@ -7029,7 +7291,7 @@
         "pomer_cely_rok": "Pomer na celý rok"
       },
       "note": [
-        "Odhad za neúplný rok — úspora za mesiace v dátach vynásobená pomerom celoročnej úspory predošlého roka k jej časti za tie isté mesiace (v tabuľke stĺpec Pomer na celý rok, vypočítaný z mesačných údajov o úspore). Prenáša sa tak profil predošlého roka vrátane toho, že krátených dôchodkov počas roka pribúda; prostá trojčlenka (× 12 / počet mesiacov) by úsporu podhodnotila. Predpoklad: zvyšok roka prinesie rovnaký podiel úspory ako v predošlom roku.",
+        "Odhad za neúplný rok — úspora za mesiace v dátach vynásobená pomerom celoročnej úspory predošlého roka k jej časti za tie isté mesiace (v tabuľke stĺpec Pomer na celý rok, vypočítaný z mesačných údajov o úspore zvlášť pre každý druh). Prenáša sa tak profil predošlého roka: krátených starobných dôchodkov počas roka pribúda, krátených predčasných ubúda (prechádzajú do starobného), preto je pomer pri predčasnom dôchodku nižší. Prostá trojčlenka (× 12 / počet mesiacov) by úsporu na starobných dôchodkoch podhodnotila a na predčasných nadhodnotila. Predpoklad: zvyšok roka prinesie rovnaký podiel úspory ako v predošlom roku.",
         "Úspora — o koľko sú vyplácané starobné a predčasné dôchodky nižšie vďaka kráteniu za obdobie účasti v II. pilieri."
       ],
       "columnFormats": {
@@ -9104,6 +9366,825 @@
           "decimals": 0
         }
       }
+    },
+    "dozitie_decil": {
+      "type": "column",
+      "title": "Žijú ľudia s vyšším dôchodkom dlhšie?",
+      "subtitle": "Áno: 65-ročný poberateľ starobného dôchodku v najvyššom decile dôchodku ho bude pri dnešných mierach odchodu poberať odhadom {s10} roka, v najnižšom {s1} roka — o {roz} roka menej. Rozdiel je aj medzi ženami ({z1} roka v D1, {z9} v D9) a medzi mužmi ({m5} v D5, {m9} v D9).",
+      "values": {
+        "s1": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D1"
+          },
+          "column": "e65_rokov",
+          "fmt": "num",
+          "decimals": 1
+        },
+        "s10": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D10"
+          },
+          "column": "e65_rokov",
+          "fmt": "num",
+          "decimals": 1
+        },
+        "roz": {
+          "expr": "s10 - s1",
+          "fmt": "num",
+          "decimals": 1
+        },
+        "z1": {
+          "where": {
+            "pohlavie": "Ženy",
+            "decil": "D1"
+          },
+          "column": "e65_rokov",
+          "fmt": "num",
+          "decimals": 1
+        },
+        "z9": {
+          "where": {
+            "pohlavie": "Ženy",
+            "decil": "D9"
+          },
+          "column": "e65_rokov",
+          "fmt": "num",
+          "decimals": 1
+        },
+        "m5": {
+          "where": {
+            "pohlavie": "Muži",
+            "decil": "D5"
+          },
+          "column": "e65_rokov",
+          "fmt": "num",
+          "decimals": 1
+        },
+        "m9": {
+          "where": {
+            "pohlavie": "Muži",
+            "decil": "D9"
+          },
+          "column": "e65_rokov",
+          "fmt": "num",
+          "decimals": 1
+        }
+      },
+      "dataset": "rrz_dozitie_decil",
+      "x": "decil",
+      "y": "e65_rokov",
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "e65_rokov": {
+              "ne": null
+            }
+          }
+        }
+      ],
+      "unit": "rokov",
+      "decimals": 1,
+      "yLabel": "rokov poberania od 65 rokov",
+      "size": "l",
+      "span": 5,
+      "variantLabel": "Pohlavie",
+      "variants": [
+        {
+          "id": "spolu",
+          "label": "Spolu",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Spolu"
+              }
+            }
+          ]
+        },
+        {
+          "id": "muzi",
+          "label": "Muži",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Muži"
+              }
+            }
+          ]
+        },
+        {
+          "id": "zeny",
+          "label": "Ženy",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Ženy"
+              }
+            }
+          ]
+        }
+      ],
+      "tableColumns": [
+        "pohlavie",
+        "decil",
+        "e65_rokov"
+      ],
+      "labels": {
+        "pohlavie": "Pohlavie",
+        "decil": "Decil dôchodku",
+        "e65_rokov": "Roky poberania od 65 rokov"
+      },
+      "note": [
+        "Čo je v čísle — koľko rokov by 65-ročný poberateľ ešte poberal starobný dôchodok, keby v každom veku odchádzal tak často ako dnešní poberatelia v jeho decile (obdoba strednej dĺžky života). Počíta sa do 100 rokov, ďalšie roky sa nepripočítavajú.",
+        "Decil dôchodku — desatina poberateľov starobného dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie). Ľudia s krátením za II. pilier, s výsluhovým alebo cudzinovým dôchodkom majú zo Sociálnej poisťovne menej, než je ich príjem, a sú preto v nižších deciloch.",
+        "Chýbajúce stĺpce — pri mužoch v najnižších decilech a pri ženách v najvyššom decile je v najvyššom veku málo ľudí; krivka prežívania tam nie je úplná a odhad sa neuvádza.",
+        "Spolu verzus muži a ženy — vo vyšších deciloch je viac mužov, ktorí žijú kratšie; rozdiel medzi decilmi je preto v rámci jedného pohlavia väčší než pri oboch spolu.",
+        "Odchod nie je to isté ako úmrtie — starobný dôchodok zanikne takmer vždy úmrtím, ale dáta nemajú dátum úmrtia; odchod je posledný mesiac výplaty.",
+        "Súvislosť, nie príčina — vyšší dôchodok má človek s dlhšou a lepšie platenou kariérou, a tá súvisí so vzdelaním, povolaním a zdravím. Graf neukazuje, že by vyšší dôchodok sám predlžoval život."
+      ]
+    },
+    "prezitie_decil": {
+      "type": "line",
+      "title": "Koľkí sa dožijú vyššieho veku podľa výšky dôchodku",
+      "subtitle": "Zo 65-ročných poberateľov starobného dôchodku by sa pri dnešných mierach odchodu dožilo 80 rokov {a10} v najvyššom decile dôchodku, {a5} v strednom a {a1} v najnižšom; 90 rokov {b10}, {b5} a {b1}.",
+      "values": {
+        "a1": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D1",
+            "vek": 80
+          },
+          "column": "prezitie_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "a5": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D5",
+            "vek": 80
+          },
+          "column": "prezitie_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "a10": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D10",
+            "vek": 80
+          },
+          "column": "prezitie_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "b1": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D1",
+            "vek": 90
+          },
+          "column": "prezitie_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "b5": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D5",
+            "vek": 90
+          },
+          "column": "prezitie_pct",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "b10": {
+          "where": {
+            "pohlavie": "Spolu",
+            "decil": "D10",
+            "vek": 90
+          },
+          "column": "prezitie_pct",
+          "fmt": "pct",
+          "decimals": 0
+        }
+      },
+      "dataset": "rrz_prezitie_decil",
+      "x": "vek",
+      "y": "prezitie_pct",
+      "series": "decil",
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "decil": [
+              "D1",
+              "D5",
+              "D10"
+            ]
+          }
+        }
+      ],
+      "unit": "%",
+      "decimals": 1,
+      "xUnit": "rokov",
+      "xTickFormat": "number",
+      "xLabel": "Vek",
+      "yLabel": "% 65-ročných, ktorí sa dožijú veku",
+      "size": "l",
+      "span": 7,
+      "variantLabel": "Pohlavie",
+      "variants": [
+        {
+          "id": "spolu",
+          "label": "Spolu",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Spolu"
+              }
+            }
+          ]
+        },
+        {
+          "id": "muzi",
+          "label": "Muži",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Muži"
+              }
+            }
+          ]
+        },
+        {
+          "id": "zeny",
+          "label": "Ženy",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Ženy"
+              }
+            }
+          ]
+        }
+      ],
+      "tableColumns": [
+        "pohlavie",
+        "decil",
+        "vek",
+        "prezitie_pct"
+      ],
+      "labels": {
+        "pohlavie": "Pohlavie",
+        "decil": "Decil dôchodku",
+        "vek": "Vek",
+        "prezitie_pct": "Dožíva sa (%)"
+      },
+      "note": [
+        "Ako čítať — krivka začína pri 65 rokoch na 100 % a klesá podľa toho, koľko poberateľov v každom veku odchádza. Je to prierezový odhad (ako úmrtnostná tabuľka), nie sledovanie jedného ročníka.",
+        "Tri decily — najnižší (D1), stredný (D5) a najvyšší (D10); všetkých desať je v tabuľke. Krivka končí tam, kde je v decile príliš málo ľudí.",
+        "Decil dôchodku — desatina poberateľov starobného dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie). Ľudia s krátením za II. pilier, s výsluhovým alebo cudzinovým dôchodkom majú zo Sociálnej poisťovne menej, než je ich príjem, a sú preto v nižších deciloch.",
+        "Odchod nie je to isté ako úmrtie — starobný dôchodok zanikne takmer vždy úmrtím, ale dáta nemajú dátum úmrtia; odchod je posledný mesiac výplaty."
+      ]
+    },
+    "riziko_decil": {
+      "type": "heatmap",
+      "title": "Ako často poberatelia odchádzajú podľa veku a výšky dôchodku",
+      "subtitle": "Do 79 rokov odchádzajú zo starobného dôchodku v každej vekovej skupine najčastejšie ľudia v najnižšom decile dôchodku: vo veku 70 – 74 rokov ročne {m1} mužov v D1 oproti {m10} v D10, pri ženách {z1} oproti {z10}. Po 80 rokoch je najvyšší decil stále najnižší, ostatné sa vyrovnávajú.",
+      "values": {
+        "m1": {
+          "where": {
+            "pohlavie": "Muži",
+            "vekova_skupina": "70 – 74",
+            "decil": "D1"
+          },
+          "column": "riziko_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "m10": {
+          "where": {
+            "pohlavie": "Muži",
+            "vekova_skupina": "70 – 74",
+            "decil": "D10"
+          },
+          "column": "riziko_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "z1": {
+          "where": {
+            "pohlavie": "Ženy",
+            "vekova_skupina": "70 – 74",
+            "decil": "D1"
+          },
+          "column": "riziko_pct",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "z10": {
+          "where": {
+            "pohlavie": "Ženy",
+            "vekova_skupina": "70 – 74",
+            "decil": "D10"
+          },
+          "column": "riziko_pct",
+          "fmt": "pct",
+          "decimals": 1
+        }
+      },
+      "dataset": "rrz_riziko_decil",
+      "x": "decil",
+      "y": "vekova_skupina",
+      "value": "riziko_pct",
+      "unit": "%",
+      "decimals": 1,
+      "xLabel": "Decil dôchodku →",
+      "yLabel": "Vek",
+      "size": "l",
+      "span": 12,
+      "variantLabel": "Pohlavie",
+      "variants": [
+        {
+          "id": "spolu",
+          "label": "Spolu",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Spolu"
+              }
+            }
+          ]
+        },
+        {
+          "id": "muzi",
+          "label": "Muži",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Muži"
+              }
+            }
+          ]
+        },
+        {
+          "id": "zeny",
+          "label": "Ženy",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Ženy"
+              }
+            }
+          ]
+        }
+      ],
+      "tableColumns": [
+        "pohlavie",
+        "vekova_skupina",
+        "decil",
+        "riziko_pct"
+      ],
+      "labels": {
+        "pohlavie": "Pohlavie",
+        "vekova_skupina": "Vek",
+        "decil": "Decil dôchodku",
+        "riziko_pct": "Odchody za rok (%)"
+      },
+      "note": [
+        "Ako čítať — bunka je percento poberateľov danej vekovej skupiny a decilu, ktorým starobný dôchodok za rok zanikol. Z týchto mier sú krivky prežívania a odhad rokov poberania vyššie.",
+        "Vynechané skupiny — vek 55 – 59 rokov a muži vo veku 60 – 62 rokov: na decil tam pripadá menej než 10 odchodov a miera by bola náhodná.",
+        "Decil dôchodku — desatina poberateľov starobného dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie). Ľudia s krátením za II. pilier, s výsluhovým alebo cudzinovým dôchodkom majú zo Sociálnej poisťovne menej, než je ich príjem, a sú preto v nižších deciloch.",
+        "Odchod nie je to isté ako úmrtie — starobný dôchodok zanikne takmer vždy úmrtím, ale dáta nemajú dátum úmrtia; odchod je posledný mesiac výplaty.",
+        "Súvislosť, nie príčina — vyšší dôchodok má človek s dlhšou a lepšie platenou kariérou, a tá súvisí so vzdelaním, povolaním a zdravím. Graf neukazuje, že by vyšší dôchodok sám predlžoval život."
+      ]
+    },
+    "box_vek1": {
+      "type": "boxplot",
+      "title": "Výška dôchodku v každom roku veku",
+      "subtitle": "Starší poberatelia majú nižší dôchodok: medián reálneho starobného dôchodku bol v roku {y} {m67} pri 67-ročných, {m80} pri 80-ročných a {m90} pri 90-ročných. Vek tu nesie aj ročník — starší dôchodok sa od priznania len valorizuje, nový sa počíta z aktuálnych miezd — a medzi najstaršími prevládajú ženy s nižšími dôchodkami.",
+      "values": {
+        "y": {
+          "column": "rok",
+          "agg": "last",
+          "fmt": "year"
+        },
+        "m67": {
+          "where": {
+            "rok": "last",
+            "dochodok": "Starobný — reálny",
+            "vek": 67
+          },
+          "column": "p50",
+          "fmt": "eur",
+          "decimals": 0
+        },
+        "m80": {
+          "where": {
+            "rok": "last",
+            "dochodok": "Starobný — reálny",
+            "vek": 80
+          },
+          "column": "p50",
+          "fmt": "eur",
+          "decimals": 0
+        },
+        "m90": {
+          "where": {
+            "rok": "last",
+            "dochodok": "Starobný — reálny",
+            "vek": 90
+          },
+          "column": "p50",
+          "fmt": "eur",
+          "decimals": 0
+        }
+      },
+      "dataset": "rrz_box_vek",
+      "x": "vek",
+      "low": "p05",
+      "q1": "p25",
+      "median": "p50",
+      "q3": "p75",
+      "high": "p95",
+      "frame": "rok",
+      "frameLabel": "Rok",
+      "frameCorner": "left",
+      "unit": "EUR",
+      "decimals": 0,
+      "xLabel": "Vek",
+      "yLabel": "EUR mesačne",
+      "size": "xl",
+      "span": 12,
+      "variantLabel": "Dôchodok",
+      "variants": [
+        {
+          "id": "sd_realny",
+          "label": "Starobný — reálny",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": "Starobný — reálny"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sd_vsetci",
+          "label": "Starobný — všetci poberatelia",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": "Starobný — všetci poberatelia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "celkovy",
+          "label": "Celkový dôchodkový príjem",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": "Celkový dôchodkový príjem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "psd",
+          "label": "Predčasný",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": "Predčasný — všetci poberatelia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "inv_do70",
+          "label": "Invalidný do 70 %",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": "Invalidný do 70 % — všetci poberatelia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "inv_nad70",
+          "label": "Invalidný nad 70 %",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": "Invalidný nad 70 % — všetci poberatelia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vd",
+          "label": "Vdovský/vdovecký",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "dochodok": "Vdovský/vdovecký — všetci poberatelia"
+              }
+            }
+          ]
+        }
+      ],
+      "tableColumns": [
+        "rok",
+        "dochodok",
+        "vek",
+        "pocet",
+        "priemer_eur",
+        "p05",
+        "p10",
+        "p25",
+        "p50",
+        "p75",
+        "p90",
+        "p95"
+      ],
+      "labels": {
+        "rok": "Rok",
+        "dochodok": "Dôchodok",
+        "vek": "Vek",
+        "pocet": "Počet poberateľov",
+        "priemer_eur": "Priemer",
+        "p05": "5. percentil",
+        "p10": "10. percentil",
+        "p25": "25. percentil",
+        "p50": "Medián",
+        "p75": "75. percentil",
+        "p90": "90. percentil",
+        "p95": "95. percentil"
+      },
+      "note": [
+        "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil; 10. a 90. percentil sú v tabuľke.",
+        "Definície — starobný dôchodok v troch mierach ako na stránke Rozptyl; predčasný, invalidné a vdovský dôchodok za všetkých poberateľov vrátane krátených pri súbehu. Vdovský dôchodok preto od veku, keď vdova začne poberať vlastný starobný dôchodok, spadne zhruba na polovicu.",
+        "Chýbajúce roky veku — percentily sa ukazujú len pri aspoň 50 poberateľoch; pred dôchodkovým vekom poberá starobný dôchodok len málo ľudí."
+      ],
+      "frameMark": false
+    },
+    "doba_odp": {
+      "type": "bar-grouped",
+      "title": "Dĺžka poberania podľa doby poistenia",
+      "subtitle": "Ženy, ktorým dôchodok zanikol v roku {y}, ho pri 25 – 29 rokoch poistenia poberali v mediáne {z25} rokov, pri 45 – 49 rokoch len {z45} rokov; muži pri 40 – 44 rokoch poistenia {m40} rokov, pri 45 – 49 rokoch {m45} rokov. Príčinou nie je doba poistenia, ale ročník: dlhú dobu poistenia majú najmä tí, čo išli do dôchodku nedávno, a ich poberanie je zatiaľ krátke.",
+      "values": {
+        "y": {
+          "column": "rok",
+          "agg": "last",
+          "fmt": "year"
+        },
+        "z25": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Ženy",
+            "odp_pasmo": "25 – 29"
+          },
+          "column": "median_rokov",
+          "fmt": "int"
+        },
+        "z45": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Ženy",
+            "odp_pasmo": "45 – 49"
+          },
+          "column": "median_rokov",
+          "fmt": "int"
+        },
+        "m40": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Muži",
+            "odp_pasmo": "40 – 44"
+          },
+          "column": "median_rokov",
+          "fmt": "int"
+        },
+        "m45": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Muži",
+            "odp_pasmo": "45 – 49"
+          },
+          "column": "median_rokov",
+          "fmt": "int"
+        }
+      },
+      "dataset": "rrz_doba_odp",
+      "x": "odp_pasmo",
+      "y": "median_rokov",
+      "series": "pohlavie",
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "pohlavie": [
+              "Muži",
+              "Ženy"
+            ],
+            "odp_pasmo": {
+              "ne": "50+"
+            }
+          }
+        }
+      ],
+      "frame": "obdobie",
+      "frameLabel": "Rok odchodu",
+      "unit": "rokov",
+      "decimals": 0,
+      "xLabel": "Obdobie dôchodkového poistenia (roky)",
+      "yLabel": "rokov poberania",
+      "size": "l",
+      "span": 5,
+      "variants": [
+        {
+          "id": "median",
+          "label": "Medián"
+        },
+        {
+          "id": "priemer",
+          "label": "Priemer",
+          "y": "priemer_rokov",
+          "decimals": 1
+        }
+      ],
+      "tableColumns": [
+        "obdobie",
+        "pohlavie",
+        "odp_pasmo",
+        "pocet",
+        "median_rokov",
+        "priemer_rokov"
+      ],
+      "labels": {
+        "rok": "Rok odchodu",
+        "pohlavie": "Pohlavie",
+        "odp_pasmo": "Obdobie poistenia (roky)",
+        "pocet": "Odchádzajúci",
+        "median_rokov": "Medián rokov poberania",
+        "priemer_rokov": "Priemer rokov poberania",
+        "obdobie": "Rok odchodu"
+      },
+      "note": [
+        "Kto je v grafe — poberatelia, ktorým starobný dôchodok v danom roku zanikol (takmer vždy úmrtím), podľa obdobia dôchodkového poistenia (ODP); rok 2026 je január – august. Pásmo 50 a viac rokov má jednotky osôb a v grafe nie je.",
+        "Ročník, nie príčina — kto zomiera dnes po 30 rokoch poberania, išiel do dôchodku okolo roku 1995; ženy vtedy odchádzali v 53 – 57 rokoch a mali kratšie ODP. Dlhé ODP (45 a viac rokov) majú najmä tí, čo išli do dôchodku po roku 2004 a nemohli ho ešte poberať dlho. Porovnanie pásiem preto neukazuje, či dlhšie poistenie predlžuje alebo skracuje život.",
+        "Počty — súčet pásiem je asi o 5 % menší než počet odchádzajúcich v grafe Po koľkých rokoch poberania starobný dôchodok zanikol; časť odchádzajúcich v rozdelení podľa ODP nie je."
+      ],
+      "frameMark": false
+    },
+    "doba_odp_matica": {
+      "type": "heatmap",
+      "title": "Doba poistenia a dĺžka poberania spolu",
+      "subtitle": "Každý riadok je jedno pásmo doby poistenia a dáva 100 %. Zo žien s 35 – 39 rokmi poistenia, ktorým dôchodok zanikol v roku {y}, ho {z30} poberalo aspoň 30 rokov; z mužov so 45 – 49 rokmi poistenia {m15} menej než 15 rokov.",
+      "values": {
+        "y": {
+          "column": "rok",
+          "agg": "last",
+          "fmt": "year"
+        },
+        "z30": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Ženy",
+            "odp_pasmo": "35 – 39",
+            "dlzka_poberania": [
+              "30 – 34",
+              "35 – 39",
+              "40+"
+            ]
+          },
+          "column": "podiel_pct",
+          "agg": "sum",
+          "fmt": "pct",
+          "decimals": 0
+        },
+        "m15": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Muži",
+            "odp_pasmo": "45 – 49",
+            "dlzka_poberania": [
+              "0 – 4",
+              "5 – 14"
+            ]
+          },
+          "column": "podiel_pct",
+          "agg": "sum",
+          "fmt": "pct",
+          "decimals": 0
+        }
+      },
+      "dataset": "rrz_doba_odp_matica",
+      "x": "dlzka_poberania",
+      "y": "odp_pasmo",
+      "value": "podiel_pct",
+      "transform": [
+        {
+          "kind": "filter",
+          "where": {
+            "odp_pasmo": {
+              "ne": "50+"
+            }
+          }
+        }
+      ],
+      "frame": "obdobie",
+      "frameLabel": "Rok odchodu",
+      "unit": "%",
+      "decimals": 0,
+      "xLabel": "Dĺžka poberania (roky) →",
+      "yLabel": "Obdobie poistenia (roky)",
+      "size": "l",
+      "span": 7,
+      "variantLabel": "Pohlavie",
+      "variants": [
+        {
+          "id": "spolu",
+          "label": "Spolu",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Spolu"
+              }
+            }
+          ]
+        },
+        {
+          "id": "muzi",
+          "label": "Muži",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Muži"
+              }
+            }
+          ]
+        },
+        {
+          "id": "zeny",
+          "label": "Ženy",
+          "pre": [
+            {
+              "kind": "filter",
+              "where": {
+                "pohlavie": "Ženy"
+              }
+            }
+          ]
+        }
+      ],
+      "tableColumns": [
+        "obdobie",
+        "pohlavie",
+        "odp_pasmo",
+        "dlzka_poberania",
+        "pocet",
+        "podiel_pct"
+      ],
+      "labels": {
+        "rok": "Rok odchodu",
+        "pohlavie": "Pohlavie",
+        "odp_pasmo": "Obdobie poistenia (roky)",
+        "dlzka_poberania": "Dĺžka poberania (roky)",
+        "pocet": "Odchádzajúci",
+        "podiel_pct": "Podiel v riadku (%)",
+        "obdobie": "Rok odchodu"
+      },
+      "note": [
+        "Ako čítať — bunka je percento odchádzajúcich z pásma doby poistenia (riadok), ktorí dôchodok poberali toľko rokov (stĺpec); riadok dáva 100 %. Počty sú v tabuľke.",
+        "Nerovnaké pásma — prvé dva stĺpce sú 0 – 4 a 5 – 14 rokov (päť a desať rokov), ostatné po päť rokov; stĺpec 5 – 14 je preto vyšší aj pri rovnomernom rozdelení.",
+        "Ročník, nie príčina — pozri poznámku pri grafe Dĺžka poberania podľa doby poistenia."
+      ],
+      "frameMark": false
     }
   }
 }

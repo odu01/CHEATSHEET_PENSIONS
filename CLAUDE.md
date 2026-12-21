@@ -149,12 +149,16 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   medzi druhmi (`Web_prechody`, `Web_prechodni`, zadanie `docs/STATA_EXPORT_PRECHODY.md`)
   — z nich je prúdový diagram *Kto sa kam presunul*; jednotka sú osoby, nie dávky.
   Report aj export sú k **septembru 2026**; import pri zhodnom mesiaci kontroluje, že sa zhodujú.
-  Doplnkový export (zadaný, nedodaný) je v `docs/STATA_EXPORT_DOPLNOK.md`.
+  Doplnkový export (`docs/STATA_EXPORT_DOPLNOK.md`) prišiel 12/2026 čiastočne a v tvare
+  autorky: výťah ho cez `DODANE` prevedie na `Web_uspora_pilier2_mesacne`,
+  `Web_dozitie_decil`, `Web_prezitie_decil`, `Web_riziko_decil` (riziko len pri ≥ 10
+  odchodoch na decil), `Web_doba_odp(_matica)` a `Web_box_vek` (percentily po rokoch veku;
+  PSD, INV a VD za všetkých poberateľov). Hárok podľa zadania má prednosť.
 - Úspora za II. pilier za neúplný rok = úspora I. – m × pomer celoročnej úspory
-  predošlého roka k jej časti I. – m. Pomer import počíta z hárku exportu
-  `Web_uspora_pilier2_mesacne` (zvlášť SD a PSD, súčet mesiacov musí sedieť na ročnú
-  úsporu reportu); kým hárok chýba, berie `KRATENIE_FAKTOR_CELY_ROK` (pre september
-  1,377 od autorky) a pri inom mesiaci skončí.
+  predošlého roka k jej časti I. – m. Pomer import počíta z hárku
+  `Web_uspora_pilier2_mesacne` zvlášť pre SD a PSD (2026: 1,378 a 1,28; súčet mesiacov
+  musí sedieť na ročnú úsporu reportu); `KRATENIE_FAKTOR_CELY_ROK` (1,377) je len záloha,
+  keď hárok chýba.
 - Decily pracovného príjmu sú **P1 – P10**, decily dôchodku **D1 – D10** (premenúva
   import v `pracujuci()`); v šablónach a filtroch nad `decil_prace` treba písať P.
 - Report od 11/2026 má hárky `cheatsheet-statistiky` a `cheatsheet-parametre`;

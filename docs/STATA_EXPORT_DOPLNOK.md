@@ -1,14 +1,25 @@
 # Zadanie pre AI: doplnkový export zo Staty pre web (dávky 19 – 20)
 
-> **Stav (12/2026):** zadané, nedodané. Nadväzuje na `03_Export_Web.do`
-> ([STATA_EXPORT_PRE_WEB.md](STATA_EXPORT_PRE_WEB.md)) a na presné prechody
-> ([STATA_EXPORT_PRECHODY.md](STATA_EXPORT_PRECHODY.md)). Hárky sú zoradené podľa
-> priority a každý sa dá dodať samostatne.
+> **Stav (21. 12. 2026):** čiastočne dodané, v tvare autorky (nie podľa hlavičiek nižšie).
+> Výťah (`tools/extract_rrz_web.py`, `DODANE`) dodané hárky overí, uplatní dôvernosť
+> a prevedie do dlhého tvaru s kódmi (`HARKY_ODVODENE`):
 >
-> Výťah (`tools/extract_rrz_web.py`) už všetky tieto hárky pozná (`HARKY_DOPLNOK`):
-> overí hlavičku, dôvernosť a súčty a skopíruje ich do `data/zdroj/RRZ_web_agregaty.xlsx`.
-> Hárok 1 import (`tools/import_rrz.py`) aj hneď použije. Pre hárky 2 – 7 sa import
-> a grafy dopíšu po dodaní.
+> | dodaný hárok | nahrádza | do výťahu ako |
+> |---|---|---|
+> | `Web_uspora_II.pilier` (SD a PSD vedľa seba) | hárok 1 | `Web_uspora_pilier2_mesacne` |
+> | `Prezitie_decil_vek`, `Ocak_dlzka_zivota_decil`, `Riziko_exitu_decil_vekskup` | hárok 3 (decily namiesto kvintilov, bez osobomesiacov) | `Web_prezitie_decil`, `Web_dozitie_decil`, `Web_riziko_decil` |
+> | `Dlzka_SD_ODP_suhrn_exit`, `Dlzka_SD_ODP_matica_exit` | voliteľná matica doba × ODP | `Web_doba_odp`, `Web_doba_odp_matica` |
+> | `Boxploty_percentily_vek` (bez pohlavia, PSD/INV/VD za všetkých poberateľov) | hárok 6 čiastočne | `Web_box_vek` |
+>
+> **Nedodané:** hárok 2 `Web_dozitie` (úmrtnostná tabuľka podľa pásma ODP), hárky 4 a 5
+> (odchod do dôchodku voči dôchodkovému veku), hárok 6 podľa pohlavia a hárok 7
+> `Web_vdovstvo`. Výťah ich stále pozná (`HARKY_DOPLNOK`) a hárok podľa zadania má
+> prednosť pred dodaným tvarom.
+>
+> **Treba doplniť do `Web_popis`:** z ktorej sumy sú decily (vlastný SD alebo celkový
+> príjem) a či sú spoločné pre mužov a ženy; ktoré roky sú v krivke prežívania a v riziku
+> odchodu spojené; ako je definovaný odchod (posledné pozorovanie?) a prečo pásma ODP
+> pokrývajú len asi 95 % odchádzajúcich z hárku `Poc_pober_podla_dlzky_poberania`.
 
 > **Ako použiť.** Celý tento súbor vlož do AI spolu s do-filom `03_Export_Web.do`
 > a s časťou do-filu reportu, ktorá vyrába hárky `Popisne_statistiky`, `New_*`,

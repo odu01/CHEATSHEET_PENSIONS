@@ -26,6 +26,11 @@ Doplnkové hárky (docs/STATA_EXPORT_DOPLNOK.md, HARKY_DOPLNOK) sú nepovinné: 
 sú, skontroluje sa hlavička, dôvernosť a súčty (pásma ODP a kvintily = spolu, mesiace
 úspory 01 – 12) a skopírujú sa do výťahu; keď chýbajú, skript to len vypíše.
 
+Hárky dodané v tvare autorky (DODANE: úspora za II. pilier, prežívanie a riziko odchodu
+podľa decilu, doba poberania × ODP, percentily po rokoch veku) výťah overí, uplatní
+dôvernosť (priemer pri < 10, percentily a medián pri < 50 osobách vymaže; riziko odchodu
+vynechá pri < 10 odchodoch na decil) a zapíše v dlhom tvare s kódmi (HARKY_ODVODENE).
+
 Obmedzenie: zhodu s hárkami manažérskeho reportu (Popisne_statistiky, decily) overuje
 až import, lebo report môže byť z iného mesiaca než export.
 """
@@ -72,6 +77,48 @@ HARKY_DOPLNOK = {
     "Web_percentily_vek1": ["rok", "stav", "dochodok", "pohlavie", "vek", "pocet", "priemer", *PCT7],
     "Web_vdovstvo": ["rok", "pohlavie", "vek_skupina", "pocet", "priemer_eur", "pocet_s_vlastnym"],
 }
+# Hárky, ktoré autorka dodala 12/2026 namiesto časti doplnku, v jej vlastnom tvare
+# (široké tabuľky, slovenské popisy). Výťah ich prevedie do dlhého tvaru s kódmi
+# (HARKY_ODVODENE), aby import nezávisel od rozloženia hárku v Excele.
+DODANE_USPORA = "Web_uspora_II.pilier"
+DODANE_USPORA_HLAVICKA = ["rok", "mesiac", "uspora_kratenie", "pocet_osob", "uspora_kumul_rok"]
+DODANE = {
+    "Ocak_dlzka_zivota_decil": ["pohlSkupina", *[f"D{k}" for k in range(1, 11)]],
+    "Prezitie_decil_vek": ["vek_cely", "pohlSkupina", *[f"D{k}" for k in range(1, 11)]],
+    "Riziko_exitu_decil_vekskup": ["vek_skup", "pohlSkupina", *[f"D{k}" for k in range(1, 11)]],
+    "Dlzka_SD_ODP_suhrn_exit": ["rok", "odpPasmo", "pohlSkupina", "pocet_osob", "priemer_rokov",
+                                "median_rokov"],
+    "Dlzka_SD_ODP_matica_exit": ["rok", "pohlSkupina", "odpPasmo", "dlzka_0_4", "dlzka_5_14",
+                                 "dlzka_15_19", "dlzka_20_24", "dlzka_25_29", "dlzka_30_34",
+                                 "dlzka_35_39", "dlzka_40_viac"],
+    "Boxploty_percentily_vek": ["typ_dochodku", "rok", "vek_cely", "pocet", "priemer", *PCT7],
+}
+HARKY_ODVODENE = {
+    "Web_dozitie_decil": ["pohlavie", "decil", "e65"],
+    "Web_prezitie_decil": ["pohlavie", "decil", "vek", "prezitie_pct"],
+    "Web_riziko_decil": ["pohlavie", "vek_skupina", "decil", "riziko_pct"],
+    "Web_doba_odp": ["rok", "pohlavie", "odp_pasmo", "pocet", "priemer_rokov", "median_rokov"],
+    "Web_doba_odp_matica": ["rok", "pohlavie", "odp_pasmo", "dlzka", "pocet"],
+    "Web_box_vek": ["rok", "dochodok", "vek", "pocet", "priemer", *PCT7],
+}
+DECILY = [f"D{k}" for k in range(1, 11)]
+ODP_PASMA_DOBA = ["<20", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50+"]
+DLZKY = {"dlzka_0_4": "0-4", "dlzka_5_14": "5-14", "dlzka_15_19": "15-19", "dlzka_20_24": "20-24",
+         "dlzka_25_29": "25-29", "dlzka_30_34": "30-34", "dlzka_35_39": "35-39",
+         "dlzka_40_viac": "40+"}
+# Boxploty: v reporte sú predčasný, invalidné a vdovský za všetkých poberateľov (počty
+# sedia na rrz_davky_druh, definícia „Všetci poberatelia“), starobný v troch definíciách.
+BOX_DOCHODOK = {"Starobný dôchodok": "sd_vsetci", "Nekrátený SD bez iných dôchodkov": "sd_realny",
+                "Celkový dôchodkový príjem SD": "celkovy", "Predčasný dôchodok": "psd_vsetci",
+                "Invalidný dôchodok do 70": "inv_do70_vsetci",
+                "Invalidný dôchodok nad 70": "inv_nad70_vsetci",
+                "Vdovský/Vdovecký dôchodok": "vd_vsetci"}
+RIZIKO_VEKY = {"55-59": (55, 59), "60-62": (60, 62), "63-64": (63, 64), "65-69": (65, 69),
+               "70-74": (70, 74), "75-79": (75, 79), "80+": (80, 200)}
+# Riziko odchodu je podiel odchodov — priemer ukazovateľa 0/1. Počty osôb v hárku nie sú,
+# preto sa skupina zverejní len vtedy, keď na decil pripadá v priemere aspoň 10 odchodov
+# starobných dôchodcov (odchody skupiny vo Web_vek_stav_odchody za všetky roky / 10).
+RIZIKO_MIN_ODCHODOV_NA_DECIL = 10
 ODP_PASMA = {"spolu", "do 30", "30-34", "35-39", "40-44", "45+"}
 KVINTILY = {"spolu", "1", "2", "3", "4", "5"}
 DOCHODKY = {"celkovy", "sd_vsetci", "sd_realny", "sd_solo", "psd", "inv_do70", "inv_nad70", "vd", "sir"}
@@ -112,7 +159,7 @@ def riadky(wb, harok: str) -> list[dict]:
     head = [str(v).strip() if v is not None else "" for v in rows[0]]
     while head and head[-1] == "":
         head.pop()
-    zadanie = HARKY.get(harok) or HARKY_DOPLNOK[harok]
+    zadanie = HARKY.get(harok) or HARKY_DOPLNOK.get(harok) or DODANE[harok]
     if head != zadanie:
         sys.exit(f"{harok}: hlavička {head} nesedí na zadanie {zadanie}.")
     return [dict(zip(head, r)) for r in rows[1:] if any(v is not None for v in r)]
@@ -203,7 +250,10 @@ def skontroluj_doplnok(wb) -> None:
     """
     for harok in HARKY_DOPLNOK:
         if harok not in wb.sheetnames:
-            print(f"  (doplnkový hárok {harok} v exporte nie je — preskočený)")
+            if harok == "Web_uspora_pilier2_mesacne" and DODANE_USPORA in wb.sheetnames:
+                print(f"  (úspora II. piliera z hárku {DODANE_USPORA} — prevedie sa)")
+            else:
+                print(f"  (doplnkový hárok {harok} v exporte nie je — preskočený)")
             continue
         R = riadky(wb, harok)
         for r in R:
@@ -313,6 +363,192 @@ def skontroluj_prechody(wb) -> None:
             chyba("Web_prechodni", r, "počet musí byť celé číslo ≥ 0")
 
 
+def _r(v, nd: int):
+    """Zaokrúhli číslo (aj float32 šum zo Staty); None nechá."""
+    return None if v is None else round(float(v), nd)
+
+
+def prevod_uspory(wb) -> list[list] | None:
+    """Hárok úspory v tvare autorky → riadky Web_uspora_pilier2_mesacne.
+
+    Vstup:  wb — zošit exportu; hárok DODANE_USPORA má dva bloky vedľa seba
+            (stĺpce A – E starobný, G – K predčasný dôchodok)
+    Výstup: [[mesiac, druh, pocet_znizenych, uspora_eur], …] alebo None, keď hárok chýba
+    Kontroly: hlavička oboch blokov, kumulatívna úspora = priebežný súčet mesiacov roka,
+            celé roky majú 12 mesiacov. Výmenu blokov zachytí import (súčet ≠ report).
+    Príklad: prevod_uspory(wb)[0] → ["2024-01", "sd", 37618, 2738209.62]
+    """
+    if DODANE_USPORA not in wb.sheetnames:
+        return None
+    rows = [list(r) for r in wb[DODANE_USPORA].iter_rows(values_only=True)]
+    for od in (0, 6):
+        head = [str(v).strip() if v is not None else "" for v in rows[0][od:od + 5]]
+        if head != DODANE_USPORA_HLAVICKA:
+            sys.exit(f"{DODANE_USPORA}: hlavička bloku od stĺpca {od + 1} {head} ≠ {DODANE_USPORA_HLAVICKA}.")
+    out, mesiace = [], {}
+    for od, druh in ((0, "sd"), (6, "psd")):
+        kumul = {}
+        for r in rows[1:]:
+            rok, mes, uspora, pocet, kum = r[od:od + 5]
+            if mes is None:
+                continue
+            mes = str(mes)
+            if len(mes) != 7 or int(mes[:4]) != rok:
+                sys.exit(f"{DODANE_USPORA}: mesiac {mes} nesedí na rok {rok} ({druh}).")
+            kumul[rok] = kumul.get(rok, 0.0) + uspora
+            if abs(kumul[rok] - kum) > 0.01:
+                sys.exit(f"{DODANE_USPORA}: {druh} {mes} — kumulatív {kum:,.2f} ≠ súčet {kumul[rok]:,.2f}.")
+            mesiace.setdefault((druh, rok), set()).add(int(mes[5:]))
+            out.append([mes, druh, int(pocet), round(float(uspora), 2)])
+    posledny = max(rok for _, rok in mesiace)
+    for (druh, rok), mes in mesiace.items():
+        if rok != posledny and mes != set(range(1, 13)):
+            sys.exit(f"{DODANE_USPORA}: {druh} {rok} nemá všetkých 12 mesiacov.")
+    out.sort(key=lambda x: (x[0], x[1] != "sd"))
+    return out
+
+
+def prevod_dozitia(wb) -> dict[str, list[list]]:
+    r"""Prežívanie, dožitie a riziko odchodu podľa decilu dôchodku → tri dlhé hárky.
+
+    Vstup:  wb — zošit exportu (Prezitie_decil_vek, Ocak_dlzka_zivota_decil,
+            Riziko_exitu_decil_vekskup, Web_vek_stav_odchody)
+    Výstup: {"Web_prezitie_decil": riadky, "Web_dozitie_decil": riadky, "Web_riziko_decil": riadky}
+    Kontroly: krivka prežívania začína na 100 % v 65 rokoch, neklesá nahor a chýbajúce
+            hodnoty sú len na jej konci; dožitie sa zhoduje s výpočtom z krivky
+            $e_{65} = \sum_{x=66}^{100} l_x / 100 + 0{,}5$ (± 0,05) a chýba práve vtedy,
+            keď krivka nie je úplná.
+    Dôvernosť: riziko odchodu sa vynechá v skupine vek × pohlavie, kde na decil pripadá
+            menej než RIZIKO_MIN_ODCHODOV_NA_DECIL odchodov (odhad z Web_vek_stav_odchody).
+    Obmedzenie: odhad počtu odchodov na decil predpokladá rovnako veľké decily v každej
+            vekovej skupine; pri skupinách blízko hranice to nemusí platiť.
+    Príklad: prevod_dozitia(wb)["Web_dozitie_decil"][0] → ["spolu", "D1", 16.3]
+    """
+    if "Prezitie_decil_vek" not in wb.sheetnames:
+        return {}
+    krivky: dict = {}
+    for r in riadky(wb, "Prezitie_decil_vek"):
+        for d in DECILY:
+            krivky.setdefault((r["pohlSkupina"], d), {})[int(r["vek_cely"])] = _r(r[d], 1)
+    prezitie = []
+    for (pohl, d), kr in krivky.items():
+        if pohl not in ("spolu", "muzi", "zeny"):
+            sys.exit(f"Prezitie_decil_vek: neznáme pohlavie {pohl}.")
+        if sorted(kr) != list(range(65, 101)) or kr[65] != 100:
+            sys.exit(f"Prezitie_decil_vek: {pohl} {d} — krivka nemá veky 65 – 100 alebo nezačína na 100.")
+        hodnoty = [kr[v] for v in range(65, 101)]
+        prve_chyba = next((i for i, v in enumerate(hodnoty) if v is None), len(hodnoty))
+        if any(v is not None for v in hodnoty[prve_chyba:]):
+            sys.exit(f"Prezitie_decil_vek: {pohl} {d} — chýbajúca hodnota uprostred krivky.")
+        if any(a < b for a, b in zip(hodnoty[:prve_chyba], hodnoty[1:prve_chyba])):
+            sys.exit(f"Prezitie_decil_vek: {pohl} {d} — prežívanie s vekom rastie.")
+        prezitie += [[pohl, d, v, kr[v]] for v in range(65, 101) if kr[v] is not None]
+
+    dozitie = []
+    for r in riadky(wb, "Ocak_dlzka_zivota_decil"):
+        for d in DECILY:
+            kr = krivky[(r["pohlSkupina"], d)]
+            uplna = all(kr[v] is not None for v in range(66, 101))
+            e65 = _r(r[d], 1)
+            if (e65 is None) == uplna:
+                sys.exit(f"Ocak_dlzka_zivota_decil: {r['pohlSkupina']} {d} — dožitie je/chýba, "
+                         f"hoci krivka prežívania {'je' if uplna else 'nie je'} úplná.")
+            if uplna and abs(sum(kr[v] for v in range(66, 101)) / 100 + 0.5 - e65) > 0.05:
+                sys.exit(f"Ocak_dlzka_zivota_decil: {r['pohlSkupina']} {d} — {e65} nesedí na krivku prežívania.")
+            dozitie.append([r["pohlSkupina"], d, e65])
+
+    odchody: dict = {}
+    for r in riadky(wb, "Web_vek_stav_odchody"):
+        if r["druh"] != "sd":
+            continue
+        for sk, (lo, hi) in RIZIKO_VEKY.items():
+            if lo <= r["vek"] <= hi:
+                for pohl in (r["pohlavie"], "spolu"):
+                    odchody[(sk, pohl)] = odchody.get((sk, pohl), 0) + r["pocet_odchody"]
+    riziko, vynechane = [], []
+    for r in riadky(wb, "Riziko_exitu_decil_vekskup"):
+        sk, pohl = r["vek_skup"], r["pohlSkupina"]
+        if sk not in RIZIKO_VEKY:
+            sys.exit(f"Riziko_exitu_decil_vekskup: neznáma veková skupina {sk}.")
+        if odchody.get((sk, pohl), 0) / 10 < RIZIKO_MIN_ODCHODOV_NA_DECIL:
+            vynechane.append(f"{sk} {pohl}")
+            continue
+        riziko += [[pohl, sk, d, _r(r[d], 2)] for d in DECILY if r[d] is not None]
+    if vynechane:
+        print(f"  riziko odchodu vynechané (< {RIZIKO_MIN_ODCHODOV_NA_DECIL} odchodov na decil): "
+              + ", ".join(vynechane))
+    return {"Web_prezitie_decil": prezitie, "Web_dozitie_decil": dozitie, "Web_riziko_decil": riziko}
+
+
+def prevod_doby(wb) -> dict[str, list[list]]:
+    """Dĺžka poberania SD odchádzajúcich podľa pásma ODP → súhrn a matica v dlhom tvare.
+
+    Vstup:  wb — zošit exportu (Dlzka_SD_ODP_suhrn_exit, Dlzka_SD_ODP_matica_exit)
+    Výstup: {"Web_doba_odp": riadky, "Web_doba_odp_matica": riadky}
+    Dôvernosť: priemer sa vymaže pri < 10 osobách, medián pri < 50 osobách.
+    Kontroly: pásma ODP zo zoznamu, muži + ženy = spolu, súčet riadku matice = počet
+            osôb v súhrne.
+    Príklad: prevod_doby(wb)["Web_doba_odp"][0] → [2024, "spolu", "<20", 592, 18.05, 18]
+    """
+    if "Dlzka_SD_ODP_suhrn_exit" not in wb.sheetnames:
+        return {}
+    suhrn, pocty = [], {}
+    for r in riadky(wb, "Dlzka_SD_ODP_suhrn_exit"):
+        pasmo = str(r["odpPasmo"]).removeprefix("ODP ")
+        if pasmo not in ODP_PASMA_DOBA or r["pohlSkupina"] not in ("spolu", "muzi", "zeny"):
+            chyba("Dlzka_SD_ODP_suhrn_exit", r, "neznáme pásmo ODP alebo pohlavie")
+        n = int(r["pocet_osob"] or 0)
+        pocty[(r["rok"], r["pohlSkupina"], pasmo)] = n
+        suhrn.append([r["rok"], r["pohlSkupina"], pasmo, n,
+                      _r(r["priemer_rokov"], 2) if n >= 10 else None,
+                      _r(r["median_rokov"], 1) if n >= 50 else None])
+    for (rok, pohl, pasmo), n in pocty.items():
+        if pohl == "spolu" and pocty.get((rok, "muzi", pasmo), 0) + pocty.get((rok, "zeny", pasmo), 0) != n:
+            sys.exit(f"Dlzka_SD_ODP_suhrn_exit: {rok} {pasmo} — muži + ženy ≠ spolu.")
+    matica = []
+    for r in riadky(wb, "Dlzka_SD_ODP_matica_exit"):
+        pasmo = str(r["odpPasmo"]).removeprefix("ODP ")
+        k = (r["rok"], r["pohlSkupina"], pasmo)
+        if sum(r[s] for s in DLZKY) != pocty.get(k):
+            sys.exit(f"Dlzka_SD_ODP_matica_exit: {k} — súčet riadku ≠ počet osôb v súhrne {pocty.get(k)}.")
+        matica += [[*k, DLZKY[s], int(r[s])] for s in DLZKY]
+    poradie = {p: i for i, p in enumerate(ODP_PASMA_DOBA)}
+    pohl_poradie = {"spolu": 0, "muzi": 1, "zeny": 2}
+    suhrn.sort(key=lambda x: (x[0], pohl_poradie[x[1]], poradie[x[2]]))
+    matica.sort(key=lambda x: (x[0], pohl_poradie[x[1]], poradie[x[2]]))
+    return {"Web_doba_odp": suhrn, "Web_doba_odp_matica": matica}
+
+
+def prevod_boxplotov(wb) -> dict[str, list[list]]:
+    """Percentily dôchodku po rokoch veku → Web_box_vek so zaokrúhlením a dôvernosťou.
+
+    Vstup:  wb — zošit exportu (Boxploty_percentily_vek)
+    Výstup: {"Web_box_vek": [[rok, dochodok, vek, pocet, priemer, p05 … p95], …]}
+    Dôvernosť: priemer sa vymaže pri < 10 osobách, percentily pri < 50 osobách
+            (v dodanom hárku sú vyplnené aj pri menších skupinách).
+    Kontroly: druh dôchodku zo zoznamu BOX_DOCHODOK, percentily vzostupne.
+    Príklad: prevod_boxplotov(wb)["Web_box_vek"][0] → [2024, "sd_vsetci", 55, 5, None, …]
+    """
+    if "Boxploty_percentily_vek" not in wb.sheetnames:
+        return {}
+    out, vymazane = [], 0
+    for r in riadky(wb, "Boxploty_percentily_vek"):
+        doch = BOX_DOCHODOK.get(r["typ_dochodku"])
+        if doch is None:
+            chyba("Boxploty_percentily_vek", r, "neznámy druh dôchodku")
+        n = int(r["pocet"] or 0)
+        pct = [_r(r[k], 2) for k in PCT7]
+        if any(v is not None for v in pct) and n < 50:
+            pct, vymazane = [None] * len(PCT7), vymazane + 1
+        if any(a > b for a, b in zip(pct, pct[1:]) if a is not None and b is not None):
+            chyba("Boxploty_percentily_vek", r, "percentily nie sú vzostupne")
+        out.append([r["rok"], doch, int(r["vek_cely"]), n, _r(r["priemer"], 2) if n >= 10 else None, *pct])
+    poradie = {d: i for i, d in enumerate(BOX_DOCHODOK.values())}
+    out.sort(key=lambda x: (x[0], poradie[x[1]], x[2]))
+    print(f"  boxploty: percentily vymazané v {vymazane} riadkoch s menej než 50 osobami")
+    return {"Web_box_vek": out}
+
+
 def main(src: Path) -> None:
     """Skontroluje export a zapíše výťah.
 
@@ -331,6 +567,16 @@ def main(src: Path) -> None:
         for r in wb[harok].iter_rows(values_only=True):
             if any(v is not None for v in r):
                 ws.append(list(r[:len(stlpce)]))
+    # Hárky v tvare autorky (DODANE) → hárky s kódmi; vlastný hárok podľa zadania má prednosť.
+    odvodene = {**prevod_dozitia(wb), **prevod_doby(wb), **prevod_boxplotov(wb)}
+    uspora = prevod_uspory(wb)
+    if uspora is not None and "Web_uspora_pilier2_mesacne" not in wb.sheetnames:
+        odvodene = {"Web_uspora_pilier2_mesacne": uspora, **odvodene}
+    for harok, rows in odvodene.items():
+        ws = out.create_sheet(harok)
+        ws.append(HARKY_DOPLNOK.get(harok) or HARKY_ODVODENE[harok])
+        for r in rows:
+            ws.append(r)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out.save(OUT)
     print(f"{OUT.relative_to(ROOT)} — {OUT.stat().st_size // 1024} KB")
