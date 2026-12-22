@@ -9279,7 +9279,7 @@
       },
       "note": [
         "Čo je v čísle — koľko rokov by 65-ročný poberateľ ešte poberal starobný dôchodok, keby v každom veku odchádzal tak často ako dnešní poberatelia v jeho decile (obdoba strednej dĺžky života). Počíta sa do 100 rokov, ďalšie roky sa nepripočítavajú.",
-        "Decil dôchodku — desatina poberateľov starobného dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie). Ľudia s krátením za II. pilier, s výsluhovým alebo cudzinovým dôchodkom majú zo Sociálnej poisťovne menej, než je ich príjem, a sú preto v nižších deciloch.",
+        "Decil dôchodku — desatina poberateľov starobného dôchodku bez výsluhového a cudzinového dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie).",
         "Chýbajúce stĺpce — pri mužoch v najnižších decilech a pri ženách v najvyššom decile je v najvyššom veku málo ľudí; krivka prežívania tam nie je úplná a odhad sa neuvádza.",
         "Spolu verzus muži a ženy — vo vyšších deciloch je viac mužov, ktorí žijú kratšie; rozdiel medzi decilmi je preto v rámci jedného pohlavia väčší než pri oboch spolu.",
         "Odchod nie je to isté ako úmrtie — starobný dôchodok zanikne takmer vždy úmrtím, ale dáta nemajú dátum úmrtia; odchod je posledný mesiac výplaty.",
@@ -9430,7 +9430,7 @@
       "note": [
         "Ako čítať — krivka začína pri 65 rokoch na 100 % a klesá podľa toho, koľko poberateľov v každom veku odchádza. Je to prierezový odhad (ako úmrtnostná tabuľka), nie sledovanie jedného ročníka.",
         "Tri decily — najnižší (D1), stredný (D5) a najvyšší (D10); všetkých desať je v tabuľke. Krivka končí tam, kde je v decile príliš málo ľudí.",
-        "Decil dôchodku — desatina poberateľov starobného dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie). Ľudia s krátením za II. pilier, s výsluhovým alebo cudzinovým dôchodkom majú zo Sociálnej poisťovne menej, než je ich príjem, a sú preto v nižších deciloch.",
+        "Decil dôchodku — desatina poberateľov starobného dôchodku bez výsluhového a cudzinového dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie).",
         "Odchod nie je to isté ako úmrtie — starobný dôchodok zanikne takmer vždy úmrtím, ale dáta nemajú dátum úmrtia; odchod je posledný mesiac výplaty."
       ]
     },
@@ -9544,7 +9544,7 @@
       "note": [
         "Ako čítať — bunka je percento poberateľov danej vekovej skupiny a decilu, ktorým starobný dôchodok za rok zanikol. Z týchto mier sú krivky prežívania a odhad rokov poberania vyššie.",
         "Vynechané skupiny — vek 55 – 59 rokov a muži vo veku 60 – 62 rokov: na decil tam pripadá menej než 10 odchodov a miera by bola náhodná.",
-        "Decil dôchodku — desatina poberateľov starobného dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie). Ľudia s krátením za II. pilier, s výsluhovým alebo cudzinovým dôchodkom majú zo Sociálnej poisťovne menej, než je ich príjem, a sú preto v nižších deciloch.",
+        "Decil dôchodku — desatina poberateľov starobného dôchodku bez výsluhového a cudzinového dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie).",
         "Odchod nie je to isté ako úmrtie — starobný dôchodok zanikne takmer vždy úmrtím, ale dáta nemajú dátum úmrtia; odchod je posledný mesiac výplaty.",
         "Súvislosť, nie príčina — vyšší dôchodok má človek s dlhšou a lepšie platenou kariérou, a tá súvisí so vzdelaním, povolaním a zdravím. Graf neukazuje, že by vyšší dôchodok sám predlžoval život."
       ]

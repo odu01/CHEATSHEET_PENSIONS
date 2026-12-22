@@ -1377,7 +1377,7 @@
       },
       "note": [
         "What the number is — how many more years a 65-year-old recipient would draw an old-age pension if at every age they left as often as today's recipients in their decile (akin to life expectancy). Counted up to age 100; later years are not added.",
-        "Pension decile — one tenth of old-age pensioners by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest). People with a second-pillar reduction, a service pension or a pension from abroad receive less from the Social Insurance Agency than their income and therefore sit in lower deciles.",
+        "Pension decile — one tenth of old-age pensioners without a service pension or a pension from abroad, by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest).",
         "Missing bars — among men in the lowest deciles and women in the top decile there are few people at the oldest ages; the survival curve is incomplete there and no estimate is shown.",
         "Total versus men and women — the higher deciles contain more men, who live shorter lives; the gap between deciles is therefore larger within one sex than for both together.",
         "Exit is not the same as death — an old-age pension almost always ends through death, but the data have no date of death; exit is the last month of payment.",
@@ -1410,7 +1410,7 @@
       "note": [
         "How to read — the curve starts at 100% at age 65 and falls according to how many recipients leave at each age. It is a cross-sectional estimate (like a life table), not the follow-up of one cohort.",
         "Three deciles — bottom (D1), middle (D5) and top (D10); all ten are in the table. A curve ends where there are too few people in the decile.",
-        "Pension decile — one tenth of old-age pensioners by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest). People with a second-pillar reduction, a service pension or a pension from abroad receive less from the Social Insurance Agency than their income and therefore sit in lower deciles.",
+        "Pension decile — one tenth of old-age pensioners without a service pension or a pension from abroad, by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest).",
         "Exit is not the same as death — an old-age pension almost always ends through death, but the data have no date of death; exit is the last month of payment."
       ]
     },
@@ -1440,7 +1440,7 @@
       "note": [
         "How to read — each cell is the percentage of recipients of the given age group and decile whose old-age pension ended within a year. The survival curves and the estimate of years of receipt above are built from these rates.",
         "Omitted groups — ages 55 – 59 and men aged 60 – 62: there are fewer than 10 exits per decile, and the rate would be random.",
-        "Pension decile — one tenth of old-age pensioners by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest). People with a second-pillar reduction, a service pension or a pension from abroad receive less from the Social Insurance Agency than their income and therefore sit in lower deciles.",
+        "Pension decile — one tenth of old-age pensioners without a service pension or a pension from abroad, by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest).",
         "Exit is not the same as death — an old-age pension almost always ends through death, but the data have no date of death; exit is the last month of payment.",
         "Association, not cause — a higher pension reflects a longer and better-paid career, which goes with education, occupation and health. The chart does not show that a higher pension itself extends life."
       ]
