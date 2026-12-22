@@ -1653,6 +1653,10 @@
           "type": "year",
           "label": "Rok"
         },
+        "obdobie_odchodov": {
+          "type": "string",
+          "label": "Rok odchodu (neúplný rok s mesiacmi)"
+        },
         "vek": {
           "type": "int",
           "label": "Vek (celé roky)"
@@ -7730,248 +7734,14 @@
     "odchody_vek": {
       "type": "line",
       "title": "V akom veku poberatelia odchádzajú zo starobného dôchodku",
-      "subtitle": "Miera odchodu s vekom rýchlo rastie: v roku {y} odišli v 65 rokoch {m65} mužov a {z65} žien, v 80 rokoch {m80} a {z80}, v 90 rokoch {m90} a {z90}. Muži odchádzajú v každom veku častejšie ako ženy.",
-      "values": {
-        "y": {
-          "transform": [
-            {
-              "kind": "filter",
-              "where": {
-                "druh": "Starobný",
-                "rok": {
-                  "lte": 2025
-                },
-                "vek": {
-                  "gte": 63,
-                  "lte": 95
-                }
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "miera_pct",
-              "expr": "100 * o / (s + o)",
-              "vars": {
-                "o": "odchody",
-                "s": "pocet"
-              }
-            }
-          ],
-          "column": "rok",
-          "agg": "max",
-          "fmt": "year"
-        },
-        "m65": {
-          "transform": [
-            {
-              "kind": "filter",
-              "where": {
-                "druh": "Starobný",
-                "rok": {
-                  "lte": 2025
-                },
-                "vek": {
-                  "gte": 63,
-                  "lte": 95
-                }
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "miera_pct",
-              "expr": "100 * o / (s + o)",
-              "vars": {
-                "o": "odchody",
-                "s": "pocet"
-              }
-            }
-          ],
-          "where": {
-            "rok": "last",
-            "vek": 65,
-            "pohlavie": "Muži"
-          },
-          "column": "miera_pct",
-          "fmt": "pct",
-          "decimals": 1
-        },
-        "z65": {
-          "transform": [
-            {
-              "kind": "filter",
-              "where": {
-                "druh": "Starobný",
-                "rok": {
-                  "lte": 2025
-                },
-                "vek": {
-                  "gte": 63,
-                  "lte": 95
-                }
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "miera_pct",
-              "expr": "100 * o / (s + o)",
-              "vars": {
-                "o": "odchody",
-                "s": "pocet"
-              }
-            }
-          ],
-          "where": {
-            "rok": "last",
-            "vek": 65,
-            "pohlavie": "Ženy"
-          },
-          "column": "miera_pct",
-          "fmt": "pct",
-          "decimals": 1
-        },
-        "m80": {
-          "transform": [
-            {
-              "kind": "filter",
-              "where": {
-                "druh": "Starobný",
-                "rok": {
-                  "lte": 2025
-                },
-                "vek": {
-                  "gte": 63,
-                  "lte": 95
-                }
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "miera_pct",
-              "expr": "100 * o / (s + o)",
-              "vars": {
-                "o": "odchody",
-                "s": "pocet"
-              }
-            }
-          ],
-          "where": {
-            "rok": "last",
-            "vek": 80,
-            "pohlavie": "Muži"
-          },
-          "column": "miera_pct",
-          "fmt": "pct",
-          "decimals": 1
-        },
-        "z80": {
-          "transform": [
-            {
-              "kind": "filter",
-              "where": {
-                "druh": "Starobný",
-                "rok": {
-                  "lte": 2025
-                },
-                "vek": {
-                  "gte": 63,
-                  "lte": 95
-                }
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "miera_pct",
-              "expr": "100 * o / (s + o)",
-              "vars": {
-                "o": "odchody",
-                "s": "pocet"
-              }
-            }
-          ],
-          "where": {
-            "rok": "last",
-            "vek": 80,
-            "pohlavie": "Ženy"
-          },
-          "column": "miera_pct",
-          "fmt": "pct",
-          "decimals": 1
-        },
-        "m90": {
-          "transform": [
-            {
-              "kind": "filter",
-              "where": {
-                "druh": "Starobný",
-                "rok": {
-                  "lte": 2025
-                },
-                "vek": {
-                  "gte": 63,
-                  "lte": 95
-                }
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "miera_pct",
-              "expr": "100 * o / (s + o)",
-              "vars": {
-                "o": "odchody",
-                "s": "pocet"
-              }
-            }
-          ],
-          "where": {
-            "rok": "last",
-            "vek": 90,
-            "pohlavie": "Muži"
-          },
-          "column": "miera_pct",
-          "fmt": "pct",
-          "decimals": 1
-        },
-        "z90": {
-          "transform": [
-            {
-              "kind": "filter",
-              "where": {
-                "druh": "Starobný",
-                "rok": {
-                  "lte": 2025
-                },
-                "vek": {
-                  "gte": 63,
-                  "lte": 95
-                }
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "miera_pct",
-              "expr": "100 * o / (s + o)",
-              "vars": {
-                "o": "odchody",
-                "s": "pocet"
-              }
-            }
-          ],
-          "where": {
-            "rok": "last",
-            "vek": 90,
-            "pohlavie": "Ženy"
-          },
-          "column": "miera_pct",
-          "fmt": "pct",
-          "decimals": 1
-        }
-      },
+      "subtitle": "Muži odchádzajú v každom veku častejšie ako ženy.",
       "dataset": "rrz_vek_druh",
       "x": "vek",
       "y": "miera_pct",
       "series": "pohlavie",
-      "frame": "rok",
+      "frame": "obdobie_odchodov",
       "frameLabel": "Rok",
+      "frameMark": false,
       "unit": "%",
       "decimals": 1,
       "xLabel": "Vek",
@@ -7983,9 +7753,6 @@
           "kind": "filter",
           "where": {
             "druh": "Starobný",
-            "rok": {
-              "lte": 2025
-            },
             "vek": {
               "gte": 63,
               "lte": 95
@@ -8003,7 +7770,7 @@
         }
       ],
       "tableColumns": [
-        "rok",
+        "obdobie_odchodov",
         "vek",
         "pohlavie",
         "pocet",
@@ -8011,7 +7778,7 @@
         "miera_pct"
       ],
       "labels": {
-        "rok": "Rok",
+        "obdobie_odchodov": "Rok",
         "vek": "Vek",
         "pohlavie": "Pohlavie",
         "pocet": "Poberatelia k stavu",
@@ -8019,9 +7786,9 @@
         "miera_pct": "Miera odchodu (%)"
       },
       "note": [
-        "Miera odchodu — odchody počas roka delené súčtom poberateľov k decembru a odchodov; odchody sú najmä úmrtia.",
-        "Obmedzenia — nejde o úmrtnostné tabuľky: menovateľ nezohľadňuje, koľko mesiacov bol kto v roku poberateľom (noví poberatelia vstupujú počas roka), a odchod môže byť aj z iného dôvodu než úmrtie. Graf končí pri 95 rokoch; nad nimi je poberateľov málo a miera skáče z roka na rok.",
-        "Roky — 2024 a 2025; rok 2026 je zatiaľ len január – september a s celými rokmi sa nedá porovnať."
+        "Miera odchodu — odchody počas roka delené súčtom poberateľov k poslednému mesiacu roka a odchodov; odchody sú najmä úmrtia.",
+        "Obmedzenia — odchod môže byť aj z iného dôvodu než úmrtie. Graf končí pri 95 rokoch; nad nimi je poberateľov málo a miera skáče z roka na rok.",
+        "Rok 2026 nie je celý — odchody sú len za mesiace uvedené pri roku, preto je miera nižšia než za celý rok a s rokmi 2024 a 2025 sa nedá priamo porovnať."
       ],
       "frameAfterTransform": true
     },

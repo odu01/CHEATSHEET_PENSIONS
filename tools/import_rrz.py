@@ -1604,23 +1604,32 @@ def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str, mzda_rok: 
               ["rok", "stav", "dochodok", "krivka", "prijem_eur", "kum_podiel_pct"], kum)
 
 
-def web_vek(web) -> None:
+def web_vek(web, det) -> None:
     """Poberatelia podľa veku, druhu a pohlavia k stavu a odchody počas roka → rrz_vek_druh.csv.
 
     Report (Pocet_pober_podla_veku_druhu) ráta všetkých, ktorí dávku v roku poberali,
     aj tých, čo počas roka odišli (najmä zomreli). Web ukazuje stav k poslednému mesiacu
-    roka; odchody sú samostatný stĺpec.
+    roka; odchody sú samostatný stĺpec. `obdobie_odchodov` je popis snímky grafu odchodov:
+    neúplný rok nesie mesiace so známymi odchodmi („2026 (I. – VIII.)“).
 
-    Vstup:  web — výťah exportu (Web_vek_stav_odchody)
-    Výstup: žiadny; CSV rok × vek × druh × pohlavie → počet k stavu, odchody počas roka
-    Príklad: 2025, 85 rokov, Starobný, Ženy → stav a počet odchodov
+    Vstup:  web — výťah exportu (Web_vek_stav_odchody); det — výťah reportu
+            (Pocet_exitov_SD_mesacne: mesiace so známymi odchodmi)
+    Výstup: žiadny; CSV rok × vek × druh × pohlavie → obdobie odchodov, počet k stavu,
+            odchody počas roka
+    Príklad: 2025, 85 rokov, Starobný, Ženy → „2025“, stav a počet odchodov
     """
     poradie = {d: i for i, d in enumerate(WEB_DRUH.values())}
-    out = [[v["rok"], v["vek"], WEB_DRUH[v["druh"]], WEB_POHLAVIE[v["pohlavie"]],
+    obdobie = obdobie_odchodov(det)
+    V = web_riadky(web, "Web_vek_stav_odchody")
+    chyba = sorted({v["rok"] for v in V} - set(obdobie))
+    if chyba:
+        sys.exit(f"Web_vek_stav_odchody: roky {chyba} nie sú v Pocet_exitov_SD_mesacne.")
+    out = [[v["rok"], obdobie[v["rok"]], v["vek"], WEB_DRUH[v["druh"]], WEB_POHLAVIE[v["pohlavie"]],
             v["pocet_stav"], v["pocet_odchody"]]
-           for v in web_riadky(web, "Web_vek_stav_odchody") if v["pocet_spolu"]]
-    out.sort(key=lambda x: (x[0], x[1], poradie[x[2]], x[3]))
-    write_csv("rrz_vek_druh.csv", ["rok", "vek", "druh", "pohlavie", "pocet", "odchody"], out)
+           for v in V if v["pocet_spolu"]]
+    out.sort(key=lambda x: (x[0], x[2], poradie[x[3]], x[4]))
+    write_csv("rrz_vek_druh.csv", ["rok", "obdobie_odchodov", "vek", "druh", "pohlavie", "pocet", "odchody"],
+              out)
 
 
 def web_novopriznani_priemer(web, mzda: dict) -> None:
@@ -1825,7 +1834,7 @@ def main() -> None:
     doba_histogram(det)
     odp(det, web)
     znizenie_pilier2(det)
-    web_vek(web)
+    web_vek(web, det)
     web_dozitie(web)
     web_doba_odp(web, det)
     web_box_vek(web, druhy_vyvoj, mzda)

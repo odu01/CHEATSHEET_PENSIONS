@@ -1245,17 +1245,17 @@
     },
     "odchody_vek": {
       "title": "At what age recipients exit the old-age pension",
-      "subtitle": "The exit rate rises fast with age: in {y}, {m65} of men and {z65} of women aged 65 left, {m80} and {z80} at 80, {m90} and {z90} at 90. Men leave more often than women at every age.",
+      "subtitle": "Men leave more often than women at every age.",
       "xLabel": "Age",
       "yLabel": "% of recipients of a given age who exited during the year",
       "frameLabel": "Year",
       "note": [
-        "Exit rate — exits during the year divided by the sum of recipients as of December and exits; exits are mostly deaths.",
-        "Limitations — these are not life tables: the denominator does not reflect how many months each person was a recipient during the year (new recipients enter during the year), and an exit may be for a reason other than death. The chart ends at age 95; above that there are few recipients and the rate jumps from year to year.",
-        "Years — 2024 and 2025; 2026 so far covers only January – September and cannot be compared with full years."
+        "Exit rate — exits during the year divided by the sum of recipients in the last month of the year and exits; exits are mostly deaths.",
+        "Limitations — an exit may be for a reason other than death. The chart ends at age 95; above that there are few recipients and the rate jumps from year to year.",
+        "2026 is not a full year — exits cover only the months shown with the year, so the rate is lower than for a full year and cannot be compared directly with 2024 and 2025."
       ],
       "labels": {
-        "rok": "Year",
+        "obdobie_odchodov": "Year",
         "vek": "Age",
         "pohlavie": "Sex",
         "pocet": "Recipients (stock)",
@@ -2390,6 +2390,9 @@
         },
         "odchody": {
           "label": "Exits during the year"
+        },
+        "obdobie_odchodov": {
+          "label": "Year of exit (incomplete year with months)"
         }
       }
     },
