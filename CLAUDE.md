@@ -80,6 +80,10 @@ je ADSS (`data/vstup/README.md`), poznámka ho neopakuje.
 
 ## Pasce, ktoré už raz stáli čas
 
+- Report uložený Statou bez otvorenia v Exceli nesie v hárkoch `cheatsheet-*` **staré
+  výsledky vzorcov** (12/2026: dĺžka poberania). `extract_rrz_sheets.py` berie priame
+  odkazy (`=Harok!K2`) zo zdrojovej bunky a vypíše rozdiel; zložené vzorce prepočítať
+  nevie — keď napíše POZOR, report treba otvoriť v Exceli, uložiť a výťah spustiť znova.
 - Stĺpec s rokom musí mať `"type": "year"`. Ako string z neho bude ordinálna os
   s 55 značkami cez seba a Plot nakreslí do grafu ⚠.
 - Výška karty je `size` (`s`/`m`/`l`/`xl`/`xxl`). Polomer bubliny je `radius`.
@@ -152,8 +156,10 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   Doplnkový export (`docs/STATA_EXPORT_DOPLNOK.md`) prišiel 12/2026 čiastočne a v tvare
   autorky: výťah ho cez `DODANE` prevedie na `Web_uspora_pilier2_mesacne`,
   `Web_dozitie_decil`, `Web_prezitie_decil`, `Web_riziko_decil` (riziko len pri ≥ 10
-  odchodoch na decil), `Web_doba_odp(_matica)` a `Web_box_vek` (percentily po rokoch veku;
-  PSD, INV a VD za všetkých poberateľov). Hárok podľa zadania má prednosť.
+  odchodoch na decil), `Web_doba_odp(_matica)` a `Web_box_vek` (percentily po rokoch veku pre všetkých deväť
+  hodnôt filtra na stránke Rozptyl; druhy v reálnom vymedzení ako vo `Web_percentily`, len
+  celkový príjem je bez výsluhového a cudzinového, kým vo `Web_percentily` za všetkých SD —
+  kód `celkovy_bez_vc`, stĺpec `vymedzenie`). Hárok podľa zadania má prednosť.
 - Úspora za II. pilier za neúplný rok = úspora I. – m × pomer celoročnej úspory
   predošlého roka k jej časti I. – m. Pomer import počíta z hárku
   `Web_uspora_pilier2_mesacne` zvlášť pre SD a PSD (2026: 1,378 a 1,28; súčet mesiacov

@@ -2335,7 +2335,7 @@
       "unit": "EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Percentily mesačnej sumy dôchodku po krátení pri súbehu v každom roku veku k mesiacu stavu. Starobný dôchodok za všetkých poberateľov a v reálnom vymedzení a celkový dôchodkový príjem; predčasný, invalidné a vdovský dôchodok za všetkých poberateľov vrátane krátených pri súbehu (stĺpec Vymedzenie). Priemer len pri aspoň 10, percentily pri aspoň 50 osobách.",
+      "note": "Percentily mesačnej sumy dôchodku po krátení pri súbehu v každom roku veku k mesiacu stavu. Starobný dôchodok v troch definíciách (všetci poberatelia, reálne, sólo), ostatné druhy v reálnom vymedzení a celkový dôchodkový príjem bez poberateľov s výsluhovým a cudzinovým dôchodkom (stĺpec Vymedzenie). Pri sirotskom dôchodku je počet počtom záznamov, nie sirôt. Priemer len pri aspoň 10, percentily pri aspoň 50 osobách.",
       "columns": {
         "rok": {
           "type": "year",
@@ -5129,7 +5129,7 @@
         "pocet": "Počet poberateľov"
       },
       "note": [
-        "Po vekových skupinách — percentily po jednotlivých rokoch veku zatiaľ nie sú pre sólo poberateľov a sirotský dôchodok.",
+        "Po vekových skupinách — graf sa ukáže, len keď percentily po jednotlivých rokoch veku pre zvolený dôchodok nie sú.",
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: report nedáva údaje jednotlivcov."
       ],
@@ -6906,7 +6906,7 @@
     "doba_histogram": {
       "type": "mountain",
       "title": "Po koľkých rokoch poberania starobný dôchodok zanikol",
-      "subtitle": "Muži, ktorým dôchodok v roku {y} zanikol, ho poberali najčastejšie 10 – 19 rokov a takmer štvrtina menej než 10 rokov; ženy najčastejšie 33 – 35 rokov a takmer polovica ({w30}) aspoň 30 rokov. Vrchol žien sa každý rok posunie o rok ({y0}: {p0}, {y}: {p1} rokov) — odchádzajú ženy, ktoré išli do dôchodku v roku {r}.",
+      "subtitle": "Muži, ktorým dôchodok v roku {y} zanikol, ho poberali najčastejšie 10 – 19 rokov a {m10} menej než 10 rokov; ženy najčastejšie 33 – 35 rokov a takmer polovica ({w30}) aspoň 30 rokov. Vrchol žien sa každý rok posunie o rok ({y0}: {p0}, {y}: {p1} rokov) — odchádzajú ženy, ktoré išli do dôchodku v roku {r}.",
       "values": {
         "y": {
           "column": "rok",
@@ -6936,6 +6936,32 @@
         },
         "w30": {
           "expr": "wa / wt * 100",
+          "fmt": "pct",
+          "decimals": 1
+        },
+        "ma": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Muži",
+            "roky_poberania": {
+              "lte": 9
+            }
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "hidden": true
+        },
+        "mt": {
+          "where": {
+            "rok": "last",
+            "pohlavie": "Muži"
+          },
+          "column": "pocet",
+          "agg": "sum",
+          "hidden": true
+        },
+        "m10": {
+          "expr": "ma / mt * 100",
           "fmt": "pct",
           "decimals": 1
         },
@@ -9545,7 +9571,7 @@
     "box_vek1": {
       "type": "boxplot",
       "title": "Výška dôchodku v každom roku veku",
-      "subtitle": "Medián celkového dôchodkového príjmu bol v roku {y} pri 70-ročných {c70} a pri 90-ročných {c90}, hoci samotný starobný dôchodok tých istých ľudí s vekom klesá ({s70} a {s90}): starším ho čoraz častejšie dopĺňa vdovský alebo vdovecký dôchodok.",
+      "subtitle": "Medián celkového dôchodkového príjmu bol v roku {y} pri 70-ročných {c70} a pri 90-ročných {c90}, hoci samotný starobný dôchodok s vekom klesá ({s70} a {s90}): starším ho čoraz častejšie dopĺňa vdovský alebo vdovecký dôchodok.",
       "values": {
         "y": {
           "column": "rok",
@@ -9785,8 +9811,7 @@
       "note": [
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil; 10. a 90. percentil sú v tabuľke.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: dáta jednotlivcov sa nezverejňujú.",
-        "Predčasný, invalidné a vdovský — po rokoch veku za všetkých poberateľov vrátane krátených pri súbehu, kým graf mužov a žien vedľa je v reálnom vymedzení (stĺpec Vymedzenie v tabuľke). Pri vdovskom je rozdiel veľký: väčšina vdov a vdovcov poberá vdovský dôchodok krátený na polovicu popri vlastnom starobnom, preto medián okolo dôchodkového veku spadne zhruba na polovicu.",
-        "Sólo poberatelia a sirotský dôchodok — po rokoch veku zatiaľ nie sú; filter pri nich ukáže percentily po vekových skupinách.",
+        "Vymedzenie — rovnaké ako v grafe mužov a žien vedľa: predčasný, invalidné, vdovský a sirotský dôchodok v reálnom vymedzení (nekrátené pri súbehu, bez výsluhového a cudzinového dôchodku). Výnimkou je celkový dôchodkový príjem — tu bez poberateľov s výsluhovým a cudzinovým dôchodkom, v grafe mužov a žien za všetkých poberateľov starobného dôchodku. Vymedzenie je aj v tabuľke.",
         "Chýbajúce roky veku — percentily sa ukazujú len pri aspoň 50 poberateľoch; preto má predčasný dôchodok len niekoľko krabíc a starobný pred dôchodkovým vekom takmer žiadne."
       ],
       "fallback": "box_vek",

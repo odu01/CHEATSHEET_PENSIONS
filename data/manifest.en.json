@@ -226,7 +226,8 @@
     "Predčasný — všetci poberatelia": "Early old-age — all recipients",
     "Invalidný do 70 % — všetci poberatelia": "Disability up to 70% — all recipients",
     "Invalidný nad 70 % — všetci poberatelia": "Disability over 70% — all recipients",
-    "Vdovský/vdovecký — všetci poberatelia": "Widow's/widower's — all recipients"
+    "Vdovský/vdovecký — všetci poberatelia": "Widow's/widower's — all recipients",
+    "Bez výsluhového a cudzinového": "Excl. service and foreign pensions"
   },
   "pages": {
     "prehlad": {
@@ -816,7 +817,7 @@
       "yLabel": "EUR per month",
       "frameLabel": "Year",
       "note": [
-        "By age group — percentiles by single year of age are not yet available for solo recipients and the orphan's pension.",
+        "By age group — this chart appears only when percentiles by single year of age are not available for the selected pension.",
         "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles.",
         "Whiskers — percentiles, not Tukey's 1.5 × IQR: the report does not provide individual-level data."
       ],
@@ -1033,7 +1034,7 @@
     },
     "doba_histogram": {
       "title": "After how many years of receipt old-age pensions ended",
-      "subtitle": "Men whose pension ended in {y} had most often drawn it for 10 – 19 years and almost a quarter for less than 10 years; women most often for 33 – 35 years, and almost half ({w30}) for at least 30 years. The women's peak moves by one year every year ({y0}: {p0}, {y}: {p1} years) — the women leaving are those who retired in {r}.",
+      "subtitle": "Men whose pension ended in {y} had most often drawn it for 10 – 19 years and {m10} for less than 10 years; women most often for 33 – 35 years, and almost half ({w30}) for at least 30 years. The women's peak moves by one year every year ({y0}: {p0}, {y}: {p1} years) — the women leaving are those who retired in {r}.",
       "xLabel": "Duration of old-age pension receipt (years)",
       "yLabel": "number of exiting recipients",
       "frameLabel": "Year of exit",
@@ -1440,7 +1441,7 @@
     },
     "box_vek1": {
       "title": "Pension amount at each year of age",
-      "subtitle": "The median total pension income in {y} was {c70} at age 70 and {c90} at age 90, although the old-age pension of the same people falls with age ({s70} and {s90}): older people increasingly receive a widow's or widower's pension on top.",
+      "subtitle": "The median total pension income in {y} was {c70} at age 70 and {c90} at age 90, although the old-age pension itself falls with age ({s70} and {s90}): older people increasingly receive a widow's or widower's pension on top.",
       "frameLabel": "Year",
       "xLabel": "Age",
       "yLabel": "EUR per month",
@@ -1477,8 +1478,7 @@
       "note": [
         "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles; the 10th and 90th percentiles are in the table.",
         "Whiskers — percentiles, not Tukey's 1.5 × IQR: individual-level data are not published.",
-        "Early old-age, disability and widow's pensions — by single year of age for all recipients including those reduced for concurrence, while the chart of men and women next to it uses the real definition (column Definition in the table). For the widow's pension the difference is large: most widows and widowers draw a widow's pension cut to half alongside their own old-age pension, so the median drops to roughly half around the retirement age.",
-        "Solo recipients and the orphan's pension — not yet available by single year of age; for them the filter shows percentiles by age group.",
+        "Definition — the same as in the chart of men and women next to it: early old-age, disability, widow's and orphan's pensions in the real definition (not reduced for concurrence, without a service or foreign pension). The exception is total pension income — here excluding recipients of service and foreign pensions, in the chart of men and women for all old-age pensioners. The definition is also in the table.",
         "Missing ages — percentiles are shown only for at least 50 recipients; the early old-age pension therefore has only a few boxes and the old-age pension hardly any before the statutory retirement age."
       ]
     },
@@ -2754,7 +2754,7 @@
       "label": "Pension amount by single year of age — percentiles",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Percentiles of the monthly pension after the reduction for concurrent pensions at each year of age in the reference month. Old-age pension for all recipients and in the real definition, and total pension income; early old-age, disability and widow's pensions for all recipients including those reduced for concurrence (column Definition). Mean only for at least 10, percentiles for at least 50 persons.",
+      "note": "Percentiles of the monthly pension after the reduction for concurrent pensions at each year of age in the reference month. Old-age pension in three definitions (all recipients, real, solo), other types in the real definition and total pension income excluding recipients of service and foreign pensions (column Definition). For the orphan's pension the count is the number of records, not orphans. Mean only for at least 10, percentiles for at least 50 persons.",
       "columns": {
         "rok": {
           "label": "Year (stock 12/2024, 12/2025, 09/2026)"

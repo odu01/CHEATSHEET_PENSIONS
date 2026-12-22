@@ -9,7 +9,7 @@
 > | `Web_uspora_II.pilier` (SD a PSD vedľa seba) | hárok 1 | `Web_uspora_pilier2_mesacne` |
 > | `Prezitie_decil_vek`, `Ocak_dlzka_zivota_decil`, `Riziko_exitu_decil_vekskup` | hárok 3 (decily namiesto kvintilov, bez osobomesiacov) | `Web_prezitie_decil`, `Web_dozitie_decil`, `Web_riziko_decil` |
 > | `Dlzka_SD_ODP_suhrn_exit`, `Dlzka_SD_ODP_matica_exit` | voliteľná matica doba × ODP | `Web_doba_odp`, `Web_doba_odp_matica` |
-> | `Boxploty_percentily_vek` (bez pohlavia, PSD/INV/VD za všetkých poberateľov) | hárok 6 čiastočne | `Web_box_vek` |
+> | `Boxploty_percentily_vek` (bez pohlavia; druhy reálne, celkový príjem bez výsluhového a cudzinového) | hárok 6 čiastočne | `Web_box_vek` |
 >
 > **Nedodané:** hárok 2 `Web_dozitie` (úmrtnostná tabuľka podľa pásma ODP), hárky 4 a 5
 > (odchod do dôchodku voči dôchodkovému veku), hárok 6 podľa pohlavia a hárok 7

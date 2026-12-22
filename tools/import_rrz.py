@@ -1737,47 +1737,51 @@ def web_doba_odp(web, det) -> None:
                for v in matica])
 
 
-# Názvy sedia na hodnoty filtra Dôchodok na stránke Rozptyl. Predčasný, invalidné
-# a vdovský sú v exporte po rokoch veku len za všetkých poberateľov (aj krátených pri
-# súbehu) — nesie to stĺpec `vymedzenie`, lebo filter ich inak volá ako reálne.
-BOX_DOCHODOK = {"celkovy": "Celkový dôchodkový príjem", "sd_vsetci": "Starobný — všetci poberatelia",
-                "sd_realny": "Starobný — reálny", "psd_vsetci": "Predčasný",
-                "inv_do70_vsetci": "Invalidný do 70 %", "inv_nad70_vsetci": "Invalidný nad 70 %",
-                "vd_vsetci": "Vdovský/vdovecký"}
-BOX_VYMEDZENIE = {"sd_realny": "Reálne"}
+# Názvy sedia na hodnoty filtra Dôchodok na stránke Rozptyl. Druhy sú v rovnakom vymedzení
+# ako vo Web_percentily (graf mužov a žien) okrem celkového príjmu: ten je po rokoch veku
+# bez poberateľov s výsluhovým a cudzinovým dôchodkom, vo Web_percentily za všetkých
+# poberateľov SD — nesie to stĺpec `vymedzenie`.
+BOX_DOCHODOK = {"celkovy_bez_vc": "Celkový dôchodkový príjem",
+                "sd_vsetci": "Starobný — všetci poberatelia", "sd_realny": "Starobný — reálny",
+                "sd_solo": "Starobný — sólo", "psd": "Predčasný",
+                "inv_do70": "Invalidný do 70 %", "inv_nad70": "Invalidný nad 70 %",
+                "vd": "Vdovský/vdovecký", "sir": "Sirotský"}
+BOX_VYMEDZENIE = {"celkovy_bez_vc": "Bez výsluhového a cudzinového", "sd_vsetci": "Všetci poberatelia",
+                  "sd_solo": "Sólo poberatelia"}
 PCT7 = ["p05", "p10", "p25", "p50", "p75", "p90", "p95"]
 
 
-def web_box_vek(web, druhy_vyvoj: list, mzda: dict) -> None:
+def web_box_vek(web, mzda: dict) -> None:
     """Percentily dôchodku po rokoch veku → rrz_box_vek.csv.
 
-    Vstup:  web — výťah exportu (Web_box_vek); druhy_vyvoj — riadky rrz_davky_druh_vyvoj;
-            mzda — priemerná mzda podľa roka (priemerna_mzda) na prepínač % mzdy
+    Vstup:  web — výťah exportu (Web_box_vek, Web_percentily na kontrolu); mzda — priemerná
+            mzda podľa roka (priemerna_mzda) na prepínač % mzdy
     Výstup: žiadny; CSV rok × dôchodok × vek → vymedzenie, počet, priemer, p05 … p95 (prázdne pri
             menej než 10 resp. 50 osobách — urobil výťah) a priemerná mzda roka
-    Kontrola: súčet počtov cez vek sa rovná počtu poberateľov druhu v reporte (predčasný,
-            invalidné a vdovský v definícii „Všetci poberatelia“) až na osoby mimo vekov
-            hárku (nad 100 rokov, pri invalidných mimo 18 – 80) — najviac 0,1 %.
+    Kontrola: súčet počtov cez vek sa rovná počtu toho istého druhu vo Web_percentily (riadok
+            spolu) až na osoby mimo vekov hárku (nad 100 rokov, pri invalidných mimo 18 – 80) —
+            najviac 0,1 %. Celkový príjem bez výsluhového a cudzinového vo Web_percentily nie je:
+            jeho počet musí ležať medzi starobným reálnym a starobným za všetkých.
     Príklad: 2026, Starobný — reálny, 70 rokov → p05 … p95
     """
     rows = web_harok(web, "Web_box_vek")
-    kontrola = {"celkovy": ("Starobný dôchodok", "Všetci poberatelia"),
-                "sd_vsetci": ("Starobný dôchodok", "Všetci poberatelia"),
-                "sd_realny": ("Starobný dôchodok", "Nekrátené bez iného dôchodku"),
-                "psd_vsetci": ("Predčasný dôchodok", "Všetci poberatelia"),
-                "inv_do70_vsetci": ("Invalidný dôchodok do 70 %", "Všetci poberatelia"),
-                "inv_nad70_vsetci": ("Invalidný dôchodok nad 70 %", "Všetci poberatelia"),
-                "vd_vsetci": ("Vdovský/vdovecký dôchodok", "Všetci poberatelia")}
-    report = {(int(d[0]), d[1], d[2]): d[3] for d in druhy_vyvoj}
+    ref = {(p["rok"], p["dochodok"]): p["pocet"] for p in web_riadky(web, "Web_percentily")
+           if p["pohlavie"] == "spolu" and p["vek_skupina"] == "spolu"}
     sucty: dict = {}
     for v in rows:
         if v["dochodok"] not in BOX_DOCHODOK:
             sys.exit(f"Web_box_vek: neznámy dôchodok {v['dochodok']}.")
         sucty[(v["rok"], v["dochodok"])] = sucty.get((v["rok"], v["dochodok"]), 0) + v["pocet"]
     for (rok, doch), n in sucty.items():
-        ref = report.get((rok, *kontrola[doch]))
-        if ref is not None and not 0 <= ref - n <= 0.001 * ref:
-            sys.exit(f"Web_box_vek: {rok} {doch} — súčet cez vek {n} nesedí na počet v reporte {ref}.")
+        if doch == "celkovy_bez_vc":
+            if not ref[(rok, "sd_realny")] <= n <= ref[(rok, "sd_vsetci")]:
+                sys.exit(f"Web_box_vek: {rok} celkový bez výsluhového a cudzinového ({n}) nie je medzi "
+                         f"starobným reálnym a starobným za všetkých.")
+            continue
+        r_ = ref[(rok, doch)]
+        if not 0 <= r_ - n <= 0.001 * r_:
+            sys.exit(f"Web_box_vek: {rok} {doch} — súčet cez vek {n} nesedí na Web_percentily {r_}.")
+    rows.sort(key=lambda v: (v["rok"], list(BOX_DOCHODOK).index(v["dochodok"]), v["vek"]))
     write_csv("rrz_box_vek.csv",
               ["rok", "dochodok", "vymedzenie", "vek", "pocet", "priemer_eur", *PCT7, "mzda_eur"],
               [[v["rok"], BOX_DOCHODOK[v["dochodok"]], BOX_VYMEDZENIE.get(v["dochodok"], "Všetci poberatelia"),
@@ -1837,7 +1841,7 @@ def main() -> None:
     web_vek(web, det)
     web_dozitie(web)
     web_doba_odp(web, det)
-    web_box_vek(web, druhy_vyvoj, mzda)
+    web_box_vek(web, mzda)
     vek_priemer(det)
     kategorie(det)
     primeranost(det, velic, druhy_vyvoj)

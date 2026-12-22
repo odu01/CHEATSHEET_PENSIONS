@@ -108,11 +108,16 @@ DLZKY = {"dlzka_0_4": "0-4", "dlzka_5_14": "5-14", "dlzka_15_19": "15-19", "dlzk
          "dlzka_40_viac": "40+"}
 # Boxploty: v reporte sú predčasný, invalidné a vdovský za všetkých poberateľov (počty
 # sedia na rrz_davky_druh, definícia „Všetci poberatelia“), starobný v troch definíciách.
-BOX_DOCHODOK = {"Starobný dôchodok": "sd_vsetci", "Nekrátený SD bez iných dôchodkov": "sd_realny",
-                "Celkový dôchodkový príjem SD": "celkovy", "Predčasný dôchodok": "psd_vsetci",
-                "Invalidný dôchodok do 70": "inv_do70_vsetci",
-                "Invalidný dôchodok nad 70": "inv_nad70_vsetci",
-                "Vdovský/Vdovecký dôchodok": "vd_vsetci"}
+# Názvy druhov v hárku autorky → kódy ako vo Web_percentily. Druhy okrem starobného sú
+# v reálnom vymedzení (nekrátené pri súbehu, bez výsluhového a cudzinového dôchodku).
+# Celkový príjem je tu len bez výsluhového a cudzinového (celkovy_bez_vc), kým vo
+# Web_percentily za všetkých poberateľov SD (celkovy) — preto iný kód.
+BOX_DOCHODOK = {"Reálny celkový dôchodkový príjem SD": "celkovy_bez_vc",
+                "Starobný dôchodok": "sd_vsetci", "Nekrátený SD bez iných dôchodkov": "sd_realny",
+                "Sólo starobný dôchodok": "sd_solo", "Reálny predčasný dôchodok": "psd",
+                "Reálny invalidný dôchodok do 70": "inv_do70",
+                "Reálny invalidný dôchodok nad 70": "inv_nad70",
+                "Reálny vdovský/Vdovecký dôchodok": "vd", "Reálny sirotský dôchodok": "sir"}
 RIZIKO_VEKY = {"55-59": (55, 59), "60-62": (60, 62), "63-64": (63, 64), "65-69": (65, 69),
                "70-74": (70, 74), "75-79": (75, 79), "80+": (80, 200)}
 # Riziko odchodu je podiel odchodov — priemer ukazovateľa 0/1. Počty osôb v hárku nie sú,
