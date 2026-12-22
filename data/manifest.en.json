@@ -816,7 +816,7 @@
       "yLabel": "EUR per month",
       "frameLabel": "Year",
       "note": [
-        "By age group — percentiles by single year of age are so far available only for total pension income and the old-age pension (all recipients, real).",
+        "By age group — percentiles by single year of age are not yet available for solo recipients and the orphan's pension.",
         "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles.",
         "Whiskers — percentiles, not Tukey's 1.5 × IQR: the report does not provide individual-level data."
       ],
@@ -1478,13 +1478,15 @@
         "p50": "Median",
         "p75": "75th percentile",
         "p90": "90th percentile",
-        "p95": "95th percentile"
+        "p95": "95th percentile",
+        "vymedzenie": "Definition"
       },
       "note": [
         "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles; the 10th and 90th percentiles are in the table.",
         "Whiskers — percentiles, not Tukey's 1.5 × IQR: individual-level data are not published.",
-        "By single year of age — so far only for total pension income and the old-age pension (all recipients, real). For other pensions the filter shows percentiles by age group.",
-        "Missing ages — percentiles are shown only for at least 50 recipients; few people draw an old-age pension before the statutory retirement age."
+        "Early old-age, disability and widow's pensions — by single year of age for all recipients including those reduced for concurrence, while the chart of men and women next to it uses the real definition (column Definition in the table). For the widow's pension the difference is large: most widows and widowers draw a widow's pension cut to half alongside their own old-age pension, so the median drops to roughly half around the retirement age.",
+        "Solo recipients and the orphan's pension — not yet available by single year of age; for them the filter shows percentiles by age group.",
+        "Missing ages — percentiles are shown only for at least 50 recipients; the early old-age pension therefore has only a few boxes and the old-age pension hardly any before the statutory retirement age."
       ]
     },
     "doba_odp": {
@@ -2756,7 +2758,7 @@
       "label": "Pension amount by single year of age — percentiles",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Percentiles of the monthly pension after the reduction for concurrent pensions at each year of age in the reference month. Old-age pension (all recipients and real definition) and total pension income; early old-age, disability and widow's pensions only for all recipients (including those reduced for concurrence), which is why the chart on the Dispersion page does not use them. Mean only for at least 10, percentiles for at least 50 persons.",
+      "note": "Percentiles of the monthly pension after the reduction for concurrent pensions at each year of age in the reference month. Old-age pension for all recipients and in the real definition, and total pension income; early old-age, disability and widow's pensions for all recipients including those reduced for concurrence (column Definition). Mean only for at least 10, percentiles for at least 50 persons.",
       "columns": {
         "rok": {
           "label": "Year (stock 12/2024, 12/2025, 09/2026)"
@@ -2796,6 +2798,9 @@
         },
         "mzda_eur": {
           "label": "Average wage for the year (€ per month)"
+        },
+        "vymedzenie": {
+          "label": "Definition"
         }
       }
     }

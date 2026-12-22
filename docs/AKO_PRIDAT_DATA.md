@@ -734,9 +734,8 @@ Dve veci, na ktoré si dať pozor:
   časť hodnôt filtra. Ak filter stránky nenechá karte žiadny riadok, nakreslí sa
   namiesto nej iná karta z manifestu (s vlastným datasetom, textami aj variantmi).
   Vzor: *Výška dôchodku v každom roku veku* (`box_vek1`) na stránke *Rozptyl
-  dôchodkov* — po rokoch veku sú len tri miery starobného dôchodku; pri sólo,
-  predčasnom, invalidných, vdovskom a sirotskom sa ukáže `box_vek` po vekových
-  skupinách. Náhradná karta musí mať rovnaký `span`, nesmie byť zároveň na stránke
+  dôchodkov* — po rokoch veku nie sú sólo poberatelia ani sirotský dôchodok; pri nich
+  sa ukáže `box_vek` po vekových skupinách. Náhradná karta musí mať rovnaký `span`, nesmie byť zároveň na stránke
   a nemá vlastný `fallback` — `npm run validate` to stráži. Poznámka oboch kariet má
   čitateľovi povedať, prečo sa graf pri prepnutí zmení.
 - **Filter platí pre celú stránku.** Graf, ktorý má zmysel len bez filtra (napr.

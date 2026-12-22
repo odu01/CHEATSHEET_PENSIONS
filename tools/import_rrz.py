@@ -1728,11 +1728,14 @@ def web_doba_odp(web, det) -> None:
                for v in matica])
 
 
+# Názvy sedia na hodnoty filtra Dôchodok na stránke Rozptyl. Predčasný, invalidné
+# a vdovský sú v exporte po rokoch veku len za všetkých poberateľov (aj krátených pri
+# súbehu) — nesie to stĺpec `vymedzenie`, lebo filter ich inak volá ako reálne.
 BOX_DOCHODOK = {"celkovy": "Celkový dôchodkový príjem", "sd_vsetci": "Starobný — všetci poberatelia",
-                "sd_realny": "Starobný — reálny", "psd_vsetci": "Predčasný — všetci poberatelia",
-                "inv_do70_vsetci": "Invalidný do 70 % — všetci poberatelia",
-                "inv_nad70_vsetci": "Invalidný nad 70 % — všetci poberatelia",
-                "vd_vsetci": "Vdovský/vdovecký — všetci poberatelia"}
+                "sd_realny": "Starobný — reálny", "psd_vsetci": "Predčasný",
+                "inv_do70_vsetci": "Invalidný do 70 %", "inv_nad70_vsetci": "Invalidný nad 70 %",
+                "vd_vsetci": "Vdovský/vdovecký"}
+BOX_VYMEDZENIE = {"sd_realny": "Reálne"}
 PCT7 = ["p05", "p10", "p25", "p50", "p75", "p90", "p95"]
 
 
@@ -1741,7 +1744,7 @@ def web_box_vek(web, druhy_vyvoj: list, mzda: dict) -> None:
 
     Vstup:  web — výťah exportu (Web_box_vek); druhy_vyvoj — riadky rrz_davky_druh_vyvoj;
             mzda — priemerná mzda podľa roka (priemerna_mzda) na prepínač % mzdy
-    Výstup: žiadny; CSV rok × dôchodok × vek → počet, priemer, p05 … p95 (prázdne pri
+    Výstup: žiadny; CSV rok × dôchodok × vek → vymedzenie, počet, priemer, p05 … p95 (prázdne pri
             menej než 10 resp. 50 osobách — urobil výťah) a priemerná mzda roka
     Kontrola: súčet počtov cez vek sa rovná počtu poberateľov druhu v reporte (predčasný,
             invalidné a vdovský v definícii „Všetci poberatelia“) až na osoby mimo vekov
@@ -1766,8 +1769,10 @@ def web_box_vek(web, druhy_vyvoj: list, mzda: dict) -> None:
         ref = report.get((rok, *kontrola[doch]))
         if ref is not None and not 0 <= ref - n <= 0.001 * ref:
             sys.exit(f"Web_box_vek: {rok} {doch} — súčet cez vek {n} nesedí na počet v reporte {ref}.")
-    write_csv("rrz_box_vek.csv", ["rok", "dochodok", "vek", "pocet", "priemer_eur", *PCT7, "mzda_eur"],
-              [[v["rok"], BOX_DOCHODOK[v["dochodok"]], v["vek"], v["pocet"], r(v["priemer"], 2),
+    write_csv("rrz_box_vek.csv",
+              ["rok", "dochodok", "vymedzenie", "vek", "pocet", "priemer_eur", *PCT7, "mzda_eur"],
+              [[v["rok"], BOX_DOCHODOK[v["dochodok"]], BOX_VYMEDZENIE.get(v["dochodok"], "Všetci poberatelia"),
+                v["vek"], v["pocet"], r(v["priemer"], 2),
                 *[r(v[k], 2) for k in PCT7], mzda_roka(mzda, v["rok"], "rrz_box_vek")] for v in rows])
 
 

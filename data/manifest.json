@@ -2331,7 +2331,7 @@
       "unit": "EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Percentily mesačnej sumy dôchodku po krátení pri súbehu v každom roku veku k mesiacu stavu. Starobný dôchodok (všetci poberatelia a reálne vymedzenie) a celkový dôchodkový príjem; predčasný, invalidné a vdovský dôchodok len za všetkých poberateľov (aj krátených pri súbehu), preto ich graf na stránke Rozptyl nepoužíva. Priemer len pri aspoň 10, percentily pri aspoň 50 osobách.",
+      "note": "Percentily mesačnej sumy dôchodku po krátení pri súbehu v každom roku veku k mesiacu stavu. Starobný dôchodok za všetkých poberateľov a v reálnom vymedzení a celkový dôchodkový príjem; predčasný, invalidné a vdovský dôchodok za všetkých poberateľov vrátane krátených pri súbehu (stĺpec Vymedzenie). Priemer len pri aspoň 10, percentily pri aspoň 50 osobách.",
       "columns": {
         "rok": {
           "type": "year",
@@ -2340,6 +2340,10 @@
         "dochodok": {
           "type": "string",
           "label": "Miera alebo druh dôchodku"
+        },
+        "vymedzenie": {
+          "type": "string",
+          "label": "Vymedzenie"
         },
         "vek": {
           "type": "int",
@@ -5121,7 +5125,7 @@
         "pocet": "Počet poberateľov"
       },
       "note": [
-        "Po vekových skupinách — percentily po jednotlivých rokoch veku sú zatiaľ len pre celkový dôchodkový príjem a starobný dôchodok (všetci poberatelia, reálny).",
+        "Po vekových skupinách — percentily po jednotlivých rokoch veku zatiaľ nie sú pre sólo poberateľov a sirotský dôchodok.",
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: report nedáva údaje jednotlivcov."
       ],
@@ -9933,6 +9937,7 @@
           "tableColumns": [
             "rok",
             "dochodok",
+            "vymedzenie",
             "vek",
             "pocet",
             "priemer_eur",
@@ -9990,6 +9995,7 @@
       "tableColumns": [
         "rok",
         "dochodok",
+        "vymedzenie",
         "vek",
         "pocet",
         "priemer_eur",
@@ -10013,16 +10019,19 @@
         "p50": "Medián",
         "p75": "75. percentil",
         "p90": "90. percentil",
-        "p95": "95. percentil"
+        "p95": "95. percentil",
+        "vymedzenie": "Vymedzenie"
       },
       "note": [
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil; 10. a 90. percentil sú v tabuľke.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: dáta jednotlivcov sa nezverejňujú.",
-        "Po rokoch veku — zatiaľ len celkový dôchodkový príjem a starobný dôchodok (všetci poberatelia, reálny). Pri ostatných dôchodkoch ukáže filter percentily po vekových skupinách.",
-        "Chýbajúce roky veku — percentily sa ukazujú len pri aspoň 50 poberateľoch; pred dôchodkovým vekom poberá starobný dôchodok len málo ľudí."
+        "Predčasný, invalidné a vdovský — po rokoch veku za všetkých poberateľov vrátane krátených pri súbehu, kým graf mužov a žien vedľa je v reálnom vymedzení (stĺpec Vymedzenie v tabuľke). Pri vdovskom je rozdiel veľký: väčšina vdov a vdovcov poberá vdovský dôchodok krátený na polovicu popri vlastnom starobnom, preto medián okolo dôchodkového veku spadne zhruba na polovicu.",
+        "Sólo poberatelia a sirotský dôchodok — po rokoch veku zatiaľ nie sú; filter pri nich ukáže percentily po vekových skupinách.",
+        "Chýbajúce roky veku — percentily sa ukazujú len pri aspoň 50 poberateľoch; preto má predčasný dôchodok len niekoľko krabíc a starobný pred dôchodkovým vekom takmer žiadne."
       ],
       "fallback": "box_vek",
-      "frameMark": false
+      "frameMark": false,
+      "barMax": 36
     },
     "doba_odp": {
       "type": "bar-grouped",
