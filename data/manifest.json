@@ -7306,7 +7306,7 @@
         "pomer_cely_rok": "Pomer na celý rok"
       },
       "note": [
-        "Odhad za neúplný rok — úspora za mesiace v dátach vynásobená pomerom celoročnej úspory predošlého roka k jej časti za tie isté mesiace (v tabuľke stĺpec Pomer na celý rok, vypočítaný z mesačných údajov o úspore zvlášť pre každý druh). Prenáša sa tak profil predošlého roka: krátených starobných dôchodkov počas roka pribúda, krátených predčasných ubúda (prechádzajú do starobného), preto je pomer pri predčasnom dôchodku nižší. Prostá trojčlenka (× 12 / počet mesiacov) by úsporu na starobných dôchodkoch podhodnotila a na predčasných nadhodnotila. Predpoklad: zvyšok roka prinesie rovnaký podiel úspory ako v predošlom roku.",
+        "Odhad — posledný rok nie je celý, preto je celková úspora za rok dopočítaná podľa vývoja v predošlom roku.",
         "Úspora — o koľko sú vyplácané starobné a predčasné dôchodky nižšie vďaka kráteniu za obdobie účasti v II. pilieri."
       ],
       "columnFormats": {

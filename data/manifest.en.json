@@ -1111,7 +1111,7 @@
         "pomer_cely_rok": "Ratio to full year"
       },
       "note": [
-        "Estimate for an incomplete year — savings for the months in the data multiplied by the ratio of the previous year's full-year savings to its savings over the same months (column Ratio to full year in the table, calculated from monthly savings data separately for each type). This carries over the previous year's profile: reduced old-age pensions grow in number during the year while reduced early old-age pensions decline (they move to old-age pensions), so the ratio is lower for early old-age pensions. A simple rule of three (× 12 / number of months) would understate the savings on old-age pensions and overstate them on early old-age pensions. Assumption: the rest of the year brings the same share of savings as in the previous year.",
+        "Estimate — the latest year is not complete, so its full-year savings are extrapolated from the previous year's pattern.",
         "Savings — by how much old-age and early old-age pensions in payment are lower thanks to the reduction for the period of second-pillar participation."
       ]
     },
