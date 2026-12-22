@@ -1435,10 +1435,7 @@
       },
       "note": [
         "How to read — each cell is the percentage of recipients of the given age group and decile whose old-age pension ended within a year. The survival curves and the estimate of years of receipt above are built from these rates.",
-        "Omitted groups — ages 55 – 59 and men aged 60 – 62: there are fewer than 10 exits per decile, and the rate would be random.",
-        "Pension decile — one tenth of old-age pensioners without a service pension or a pension from abroad, by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest).",
-        "Exit is not the same as death — an old-age pension almost always ends through death, but the data have no date of death; exit is the last month of payment.",
-        "Association, not cause — a higher pension reflects a longer and better-paid career, which goes with education, occupation and health. The chart does not show that a higher pension itself extends life."
+        "Omitted groups — ages 55 – 59 and men aged 60 – 62: there are fewer than 10 exits per decile, and the rate would be random."
       ]
     },
     "box_vek1": {

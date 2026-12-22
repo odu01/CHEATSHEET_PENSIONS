@@ -9539,10 +9539,7 @@
       },
       "note": [
         "Ako čítať — bunka je percento poberateľov danej vekovej skupiny a decilu, ktorým starobný dôchodok za rok zanikol. Z týchto mier sú krivky prežívania a odhad rokov poberania vyššie.",
-        "Vynechané skupiny — vek 55 – 59 rokov a muži vo veku 60 – 62 rokov: na decil tam pripadá menej než 10 odchodov a miera by bola náhodná.",
-        "Decil dôchodku — desatina poberateľov starobného dôchodku bez výsluhového a cudzinového dôchodku podľa výšky dôchodku zo Sociálnej poisťovne (D1 najnižšie, D10 najvyššie).",
-        "Odchod nie je to isté ako úmrtie — starobný dôchodok zanikne takmer vždy úmrtím, ale dáta nemajú dátum úmrtia; odchod je posledný mesiac výplaty.",
-        "Súvislosť, nie príčina — vyšší dôchodok má človek s dlhšou a lepšie platenou kariérou, a tá súvisí so vzdelaním, povolaním a zdravím. Graf neukazuje, že by vyšší dôchodok sám predlžoval život."
+        "Vynechané skupiny — vek 55 – 59 rokov a muži vo veku 60 – 62 rokov: na decil tam pripadá menej než 10 odchodov a miera by bola náhodná."
       ]
     },
     "box_vek1": {
