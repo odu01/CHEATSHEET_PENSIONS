@@ -1356,7 +1356,7 @@
     },
     "dozitie_decil": {
       "title": "Do people with higher pensions live longer?",
-      "subtitle": "Yes: at current exit rates a 65-year-old old-age pensioner in the top pension decile would draw the pension for an estimated {s10} years, one in the bottom decile for {s1} years — {roz} years less. The gap also exists among women ({z1} years in D1, {z9} in D9) and among men ({m5} in D5, {m9} in D9).",
+      "subtitle": "Recipients with higher pensions generally draw the old-age pension longer: at current exit rates a 65-year-old in the top pension decile would draw it for an estimated {s10} years, one in the bottom decile for {s1} years — {roz} years less. The gap also exists among women ({z1} years in D1, {z9} in D9) and among men ({m5} in D5, {m9} in D9).",
       "yLabel": "years of receipt from age 65",
       "variantLabel": "Sex",
       "variants": [

@@ -9148,7 +9148,7 @@
     "dozitie_decil": {
       "type": "column",
       "title": "Žijú ľudia s vyšším dôchodkom dlhšie?",
-      "subtitle": "Áno: 65-ročný poberateľ starobného dôchodku v najvyššom decile dôchodku ho bude pri dnešných mierach odchodu poberať odhadom {s10} roka, v najnižšom {s1} roka — o {roz} roka menej. Rozdiel je aj medzi ženami ({z1} roka v D1, {z9} v D9) a medzi mužmi ({m5} v D5, {m9} v D9).",
+      "subtitle": "Poberatelia s vyšším dôchodkom spravidla poberajú starobný dôchodok dlhšie: 65-ročný poberateľ v najvyššom decile dôchodku ho pri dnešných mierach odchodu bude poberať odhadom {s10} roka, v najnižšom {s1} roka — o {roz} roka menej. Rozdiel je aj medzi ženami ({z1} roka v D1, {z9} v D9) a medzi mužmi ({m5} v D5, {m9} v D9).",
       "values": {
         "s1": {
           "where": {
