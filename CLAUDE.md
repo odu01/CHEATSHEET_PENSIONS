@@ -135,18 +135,24 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   `Mesacne_naklady_podla_druhu` (osem položiek nákladov a súčet) a
   `Priemerne_dochodky_mesacne` (priemer šiestich druhov za všetkých poberateľov)
   (`npm run data:rrz:detail -- <report.xlsx>`, len počet, priemer, medián a
-  smerodajná odchýlka v troch definíciách a šesť druhov, za mužov a ženy v reálnom
-  vymedzení a za všetkých poberateľov, plus skupiny mimo reálneho vymedzenia —
+  smerodajná odchýlka v troch definíciách a šesť druhov, za mužov a ženy len počet a
+  priemer v reálnom vymedzení, plus skupiny mimo reálneho vymedzenia —
   krátení, s výsluhovým a s cudzinovým dôchodkom) spolu s rozkladom zmeny nákladov na starobné
   dôchodky, hárkami o pracujúcich dôchodcoch (`Prac_*`, bez vekovej skupiny
-  55 – 59), mediánmi decilov, histogramom reálneho SD (na boxploty) a hárkami
-  `New_*` s prílevom do každého druhu podľa pôvodu (Novopriznané a kontrola prechodov;
+  55 – 59), mediánmi decilov (len kontrola) a hárkami
+  `New_*` s prílevom do každého druhu podľa pôvodu (len kontrola prechodov;
   v `New_INVnad70` nesie čísla stĺpec „x", nadpis stĺpca C je chybný), dĺžkou
-  poberania odchádzajúcich, ODP, krátením za II. pilier podľa roku priznania a
-  poberateľmi podľa veku a druhu (priemery
+  poberania odchádzajúcich, ODP starobných, krátením za II. pilier podľa roku priznania a
+  priemerným príjmom podľa veku (priemery
   len z vekov, rokov či skupín s ≥ 10 osobami). Zvyšné
   hárky — aj boxploty zo Staty, ktoré sú v reporte len ako obrázky — sa zámerne
   nezverejňujú.
+- **Výťahy nesú len to, čo web číta** (upratané 12/2026). Z hárkov `statistiky` a
+  `parametre` sa zverejnia len bunky, ktoré prečíta `import_rrz.statistiky_parametre()`
+  (výťah ju spustí nad hárkami, ktoré si zapisujú čítané bunky) — nová funkcia, ktorá
+  číta tieto hárky, patrí **do nej**, inak po výťahu nájde prázdne bunky. Vo
+  `Web_percentily` ide do výťahu 11 percentilov (p05, p15, …, p95 a p25, p75) a vekové
+  skupiny len ako počty troch definícií SD. Čo treba dodávať: **`docs/DODAVKA_DAT.md`**.
 - Export Staty pre web (`03_Export_Web.do`, zadanie `docs/STATA_EXPORT_PRE_WEB.md`) je
   v `data/zdroj/RRZ_web_agregaty.xlsx`: percentily, pásma po 50 €, vek k stavu a
   odchody, ODP novopriznaných, novopriznaní v reálnom vymedzení a presné prechody osôb

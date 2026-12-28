@@ -57,8 +57,8 @@ npm run data:rrz                                    # dopíše rrz_davky_druh_vy
 Z hárku `Popisne_statistiky` ide len počet, priemer a medián v troch definíciách
 (všetci, nekrátené bez INÝCH, sólo); rozptyl, extrémy a bloky s výsluhovým či
 cudzinovým dôchodkom zostávajú v reporte. Ďalej idú hárky o pracujúcich
-dôchodcoch (`Prac_*`, bez vekovej skupiny 55 – 59), mediány decilov
-(`Data_decilove_rozdelenie`) a histogram reálneho SD po 50 € (`Distribucia_SD_50`). Z hárku `Rocne_naklady_podla_druhu_doch`
+dôchodcoch (`Prac_*`, bez vekovej skupiny 55 – 59) a mediány decilov
+(`Data_decilove_rozdelenie`, len kontrola exportu). Z hárku `Rocne_naklady_podla_druhu_doch`
 ide len rozklad zmeny (rok, zmena spolu, 12 príspevkov) a z `Mesacne_naklady_podla_druhu`
 len počet mesiacov v každom roku — podľa neho import napíše k neúplnému roku rozsah
 („2025 → 2026 (I.–IX.)“). Čísla v podnadpisoch, ktoré sú šablóna (časť 3,
@@ -733,9 +733,10 @@ Dve veci, na ktoré si dať pozor:
 - **Náhradná karta (`"fallback": "<id view>"`)**, keď dáta karty pokrývajú len
   časť hodnôt filtra. Ak filter stránky nenechá karte žiadny riadok, nakreslí sa
   namiesto nej iná karta z manifestu (s vlastným datasetom, textami aj variantmi).
-  Vzor: *Výška dôchodku v každom roku veku* (`box_vek1`) na stránke *Rozptyl
-  dôchodkov* — keď pre zvolený dôchodok percentily po rokoch veku nie sú (od 12/2026 sú
-  pre všetkých deväť), ukáže sa `box_vek` po vekových skupinách. Náhradná karta musí mať rovnaký `span`, nesmie byť zároveň na stránke
+  Na webe sa dnes nepoužíva: náhradná karta k *Výška dôchodku v každom roku veku*
+  (`box_vek1`, percentily po vekových skupinách) bola zmazaná 12/2026, keď export začal
+  dodávať percentily po rokoch veku pre všetkých deväť dôchodkov — import teraz overí, že
+  žiadny nechýba. Náhradná karta musí mať rovnaký `span`, nesmie byť zároveň na stránke
   a nemá vlastný `fallback` — `npm run validate` to stráži. Poznámka oboch kariet má
   čitateľovi povedať, prečo sa graf pri prepnutí zmení.
 - **Filter platí pre celú stránku.** Graf, ktorý má zmysel len bez filtra (napr.

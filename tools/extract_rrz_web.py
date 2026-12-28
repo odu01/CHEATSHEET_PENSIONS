@@ -22,9 +22,9 @@ Kontroly (pri zlyhaní skript skončí chybou s menom hárku a riadku):
     „spolu“ začína a končí na tých istých stavoch ako prvé a posledné obdobie;
   • vo Web_prechodni tie isté obdobia a druhy zo zadania.
 
-Doplnkové hárky (docs/STATA_EXPORT_DOPLNOK.md, HARKY_DOPLNOK) sú nepovinné: keď v exporte
-sú, skontroluje sa hlavička, dôvernosť a súčty (pásma ODP a kvintily = spolu, mesiace
-úspory 01 – 12) a skopírujú sa do výťahu; keď chýbajú, skript to len vypíše.
+Z doplnkového zadania (docs/STATA_EXPORT_DOPLNOK.md) web číta len mesačnú úsporu za
+II. pilier (HARKY_DOPLNOK); keď chýba aj v tvare autorky, import použije pevný pomer.
+Ostatné hárky doplnku zo zadania web nepoužíva a výťah ich neprenesie.
 
 Hárky dodané v tvare autorky (DODANE: úspora za II. pilier, prežívanie a riziko odchodu
 podľa decilu, doba poberania × ODP, percentily po rokoch veku) výťah overí, uplatní
@@ -49,12 +49,16 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "zdroj" / "RRZ_web_agregaty.xlsx"
 
 PCT19 = [f"p{k:02d}" for k in range(5, 100, 5)]
+# Percentily, ktoré web používa: 5., 15., …, 95. (mediány decilov) a 25., 50., 75. (krabice).
+PCT_WEB = ["p05", "p15", "p25", "p35", "p45", "p50", "p55", "p65", "p75", "p85", "p95"]
+# Stĺpce, ktoré export smie mať navyše (staršie zadanie s 19 percentilmi); do výťahu nejdú.
+NEPOVINNE = {"Web_percentily": [p for p in PCT19 if p not in PCT_WEB]}
+# Vekové skupiny vo Web_percentily web potrebuje len ako počty troch definícií starobného
+# dôchodku (Definície: Sólo poberatelia ubúdajú s vekom); ostatné riadky a percentily nie.
+VEK_SKUPINY_WEB = {"sd_vsetci", "sd_realny", "sd_solo"}
 HARKY = {
-    "Web_popis": ["harok", "polozka", "popis"],
-    "Web_percentily": ["rok", "stav", "dochodok", "pohlavie", "vek_skupina", "pocet", "priemer", *PCT19],
+    "Web_percentily": ["rok", "stav", "dochodok", "pohlavie", "vek_skupina", "pocet", "priemer", *PCT_WEB],
     "Web_pasma50": ["rok", "stav", "dochodok", "pasmo_od", "pocet"],
-    "Web_POMB_percentily": ["rok", "stav", "druh", "rok_priznania", "miera", "pocet", "priemer",
-                            "p05", "p25", "p50", "p75", "p95"],
     "Web_vek_stav_odchody": ["rok", "vek", "druh", "pohlavie", "pocet_stav", "pocet_odchody", "pocet_spolu"],
     "Web_ODP_novopriznani_rok": ["rok", "pohlavie", "odp_rokov", "pocet"],
     "Web_novopriznani_mesacne": ["mesiac", "druh", "pocet_novych", "pocet_realne",
@@ -64,18 +68,11 @@ HARKY = {
 }
 # Doplnkový export (docs/STATA_EXPORT_DOPLNOK.md) — nepovinné, kým nie je dodaný.
 PCT7 = ["p05", "p10", "p25", "p50", "p75", "p90", "p95"]
+# Z doplnku web číta len mesačnú úsporu (ostatné hárky doplnku prišli v tvare autorky,
+# DODANE). Hárky Web_dozitie, Web_dozitie_kvintil, Web_novi_odstup_dv, Web_odchod_rocnik,
+# Web_percentily_vek1 a Web_vdovstvo zo zadania web nepoužíva a výťah ich neprenesie.
 HARKY_DOPLNOK = {
     "Web_uspora_pilier2_mesacne": ["mesiac", "druh", "pocet_znizenych", "uspora_eur"],
-    "Web_dozitie": ["rok", "pohlavie", "vek", "odp_pasmo", "expozicia_mesiace", "odchody",
-                    "pocet_stav", "priemer_eur"],
-    "Web_dozitie_kvintil": ["rok", "pohlavie", "vek", "kvintil", "expozicia_mesiace", "odchody",
-                            "pocet_stav", "priemer_eur"],
-    "Web_novi_odstup_dv": ["rok", "pohlavie", "druh", "odstup_mesiace", "pocet"],
-    "Web_odchod_rocnik": ["rocnik", "pohlavie", "kompletny", "pocet", "pocet_psd", "pocet_v_dv",
-                          "pocet_odklad", "pocet_z_inv", "priemer_dv_mesiace", "priemer_vek_mesiace",
-                          "p10_odstup", "p25_odstup", "p50_odstup", "p75_odstup", "p90_odstup"],
-    "Web_percentily_vek1": ["rok", "stav", "dochodok", "pohlavie", "vek", "pocet", "priemer", *PCT7],
-    "Web_vdovstvo": ["rok", "pohlavie", "vek_skupina", "pocet", "priemer_eur", "pocet_s_vlastnym"],
 }
 # Hárky, ktoré autorka dodala 12/2026 namiesto časti doplnku, v jej vlastnom tvare
 # (široké tabuľky, slovenské popisy). Výťah ich prevedie do dlhého tvaru s kódmi
@@ -124,8 +121,6 @@ RIZIKO_VEKY = {"55-59": (55, 59), "60-62": (60, 62), "63-64": (63, 64), "65-69":
 # preto sa skupina zverejní len vtedy, keď na decil pripadá v priemere aspoň 10 odchodov
 # starobných dôchodcov (odchody skupiny vo Web_vek_stav_odchody za všetky roky / 10).
 RIZIKO_MIN_ODCHODOV_NA_DECIL = 10
-ODP_PASMA = {"spolu", "do 30", "30-34", "35-39", "40-44", "45+"}
-KVINTILY = {"spolu", "1", "2", "3", "4", "5"}
 DOCHODKY = {"celkovy", "sd_vsetci", "sd_realny", "sd_solo", "psd", "inv_do70", "inv_nad70", "vd", "sir"}
 VEKY = {
     "celkovy": ["60-62", "63-64", "65-69", "70-74", "75-79", "80+"],
@@ -165,7 +160,7 @@ def riadky(wb, harok: str) -> list[dict]:
     while head and head[-1] == "":
         head.pop()
     zadanie = HARKY.get(harok) or HARKY_DOPLNOK.get(harok) or DODANE[harok]
-    if head != zadanie:
+    if [h for h in head if h not in NEPOVINNE.get(harok, ())] != zadanie:
         sys.exit(f"{harok}: hlavička {head} nesedí na zadanie {zadanie}.")
     return [dict(zip(head, r)) for r in rows[1:] if any(v is not None for v in r)]
 
@@ -194,7 +189,7 @@ def skontroluj(wb) -> None:
         n = r["pocet"] or 0
         if r["priemer"] is not None and n < 10:
             chyba("Web_percentily", r, "priemer pri menej než 10 osobách")
-        hodnoty = [r[k] for k in PCT19]
+        hodnoty = [r[k] for k in PCT19 if k in r]
         if any(v is not None for v in hodnoty):
             if n < 50:
                 chyba("Web_percentily", r, "percentily pri menej než 50 osobách")
@@ -214,15 +209,6 @@ def skontroluj(wb) -> None:
     for (rok, doch), n in pasma.items():
         if n != spolu.get((rok, doch, "spolu")):
             sys.exit(f"Web_pasma50: {rok} {doch} — súčet pásiem {n} ≠ počet {spolu.get((rok, doch, 'spolu'))}.")
-
-    for r in riadky(wb, "Web_POMB_percentily"):
-        if r["druh"] not in ("sd", "inv_do70", "inv_nad70") or r["miera"] not in ("po", "pred"):
-            chyba("Web_POMB_percentily", r, "neznámy druh alebo miera")
-        n = r["pocet"] or 0
-        if r["priemer"] is not None and n < 10:
-            chyba("Web_POMB_percentily", r, "priemer pri menej než 10 osobách")
-        if r["p50"] is not None and n < 50:
-            chyba("Web_POMB_percentily", r, "percentily pri menej než 50 osobách")
 
     for r in riadky(wb, "Web_vek_stav_odchody"):
         if r["druh"] not in DRUHY_VEK or r["pohlavie"] not in ("muzi", "zeny"):
@@ -245,72 +231,29 @@ def skontroluj(wb) -> None:
 
 
 def skontroluj_doplnok(wb) -> None:
-    """Kontroly doplnkových hárkov, ktoré export obsahuje (chýbajúce sa preskočia).
+    """Kontrola mesačnej úspory za II. pilier, ak ju export má v tvare zadania.
 
     Vstup:  wb — zošit exportu
-    Výstup: žiadny; pri chybe sys.exit, chýbajúce hárky vypíše
-    Kontroly: dôvernosť (priemer pri ≥ 10, percentily pri ≥ 50 osobách), percentily
-    vzostupne, súčet pásiem ODP a kvintilov = riadok spolu, mesiace úspory 01 – 12
-    v každom celom roku, odchody ≤ expozícia.
+    Výstup: žiadny; pri chybe sys.exit; keď hárok chýba, len to vypíše
+    Kontroly: druh sd/psd, mesiac RRRR-MM, v každom celom roku mesiace 01 – 12.
+    Príklad: chýba 2025-07 pri sd → „Web_uspora_pilier2_mesacne: sd 2025 nemá všetkých 12 mesiacov.“
     """
-    for harok in HARKY_DOPLNOK:
-        if harok not in wb.sheetnames:
-            if harok == "Web_uspora_pilier2_mesacne" and DODANE_USPORA in wb.sheetnames:
-                print(f"  (úspora II. piliera z hárku {DODANE_USPORA} — prevedie sa)")
-            else:
-                print(f"  (doplnkový hárok {harok} v exporte nie je — preskočený)")
-            continue
-        R = riadky(wb, harok)
-        for r in R:
-            n = r.get("pocet") if "pocet" in r else r.get("pocet_stav")
-            if r.get("priemer", r.get("priemer_eur")) is not None and (n or 0) < 10:
-                chyba(harok, r, "priemer pri menej než 10 osobách")
-            pct = [r[k] for k in PCT7 if k in r]
-            if any(v is not None for v in pct):
-                if (n or 0) < 50:
-                    chyba(harok, r, "percentily pri menej než 50 osobách")
-                if any(a > b + 1e-9 for a, b in zip(pct, pct[1:])):
-                    chyba(harok, r, "percentily nie sú vzostupne")
-        if harok == "Web_uspora_pilier2_mesacne":
-            roky = {}
-            for r in R:
-                if r["druh"] not in ("sd", "psd") or len(str(r["mesiac"])) != 7:
-                    chyba(harok, r, "neznámy druh alebo mesiac (RRRR-MM)")
-                roky.setdefault((r["druh"], str(r["mesiac"])[:4]), set()).add(int(str(r["mesiac"])[5:]))
-            posledny = max(rok for _, rok in roky)
-            for (druh, rok), mes in roky.items():
-                if rok != posledny and mes != set(range(1, 13)):
-                    sys.exit(f"{harok}: {druh} {rok} nemá všetkých 12 mesiacov.")
-        if harok == "Web_odchod_rocnik":
-            for r in R:
-                ods = [r[f"p{k}_odstup"] for k in (10, 25, 50, 75, 90)]
-                if any(v is not None for v in ods):
-                    if (r["pocet"] or 0) < 50:
-                        chyba(harok, r, "percentily pri menej než 50 osobách")
-                    if any(a > b + 1e-9 for a, b in zip(ods, ods[1:])):
-                        chyba(harok, r, "percentily nie sú vzostupne")
-                if r["pocet_psd"] + r["pocet_v_dv"] + r["pocet_odklad"] != r["pocet"]:
-                    chyba(harok, r, "PSD + v dôchodkovom veku + odklad ≠ počet")
-                # Prechod z invalidného dôchodku je mimo počtu: v dôchodkovom veku
-                # nastane mechanicky a nadhodnotil by odchody „presne v dôchodkovom veku“.
-                if (r["pocet_z_inv"] or 0) < 0:
-                    chyba(harok, r, "záporný počet prechodov z invalidného dôchodku")
-        if harok in ("Web_dozitie", "Web_dozitie_kvintil"):
-            pasmo = "odp_pasmo" if harok == "Web_dozitie" else "kvintil"
-            povolene = ODP_PASMA if harok == "Web_dozitie" else KVINTILY
-            suma, spolu = {}, {}
-            for r in R:
-                if str(r[pasmo]) not in povolene or r["pohlavie"] not in ("muzi", "zeny"):
-                    chyba(harok, r, f"neznáme pohlavie alebo {pasmo}")
-                if r["odchody"] > r["expozicia_mesiace"]:
-                    chyba(harok, r, "odchodov je viac než osobomesiacov")
-                k = (r["rok"], r["pohlavie"], r["vek"])
-                cil = spolu if str(r[pasmo]) == "spolu" else suma
-                a = cil.setdefault(k, [0, 0])
-                a[0] += r["expozicia_mesiace"]; a[1] += r["odchody"]
-            for k, v in spolu.items():
-                if suma.get(k, [0, 0]) != v:
-                    sys.exit(f"{harok}: {k} — súčet cez {pasmo} {suma.get(k)} ≠ spolu {v}.")
+    harok = "Web_uspora_pilier2_mesacne"
+    if harok not in wb.sheetnames:
+        if DODANE_USPORA in wb.sheetnames:
+            print(f"  (úspora II. piliera z hárku {DODANE_USPORA} — prevedie sa)")
+        else:
+            print(f"  (hárok {harok} ani {DODANE_USPORA} v exporte nie je — import použije pevný pomer)")
+        return
+    roky = {}
+    for r in riadky(wb, harok):
+        if r["druh"] not in ("sd", "psd") or len(str(r["mesiac"])) != 7:
+            chyba(harok, r, "neznámy druh alebo mesiac (RRRR-MM)")
+        roky.setdefault((r["druh"], str(r["mesiac"])[:4]), set()).add(int(str(r["mesiac"])[5:]))
+    posledny = max(rok for _, rok in roky)
+    for (druh, rok), mes in roky.items():
+        if rok != posledny and mes != set(range(1, 13)):
+            sys.exit(f"{harok}: {druh} {rok} nemá všetkých 12 mesiacov.")
 
 
 def skontroluj_prechody(wb) -> None:
@@ -569,9 +512,13 @@ def main(src: Path) -> None:
         if harok not in wb.sheetnames:
             continue
         ws = out.create_sheet(harok)
-        for r in wb[harok].iter_rows(values_only=True):
-            if any(v is not None for v in r):
-                ws.append(list(r[:len(stlpce)]))
+        ws.append(stlpce)
+        for r in riadky(wb, harok):
+            if harok == "Web_percentily" and r["vek_skupina"] != "spolu":
+                if r["dochodok"] not in VEK_SKUPINY_WEB:
+                    continue
+                r = {**r, "priemer": None, **{k: None for k in PCT_WEB}}
+            ws.append([r.get(k) for k in stlpce])
     # Hárky v tvare autorky (DODANE) → hárky s kódmi; vlastný hárok podľa zadania má prednosť.
     odvodene = {**prevod_dozitia(wb), **prevod_doby(wb), **prevod_boxplotov(wb)}
     uspora = prevod_uspory(wb)

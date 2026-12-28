@@ -812,42 +812,6 @@
         "podiel_pct": "Share (%)"
       }
     },
-    "box_vek": {
-      "title": "Pension amount by age",
-      "yLabel": "EUR per month",
-      "frameLabel": "Year",
-      "note": [
-        "By age group — this chart appears only when percentiles by single year of age are not available for the selected pension.",
-        "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles.",
-        "Whiskers — percentiles, not Tukey's 1.5 × IQR: the report does not provide individual-level data."
-      ],
-      "labels": {
-        "rok": "Year",
-        "dochodok": "Pension",
-        "vekova_skupina": "Age",
-        "p05": "5th percentile",
-        "p25": "25th percentile",
-        "p50": "Median",
-        "p75": "75th percentile",
-        "p95": "95th percentile",
-        "pocet": "Number of recipients"
-      },
-      "variants": [
-        {
-          "label": "€ per month"
-        },
-        {
-          "label": "% of average wage",
-          "yLabel": "% of average wage",
-          "labels": {
-            "mzda_eur": "Average wage (€)"
-          },
-          "notePlus": [
-            "Average wage — the annual average used in the CBR report (2024: €1,524, 2025: €1,620, 2026: €1,707; 2026 has not ended yet). The pension is the position at the end of the year, the wage the average for the whole year."
-          ]
-        }
-      ]
-    },
     "rozd_kumulativ": {
       "title": "Cumulative distribution of pension amounts",
       "xLabel": "Monthly amount (€)",
@@ -1667,26 +1631,6 @@
         }
       }
     },
-    "rrz_sd_vyvoj": {
-      "label": "Average old-age pension — trend",
-      "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "vintage": "December 2024, December 2025, September 2026",
-      "note": "Latest available month of each year: December 2024, December 2025 and September 2026. “Real” is “unreduced, no other pension” in the CBR report.",
-      "columns": {
-        "rok": {
-          "label": "Year"
-        },
-        "pohlad": {
-          "label": "Definition"
-        },
-        "pocet": {
-          "label": "Number of recipients"
-        },
-        "priemer_eur": {
-          "label": "Average pension"
-        }
-      }
-    },
     "rrz_vstup_vystup": {
       "label": "Newly granted and exiting old-age pension recipients",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
@@ -2163,10 +2107,10 @@
       }
     },
     "rrz_percentily_vek": {
-      "label": "Total pension income by age — percentiles",
+      "label": "Old-age pensioners by age group and definition",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Percentiles of pension amounts within age groups; age in completed years at the reference month. Percentiles only for groups of at least 50 persons. Total pension income excluding recipients of service and foreign pensions, other types in the real definition.",
+      "note": "Number of old-age pension recipients in three definitions (all recipients, real, sole) by age group; age in completed years at the reference month.",
       "columns": {
         "rok": {
           "label": "Year (stock 12/2024, 12/2025, 09/2026)"
@@ -2175,31 +2119,13 @@
           "label": "Reference month (YYYYMM)"
         },
         "dochodok": {
-          "label": "Measure or pension type"
+          "label": "Definition of the old-age pension"
         },
         "vekova_skupina": {
           "label": "Age group"
         },
         "pocet": {
           "label": "Number of recipients"
-        },
-        "p05": {
-          "label": "5th percentile (€ per month)"
-        },
-        "p25": {
-          "label": "25th percentile"
-        },
-        "p50": {
-          "label": "Median"
-        },
-        "p75": {
-          "label": "75th percentile"
-        },
-        "p95": {
-          "label": "95th percentile"
-        },
-        "mzda_eur": {
-          "label": "Average wage for the year (€ per month)"
         }
       }
     },

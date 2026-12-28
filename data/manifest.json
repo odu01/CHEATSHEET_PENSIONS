@@ -249,25 +249,6 @@
           },
           "tolerance": 0.0001,
           "note": "Posledný mesiac musí sedieť na tabuľku dávok podľa druhu z hárku „statistiky“."
-        },
-        {
-          "kind": "sum",
-          "column": "pocet",
-          "where": {
-            "rok": 2024,
-            "druh": "Starobný dôchodok",
-            "pohlad": "Nekrátené bez iného dôchodku"
-          },
-          "equalsDataset": {
-            "dataset": "rrz_sd_vyvoj",
-            "column": "pocet",
-            "where": {
-              "rok": 2024,
-              "pohlad": "Nekrátené bez iného dôchodku"
-            }
-          },
-          "tolerance": 0.0001,
-          "note": "Reálny SD 12/2024 musí sedieť na rad priemerného SD z hárku „statistiky“."
         }
       ],
       "columns": {
@@ -374,38 +355,6 @@
           "unit": "mil. EUR",
           "decimals": 1,
           "measure": true
-        }
-      }
-    },
-    "rrz_sd_vyvoj": {
-      "file": "data/rrz_sd_vyvoj.csv",
-      "label": "Priemerný starobný dôchodok — vývoj",
-      "unit": "EUR",
-      "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
-      "vintage": "december 2024, december 2025, september 2026",
-      "note": "Posledný dostupný mesiac roka: december 2024, december 2025 a september 2026. „Reálne“ je v reporte RRZ „nekrátené bez iného dôchodku“.",
-      "columns": {
-        "rok": {
-          "type": "year",
-          "label": "Rok"
-        },
-        "pohlad": {
-          "type": "string",
-          "label": "Definícia",
-          "codelist": "pohlad_dochodku"
-        },
-        "pocet": {
-          "type": "int",
-          "measure": true,
-          "unit": "osôb",
-          "label": "Počet poberateľov"
-        },
-        "priemer_eur": {
-          "type": "number",
-          "measure": true,
-          "unit": "EUR",
-          "decimals": 2,
-          "label": "Priemerný dôchodok"
         }
       }
     },
@@ -1273,11 +1222,11 @@
     },
     "rrz_percentily_vek": {
       "file": "data/rrz_percentily_vek.csv",
-      "label": "Celkový dôchodkový príjem podľa veku — percentily",
-      "unit": "EUR",
+      "label": "Starobní dôchodcovia podľa vekovej skupiny a definície",
+      "unit": "osôb",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Percentily výšky dôchodku vo vekových skupinách; vek v celých rokoch k mesiacu stavu. Percentily len pri skupinách s aspoň 50 osobami. Celkový dôchodkový príjem bez poberateľov s výsluhovým a cudzinovým dôchodkom, ostatné druhy v reálnom vymedzení.",
+      "note": "Počet poberateľov starobného dôchodku v troch definíciách (všetci poberatelia, reálne, sólo) vo vekových skupinách; vek v celých rokoch k mesiacu stavu.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1289,7 +1238,7 @@
         },
         "dochodok": {
           "type": "string",
-          "label": "Miera alebo druh dôchodku"
+          "label": "Definícia starobného dôchodku"
         },
         "vekova_skupina": {
           "type": "string",
@@ -1300,43 +1249,6 @@
           "measure": true,
           "unit": "osôb",
           "label": "Počet poberateľov"
-        },
-        "p05": {
-          "type": "number",
-          "label": "5. percentil (€ mesačne)",
-          "measure": true,
-          "decimals": 1
-        },
-        "p25": {
-          "type": "number",
-          "label": "25. percentil",
-          "measure": true,
-          "decimals": 1
-        },
-        "p50": {
-          "type": "number",
-          "label": "Medián",
-          "measure": true,
-          "decimals": 1
-        },
-        "p75": {
-          "type": "number",
-          "label": "75. percentil",
-          "measure": true,
-          "decimals": 1
-        },
-        "p95": {
-          "type": "number",
-          "label": "95. percentil",
-          "measure": true,
-          "decimals": 1
-        },
-        "mzda_eur": {
-          "type": "number",
-          "measure": true,
-          "unit": "EUR",
-          "decimals": 0,
-          "label": "Priemerná mzda za rok (€ mesačne)"
         }
       }
     },
@@ -5086,152 +4998,6 @@
       "note": [
         "Podiely zodpovedajú stĺpcom grafu vľavo.",
         "Neúplný rok — 2026 je január – september, bez 13. dôchodku (vypláca sa v decembri); podiely ostatných druhov sú preto vyššie ako za celý rok."
-      ]
-    },
-    "box_vek": {
-      "type": "boxplot",
-      "title": "Výška dôchodku podľa veku",
-      "dataset": "rrz_percentily_vek",
-      "x": "vekova_skupina",
-      "low": "p05",
-      "q1": "p25",
-      "median": "p50",
-      "q3": "p75",
-      "high": "p95",
-      "frame": "rok",
-      "frameLabel": "Rok",
-      "frameCorner": "left",
-      "unit": "EUR",
-      "decimals": 0,
-      "yLabel": "EUR mesačne",
-      "size": "l",
-      "span": 8,
-      "tableColumns": [
-        "rok",
-        "dochodok",
-        "vekova_skupina",
-        "pocet",
-        "p05",
-        "p25",
-        "p50",
-        "p75",
-        "p95"
-      ],
-      "labels": {
-        "rok": "Rok",
-        "dochodok": "Dôchodok",
-        "vekova_skupina": "Vek",
-        "p05": "5. percentil",
-        "p25": "25. percentil",
-        "p50": "Medián",
-        "p75": "75. percentil",
-        "p95": "95. percentil",
-        "pocet": "Počet poberateľov"
-      },
-      "note": [
-        "Po vekových skupinách — graf sa ukáže, len keď percentily po jednotlivých rokoch veku pre zvolený dôchodok nie sú.",
-        "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil.",
-        "Fúzy — percentily, nie Tukeyho 1,5 × IQR: report nedáva údaje jednotlivcov."
-      ],
-      "variants": [
-        {
-          "id": "eur",
-          "label": "€ mesačne"
-        },
-        {
-          "id": "mzda",
-          "label": "% priemernej mzdy",
-          "pre": [
-            {
-              "kind": "derive",
-              "into": "p05",
-              "expr": "v / w * 100",
-              "vars": {
-                "v": "p05",
-                "w": "mzda_eur"
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "p25",
-              "expr": "v / w * 100",
-              "vars": {
-                "v": "p25",
-                "w": "mzda_eur"
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "p50",
-              "expr": "v / w * 100",
-              "vars": {
-                "v": "p50",
-                "w": "mzda_eur"
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "p75",
-              "expr": "v / w * 100",
-              "vars": {
-                "v": "p75",
-                "w": "mzda_eur"
-              }
-            },
-            {
-              "kind": "derive",
-              "into": "p95",
-              "expr": "v / w * 100",
-              "vars": {
-                "v": "p95",
-                "w": "mzda_eur"
-              }
-            }
-          ],
-          "unit": "%",
-          "decimals": 1,
-          "yLabel": "% priemernej mzdy",
-          "tableColumns": [
-            "rok",
-            "dochodok",
-            "vekova_skupina",
-            "pocet",
-            "p05",
-            "p25",
-            "p50",
-            "p75",
-            "p95",
-            "mzda_eur"
-          ],
-          "labels": {
-            "mzda_eur": "Priemerná mzda (€)"
-          },
-          "columnFormats": {
-            "p05": {
-              "unit": "%",
-              "decimals": 1
-            },
-            "p25": {
-              "unit": "%",
-              "decimals": 1
-            },
-            "p50": {
-              "unit": "%",
-              "decimals": 1
-            },
-            "p75": {
-              "unit": "%",
-              "decimals": 1
-            },
-            "p95": {
-              "unit": "%",
-              "decimals": 1
-            }
-          },
-          "notePlus": [
-            "Priemerná mzda — priemer za rok, ktorý používa report RRZ (2024: 1 524 €, 2025: 1 620 €, 2026: 1 707 €; rok 2026 ešte neskončil). Dôchodok je stav ku koncu roka, mzda priemer za celý rok."
-          ]
-        }
       ]
     },
     "rozd_kumulativ": {
@@ -9814,7 +9580,6 @@
         "Vymedzenie — rovnaké ako v grafe mužov a žien vedľa: celkový dôchodkový príjem (súčet všetkých dávok poberateľa starobného dôchodku) bez poberateľov s výsluhovým a cudzinovým dôchodkom — krátenie pri súbehu je už v súčte, preto sa nevylučuje; starobný dôchodok v troch definíciách; predčasný, invalidné, vdovský a sirotský dôchodok v reálnom vymedzení (nekrátené pri súbehu, bez výsluhového a cudzinového dôchodku). Vymedzenie je aj v tabuľke.",
         "Chýbajúce roky veku — percentily sa ukazujú len pri aspoň 50 poberateľoch; preto má predčasný dôchodok len niekoľko krabíc a starobný pred dôchodkovým vekom takmer žiadne."
       ],
-      "fallback": "box_vek",
       "frameMark": false,
       "barMax": 36
     },

@@ -27,31 +27,28 @@ nič viac, lebo repozitár je zároveň zverejnený web:
                                   poberateľov; priemery novopriznaných, starých,
                                   odchádzajúcich a sólo dôchodkov sa nepublikujú
   Data_decilove_rozdelenie        medián každého decilu (= 5., 15., …, 95. percentil)
-                                  troch mier dôchodku za 2024 – 2026 — z nich sú boxploty
-  Distribucia_SD_50               počet reálnych SD po pásmach 50 € podľa pohlavia,
-                                  posledný mesiac — boxplot mužov a žien
+                                  troch mier dôchodku — len kontrola percentilov exportu
   Poc_sucasne_pober_doch_mesacne  počet osôb s 1, 2, 3 a 4 dôchodkami po mesiacoch
-  Poc_SD_doch_prijem_nad_1000     podiel SD s celkovým príjmom nad 1 000 a 1 500 € a nad
-                                  50 / 75 / 100 % priemernej mzdy
+  Poc_SD_doch_prijem_nad_1000     len pravá tabuľka: priemerná mzda roka a podiel SD
+                                  s celkovým príjmom pod 50 / 75 / 100 % priemernej mzdy
+                                  (počty nad 1 000 a 1 500 € vľavo sa nepublikujú)
   New_SD, New_PSD, New_INVdo70,   noví poberatelia každého druhu po mesiacoch podľa pôvodu
   New_INVnad70, New_VD, New_SIR   (noví v systéme, z invalidného, z predčasného)
-  Pocet_exitov_SD_mesacne         odchody starobných dôchodcov po mesiacoch
+  Pocet_exitov_SD_mesacne         len mesiace s odchodmi starobných dôchodcov (obdobie
+                                  posledného roka); počty sa nepublikujú
   Poc_pober_podla_dlzky_poberania odchádzajúci poberatelia SD podľa dĺžky poberania
                                   (roky) a pohlavia; súhrnná tabuľka vpravo sa nepublikuje
                                   (priemer a medián sú v hlavnom výťahu)
-  Pocet_poberatelov_SD_podla_ODP  starobní a novopriznaní dôchodcovia podľa obdobia
-                                  dôchodkového poistenia (roky) a pohlavia → hárky
-                                  ODP_starobni a ODP_novopriznani
+  Pocet_poberatelov_SD_podla_ODP  starobní dôchodcovia podľa obdobia dôchodkového
+                                  poistenia (roky) a pohlavia → hárok ODP_starobni
+                                  (novopriznaných web berie z exportu Staty)
   Znizenie_sd_percent_II_pilier   priemerné a mediánové % krátenia SD za II. pilier podľa
                                   roku priznania; len roky s aspoň 10 krátenými dôchodkami
                                   a bez súm v eurách
-  Pocet_pober_podla_veku_druhu    poberatelia podľa veku × druhu × pohlavia (osem druhov,
-                                  len stav; novopriznaní a odchádzajúci sa nepublikujú)
   Pocet_poberatelov_podla_veku    poberatelia a priemerný príjem zo SP podľa veku; len
                                   veky s aspoň 10 poberateľmi
-  Statistiky_doch_podla_pohlavia  počet, priemer, medián a smerodajná odchýlka podľa
-                                  druhu za mužov a ženy, bloky „nekrátené bez INÝCH
-                                  dôchodkov" (reálny dôchodok) a „všetci poberatelia"
+  Statistiky_doch_podla_pohlavia  počet a priemer podľa druhu za mužov a ženy, len bloky
+                                  „nekrátené bez INÝCH dôchodkov" (reálny dôchodok)
   Prac_*                          pracujúci dôchodcovia: poberatelia a podiel pracujúcich
                                   podľa decilu × veku × pohlavia, typ práce podľa decilu
                                   a veku, matice decil dôchodku × decil pracovného príjmu;
@@ -244,34 +241,31 @@ def bloky_prac(ws) -> list[list]:
 
 
 def pohlavie_bloky(ws) -> list[list]:
-    """Z hárku Statistiky_doch_podla_pohlavia vyberie bloky mužov a žien.
+    """Z hárku Statistiky_doch_podla_pohlavia vyberie bloky mužov a žien v reálnom vymedzení.
 
     Vstup:  ws — hárok (read-only); bloky pod sebou s hlavičkou „Rok | Typ dochodku |
-            Pocet muzov (…) | Priemer davok (…) | Median davok (…) | Standardna odchylka …"
-    Výstup: list riadkov (list[6]) — hlavička bloku a jeho riadky, stĺpce A–F, pre bloky
-            „nekratenych dochodkov bez INYCH dochodkov" (reálny dôchodok) a „vsetci
-            poberatelia"; iné bloky, ak by pribudli, nie
-    Príklad: 4 bloky × (1 + 18 riadkov) → 76 riadkov
+            Pocet muzov (…) | Priemer davok (…) | …"
+    Výstup: list riadkov (list[4]) — hlavička bloku a jeho riadky, stĺpce A–D (rok, druh,
+            počet, priemer) pre bloky „nekratenych dochodkov bez INYCH dochodkov"; bloky
+            „vsetci poberatelia", medián a smerodajná odchýlka web nepoužíva, nezverejňujú sa
+    Príklad: 2 bloky × (1 + 18 riadkov) → 38 riadkov
     """
-    rows = [list(r[:6]) for r in ws.iter_rows(values_only=True)]
+    rows = [list(r[:4]) + [None] * (4 - len(r[:4])) for r in ws.iter_rows(values_only=True)]
     out, berem, blokov = [], False, 0
     for r in rows:
         if r[0] == "Rok":
-            head = str(r[2] or "")
-            berem = "nekratenych dochodkov bez INYCH" in head or "vsetci poberatelia" in head
+            berem = "nekratenych dochodkov bez INYCH" in str(r[2] or "")
             if berem:
-                if not (str(r[4] or "").startswith("Median")
-                        and str(r[5] or "").startswith("Standardna odchylka")):
-                    sys.exit("Statistiky_doch_podla_pohlavia: stĺpce E a F nie sú medián a "
-                             "smerodajná odchýlka.")
+                if not str(r[3] or "").startswith("Priemer"):
+                    sys.exit("Statistiky_doch_podla_pohlavia: stĺpec D nie je priemer.")
                 out.append(r)
                 blokov += 1
             continue
         if berem and isinstance(r[0], (int, float)):
             out.append(r)
-    if blokov != 4:
-        sys.exit("Statistiky_doch_podla_pohlavia: čakajú sa štyri bloky (muži a ženy, "
-                 "„nekrátené bez INÝCH“ a „všetci poberatelia“).")
+    if blokov != 2:
+        sys.exit("Statistiky_doch_podla_pohlavia: čakajú sa dva bloky „nekrátené bez INÝCH“ "
+                 "(muži a ženy).")
     return out
 
 
@@ -376,11 +370,11 @@ def main(src: Path) -> None:
     wb = openpyxl.load_workbook(src, data_only=True, read_only=True)
     for name in ("Popisne_statistiky", "Poc_davok_podla_druhu_doch_mes",
                  "Rocne_naklady_podla_druhu_doch", "Mesacne_naklady_podla_druhu",
-                 "Data_decilove_rozdelenie", "Distribucia_SD_50",
+                 "Data_decilove_rozdelenie",
                  "Poc_sucasne_pober_doch_mesacne", "Poc_SD_doch_prijem_nad_1000",
                  "Statistiky_doch_podla_pohlavia", "Pocet_exitov_SD_mesacne",
                  "Poc_pober_podla_dlzky_poberania", "Pocet_poberatelov_SD_podla_ODP",
-                 "Znizenie_sd_percent_II_pilier", "Pocet_pober_podla_veku_druhu",
+                 "Znizenie_sd_percent_II_pilier",
                  "Pocet_poberatelov_podla_veku", "Priemerne_dochodky_mesacne",
                  *NEW_HARKY, *PRAC_HARKY):
         if name not in wb.sheetnames:
@@ -402,23 +396,22 @@ def main(src: Path) -> None:
                         rozklad_sd(wb["Rocne_naklady_podla_druhu_doch"], mesiacov)),
                        ("Data_decilove_rozdelenie",
                         cela_tabulka(wb["Data_decilove_rozdelenie"], 10)),
-                       ("Distribucia_SD_50", cela_tabulka(wb["Distribucia_SD_50"], 5)),
                        ("Poc_sucasne_pober_doch_mesacne",
                         cela_tabulka(wb["Poc_sucasne_pober_doch_mesacne"], 6)),
+                       # Len pravá tabuľka (rok, % mzdy, priemerná mzda, hranica, kumulatívny
+                       # podiel); počty nad 1 000 a 1 500 € vľavo web nepoužíva.
                        ("Poc_SD_doch_prijem_nad_1000",
-                        cela_tabulka(wb["Poc_SD_doch_prijem_nad_1000"], 13)),
+                        stlpce(wb["Poc_SD_doch_prijem_nad_1000"], 8, 12)),
                        ("Statistiky_doch_podla_pohlavia",
                         pohlavie_bloky(wb["Statistiky_doch_podla_pohlavia"])),
                        *((h, cela_tabulka(wb[h], 6)) for h in NEW_HARKY),
-                       ("Pocet_exitov_SD_mesacne", cela_tabulka(wb["Pocet_exitov_SD_mesacne"], 2)),
+                       # Len mesiace s odchodmi (obdobie posledného roka); počty web nepoužíva.
+                       ("Pocet_exitov_SD_mesacne", cela_tabulka(wb["Pocet_exitov_SD_mesacne"], 1)),
                        ("Poc_pober_podla_dlzky_poberania",
                         stlpce(wb["Poc_pober_podla_dlzky_poberania"], 0, 3)),
                        ("ODP_starobni", stlpce(wb["Pocet_poberatelov_SD_podla_ODP"], 0, 5)),
-                       ("ODP_novopriznani", stlpce(wb["Pocet_poberatelov_SD_podla_ODP"], 8, 13)),
                        ("Znizenie_sd_II_pilier",
                         stlpce(wb["Znizenie_sd_percent_II_pilier"], 0, 4, (2, 10))),
-                       ("Pocet_pober_podla_veku_druhu",
-                        stlpce(wb["Pocet_pober_podla_veku_druhu"], 0, 17)),
                        ("Pocet_poberatelov_podla_veku",
                         stlpce(wb["Pocet_poberatelov_podla_veku"], 0, 3, (2, 10))),
                        *((h, bloky_prac(wb[h])) for h in PRAC_HARKY)):
