@@ -253,7 +253,7 @@
     "rozdelenie": {
       "label": "Pension distribution",
       "group": "Distribution",
-      "description": "How pension amounts are distributed: how many recipients have a pension below a given amount (cumulative distribution with thresholds at 50, 75 and 100% of the average wage), what the median is in each decile and how the distribution has shifted to the right. The filter selects the pension for all three charts; the year is changed with the slider.",
+      "description": "How pension amounts are distributed: how many recipients have a pension below a given amount (cumulative distribution with thresholds at 50, 75 and 100% of the average wage), what the median is in each decile and how the distribution has shifted to the right. The filter selects the pension for all three charts; the year is changed with the slider. Total pension income is the sum of all benefits of an old-age pensioner, excluding recipients of service and foreign pensions; pension types are in the real definition, the old-age pension also in two further definitions.",
       "filters": [
         {
           "label": "Pension"
@@ -1478,7 +1478,7 @@
       "note": [
         "How to read — the box is the middle half of pensions (25th – 75th percentile), the middle line the median, the whiskers the 5th and 95th percentiles; the 10th and 90th percentiles are in the table.",
         "Whiskers — percentiles, not Tukey's 1.5 × IQR: individual-level data are not published.",
-        "Definition — the same as in the chart of men and women next to it: early old-age, disability, widow's and orphan's pensions in the real definition (not reduced for concurrence, without a service or foreign pension). The exception is total pension income — here excluding recipients of service and foreign pensions, in the chart of men and women for all old-age pensioners. The definition is also in the table.",
+        "Definition — the same as in the chart of men and women next to it: total pension income (the sum of all benefits of an old-age pensioner) excluding recipients of service and foreign pensions — the reduction for concurrence is already in the sum, so it is not excluded; the old-age pension in three definitions; early old-age, disability, widow's and orphan's pensions in the real definition (not reduced for concurrence, without a service or foreign pension). The definition is also in the table.",
         "Missing ages — percentiles are shown only for at least 50 recipients; the early old-age pension therefore has only a few boxes and the old-age pension hardly any before the statutory retirement age."
       ]
     },
@@ -2166,7 +2166,7 @@
       "label": "Total pension income by age — percentiles",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Percentiles of pension amounts within age groups; age in completed years at the reference month. Percentiles only for groups of at least 50 persons. Other types in the real definition.",
+      "note": "Percentiles of pension amounts within age groups; age in completed years at the reference month. Percentiles only for groups of at least 50 persons. Total pension income excluding recipients of service and foreign pensions, other types in the real definition.",
       "columns": {
         "rok": {
           "label": "Year (stock 12/2024, 12/2025, 09/2026)"
@@ -2207,7 +2207,7 @@
       "label": "Median pension in each decile",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "The median of the k-th decile is the (10k − 5)th percentile of the whole distribution. Nine pensions (total income, old-age pension in three definitions, other types in the real definition), all actual data. Percentiles use Stata's default definition.",
+      "note": "The median of the k-th decile is the (10k − 5)th percentile of the whole distribution. Nine pensions (total income excluding recipients of service and foreign pensions, old-age pension in three definitions, other types in the real definition), all actual data. Percentiles use Stata's default definition.",
       "columns": {
         "rok": {
           "label": "Year"
@@ -2233,7 +2233,7 @@
       "label": "Cumulative distribution of pension amounts",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Curve built from recipient counts in €50 bands: the point at a band's upper bound is the share of recipients with a lower amount; the curve does not continue above €2,000. The share below the average-wage threshold is a linear interpolation within the band (for total income it differs from the share in the report by at most 0.5 pp).",
+      "note": "Curve built from recipient counts in €50 bands: the point at a band's upper bound is the share of recipients with a lower amount; the curve does not continue above €2,000. The share below the average-wage threshold is a linear interpolation within the band (for total income it differs from the share in the report by at most 0.5 pp). Total pension income excludes recipients of service and foreign pensions.",
       "columns": {
         "rok": {
           "label": "Year"
@@ -2309,7 +2309,7 @@
       "label": "Distribution of pension amounts in €50 bands",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Number of recipients in €50 bands (€0 – 49.99, …, €1,950 – 1,999.99, €2,000 and over) and share of all recipients of the given pension. Actual data for all nine pensions.",
+      "note": "Number of recipients in €50 bands (€0 – 49.99, …, €1,950 – 1,999.99, €2,000 and over) and share of all recipients of the given pension. Actual data for all nine pensions: total pension income excluding recipients of service and foreign pensions, the old-age pension in three definitions, other types in the real definition.",
       "columns": {
         "rok": {
           "label": "Year"
@@ -2433,7 +2433,7 @@
       "label": "Percentiles of pension amounts for men and women",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Percentiles of pension amounts for men and women for all nine pensions, including sole recipients. Other types in the real definition.",
+      "note": "Percentiles of pension amounts for men and women for all nine pensions, including sole recipients. Total pension income excluding recipients of service and foreign pensions, other types in the real definition.",
       "columns": {
         "rok": {
           "label": "Year"

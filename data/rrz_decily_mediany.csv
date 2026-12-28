@@ -1,14 +1,14 @@
 rok,stav,dochodok,decil,poradie,median_eur
-2024,202412,Celkový dôchodkový príjem,D1,1,372.7
-2024,202412,Celkový dôchodkový príjem,D2,2,469.9
-2024,202412,Celkový dôchodkový príjem,D3,3,538.5
-2024,202412,Celkový dôchodkový príjem,D4,4,593.7
-2024,202412,Celkový dôchodkový príjem,D5,5,641.2
-2024,202412,Celkový dôchodkový príjem,D6,6,690.4
-2024,202412,Celkový dôchodkový príjem,D7,7,747.2
-2024,202412,Celkový dôchodkový príjem,D8,8,818.7
-2024,202412,Celkový dôchodkový príjem,D9,9,928.9
-2024,202412,Celkový dôchodkový príjem,D10,10,1172.9
+2024,202412,Celkový dôchodkový príjem,D1,1,396.1
+2024,202412,Celkový dôchodkový príjem,D2,2,484.8
+2024,202412,Celkový dôchodkový príjem,D3,3,552.5
+2024,202412,Celkový dôchodkový príjem,D4,4,604.5
+2024,202412,Celkový dôchodkový príjem,D5,5,650.6
+2024,202412,Celkový dôchodkový príjem,D6,6,699.7
+2024,202412,Celkový dôchodkový príjem,D7,7,755.9
+2024,202412,Celkový dôchodkový príjem,D8,8,827.9
+2024,202412,Celkový dôchodkový príjem,D9,9,938.7
+2024,202412,Celkový dôchodkový príjem,D10,10,1182.5
 2024,202412,Starobný — všetci poberatelia,D1,1,262.1
 2024,202412,Starobný — všetci poberatelia,D2,2,427.4
 2024,202412,Starobný — všetci poberatelia,D3,3,477.5
@@ -89,16 +89,16 @@ rok,stav,dochodok,decil,poradie,median_eur
 2024,202412,Sirotský,D8,8,252.8
 2024,202412,Sirotský,D9,9,304.2
 2024,202412,Sirotský,D10,10,424.0
-2025,202512,Celkový dôchodkový príjem,D1,1,378.7
-2025,202512,Celkový dôchodkový príjem,D2,2,482.2
-2025,202512,Celkový dôchodkový príjem,D3,3,552.7
-2025,202512,Celkový dôchodkový príjem,D4,4,609.6
-2025,202512,Celkový dôchodkový príjem,D5,5,659.2
-2025,202512,Celkový dôchodkový príjem,D6,6,711.1
-2025,202512,Celkový dôchodkový príjem,D7,7,770.4
-2025,202512,Celkový dôchodkový príjem,D8,8,845.4
-2025,202512,Celkový dôchodkový príjem,D9,9,960.2
-2025,202512,Celkový dôchodkový príjem,D10,10,1212.1
+2025,202512,Celkový dôchodkový príjem,D1,1,404.0
+2025,202512,Celkový dôchodkový príjem,D2,2,498.4
+2025,202512,Celkový dôchodkový príjem,D3,3,567.3
+2025,202512,Celkový dôchodkový príjem,D4,4,621.1
+2025,202512,Celkový dôchodkový príjem,D5,5,669.5
+2025,202512,Celkový dôchodkový príjem,D6,6,721.1
+2025,202512,Celkový dôchodkový príjem,D7,7,780.0
+2025,202512,Celkový dôchodkový príjem,D8,8,855.5
+2025,202512,Celkový dôchodkový príjem,D9,9,970.9
+2025,202512,Celkový dôchodkový príjem,D10,10,1222.6
 2025,202512,Starobný — všetci poberatelia,D1,1,266.9
 2025,202512,Starobný — všetci poberatelia,D2,2,436.7
 2025,202512,Starobný — všetci poberatelia,D3,3,490.4
@@ -179,16 +179,16 @@ rok,stav,dochodok,decil,poradie,median_eur
 2025,202512,Sirotský,D8,8,262.8
 2025,202512,Sirotský,D9,9,318.5
 2025,202512,Sirotský,D10,10,445.2
-2026,202609,Celkový dôchodkový príjem,D1,1,390.8
-2026,202609,Celkový dôchodkový príjem,D2,2,500.5
-2026,202609,Celkový dôchodkový príjem,D3,3,574.5
-2026,202609,Celkový dôchodkový príjem,D4,4,634.2
-2026,202609,Celkový dôchodkový príjem,D5,5,686.9
-2026,202609,Celkový dôchodkový príjem,D6,6,742.0
-2026,202609,Celkový dôchodkový príjem,D7,7,804.3
-2026,202609,Celkový dôchodkový príjem,D8,8,883.7
-2026,202609,Celkový dôchodkový príjem,D9,9,1004.5
-2026,202609,Celkový dôchodkový príjem,D10,10,1267.4
+2026,202609,Celkový dôchodkový príjem,D1,1,417.8
+2026,202609,Celkový dôchodkový príjem,D2,2,518.0
+2026,202609,Celkový dôchodkový príjem,D3,3,590.3
+2026,202609,Celkový dôchodkový príjem,D4,4,646.8
+2026,202609,Celkový dôchodkový príjem,D5,5,698.3
+2026,202609,Celkový dôchodkový príjem,D6,6,752.7
+2026,202609,Celkový dôchodkový príjem,D7,7,814.8
+2026,202609,Celkový dôchodkový príjem,D8,8,894.6
+2026,202609,Celkový dôchodkový príjem,D9,9,1016.1
+2026,202609,Celkový dôchodkový príjem,D10,10,1278.7
 2026,202609,Starobný — všetci poberatelia,D1,1,276.4
 2026,202609,Starobný — všetci poberatelia,D2,2,452.7
 2026,202609,Starobný — všetci poberatelia,D3,3,509.8

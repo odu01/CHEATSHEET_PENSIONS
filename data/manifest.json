@@ -1277,7 +1277,7 @@
       "unit": "EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Percentily výšky dôchodku vo vekových skupinách; vek v celých rokoch k mesiacu stavu. Percentily len pri skupinách s aspoň 50 osobami. Ostatné druhy v reálnom vymedzení.",
+      "note": "Percentily výšky dôchodku vo vekových skupinách; vek v celých rokoch k mesiacu stavu. Percentily len pri skupinách s aspoň 50 osobami. Celkový dôchodkový príjem bez poberateľov s výsluhovým a cudzinovým dôchodkom, ostatné druhy v reálnom vymedzení.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1346,7 +1346,7 @@
       "unit": "EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Medián k-teho decilu je (10k − 5). percentil celého rozdelenia. Deväť dôchodkov (celkový príjem, starobný v troch definíciách, ostatné druhy v reálnom vymedzení), všetko reálne údaje. Percentil podľa predvolenej definície Staty.",
+      "note": "Medián k-teho decilu je (10k − 5). percentil celého rozdelenia. Deväť dôchodkov (celkový príjem bez poberateľov s výsluhovým a cudzinovým dôchodkom, starobný v troch definíciách, ostatné druhy v reálnom vymedzení), všetko reálne údaje. Percentil podľa predvolenej definície Staty.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1382,7 +1382,7 @@
       "unit": "%",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Krivka z počtov poberateľov v pásmach po 50 €: bod na hornej hranici pásma je podiel poberateľov s nižšou sumou; nad 2 000 € krivka nepokračuje. Podiel pod hranicou priemernej mzdy je lineárna interpolácia v pásme (pri celkovom príjme sa od podielu v reporte líši najviac o 0,5 p. b.).",
+      "note": "Krivka z počtov poberateľov v pásmach po 50 €: bod na hornej hranici pásma je podiel poberateľov s nižšou sumou; nad 2 000 € krivka nepokračuje. Podiel pod hranicou priemernej mzdy je lineárna interpolácia v pásme (pri celkovom príjme sa od podielu v reporte líši najviac o 0,5 p. b.). Celkový dôchodkový príjem je bez poberateľov s výsluhovým a cudzinovým dôchodkom.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1422,9 +1422,9 @@
             "dochodok": "Celkový dôchodkový príjem",
             "krivka": "50 % priemernej mzdy"
           },
-          "equals": 67.369,
+          "equals": 65.99,
           "tolerance": 0.01,
-          "note": "Podiel pod polovicou priemernej mzdy v decembri 2024 podľa reportu."
+          "note": "Podiel pod polovicou priemernej mzdy v decembri 2024 podľa reportu (celkový príjem bez poberateľov s výsluhovým a cudzinovým dôchodkom)."
         }
       ]
     },
@@ -1541,7 +1541,7 @@
       "unit": "%",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Počet poberateľov v pásmach po 50 € (0 – 49,99 €, …, 1 950 – 1 999,99 €, 2 000 € a viac) a podiel na všetkých poberateľoch daného dôchodku. Reálne údaje pre všetkých deväť dôchodkov.",
+      "note": "Počet poberateľov v pásmach po 50 € (0 – 49,99 €, …, 1 950 – 1 999,99 €, 2 000 € a viac) a podiel na všetkých poberateľoch daného dôchodku. Reálne údaje pre všetkých deväť dôchodkov: celkový dôchodkový príjem bez poberateľov s výsluhovým a cudzinovým dôchodkom, starobný v troch definíciách, ostatné druhy v reálnom vymedzení.",
       "columns": {
         "rok": {
           "type": "year",
@@ -1780,7 +1780,7 @@
       "unit": "EUR",
       "source": "Sociálna poisťovňa; spracovanie: Kancelária Rady pre rozpočtovú zodpovednosť",
       "vintage": "december 2024, december 2025, september 2026",
-      "note": "Percentily výšky dôchodku mužov a žien pre všetkých deväť dôchodkov vrátane sólo poberateľov. Ostatné druhy v reálnom vymedzení.",
+      "note": "Percentily výšky dôchodku mužov a žien pre všetkých deväť dôchodkov vrátane sólo poberateľov. Celkový dôchodkový príjem bez poberateľov s výsluhovým a cudzinovým dôchodkom, ostatné druhy v reálnom vymedzení.",
       "columns": {
         "rok": {
           "type": "year",
@@ -2484,7 +2484,7 @@
     {
       "id": "rozdelenie",
       "label": "Rozdelenie dôchodkov",
-      "description": "Ako je rozdelená výška dôchodkov: koľko poberateľov má dôchodok pod danou sumou (kumulatívna distribúcia s hranicami 50, 75 a 100 % priemernej mzdy), aký je medián v každej desatine a ako sa rozdelenie posúvalo doprava. Filter vyberá dôchodok pre všetky tri grafy, rok sa mení posuvníkom.",
+      "description": "Ako je rozdelená výška dôchodkov: koľko poberateľov má dôchodok pod danou sumou (kumulatívna distribúcia s hranicami 50, 75 a 100 % priemernej mzdy), aký je medián v každej desatine a ako sa rozdelenie posúvalo doprava. Filter vyberá dôchodok pre všetky tri grafy, rok sa mení posuvníkom. Celkový dôchodkový príjem je súčet všetkých dávok poberateľa starobného dôchodku bez poberateľov s výsluhovým a cudzinovým dôchodkom; druhy dôchodku sú v reálnom vymedzení, starobný aj vo dvoch ďalších definíciách.",
       "views": [
         "rozd_kumulativ",
         "rozd_decily",
@@ -9811,7 +9811,7 @@
       "note": [
         "Ako čítať — krabica je stredná polovica dôchodkov (25. – 75. percentil), stredná čiara medián, fúzy 5. a 95. percentil; 10. a 90. percentil sú v tabuľke.",
         "Fúzy — percentily, nie Tukeyho 1,5 × IQR: dáta jednotlivcov sa nezverejňujú.",
-        "Vymedzenie — rovnaké ako v grafe mužov a žien vedľa: predčasný, invalidné, vdovský a sirotský dôchodok v reálnom vymedzení (nekrátené pri súbehu, bez výsluhového a cudzinového dôchodku). Výnimkou je celkový dôchodkový príjem — tu bez poberateľov s výsluhovým a cudzinovým dôchodkom, v grafe mužov a žien za všetkých poberateľov starobného dôchodku. Vymedzenie je aj v tabuľke.",
+        "Vymedzenie — rovnaké ako v grafe mužov a žien vedľa: celkový dôchodkový príjem (súčet všetkých dávok poberateľa starobného dôchodku) bez poberateľov s výsluhovým a cudzinovým dôchodkom — krátenie pri súbehu je už v súčte, preto sa nevylučuje; starobný dôchodok v troch definíciách; predčasný, invalidné, vdovský a sirotský dôchodok v reálnom vymedzení (nekrátené pri súbehu, bez výsluhového a cudzinového dôchodku). Vymedzenie je aj v tabuľke.",
         "Chýbajúce roky veku — percentily sa ukazujú len pri aspoň 50 poberateľoch; preto má predčasný dôchodok len niekoľko krabíc a starobný pred dôchodkovým vekom takmer žiadne."
       ],
       "fallback": "box_vek",

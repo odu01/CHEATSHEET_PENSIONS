@@ -1510,6 +1510,38 @@ def vek_label_web(v: str) -> str:
     return "Spolu" if v == "spolu" else v.replace("-", " – ")
 
 
+DECILY_REPORTU = {"Medián celkového": "celkovy", "Medián nekrátených SD": "sd_realny",
+                  "Medián všetkých SD": "sd_vsetci"}
+
+
+def decily_reportu(ws, percentily: list, rovnaky) -> None:
+    """Porovná mediány decilov z reportu s percentilmi exportu (p05, p15, …, p95).
+
+    Vstup:  ws — hárok Data_decilove_rozdelenie (hlavička „decil“ a stĺpce „Medián … RRRR“,
+            riadky D1 – D10); percentily — riadky Web_percentily (list[dict]); rovnaky —
+            funkcia riadok → True, ak sú report a export z toho istého mesiaca
+    Výstup: žiadny; pri rozdiele nad 1 € alebo neznámom stĺpci skončí s chybou
+    Príklad: „Medián celkového dôchodkového príjmu (bez výsluhových/z cudziny) 2026“, D1 418
+             vs. celkovy 2026 p05 417,8 → v poriadku
+    """
+    rows = list(ws.iter_rows(values_only=True))
+    ref = {(p["rok"], p["dochodok"]): p for p in percentily
+           if p["pohlavie"] == "spolu" and p["vek_skupina"] == "spolu"}
+    for j, nadpis in enumerate(rows[0][1:], start=1):
+        if nadpis is None:
+            continue
+        kod = next((v for k, v in DECILY_REPORTU.items() if str(nadpis).startswith(k)), None)
+        if kod is None or not str(nadpis)[-4:].isdigit():
+            sys.exit(f"Data_decilove_rozdelenie: neznámy stĺpec „{nadpis}“.")
+        p = ref.get((int(str(nadpis)[-4:]), kod))
+        if p is None or not rovnaky(p):
+            continue
+        for i, k in enumerate(range(5, 100, 10), start=1):
+            if abs(rows[i][j] - p[f"p{k:02d}"]) > 1.0:
+                sys.exit(f"Data_decilove_rozdelenie: {p['rok']} {kod} D{i} {rows[i][j]} vs. "
+                         f"Web_percentily p{k:02d} {p[f'p{k:02d}']} — iné vymedzenie v reporte a exporte?")
+
+
 def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str, mzda_rok: dict) -> None:
     """Rozdelenie výšky dôchodku z exportu → päť CSV pre stránky Rozdelenie a Rozptyl.
 
@@ -1528,7 +1560,10 @@ def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str, mzda_rok: 
     Príklad: 2026, Starobný — reálny, D1 → p05 z exportu
     Kontrola: počet, priemer a medián sa musia zhodovať s Popisne_statistiky v každom
     roku, v ktorom sú report a export z toho istého mesiaca (posledný rok len vtedy,
-    keď stav exportu = posledný mesiac reportu, posledny_mesiac „RRRR-MM“).
+    keď stav exportu = posledný mesiac reportu, posledny_mesiac „RRRR-MM“). V tých istých
+    rokoch sa mediány decilov celkového príjmu a starobného dôchodku (reálne, všetci)
+    zhodujú s hárkom Data_decilove_rozdelenie reportu najviac o 1 € (report zaokrúhľuje na
+    celé eurá) — kontrola, že report aj export majú rovnaké vymedzenie.
     """
     P = web_riadky(web, "Web_percentily")
     B = web_riadky(web, "Web_pasma50")
@@ -1544,6 +1579,8 @@ def web_rozdelenie(web, det, druhy_vyvoj: list, posledny_mesiac: str, mzda_rok: 
             if x[3] != p["pocet"] or abs(x[4] - p["priemer"]) > 0.011 or abs(x[5] - p["p50"]) > 0.011:
                 sys.exit(f"Web_percentily: {p['rok']} {p['dochodok']} nesedí s Popisne_statistiky "
                          f"({p['pocet']}, {p['priemer']}, {p['p50']} vs. {x[3]}, {x[4]}, {x[5]}).")
+
+    decily_reportu(det["Data_decilove_rozdelenie"], P, rovnaky)
 
     poradie = {k: i for i, k in enumerate(WEB_DOCHODOK)}
     P.sort(key=lambda p: (p["rok"], poradie[p["dochodok"]]))
@@ -1759,9 +1796,8 @@ def web_box_vek(web, mzda: dict) -> None:
     Výstup: žiadny; CSV rok × dôchodok × vek → vymedzenie, počet, priemer, p05 … p95 (prázdne pri
             menej než 10 resp. 50 osobách — urobil výťah) a priemerná mzda roka
     Kontrola: súčet počtov cez vek sa rovná počtu toho istého druhu vo Web_percentily (riadok
-            spolu) až na osoby mimo vekov hárku (nad 100 rokov, pri invalidných mimo 18 – 80) —
-            najviac 0,1 %. Celkový príjem bez výsluhového a cudzinového vo Web_percentily nie je:
-            jeho počet musí ležať medzi starobným reálnym a starobným za všetkých.
+            spolu; celkovy_bez_vc ↔ celkovy, od 12/2026 rovnaké vymedzenie) až na osoby mimo
+            vekov hárku (nad 100 rokov, pri invalidných mimo 18 – 80) — najviac 0,1 %.
     Príklad: 2026, Starobný — reálny, 70 rokov → p05 … p95
     """
     rows = web_harok(web, "Web_box_vek")
@@ -1773,12 +1809,7 @@ def web_box_vek(web, mzda: dict) -> None:
             sys.exit(f"Web_box_vek: neznámy dôchodok {v['dochodok']}.")
         sucty[(v["rok"], v["dochodok"])] = sucty.get((v["rok"], v["dochodok"]), 0) + v["pocet"]
     for (rok, doch), n in sucty.items():
-        if doch == "celkovy_bez_vc":
-            if not ref[(rok, "sd_realny")] <= n <= ref[(rok, "sd_vsetci")]:
-                sys.exit(f"Web_box_vek: {rok} celkový bez výsluhového a cudzinového ({n}) nie je medzi "
-                         f"starobným reálnym a starobným za všetkých.")
-            continue
-        r_ = ref[(rok, doch)]
+        r_ = ref[(rok, "celkovy" if doch == "celkovy_bez_vc" else doch)]
         if not 0 <= r_ - n <= 0.001 * r_:
             sys.exit(f"Web_box_vek: {rok} {doch} — súčet cez vek {n} nesedí na Web_percentily {r_}.")
     rows.sort(key=lambda v: (v["rok"], list(BOX_DOCHODOK).index(v["dochodok"]), v["vek"]))

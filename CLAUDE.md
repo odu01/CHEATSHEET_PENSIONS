@@ -157,9 +157,14 @@ formátujú slovensky (desatinná čiarka, medzera v tisícoch; v EN po anglicky
   autorky: výťah ho cez `DODANE` prevedie na `Web_uspora_pilier2_mesacne`,
   `Web_dozitie_decil`, `Web_prezitie_decil`, `Web_riziko_decil` (riziko len pri ≥ 10
   odchodoch na decil), `Web_doba_odp(_matica)` a `Web_box_vek` (percentily po rokoch veku pre všetkých deväť
-  hodnôt filtra na stránke Rozptyl; druhy v reálnom vymedzení ako vo `Web_percentily`, len
-  celkový príjem je bez výsluhového a cudzinového, kým vo `Web_percentily` za všetkých SD —
-  kód `celkovy_bez_vc`, stĺpec `vymedzenie`). Hárok podľa zadania má prednosť.
+  hodnôt filtra na stránke Rozptyl; vymedzenie ako vo `Web_percentily`, kód celkového príjmu
+  `celkovy_bez_vc`, stĺpec `vymedzenie`). Hárok podľa zadania má prednosť.
+- **Celkový dôchodkový príjem** (`celkovy`) je od 12/2026 všade — `Web_percentily`,
+  `Web_pasma50`, `Web_box_vek` aj report (`Data_decilove_rozdelenie`,
+  `Poc_SD_doch_prijem_nad_1000`) — súčet dávok poberateľa SD **bez poberateľov
+  s výsluhovým a cudzinovým dôchodkom**; krátení ostávajú (krátenie je už v súčte). Import
+  porovná decily reportu s percentilmi exportu (≤ 1 €) aj počty boxplotov s `Web_percentily`;
+  keď sa vymedzenia rozídu, skončí s chybou.
 - Úspora za II. pilier za neúplný rok = úspora I. – m × pomer celoročnej úspory
   predošlého roka k jej časti I. – m. Pomer import počíta z hárku
   `Web_uspora_pilier2_mesacne` zvlášť pre SD a PSD (2026: 1,378 a 1,28; súčet mesiacov

@@ -110,8 +110,8 @@ DLZKY = {"dlzka_0_4": "0-4", "dlzka_5_14": "5-14", "dlzka_15_19": "15-19", "dlzk
 # sedia na rrz_davky_druh, definícia „Všetci poberatelia“), starobný v troch definíciách.
 # Názvy druhov v hárku autorky → kódy ako vo Web_percentily. Druhy okrem starobného sú
 # v reálnom vymedzení (nekrátené pri súbehu, bez výsluhového a cudzinového dôchodku).
-# Celkový príjem je tu len bez výsluhového a cudzinového (celkovy_bez_vc), kým vo
-# Web_percentily za všetkých poberateľov SD (celkovy) — preto iný kód.
+# Celkový príjem je bez poberateľov s výsluhovým a cudzinovým dôchodkom (celkovy_bez_vc) —
+# od 12/2026 rovnako ako `celkovy` vo Web_percentily a Web_pasma50 (kód ostal kvôli histórii).
 BOX_DOCHODOK = {"Reálny celkový dôchodkový príjem SD": "celkovy_bez_vc",
                 "Starobný dôchodok": "sd_vsetci", "Nekrátený SD bez iných dôchodkov": "sd_realny",
                 "Sólo starobný dôchodok": "sd_solo", "Reálny predčasný dôchodok": "psd",
