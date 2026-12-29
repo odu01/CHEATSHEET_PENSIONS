@@ -100,7 +100,6 @@
     "Náklady na dôchodky": "Pension expenditure",
     "Nárok vzniká najviac 2 roky pred penziou alebo po odpracovaní potrebného obdobia; krátenie je 0,5 % za každých 30 dní.": "Entitlement arises at most 2 years before retirement age or after the required period has been worked; the reduction is 0.5% for every 30 days.",
     "Odchody": "Exits",
-    "Odchádzajúci": "Exiting",
     "Ostatné faktory": "Other factors",
     "Ostatné kombinácie": "Other combinations",
     "osôb": "persons",
@@ -312,12 +311,12 @@
     "pohyb": {
       "label": "Movement over time",
       "group": "Dynamics",
-      "description": "How pensioners turn over time: who joins and from where, who leaves and with what pension, and whether expenditure on each type grows because there are more pensions or because they are higher."
+      "description": "How pensioners turn over time: who joins and from where, who dies and with what pension, and whether expenditure on each type grows because there are more pensions or because they are higher."
     },
     "doba_poberania": {
       "label": "Insurance and receipt periods",
       "group": "Dynamics",
-      "description": "Two lengths of one pension life: how many years contributions were paid (pension insurance period) and how many years the pension was drawn before it ended — with the median and mean for men and women and a comparison of the two."
+      "description": "Two lengths of one pension life: how many years contributions were paid (pension insurance period) and how many years the pension was drawn until death — with the median and mean for men and women and a comparison of the two."
     },
     "pilier2": {
       "label": "Second pillar",
@@ -357,7 +356,7 @@
     "demografia": {
       "label": "Demography and pensions",
       "group": "Demography",
-      "description": "How demography feeds into the pension system: the age and sex structure of recipients of each pension type, at what age recipients leave the old-age pension and whether people with higher pensions live longer."
+      "description": "How demography feeds into the pension system: the age and sex structure of recipients of each pension type, at what age old-age pensioners die and whether people with higher pensions live longer."
     }
   },
   "views": {
@@ -418,7 +417,6 @@
       "subtitle": "Pension expenditure rose from {a} in {ya} to {b} in {yb}. January – {m1} adds up to {c}, before the 13th pension is paid.",
       "yLabel": "EUR million per year",
       "note": [
-        "Annual bars are the sum of the months in the chart above.",
         "Incomplete year — 2026 covers January – September; the 13th pension is paid in December, so it is not yet included."
       ],
       "labels": {
@@ -600,8 +598,8 @@
       "frameLabel": "Year",
       "note": [
         "All recipients — all pensions of the given type in payment, regardless of reduction or combination with another pension. The broadest definition, and the one in which the Social Insurance Agency normally reports its data.",
-        "Real (“unreduced, no other pension” in the CBR report) — pensions paid in full to recipients who receive neither a pension from abroad nor a service pension (not adjusted for inflation).",
-        "Sole recipients — unreduced pensions of recipients who receive no other pension at all, i.e. not even a widow's or widower's pension. The narrowest definition; for the old-age pension, excluding widowed pensioners biases the average upwards.",
+        "Real (“unreduced, no other pension”) — pensions paid in full to recipients who receive neither a pension from abroad nor a service pension (not adjusted for inflation).",
+        "Sole recipients — unreduced pensions of recipients who receive no other pension at all. The narrowest definition; for the old-age pension, excluding widowed pensioners biases the average upwards.",
         "Why the real pension — the amount paid understates the pension income of recipients whose pension is reduced when combined with another pension (Section 81 of Act No. 461/2003 Coll.), and of recipients of a pension from abroad or a service pension, who have a shorter insurance period in the Slovak system. The real definition excludes both groups while still retaining nine in ten old-age pension recipients.",
         "As of December 2024, December 2025 and September 2026."
       ],
@@ -618,9 +616,9 @@
       }
     },
     "rrz_vstup_vystup_priemer": {
-      "title": "Average incoming and outgoing pension",
+      "title": "Average pension of newly granted and deceased recipients",
       "note": [
-        "Definition — all newly granted and exiting old-age pension recipients."
+        "Definition — all newly granted and deceased old-age pension recipients."
       ]
     },
     "rrz_kratenie_pocet": {
@@ -997,17 +995,17 @@
       ]
     },
     "doba_histogram": {
-      "title": "After how many years of receipt old-age pensions ended",
-      "subtitle": "Men whose pension ended in {y} had most often drawn it for 10 – 19 years and {m10} for less than 10 years; women most often for 33 – 35 years, and almost half ({w30}) for at least 30 years. The women's peak moves by one year every year ({y0}: {p0}, {y}: {p1} years) — the women leaving are those who retired in {r}.",
+      "title": "After how many years of receipt old-age pensioners died",
+      "subtitle": "Men who died in {y} had most often drawn the pension for 10 – 19 years and {m10} for less than 10 years; women most often for 33 – 35 years, and almost half ({w30}) for at least 30 years. The women's peak moves by one year every year ({y0}: {p0}, {y}: {p1} years) — the women dying are those who retired in {r}.",
       "xLabel": "Duration of old-age pension receipt (years)",
-      "yLabel": "number of exiting recipients",
-      "frameLabel": "Year of exit",
+      "yLabel": "number of deceased recipients",
+      "frameLabel": "Year of death",
       "note": [
-        "How to read — the height is the number of recipients whose old-age pension ended in the given year (almost always through death) after that many years of receipt; the areas for men and women overlap.",
+        "How to read — the height is the number of old-age pension recipients who died in the given year after that many years of receipt; the areas for men and women overlap.",
         "Lines — dashed is the median, dotted the mean duration of receipt for men and women in the selected year; they match the median and mean in the report."
       ],
       "labels": {
-        "obdobie": "Year of exit",
+        "obdobie": "Year of death",
         "pohlavie": "Sex",
         "roky_poberania": "Years of receipt",
         "pocet": "Persons"
@@ -1116,7 +1114,7 @@
     },
     "kat_mimo": {
       "title": "Who falls within the real definition",
-      "subtitle": "{sd} of old-age pension recipients fall outside the real definition, but {vd} of widow's or widower's pension recipients, mostly because of the reduction when combined: reduced widows and widowers make up {vk}.",
+      "subtitle": "{sd} of old-age pension recipients fall outside the real definition, but {vd} of widow's or widower's pension recipients.",
       "yLabel": "% of recipients of the type",
       "frameLabel": "Year",
       "note": [
@@ -1137,7 +1135,7 @@
     },
     "kat_priemer": {
       "title": "Social Insurance Agency pension outside the real definition",
-      "subtitle": "The reduced pension is the lowest for every type — {ks} for the old-age and {kv} for the widow's pension — because when pensions are combined it is paid at half the amount. Recipients with a service pension draw an average old-age pension of {sv} from the Social Insurance Agency, those with a pension from abroad {sc}; the second pension is not included in these figures.",
+      "subtitle": "Recipients with a service pension draw an average old-age pension of {sv} from the Social Insurance Agency, those with a pension from abroad {sc}.",
       "yLabel": "mean, EUR per month",
       "frameLabel": "Year",
       "note": [
@@ -1155,7 +1153,7 @@
     },
     "valorizacia_rast": {
       "title": "Indexation, wages and the average pension",
-      "subtitle": "Indexation raises pensions in payment more slowly than wages grow. The average pension grows faster than indexation because new pensioners have higher pensions than those leaving the system.",
+      "subtitle": "Indexation raises pensions in payment more slowly than wages grow. The average pension grows faster than indexation because new pensioners have higher pensions than those who die.",
       "yLabel": "year-on-year growth, %",
       "note": [
         "Pension indexation — the standard increase in pensions in payment from January; it equals pensioner inflation for January – September of the previous year.",
@@ -1209,23 +1207,23 @@
       }
     },
     "odchody_vek": {
-      "title": "At what age recipients exit the old-age pension",
-      "subtitle": "Men leave more often than women at every age.",
+      "title": "At what age old-age pensioners die",
+      "subtitle": "Men die more often than women at every age.",
       "xLabel": "Age",
-      "yLabel": "% of recipients of a given age who exited during the year",
+      "yLabel": "% of recipients of a given age who died during the year",
       "frameLabel": "Year",
       "note": [
-        "Exit rate — exits during the year divided by the sum of recipients in the last month of the year and exits; exits are mostly deaths.",
-        "Limitations — an exit may be for a reason other than death. The chart ends at age 95; above that there are few recipients and the rate jumps from year to year.",
-        "2026 is not a full year — exits cover only the months shown with the year, so the rate is lower than for a full year and cannot be compared directly with 2024 and 2025."
+        "Mortality rate — deaths during the year divided by the sum of recipients in the last month of the year and deaths.",
+        "Limitations — the data have no date of death: the end of the old-age pension counts as death, although it may rarely have another reason. The chart ends at age 95; above that there are few recipients and the rate jumps from year to year.",
+        "2026 is not a full year — deaths cover only the months shown with the year, so the rate is lower than for a full year and cannot be compared directly with 2024 and 2025."
       ],
       "labels": {
         "obdobie_odchodov": "Year",
         "vek": "Age",
         "pohlavie": "Sex",
         "pocet": "Recipients (stock)",
-        "odchody": "Exits during the year",
-        "miera_pct": "Exit rate (%)"
+        "odchody": "Deaths during the year",
+        "miera_pct": "Mortality rate (%)"
       }
     },
     "pilier2_sporitelia": {
@@ -1314,14 +1312,14 @@
         "Starobný — všetci poberatelia": "All recipients in the age group"
       },
       "note": [
-        "How to read — each bar is all old-age pension recipients of the given age (100%). Sole recipients have no other pension; real recipients with another pension have an unreduced old-age pension and another Social Insurance Agency pension alongside it; outside the real definition are reduced pensions and recipients with a service pension or a pension from abroad.",
+        "How to read — each bar is all old-age pension recipients of the given age (100%). Sole recipients have only the old-age pension. Real recipients with another pension have the full old-age pension plus another Social Insurance Agency pension. Outside the real definition are reduced pensions and those who also have a service pension or a pension from abroad.",
         "Why it matters — at older ages sole recipients are an ever smaller and selected group: their median at 63–64 is almost the same as in the real definition, at 80+ it is higher by tens of euros (percentiles by age are on the Pension dispersion page).",
         "Age — in completed years at the reference date (December, in the latest year September); recipients younger than 60 are not shown."
       ]
     },
     "dozitie_decil": {
       "title": "Do people with higher pensions live longer?",
-      "subtitle": "Recipients with higher pensions generally draw the old-age pension longer: at current exit rates a 65-year-old in the top pension decile would draw it for an estimated {s10} years, one in the bottom decile for {s1} years — {roz} years less. The gap also exists among women ({z1} years in D1, {z9} in D9) and among men ({m5} in D5, {m9} in D9).",
+      "subtitle": "Recipients with higher pensions generally draw the old-age pension longer: at current mortality a 65-year-old in the top pension decile would draw it for an estimated {s10} years, one in the bottom decile for {s1} years — {roz} years less. The gap also exists among women ({z1} years in D1, {z9} in D9) and among men ({m5} in D5, {m9} in D9).",
       "yLabel": "years of receipt from age 65",
       "variantLabel": "Sex",
       "variants": [
@@ -1341,7 +1339,7 @@
         "e65_rokov": "Years of receipt from 65"
       },
       "note": [
-        "What the number is — how many more years a 65-year-old recipient would draw an old-age pension if at every age they left as often as today's recipients in their decile (akin to life expectancy). Counted up to age 100; later years are not added.",
+        "What the number is — how many more years a 65-year-old recipient would draw an old-age pension if at every age they died as often as today's recipients in their decile (akin to life expectancy). Counted up to age 100; later years are not added.",
         "Pension decile — one tenth of old-age pensioners without a service pension or a pension from abroad, by the amount of their Social Insurance Agency pension (D1 lowest, D10 highest).",
         "Missing bars — among men in the lowest deciles and women in the top decile there are few people at the oldest ages; the survival curve is incomplete there and no estimate is shown.",
         "Association, not cause — a higher pension reflects a longer and better-paid career, which goes with education, occupation and health. The chart does not show that a higher pension itself extends life."
@@ -1349,7 +1347,7 @@
     },
     "prezitie_decil": {
       "title": "How many reach older ages, by pension level",
-      "subtitle": "At current exit rates, of 65-year-old old-age pensioners {a10} in the top pension decile, {a5} in the middle and {a1} in the bottom decile would reach 80; {b10}, {b5} and {b1} would reach 90.",
+      "subtitle": "At current mortality, of 65-year-old old-age pensioners {a10} in the top pension decile, {a5} in the middle and {a1} in the bottom decile would reach 80; {b10}, {b5} and {b1} would reach 90.",
       "xLabel": "Age",
       "yLabel": "% of 65-year-olds reaching the age",
       "variantLabel": "Sex",
@@ -1371,13 +1369,13 @@
         "prezitie_pct": "Reaching the age (%)"
       },
       "note": [
-        "How to read — the curve starts at 100% at age 65 and falls according to how many recipients leave at each age. It is a cross-sectional estimate (like a life table), not the follow-up of one cohort.",
+        "How to read — the curve starts at 100% at age 65 and falls according to how many recipients die at each age. It is a cross-sectional estimate (like a life table), not the follow-up of one cohort.",
         "Three deciles — bottom (D1), middle (D5) and top (D10); all ten are in the table. A curve ends where there are too few people in the decile."
       ]
     },
     "riziko_decil": {
-      "title": "How often recipients leave, by age and pension level",
-      "subtitle": "Up to age 79, in every age group people in the bottom pension decile leave the old-age pension most often: at ages 70 – 74, {m1} of men in D1 a year against {m10} in D10, and {z1} against {z10} among women. After 80 the top decile is still the lowest, while the others even out.",
+      "title": "How often recipients die, by age and pension level",
+      "subtitle": "Up to age 79, in every age group recipients in the bottom pension decile die most often: at ages 70 – 74, {m1} of men in D1 a year against {m10} in D10, and {z1} against {z10} among women. After 80 the top decile is still the lowest, while the others even out.",
       "xLabel": "Pension decile →",
       "yLabel": "Age",
       "variantLabel": "Sex",
@@ -1396,11 +1394,11 @@
         "pohlavie": "Sex",
         "vekova_skupina": "Age",
         "decil": "Pension decile",
-        "riziko_pct": "Exits per year (%)"
+        "riziko_pct": "Deaths per year (%)"
       },
       "note": [
-        "How to read — each cell is the percentage of recipients of the given age group and decile whose old-age pension ended within a year. The survival curves and the estimate of years of receipt above are built from these rates.",
-        "Omitted groups — ages 55 – 59 and men aged 60 – 62: there are fewer than 10 exits per decile, and the rate would be random."
+        "How to read — each cell is the percentage of old-age pension recipients of the given age group and decile who died within a year. The survival curves and the estimate of years of receipt above are built from these rates.",
+        "Omitted groups — ages 55 – 59 and men aged 60 – 62: there are fewer than 10 deaths per decile, and the rate would be random."
       ]
     },
     "box_vek1": {
@@ -1448,8 +1446,8 @@
     },
     "doba_odp": {
       "title": "Length of receipt by insurance period",
-      "subtitle": "Women whose pension ended in {y} drew it for a median of {z25} years with 25 – 29 years of insurance, but only {z45} years with 45 – 49 years; men {m40} years with 40 – 44 years of insurance and {m45} years with 45 – 49 years. The cause is not the insurance period but the cohort: long insurance periods belong mainly to those who retired recently, whose receipt has so far been short.",
-      "frameLabel": "Year of exit",
+      "subtitle": "Women who died in {y} had drawn the pension for a median of {z25} years with 25 – 29 years of insurance, but only {z45} years with 45 – 49 years; men {m40} years with 40 – 44 years of insurance and {m45} years with 45 – 49 years. The cause is not the insurance period but the cohort: long insurance periods belong mainly to those who retired recently, whose receipt has so far been short.",
+      "frameLabel": "Year of death",
       "xLabel": "Pension insurance period (years)",
       "yLabel": "years of receipt",
       "variants": [
@@ -1461,24 +1459,24 @@
         }
       ],
       "labels": {
-        "rok": "Year of exit",
+        "rok": "Year of death",
         "pohlavie": "Sex",
         "odp_pasmo": "Insurance period (years)",
-        "pocet": "Exiting recipients",
+        "pocet": "Deceased",
         "median_rokov": "Median years of receipt",
         "priemer_rokov": "Mean years of receipt",
-        "obdobie": "Year of exit"
+        "obdobie": "Year of death"
       },
       "note": [
-        "Who is in the chart — recipients whose old-age pension ended in the year (almost always through death), by pension insurance period; 2026 is January – August. The band of 50 years and more has a handful of persons and is not in the chart.",
+        "Who is in the chart — old-age pension recipients who died in the year, by pension insurance period; 2026 is January – August. The band of 50 years and more has a handful of persons and is not in the chart.",
         "Cohort, not cause — someone dying today after 30 years of receipt retired around 1995; women then retired at 53 – 57 and had shorter insurance periods. Long insurance periods (45 years and more) belong mainly to those who retired after 2004 and could not yet draw the pension for long. Comparing the bands therefore does not show whether longer insurance lengthens or shortens life.",
-        "Counts — the bands add up to about 5% fewer than the exiting recipients in the chart After how many years of receipt the old-age pension ended; some exiting recipients are not in the breakdown by insurance period."
+        "Counts — the bands add up to about 5% fewer than the deceased in the chart After how many years of receipt old-age pensioners died; some of the deceased are not in the breakdown by insurance period."
       ]
     },
     "doba_odp_matica": {
       "title": "Insurance period and length of receipt together",
-      "subtitle": "Each row is one insurance-period band and adds up to 100%. Of women with 35 – 39 years of insurance whose pension ended in {y}, {z30} drew it for at least 30 years; of men with 45 – 49 years of insurance, {m15} for less than 15 years.",
-      "frameLabel": "Year of exit",
+      "subtitle": "Each row is one insurance-period band and adds up to 100%. Of women with 35 – 39 years of insurance who died in {y}, {z30} drew the pension for at least 30 years; of men with 45 – 49 years of insurance, {m15} for less than 15 years.",
+      "frameLabel": "Year of death",
       "xLabel": "Length of receipt (years) →",
       "yLabel": "Insurance period (years)",
       "variantLabel": "Sex",
@@ -1494,16 +1492,16 @@
         }
       ],
       "labels": {
-        "rok": "Year of exit",
+        "rok": "Year of death",
         "pohlavie": "Sex",
         "odp_pasmo": "Insurance period (years)",
         "dlzka_poberania": "Length of receipt (years)",
-        "pocet": "Exiting recipients",
+        "pocet": "Deceased",
         "podiel_pct": "Share of row (%)",
-        "obdobie": "Year of exit"
+        "obdobie": "Year of death"
       },
       "note": [
-        "How to read — each cell is the percentage of exiting recipients in the insurance-period band (row) who drew the pension for that many years (column); a row adds up to 100%. Counts are in the table.",
+        "How to read — each cell is the percentage of deceased recipients in the insurance-period band (row) who drew the pension for that many years (column); a row adds up to 100%. Counts are in the table.",
         "Unequal bands — the first two columns are 0 – 4 and 5 – 14 years (five and ten years), the rest five years each; the 5 – 14 column is therefore higher even with an even distribution.",
         "Cohort, not cause — see the note to the chart Length of receipt by insurance period."
       ]
@@ -1632,9 +1630,9 @@
       }
     },
     "rrz_vstup_vystup": {
-      "label": "Newly granted and exiting old-age pension recipients",
+      "label": "Newly granted and deceased old-age pension recipients",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year.",
+      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and deceased recipients, savings from reduction) it is the total for January – September, not the full year.",
       "columns": {
         "rok": {
           "label": "Year"
@@ -1653,7 +1651,7 @@
     "rrz_kratenie": {
       "label": "Reduction of pensions for second-pillar participation",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and exiting recipients, savings from reduction) it is the total for January – September, not the full year. Savings for an incomplete year cover the months in the data; savings for the full year are an estimate: savings for the months in the data × the ratio of the previous year's full-year savings to its savings over the same months (column “Ratio to full year”).",
+      "note": "2026 is the position as of September 2026; for flow variables (expenditure, numbers of newly granted and deceased recipients, savings from reduction) it is the total for January – September, not the full year. Savings for an incomplete year cover the months in the data; savings for the full year are an estimate: savings for the months in the data × the ratio of the previous year's full-year savings to its savings over the same months (column “Ratio to full year”).",
       "columns": {
         "rok": {
           "label": "Year"
@@ -1713,7 +1711,7 @@
     "rrz_doba_poberania": {
       "label": "Duration of old-age pension receipt",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
-      "note": "Exiting recipients — how many years they received the pension before it ended. 2026 covers January – August (the latest month with known exits).",
+      "note": "Deceased old-age pension recipients — how many years they received the pension. 2026 covers January – August (the latest month with known deaths). Death = end of the old-age pension (the data have no date of death).",
       "columns": {
         "rok": {
           "label": "Year"
@@ -1730,13 +1728,13 @@
       }
     },
     "rrz_doba_histogram": {
-      "label": "Exiting old-age pension recipients by duration of receipt",
+      "label": "Deceased old-age pension recipients by duration of receipt",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "2024, 2025, 2026 (January – August)",
-      "note": "Recipients whose old-age pension ended in the given year (almost exclusively through death), by the number of full years they received it. 2026 covers January – August — the latest month with known exits.",
+      "note": "Old-age pension recipients who died in the given year, by the number of full years they received the pension. 2026 covers January – August — the latest month with known deaths. Death = end of the old-age pension (the data have no date of death).",
       "columns": {
         "rok": {
-          "label": "Year of exit"
+          "label": "Year of death"
         },
         "obdobie": {
           "label": "Period"
@@ -2290,7 +2288,7 @@
       "label": "Recipients by age, pension type and sex",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "December 2024, December 2025, September 2026",
-      "note": "Recipients in the last month of the year (stock) and exits during the year (mainly deaths). The CBR management overview counts both together in its table of recipients by age.",
+      "note": "Recipients in the last month of the year (stock) and exits during the year (deaths, for the old-age pension). The CBR management overview counts both together in its table of recipients by age.",
       "columns": {
         "rok": {
           "label": "Year"
@@ -2565,7 +2563,7 @@
       "label": "Expected years of old-age pension receipt from age 65 by pension decile",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "January 2024 – September 2026",
-      "note": "CBR estimate from age-specific exit rates of old-age pensioners: survival curve from age 65, expectancy = sum of survival at ages 66 – 100 / 100 + 0.5. Truncated at 100. Missing where the curve does not reach the oldest ages (too few people).",
+      "note": "CBR estimate from age-specific mortality rates of old-age pensioners: survival curve from age 65, expectancy = sum of survival at ages 66 – 100 / 100 + 0.5. Truncated at 100. Missing where the curve does not reach the oldest ages (too few people).",
       "columns": {
         "pohlavie": {
           "label": "Sex"
@@ -2582,7 +2580,7 @@
       "label": "Survival of old-age pensioners from age 65 by pension decile",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "January 2024 – September 2026",
-      "note": "Percentage of 65-year-old recipients who would reach a given age while drawing an old-age pension at current exit rates (age 65 = 100%). Ages with too few people in the decile are omitted.",
+      "note": "Percentage of 65-year-old recipients who would reach a given age while drawing an old-age pension at current mortality (age 65 = 100%). Ages with too few people in the decile are omitted.",
       "columns": {
         "pohlavie": {
           "label": "Sex"
@@ -2599,10 +2597,10 @@
       }
     },
     "rrz_riziko_decil": {
-      "label": "Annual exit rate from the old-age pension by age and pension decile",
+      "label": "Annual mortality rate of old-age pension recipients by age and pension decile",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "January 2024 – September 2026",
-      "note": "Share of recipients whose old-age pension ends within a year (almost always through death). Groups with fewer than 10 exits per decile are not published (ages 55 – 59, men aged 60 – 62).",
+      "note": "Share of old-age pension recipients who die within a year. Death = end of the old-age pension (the data have no date of death). Groups with fewer than 10 deaths per decile are not published (ages 55 – 59, men aged 60 – 62).",
       "columns": {
         "pohlavie": {
           "label": "Sex"
@@ -2614,7 +2612,7 @@
           "label": "Pension decile"
         },
         "riziko_pct": {
-          "label": "Exits per year (%)"
+          "label": "Deaths per year (%)"
         }
       }
     },
@@ -2622,10 +2620,10 @@
       "label": "Length of old-age pension receipt by insurance period",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "2024–2026",
-      "note": "Recipients whose old-age pension ended in the year, by band of pension insurance period. 2026 is January – August. Mean only for at least 10, median for at least 50 persons.",
+      "note": "Old-age pension recipients who died in the year, by band of pension insurance period. 2026 is January – August. Mean only for at least 10, median for at least 50 persons.",
       "columns": {
         "rok": {
-          "label": "Year of exit"
+          "label": "Year of death"
         },
         "pohlavie": {
           "label": "Sex"
@@ -2634,7 +2632,7 @@
           "label": "Insurance period (years)"
         },
         "pocet": {
-          "label": "Exiting recipients"
+          "label": "Deceased"
         },
         "priemer_rokov": {
           "label": "Mean years of receipt"
@@ -2643,18 +2641,18 @@
           "label": "Median years of receipt"
         },
         "obdobie": {
-          "label": "Year of exit (incomplete year with months)"
+          "label": "Year of death (incomplete year with months)"
         }
       }
     },
     "rrz_doba_odp_matica": {
-      "label": "Exits from the old-age pension by insurance period and length of receipt",
+      "label": "Deceased old-age pension recipients by insurance period and length of receipt",
       "source": "Social Insurance Agency; processed by the Office of the Council for Budget Responsibility",
       "vintage": "2024–2026",
-      "note": "Number of recipients whose old-age pension ended in the year, by band of insurance period and band of years of receipt; the share is within the insurance-period band. 2026 is January – August.",
+      "note": "Number of old-age pension recipients who died in the year, by band of insurance period and band of years of receipt; the share is within the insurance-period band. 2026 is January – August.",
       "columns": {
         "rok": {
-          "label": "Year of exit"
+          "label": "Year of death"
         },
         "pohlavie": {
           "label": "Sex"
@@ -2666,13 +2664,13 @@
           "label": "Length of receipt (years)"
         },
         "pocet": {
-          "label": "Exiting recipients"
+          "label": "Deceased"
         },
         "podiel_pct": {
           "label": "Share within the insurance band"
         },
         "obdobie": {
-          "label": "Year of exit (incomplete year with months)"
+          "label": "Year of death (incomplete year with months)"
         }
       }
     },

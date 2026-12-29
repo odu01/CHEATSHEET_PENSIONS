@@ -165,7 +165,7 @@ def vstup_vystup(ws) -> None:
     for i in range(3):
         row = top + 4 + i
         rok = int(ws.cell(row, 1).value)
-        for smer, c in (("Novopriznaní", 2), ("Odchádzajúci", 4)):
+        for smer, c in (("Novopriznaní", 2), ("Zomretí", 4)):
             out.append([rok, smer, int(num(ws.cell(row, c).value)),
                         r(num(ws.cell(row, c + 1).value))])
     write_csv("rrz_vstup_vystup.csv", ["rok", "smer", "pocet", "priemer_eur"], out)
