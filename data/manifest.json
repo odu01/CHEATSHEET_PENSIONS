@@ -6518,7 +6518,7 @@
     "priemer_druh_pohlavie": {
       "type": "bar-grouped",
       "title": "Priemerný dôchodok podľa druhu a pohlavia",
-      "subtitle": "Muži majú vyšší priemer pri všetkých druhoch okrem vdovského a sirotského: vdovský dôchodok žien prevyšuje vdovecký dôchodok mužov a pri sirotskom sú rozdiely zanedbateľné.",
+      "subtitle": "Muži majú vyšší priemer pri všetkých druhoch okrem vdovského a sirotského.",
       "dataset": "rrz_davky_druh_pohlavie",
       "x": "druh",
       "y": "priemer_eur",

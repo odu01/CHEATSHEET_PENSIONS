@@ -960,7 +960,7 @@
     },
     "priemer_druh_pohlavie": {
       "title": "Average pension by type and sex",
-      "subtitle": "Men have a higher average for all types except widow's and orphan's: women's widow's pensions exceed men's widower's pensions, and for orphan's pensions the differences are negligible.",
+      "subtitle": "Men have a higher average for all types except widow's and orphan's.",
       "yLabel": "EUR per month",
       "frameLabel": "Year",
       "note": [
